@@ -66,15 +66,5 @@ Json CalculationWriter::to_json(const Aircraft& own, const Aircraft& enemy)
         }
     }
     json["pitbull_missile_slots"] = pitbull_slots.dump();
-
-    Json catch_times = Json::object();                         // havadaki füzelerimin kalan süresi {"slot": s}; değeri yoksa yazılmaz
-    for (const Missile& missile : own.weapons.missiles)
-    {
-        if (missile.in_flight() && missile.target.catch_time_left_s.has_value())
-        {
-            catch_times[std::to_string(missile.slot)] = *missile.target.catch_time_left_s;
-        }
-    }
-    json["missile_catch_times_s"] = catch_times.dump();
     return json;
 }

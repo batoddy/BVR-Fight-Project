@@ -1,6 +1,6 @@
 # Otopilot geliştirme rehberi
 
-İki uçak da aynı durum makinesini, [otopilot.cpp](control/legacy/otopilot.cpp)'deki `Otopilot` sınıfını kendi görev konseptiyle (`Mission`, [sim.hpp](control/sim.hpp)) kullanır. Her durumun ne yapacağını [decisions.cpp](control/legacy/decisions.cpp)'deki karar fonksiyonları seçer; kurallar [KARAR_TASARIMI.md](control/KARAR_TASARIMI.md)'de. Kod kuralları için: [KOD_STANDARTLARI.md](KOD_STANDARTLARI.md).
+İki uçak da aynı durum makinesini, [otopilot.cpp](control/legacy/otopilot_legacy.cpp)'deki `Otopilot` sınıfını kendi görev konseptiyle (`Mission`, [sim.hpp](control/sim.hpp)) kullanır. Her durumun ne yapacağını [decisions.cpp](control/legacy/decisions_legacy.cpp)'deki karar fonksiyonları seçer; kurallar [KARAR_TASARIMI.md](control/KARAR_TASARIMI.md)'de. Kod kuralları için: [KOD_STANDARTLARI.md](KOD_STANDARTLARI.md).
 
 Bir step'te sıra şöyledir (`Sim::step`):
 
@@ -55,7 +55,7 @@ own.command.set_heading_deg(own.picture.bearing_deg + 30.0)
 
 ## Bir aşamanın geçişini yaz
 
-Durumlar `OtopilotState`'tedir (`control/legacy/otopilot_state.hpp`). Her durumun kendi `step_*` fonksiyonu vardır: önce manevrası `maneuvers_.fly` ile uçulur, sonra o durumun karar fonksiyonu (`decide::*`) çağrılır ve seçime göre geçilir. Kayıtlı geçiş `go_to(own, yeni_durum, metin, neden)` ile yapılır: karar metnini `own.decision`'a yazar ve durumu değiştirir. Atış manevra değildir: Shot durumu yalnız `own.weapons.fire()` emrini verir, önceki manevranın komutu sürer.
+Durumlar `OtopilotState`'tedir (`control/legacy/otopilot_state_legacy.hpp`). Her durumun kendi `step_*` fonksiyonu vardır: önce manevrası `maneuvers_.fly` ile uçulur, sonra o durumun karar fonksiyonu (`decide::*`) çağrılır ve seçime göre geçilir. Kayıtlı geçiş `go_to(own, yeni_durum, metin, neden)` ile yapılır: karar metnini `own.decision`'a yazar ve durumu değiştirir. Atış manevra değildir: Shot durumu yalnız `own.weapons.fire()` emrini verir, önceki manevranın komutu sürer.
 
 ```cpp
 // otopilot.cpp
@@ -154,7 +154,7 @@ if (supporting != nullptr && supporting->target.is_pitbull) { ... }
 
 if (const Missile* threat = own.picture.threat)       // bana gelen en yakın düşman füzesi (düşmanın füzesinin kendisi)
 {
-    // threat->target.range_nm, threat->target.is_pitbull, threat->target.catch_time_left_s, threat->kinematics.mach
+    // threat->target.range_nm, threat->target.is_pitbull, threat->kinematics.mach
     // Bana göre açılar füzede tutulmaz: geometry::bearing_deg(own.kinematics, threat->kinematics)
 }
 for (const Missile* threat : own.picture.threats) { ... }   // bütün tehditler

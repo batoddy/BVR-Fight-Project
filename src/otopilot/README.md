@@ -64,8 +64,8 @@ otopilot/
 
 | İş | Kaynak |
 |---|---|
-| Durumlar ve geçişler | [control/legacy/otopilot.cpp](control/legacy/otopilot.cpp) |
-| Karar kuralları (atış, destek, savunma, cold ops) | [control/legacy/decisions.cpp](control/legacy/decisions.cpp) |
+| Durumlar ve geçişler | [control/legacy/otopilot_legacy.cpp](control/legacy/otopilot_legacy.cpp) |
+| Karar kuralları (atış, destek, savunma, cold ops) | [control/legacy/decisions_legacy.cpp](control/legacy/decisions_legacy.cpp) |
 | Fighter ve hostile'ın görev konsepti | [control/sim.hpp](control/sim.hpp) |
 | Geçiş koşulları | [control/conditions.cpp](control/conditions.cpp) |
 | Adımın okuma–hesap–karar–yazma sırası | [control/sim.cpp](control/sim.cpp) |

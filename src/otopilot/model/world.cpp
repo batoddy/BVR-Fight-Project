@@ -15,8 +15,6 @@ namespace
                 MissileTargetInfo& info = missile.target;
                 info.range_nm = missile_geometry::range_nm(missile, target);
                 info.closure_kt = missile_geometry::closure_kt(missile, target);
-                info.catch_time_left_s = missile_geometry::catch_time_left_s(missile);                      // range ve closure'dan sonra
-                info.pitbull_time_left_s = missile_geometry::pitbull_time_left_s(missile);                  // is_pitbull sim'den (StateReader)
             }
         }
     }
@@ -83,16 +81,6 @@ namespace
         Picture& picture = own.picture;
         picture.threats = find_threats(own, enemy);
         picture.threat = closest_threat(picture.threats);
-        picture.is_spiked = !picture.threats.empty();
-
-        picture.threat_escape_margin_nm.reset();   // tehdit yoksa pay yok
-        picture.threat_recommit_margin_nm.reset();
-        if (picture.threat != nullptr)
-        {
-            const Missile& threat = *picture.threat;
-            picture.threat_escape_margin_nm = missile_geometry::escape_margin_nm(threat, picture.out.turn.time_s, picture.out.escape_kt);
-            picture.threat_recommit_margin_nm = missile_geometry::escape_margin_nm(threat, engagement::recommit_turn_s(own), -own.kinematics.tas_kt);
-        }
     }
 
     void compute_weapons(Aircraft& own, const Aircraft& enemy)   // own.weapons'ın hesaplanan alanları; picture'dan sonra (pole'lar ve TR okur)

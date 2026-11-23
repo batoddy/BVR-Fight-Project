@@ -52,7 +52,4 @@ struct Picture
     // Tehditler: enemy.weapons.missiles içine adres; her step baştan taranır. Bilgileri missile->target'ta; sonraki step'e saklanmaz.
     std::vector<const Missile*> threats;   // bana gelen bütün düşman füzeleri; yoksa boş
     const Missile* threat = nullptr;       // bana en yakın güdümlü olanı; yoksa nullptr
-    bool is_spiked = false;                // bana füze geliyor mu. NOT: gerçek spike radar kilididir, radar modeli yok
-    std::optional<double> threat_escape_margin_nm;     // NM, şimdi out + drag yapsam threat ölene kadar aramda kalan; − yetişir. Tehdit yoksa yok
-    std::optional<double> threat_recommit_margin_nm;   // NM, aynısı, şimdi recommit yapıp threat'e doğru uçsam. Tehdit yoksa yok
 };

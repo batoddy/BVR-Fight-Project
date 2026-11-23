@@ -1,7 +1,6 @@
 #include "control/conditions.hpp"
 
 #include <cmath>
-#include <optional>
 
 #include "model/missile.hpp"
 
@@ -10,7 +9,6 @@ namespace
     constexpr double HOT_MAX_DEG = 30.0;     // derece, bu açıya kadar hot
     constexpr double FLANK_MAX_DEG = 70.0;   // derece, bu açıya kadar flank
     constexpr double BEAM_MAX_DEG = 110.0;   // derece, bu açıya kadar beam; ötesi cold
-    constexpr double HARMLESS_RECOMMIT_MARGIN_NM = 1.0;   // NM, zararsız füze: füzeye dönsem bile bu kadar pay kalmalı
 
     Aspect aspect_of(double angle_deg)   // açıyı (±180) sınıfa çevirir; yön değil büyüklük
     {
@@ -103,26 +101,21 @@ bool condition::out_of_missiles(const Aircraft& own)
     return own.weapons.missiles_left() == 0 && !has_live_missile(own);
 }
 
-bool condition::has_guided_threat(const Aircraft& own)
+bool condition::has_alive_threat(const Aircraft& own)
 {
-    return own.picture.threat != nullptr;
+    return !own.picture.threats.empty();
 }
 
-// Zararsız füze: benden yavaş ve recommit yapsam bile füze ölene kadar arada pay kalıyor.
-bool condition::threat_harmless(const Aircraft& own)
+// Zararsız füze: benden yavaş.
+bool condition::threat_harmless(const Aircraft& own) //TODO:: harmless ama hangisi harmless? 1.si harmless 2.si aktif olabilir
 {
-    if (!has_guided_threat(own))
-    {
-        return false;
-    }
-    const bool slower_than_me = own.picture.threat->kinematics.tas_kt < own.kinematics.tas_kt;
-    const std::optional<double> recommit_margin_nm = own.picture.threat_recommit_margin_nm;
-    return slower_than_me && recommit_margin_nm && *recommit_margin_nm >= HARMLESS_RECOMMIT_MARGIN_NM;
+    return has_alive_threat(own) && own.picture.threat->kinematics.tas_kt < own.kinematics.tas_kt;
 }
 
-bool condition::threat_alive(const Aircraft& own)
+bool condition::has_active_threat(const Aircraft& own) //TODO: sadece en sonuncuya bakıyor tüm listeyi dönmesi lazım
 {
-    return has_guided_threat(own) && own.picture.threat->target.catch_time_left_s.has_value() && !threat_harmless(own);
+    return has_alive_threat(own) && own.picture.threat->target.is_guided && !threat_harmless(own);
+
 }
 
 bool condition::supporting(const Aircraft& own)
@@ -131,7 +124,4 @@ bool condition::supporting(const Aircraft& own)
     return own.weapons.launch_pending() || (missile != nullptr && !missile->target.is_pitbull);
 }
 
-bool condition::is_spiked(const Aircraft& own)
-{
-    return own.picture.is_spiked;
-}
+

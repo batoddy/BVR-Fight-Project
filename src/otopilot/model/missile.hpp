@@ -38,8 +38,6 @@ struct MissileTargetInfo
     bool is_pitbull = false;               // füze kendi radarıyla hedefi gördü mü; bir kez true olunca kalır | StateReader (sim is_pitbull)
     std::optional<double> a_pole_nm;       // NM, atış anındaki weapons.a_pole_nm (Weapons::fire); uçuşta sabit
     std::optional<double> f_pole_nm;       // NM, atış anındaki weapons.f_pole_nm (Weapons::fire); uçuşta sabit
-    std::optional<double> catch_time_left_s;   // s, füzenin hedefe yetişmesine kalan süre (missile_geometry::catch_time_left_s); yetişemiyorsa yok
-    std::optional<double> pitbull_time_left_s; // s, pitbull'a kalan süre (missile_geometry::pitbull_time_left_s); pitbull ise 0, erişemiyorsa yok
     bool is_guided = true;                 // füze şu an kilitli mi (datalink ya da seeker) | StateReader (sim is_locked)
 };
 

@@ -24,7 +24,6 @@ süre t(x) = (−v0 + √(v0² + 2·a·x·3600)) / a     s   (kök içi negatifs
 | `speed_at_time_kt` | `missile_geometry.cpp` | t saniyedeki hız |
 | `distance_at_time_nm` | `missile_geometry.cpp` | t saniyede alınan yol |
 | `time_at_distance_s` | `missile_geometry.cpp` | Yolu alma süresi; erişemezse yok |
-| `catch_time_left_s` | `missile_geometry.cpp` | Havadaki füzenin hedefe yetişmesine kalan süre |
 | `a_pole_nm`, `f_pole_nm`, `tr_nm` | `engagement.cpp` | Pole'lar ve en kısa atış menzili |
 
 ## Kullanılan yaklaşımlar

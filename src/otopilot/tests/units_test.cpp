@@ -1,4 +1,4 @@
-// Birim dönüşümleri, saf hesaplar, World::update ve Python IO sınırı testleri.
+﻿// Birim dönüşümleri, saf hesaplar, World::update ve Python IO sınırı testleri.
 #include <algorithm>
 #include <cmath>
 #include <iostream>
@@ -7,13 +7,12 @@
 
 #include "calculations/engagement.hpp"
 #include "calculations/geometry.hpp"
-#include "calculations/missile_geometry.hpp"
 #include "calculations/turn.hpp"
 #include "common/angles.hpp"
 #include "common/formulas.hpp"
 #include "common/units.hpp"
 #include "control/conditions.hpp"
-#include "control/legacy/otopilot.hpp"
+#include "control/legacy/otopilot_legacy.hpp"
 #include "io/command_writer.hpp"
 #include "io/state_reader.hpp"
 #include "model/flight_command.hpp"
@@ -214,7 +213,7 @@ namespace
         require(maneuvers.crank.side() == ManeuverSide::Right, "second crank chooses side again");
     }
 
-    // Otopilot akışı: koşullar World::update'ten gelir; burada picture ve weapons elle sürülür.
+    // Otopilot_legacy akışı: koşullar World::update'ten gelir; burada picture ve weapons elle sürülür.
     void otopilot_flow()
     {
         Aircraft own = f16(), enemy;
@@ -230,7 +229,7 @@ namespace
             own.weapons.missiles.push_back(missile);
         }
 
-        Otopilot pilot{Mission{MissionGoal::Destroy, RiskLevel::Balanced}};
+        Otopilot_legacy pilot{Mission_legacy{MissionGoal_legacy::Destroy, RiskLevel_legacy::Balanced}};
         pilot.step(own);
         require(own.phase == Phase::Commit && own.weapons.missiles_left() == 4, "commit waits outside WEZ");
 
@@ -266,73 +265,6 @@ namespace
         pilot.step(own);
         require(said(own, "RECOMMIT → COMMIT"), "recommit done");
 
-        // Tehdit gelirken füzem pitbull değil: TRADE.
-        Missile threat;
-        threat.profile = AIM120C;
-        threat.has_kinematics = true;
-        threat.state = MissileState::InFlight;
-        threat.target.catch_time_left_s = 60.0;
-        threat.target.pitbull_time_left_s = 40.0;
-        own.picture.threat = &threat;
-        own.picture.out.turn.time_s = 15;
-        first.target.is_pitbull = false;
-        first.target.pitbull_time_left_s = 20.0;
-        pilot.step(own);
-        require(said(own, "TEHDİT → TRADE") && own.phase == Phase::Crank, "threat while supporting: trade");
-        pilot.step(own);
-        require(said(own, "TEHDİT → TRADE"), "A holds: crank continues");
-
-        first.target.pitbull_time_left_s = 50.0;          // kritik an 60 − (15 + 10) = 35 s'den sonra
-        first.target.catch_time_left_s.reset();           // B2/B1 hesaplanamaz
-        own.picture.threat_escape_margin_nm = 10.0;
-        pilot.step(own);
-        require(own.phase == Phase::Crank && said(own, "TEHDİT → TRADE"), "A fails: crank until critical moment");
-        threat.target.catch_time_left_s = 25.0;           // kritik an geçti: 25 − (15 + 10) = 0
-        pilot.step(own);
-        require(said(own, "DEFEND"), "critical moment: drop support");
-        threat.target.catch_time_left_s = 60.0;
-        pilot.step(own);
-        require(own.phase == Phase::Beam, "large escape margin: beam");
-        own.picture.threat_escape_margin_nm = -1.0;
-        own.picture.notch_turn_s = 10;
-        pilot.step(own);
-        require(said(own, "DEFEND: acilleşti"), "negative margin escalates");
-        pilot.step(own);
-        require(own.phase == Phase::Drag, "drag before last moment");
-        threat.target.catch_time_left_s = 12.0;
-        pilot.step(own);
-        pilot.step(own);
-        require(own.phase == Phase::Notch, "notch at last moment");
-        threat.target.catch_time_left_s = 60.0;
-        own.picture.threat_escape_margin_nm = 10.0;
-        pilot.step(own);
-        require(own.phase == Phase::Notch, "defense never de-escalates");
-
-        own.picture.threat = nullptr;
-        own.picture.threat_escape_margin_nm.reset();
-        pilot.step(own);
-        require(said(own, "REASSESS → RECOMMIT"), "threat over: reassess");
-
-        // Zararsız füze: benden yavaş ve recommit payı ≥ 1 NM → savunma bırakılır, kesinti de tetiklenmez.
-        first.state = MissileState::Ended;                // füzem bitti: TRADE yok
-        own.weapons.enemy_in_tr = false;                  // karşı atış yok
-        threat.kinematics.tas_kt = 1500;
-        own.picture.threat = &threat;
-        own.picture.threat_recommit_margin_nm = 2.0;
-        pilot.step(own);
-        require(said(own, "DEFEND"), "fast threat: defend");
-        threat.kinematics.tas_kt = 400;                   // ben 500 kt
-        pilot.step(own);
-        require(!said(own, "DEFEND: ") && own.decision.find("REASSESS") != std::string::npos,
-                "harmless threat: leave defense");
-        pilot.step(own);
-        require(!said(own, "DEFEND"), "harmless threat does not interrupt");
-        own.picture.threat_recommit_margin_nm = 0.5;      // füzeye yaklaştım: pay eşiğin altında
-        pilot.step(own);
-        require(said(own, "DEFEND"), "margin below threshold: threat again");
-        own.picture.threat = nullptr;
-        own.picture.threat_recommit_margin_nm.reset();
-
         for (Missile& missile : own.weapons.missiles)   // füze bitti: kalıcı çıkış
         {
             missile.has_kinematics = true;
@@ -356,48 +288,12 @@ namespace
         own.weapons.tr_nm = 20;
         own.picture.range_3d_nm = 22.5;
 
-        const Mission safe_early{MissionGoal::Destroy, RiskLevel::Safe, false, 3.0};
-        const Mission on_tr{MissionGoal::Destroy, RiskLevel::Safe};
-        require(decide::commit(own, safe_early).choice == CommitChoice::Fire, "early shot inside TR + margin");
-        require(decide::commit(own, on_tr).choice == CommitChoice::Continue, "no margin waits for TR");
+        const Mission_legacy safe_early{MissionGoal_legacy::Destroy, RiskLevel_legacy::Safe, false, 3.0};
+        const Mission_legacy on_tr{MissionGoal_legacy::Destroy, RiskLevel_legacy::Safe};
+        require(decide_legacy::commit(own, safe_early).choice == CommitChoice_legacy::Fire, "early shot inside TR + margin");
+        require(decide_legacy::commit(own, on_tr).choice == CommitChoice_legacy::Continue, "no margin waits for TR");
         own.picture.range_3d_nm = 23.5;
-        require(decide::commit(own, safe_early).choice == CommitChoice::Continue, "outside TR + margin waits");
-    }
-
-    void missile_decision_metrics()
-    {
-        Missile missile;
-        missile.profile = AIM120C;
-        missile.target.range_nm = 20;
-        missile.target.closure_kt = 2000;
-        near(*missile_geometry::pitbull_time_left_s(missile),
-             *accel_travel_time_s(20 - AIM120C.pitbull_range_nm, 2000, AIM120C.slowing_accel_kt_s), "pitbull time left");
-        missile.target.is_pitbull = true;
-        near(*missile_geometry::pitbull_time_left_s(missile), 0, "pitbull time is zero once pitbull");
-
-        // Füze 2000 kt, Mach 1 = 590 kt, kapanma 2270 kt; 15 s dönüş, 600 kt kaçış.
-        missile.kinematics.tas_kt = 2000;
-        missile.kinematics.mach = 2000.0 / 590.0;
-        missile.target.closure_kt = 2270;
-        missile.target.range_nm = 15;
-        const double accel = AIM120C.slowing_accel_kt_s;
-        const double speed_after_turn_kt = 2000 + accel * 15;
-        const double closure_after_turn_kt = speed_after_turn_kt - 600;
-        const double turn_closed_nm = (2270 + closure_after_turn_kt) / 2 * 15 / 3600;
-        const double time_to_end_s = (speed_after_turn_kt - 600) / -accel;
-        const double run_closed_nm = (closure_after_turn_kt * time_to_end_s + accel * time_to_end_s * time_to_end_s / 2) / 3600;
-        const double expected_nm = 15 - feet_to_nmile(AIM120C.blast_radius_ft) - turn_closed_nm - run_closed_nm;
-        near(missile_geometry::escape_margin_nm(missile, 15, 600), expected_nm, "escape margin (drag)", 1e-9);
-        require(expected_nm < 0, "15 NM: cannot escape");
-        missile.target.range_nm = 25;
-        require(missile_geometry::escape_margin_nm(missile, 15, 600) > 0, "25 NM: escape");
-
-        const double recommit_end_s = (speed_after_turn_kt - 590) / -accel;   // füzeye dönünce füze Mach 1'de ölür
-        const double recommit_closure_kt = speed_after_turn_kt + 500;
-        const double recommit_turn_nm = (2270 + recommit_closure_kt) / 2 * 15 / 3600;
-        const double recommit_run_nm = (recommit_closure_kt * recommit_end_s + accel * recommit_end_s * recommit_end_s / 2) / 3600;
-        near(missile_geometry::escape_margin_nm(missile, 15, -500),
-             25 - feet_to_nmile(AIM120C.blast_radius_ft) - recommit_turn_nm - recommit_run_nm, "escape margin (recommit)", 1e-9);
+        require(decide_legacy::commit(own, safe_early).choice == CommitChoice_legacy::Continue, "outside TR + margin waits");
     }
 
     void engagement_values()
@@ -519,13 +415,7 @@ namespace
         near(geometry::bearing_deg(world.fighter.kinematics, world.fighter.picture.threat->kinematics), 0, "threat bearing", 1e-6);
         near(*threats[0]->target.a_pole_nm, 20, "A-pole read from missile");
         near(*threats[1]->target.f_pole_nm, 11, "F-pole read from missile");
-        require(threats[1]->target.catch_time_left_s
-                == missile_geometry::catch_time_left_s(*threats[1]), "catch time computed for every missile");
         require(world.fighter.picture.is_spiked, "spiked while a missile is inbound");
-        require(threats[1]->target.pitbull_time_left_s == missile_geometry::pitbull_time_left_s(*threats[1]), "pitbull time computed");
-        require(world.fighter.picture.threat_escape_margin_nm.has_value()
-                && world.fighter.picture.threat_recommit_margin_nm.has_value(), "threat margins computed");
-        require(!world.hostile.picture.threat_escape_margin_nm.has_value(), "no margin without threat");
         near(world.fighter.picture.mrr_nm, engagement::mrr_nm(world.fighter, world.hostile), "MRR computed");
         near(world.fighter.weapons.r_cold_nm, engagement::r_cold_nm(world.hostile, world.fighter), "my R_cold mirrors enemy escape R_cold");
         require(world.hostile.picture.threats.empty(), "no threat list against hostile");
@@ -745,7 +635,6 @@ int main()
         turn_and_out_plan();
         maneuver_lifecycle();
         otopilot_flow();
-        missile_decision_metrics();
         commit_early_shot();
         engagement_values();
         decision_range();

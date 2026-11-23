@@ -19,11 +19,4 @@ namespace missile_geometry
     double speed_at_time_kt(const MissileProfile& missile_profile, double t_s);                      // kt, t_s saniyedeki hız
     double distance_at_time_nm(const MissileProfile& missile_profile, double t_s);                   // NM, t_s saniyede alınan yol
     std::optional<double> time_at_distance_s(const MissileProfile& missile_profile, double distance_nm);   // s, yolu alma süresi; erişemez ya da yol negatifse yok
-
-    std::optional<double> catch_time_left_s(const Missile& missile);       // s, hedefe yetişmesine kalan süre; yetişemezse yok. target.range/closure'dan sonra
-    std::optional<double> pitbull_time_left_s(const Missile& missile);    // s, pitbull'a kalan süre; pitbull ise 0, erişemezse yok. target.range/closure/is_pitbull'dan sonra
-
-    // NM, şimdi turn_s'lik dönüşle dönüp run_kt ile füzeden uzaklaşsam füze ölene kadar aramda kalan mesafe; − ise yetişir.
-    // run_kt: + füzeden uzaklaşıyorum (out + drag), − füzeye doğru gidiyorum (recommit). target.range/closure'dan sonra
-    double escape_margin_nm(const Missile& missile, double turn_s, double run_kt);
 }
