@@ -11,13 +11,15 @@ namespace
     double escape_bearing_deg(const Aircraft& own)
     {
         const Missile* threat = own.picture.threat;
-        return threat ? geometry::bearing_deg(own.kinematics, threat->kinematics) : own.picture.bearing_deg;
+        const double threat_bearing_deg = (threat != nullptr) ? geometry::bearing_deg(own.kinematics, threat->kinematics) : own.picture.bearing_deg;
+        return threat_bearing_deg;
     }
 
     double escape_ata_deg(const Aircraft& own)
     {
         const Missile* threat = own.picture.threat;
-        return threat ? geometry::ata_deg(own.kinematics, threat->kinematics) : own.picture.ata_deg;
+        const double threat_ata_deg = (threat != nullptr) ? geometry::ata_deg(own.kinematics, threat->kinematics) : own.picture.ata_deg;
+        return threat_ata_deg;
     }
 }
 
@@ -32,9 +34,11 @@ FlightCommand Drag::update(const Aircraft& own)
 
 ManeuverStatus Drag::status(const Aircraft& own) const
 {
+    ManeuverStatus status = ManeuverStatus::Running;
     if (std::abs(escape_ata_deg(own)) >= 180.0 - ANGLE_TOLERANCE_DEG)   // tehdit 6 hizamda
     {
-        return ManeuverStatus::Satisfied;
+        status = ManeuverStatus::Satisfied;
     }
-    return ManeuverStatus::Running;
+    return status;
 }
+

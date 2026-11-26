@@ -6,12 +6,14 @@ namespace
 {
     ManeuverSide recommit_side_for(const Aircraft& own)   // kısa taraf: düşman hangi tarafımdaysa o tarafa dön
     {
+        ManeuverSide side = ManeuverSide::Left;
         if (own.picture.ata_deg >= 0.0)
         {
-            return ManeuverSide::Right;
+            side = ManeuverSide::Right;
         }
-        return ManeuverSide::Left;
+        return side;
     }
+
 }
 
 void Recommit::enter(const Aircraft& own)
@@ -52,9 +54,12 @@ FlightCommand Recommit::update(const Aircraft& own)
 ManeuverStatus Recommit::status(const Aircraft& own) const
 {
     const double enemy_angle_off_nose_deg = std::abs(own.picture.ata_deg);
+
+    ManeuverStatus status = ManeuverStatus::Running;
     if (enemy_angle_off_nose_deg <= own.profile.recommit_fire_ata_deg + DONE_TOLERANCE_DEG)   // atış açısına indi
     {
-        return ManeuverStatus::Done;
+        status = ManeuverStatus::Done;
     }
-    return ManeuverStatus::Running;
+    return status;
 }
+

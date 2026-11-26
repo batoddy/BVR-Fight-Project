@@ -15,7 +15,8 @@ double turn::radius_m(double speed_kt, double load_factor_g)
     const double n = load_factor_g;
 
     const double turning_accel_mps2 = GRAVITY_MPS2 * std::sqrt(n * n - 1.0);
-    return speed_mps * speed_mps / turning_accel_mps2;
+    const double turn_radius_m = speed_mps * speed_mps / turning_accel_mps2;
+    return turn_radius_m;
 }
 
 // Kısa taraftan: fark ±180'e sarılır. + ise sağa (saat yönü), − ise sola.
@@ -34,7 +35,8 @@ double turn::time_s(double turn_deg, double radius_m, double speed_kt)
 {
     const double turn_size_rad = std::abs(turn_deg) * DEG_TO_RAD;
     const double arc_length_m = turn_size_rad * radius_m;
-    return arc_length_m / knot_to_mps(speed_kt);
+    const double turn_duration_s = arc_length_m / knot_to_mps(speed_kt);
+    return turn_duration_s;
 }
 
 // Uçak, dönüş merkezi etrafında bir yay çizer.

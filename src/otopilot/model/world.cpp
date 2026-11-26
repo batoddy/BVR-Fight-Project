@@ -3,6 +3,7 @@
 #include "calculations/engagement.hpp"
 #include "calculations/geometry.hpp"
 #include "calculations/missile_geometry.hpp"
+#include "calculations/threats.hpp"
 
 namespace
 {
@@ -15,34 +16,11 @@ namespace
                 MissileTargetInfo& info = missile.target;
                 info.range_nm = missile_geometry::range_nm(missile, target);
                 info.closure_kt = missile_geometry::closure_kt(missile, target);
+                info.catch_time_left_s = missile_geometry::catch_time_left_s(missile);                      // range ve closure'dan sonra
+                info.pitbull_time_left_s = missile_geometry::pitbull_time_left_s(missile);                  // is_pitbull sim'den (StateReader)
+                info.catch_margin_nm = missile_geometry::catch_margin_nm(missile);                          // range ve closure'dan sonra
             }
         }
-    }
-
-    std::vector<const Missile*> find_threats(const Aircraft& own, const Aircraft& enemy)   // enemy'nin bana uçan füzeleri; bilgileri missile->target'ta
-    {
-        std::vector<const Missile*> threats;
-        for (const Missile& missile : enemy.weapons.missiles)
-        {
-            if (missile.has_kinematics && missile.in_flight() && missile.target_id == own.id)
-            {
-                threats.push_back(&missile);
-            }
-        }
-        return threats;
-    }
-
-    const Missile* closest_threat(const std::vector<const Missile*>& threats)   // bana en yakın tehdit; yoksa nullptr
-    {
-        const Missile* closest = nullptr;
-        for (const Missile* threat : threats)   // kilitsiz (inertial) füze de tehdit: tahmine uçar, pitbull'da yeniden yakalayabilir
-        {
-            if (closest == nullptr || threat->target.range_nm < closest->target.range_nm)
-            {
-                closest = threat;
-            }
-        }
-        return closest;
     }
 
     void compute_picture(Aircraft& own, const Aircraft& enemy)   // own.picture'ın geometri ve kaçış alanları
@@ -76,11 +54,11 @@ namespace
         picture.enemy_out_turn_s = engagement::out_plan(enemy, own).turn.time_s;
     }
 
-    void compute_threats(Aircraft& own, const Aircraft& enemy)   // düşmanın bana gelen füzeleri; picture.out'tan sonra
+    void compute_threats(Aircraft& own, const Aircraft& enemy)   // düşmanın bana gelen füzeleri, en tehlikeliden sıralı; füze bilgilerinden sonra
     {
         Picture& picture = own.picture;
-        picture.threats = find_threats(own, enemy);
-        picture.threat = closest_threat(picture.threats);
+        picture.threats = threats::incoming(own, enemy);
+        picture.threat = (picture.threats.empty()) ? nullptr : picture.threats.front();
     }
 
     void compute_weapons(Aircraft& own, const Aircraft& enemy)   // own.weapons'ın hesaplanan alanları; picture'dan sonra (pole'lar ve TR okur)

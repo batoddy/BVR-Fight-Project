@@ -40,27 +40,26 @@ void ConsoleLog::print(const World& world)
     print_decision(world.hostile, last_hostile_decision_, world.sim_time_s);
 
     const int second = static_cast<int>(world.sim_time_s);
-    if (second == last_print_s_)
+    if (second != last_print_s_)
     {
-        return;
+        last_print_s_ = second;
+        std::cout << std::fixed << "t " << std::setw(3) << second << " s | ";
+        print_aircraft(world.fighter);
+        std::cout << " | ";
+        print_aircraft(world.hostile);
+        print_active_missiles(world.fighter);
+        std::cout << '\n';
     }
-
-    last_print_s_ = second;
-    std::cout << std::fixed << "t " << std::setw(3) << second << " s | ";
-    print_aircraft(world.fighter);
-    std::cout << " | ";
-    print_aircraft(world.hostile);
-    print_active_missiles(world.fighter);
-    std::cout << '\n';
 }
+
 
 void ConsoleLog::print_decision(const Aircraft& aircraft, std::string& last_decision, double sim_time_s)
 {
-    if (aircraft.decision == last_decision)
+    if (aircraft.decision != last_decision)
     {
-        return;
+        last_decision = aircraft.decision;
+        std::cout << std::fixed << std::setprecision(1) << "t " << sim_time_s << " s | KARAR " << aircraft.id
+                  << ": " << aircraft.decision << '\n';
     }
-    last_decision = aircraft.decision;
-    std::cout << std::fixed << std::setprecision(1) << "t " << sim_time_s << " s | KARAR " << aircraft.id
-              << ": " << aircraft.decision << '\n';
 }
+

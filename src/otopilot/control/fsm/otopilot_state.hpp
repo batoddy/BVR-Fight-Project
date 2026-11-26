@@ -11,7 +11,12 @@ enum class OtopilotState
     Out,                // çıkış manevrası
     Chase,              // düşman cold: kovala
     Recommit,           // out sonrası yeniden angajman
-    Reassess,           // state amacına ulaştı: sonraki state seçilir
+    ReassessMidEngagement,   // angajman ortası: füzem bitti, pitbull ya da yetişemiyor; sonraki state seçilir
+    ReassessAfterOut,        // out tamamlandı: sonraki state seçilir
+    ReassessAfterDefence,    // savunma bitti: füze öldü ya da etkisiz kaldı; sonraki state seçilir
+                             // TODO: etkisiz füze (yetişemiyor/zararsız) durumunda da buraya gelinecek; havada etkisiz tehdit
+                             //       varken ne yapılacağı (recommit, out sürdürme, bekleme) bu reassess'te kararlaştırılacak
+    ReassessEnemyCold,       // düşman cold'a döndü: sonraki state seçilir
     Abort,              // angajmandan çık
 };
 
@@ -27,7 +32,10 @@ inline const char* state_name(OtopilotState state)   // kayıttaki ad
     case OtopilotState::Out: return "OUT";
     case OtopilotState::Chase: return "CHASE";
     case OtopilotState::Recommit: return "RECOMMIT";
-    case OtopilotState::Reassess: return "REASSESS";
+    case OtopilotState::ReassessMidEngagement: return "REASSESS_MID_ENGAGEMENT";
+    case OtopilotState::ReassessAfterOut: return "REASSESS_AFTER_OUT";
+    case OtopilotState::ReassessAfterDefence: return "REASSESS_AFTER_DEFENCE";
+    case OtopilotState::ReassessEnemyCold: return "REASSESS_ENEMY_COLD";
     case OtopilotState::Abort: return "ABORT";
     }
     return "?";

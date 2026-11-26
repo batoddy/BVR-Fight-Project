@@ -31,7 +31,8 @@ public:
 
     bool is_satisfied(const Aircraft& own) const                      // yalnız mevcut koşulun sağlanması; Done ayrı bir durumdur
     {
-        return status(own) == ManeuverStatus::Satisfied;
+        const bool is_condition_met = (status(own) == ManeuverStatus::Satisfied);
+        return is_condition_met;
     }
 };
 

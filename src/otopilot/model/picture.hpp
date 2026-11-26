@@ -50,6 +50,6 @@ struct Picture
     double enemy_out_turn_s = 0;       // s, düşman şimdi out yapsa dönüş süresi; kendi gözümden (out_plan(enemy, own))
 
     // Tehditler: enemy.weapons.missiles içine adres; her step baştan taranır. Bilgileri missile->target'ta; sonraki step'e saklanmaz.
-    std::vector<const Missile*> threats;   // bana gelen bütün düşman füzeleri; yoksa boş
-    const Missile* threat = nullptr;       // bana en yakın güdümlü olanı; yoksa nullptr
+    std::vector<const Missile*> threats;   // bana gelen bütün düşman füzeleri, en tehlikeliden en az tehlikeliye sıralı (threats::incoming); yoksa boş
+    const Missile* threat = nullptr;       // en tehlikelisi (threats.front()); yoksa nullptr
 };

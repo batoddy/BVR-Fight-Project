@@ -13,9 +13,11 @@ FlightCommand Commit::update(const Aircraft& own)
 
 ManeuverStatus Commit::status(const Aircraft& own) const
 {
+    ManeuverStatus status = ManeuverStatus::Running;
     if (std::abs(own.picture.ata_deg) <= ANGLE_TOLERANCE_DEG)
     {
-        return ManeuverStatus::Satisfied;
+        status = ManeuverStatus::Satisfied;
     }
-    return ManeuverStatus::Running;
+    return status;
 }
+

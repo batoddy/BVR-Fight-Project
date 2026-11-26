@@ -1,0 +1,63 @@
+%% otopilot FSM — kodun şu anki hali (src/otopilot/control/fsm/otopilot_fsm.cpp)
+%% Kesik ok (-.->) : kesinti (check_abort / check_threat), her adım çalışır
+%% check_threat: OUT, ABORT, DEFEND, TRADE dışındaki her state'te
+
+flowchart TD
+    START([başlangıç]) --> COMMIT
+
+    COMMIT -->|fire| SUPPORT
+    COMMIT -->|füze yok| R_MID
+    COMMIT -->|düşman cold| R_COLD
+
+    SUPPORT -->|DOR / pitbull geç| OUT
+    SUPPORT -->|bitti / pitbull / yetişmez| R_MID
+    SUPPORT -->|düşman cold| R_COLD
+
+    SWT -->|pitbull / lost| R_MID
+    SWT -->|kural| DEFEND
+
+    TRADE -->|şimdi at| TRADE
+    TRADE -->|bekle+at / destek| SWT
+    TRADE -->|savun| DEFEND
+
+    DEFEND -->|EndDefense| R_DEF
+
+    OUT -->|dönüş bitti + tehdit| DEFEND
+    OUT -->|dönüş bitti| R_OUT
+
+    CHASE -->|fire| SUPPORT
+
+    RECOMMIT -->|dönüş bitti| COMMIT
+
+    R_MID --> ABORT
+    R_MID --> COMMIT
+    R_MID --> OUT
+
+    R_OUT --> ABORT
+    R_OUT --> COMMIT
+    R_OUT --> OUT
+    R_OUT --> RECOMMIT
+
+    R_DEF --> ABORT
+    R_DEF --> COMMIT
+    R_DEF --> OUT
+
+    R_COLD --> ABORT
+    R_COLD --> COMMIT
+    R_COLD --> OUT
+    R_COLD --> CHASE
+
+    INT{{KESİNTİLER}} -.->|MAR - BOŞ| ABORT
+    INT -.->|tehdit| TRADE
+    INT -.->|tehdit| DEFEND
+
+    SWT[SUPPORT_W_THREAT]
+    R_MID[REASSESS_MID_ENGAGEMENT]
+    R_OUT[REASSESS_AFTER_OUT]
+    R_DEF[REASSESS_AFTER_DEFENCE]
+    R_COLD[REASSESS_ENEMY_COLD]
+
+    classDef reassess fill:#eef,stroke:#669
+    classDef end_state fill:#fdd,stroke:#a44
+    class R_MID,R_OUT,R_DEF,R_COLD reassess
+    class ABORT end_state

@@ -4,7 +4,8 @@
 
 // CRANK  —  düşmanı radar gimbal sınırının biraz içinde tutarak yanal kaçış
 
-// Taraf girişte düşmanın gidişine göre seçilir (benim burnuma göre değil) ve crank boyunca sabit kalır.
+// Taraf girişte düşmanın gidişine göre seçilir (benim burnuma göre değil). Düşmanın burnunun karşı tarafına
+// SIDE_SWITCH_TA_DEG'den fazla geçersem update() tarafı değiştirir; histerezis düşman tam bana bakarken gidip gelmeyi önler.
 class Crank : public Maneuver
 {
 public:
@@ -18,6 +19,7 @@ public:
 private:
     static constexpr double OFFSET_DEG = 3.0;                 // derece, gimbal sınırından içeri pay
     static constexpr double ANGLE_TOLERANCE_DEG = 2.0;        // derece, hedef ATA'dan izin verilen sapma
+    static constexpr double SIDE_SWITCH_TA_DEG = 10.0;        // derece, TA karşı tarafa bu kadar geçince taraf değişir
     static constexpr double THROTTLE = throttle::CRANK;
     static constexpr double G_LIMIT = 3.0;                    // g, yumuşak dönüş (flight_control: 3 g crank 50° ≈ 14.5 s)
 

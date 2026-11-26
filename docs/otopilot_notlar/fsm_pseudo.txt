@@ -1,0 +1,139 @@
+otopilot_fsm — şu anki kodun pseudo code'u (fsm_kararlar.txt yazımıyla)
+Kod: src/otopilot/control/fsm/otopilot_fsm.cpp, kararlar: decisions_fsm.cpp
+[BOŞ]  = karar fonksiyonu yazılmadı, kural yok
+[YARIM] = kararın bir kısmı yazıldı
+
+Her adım:
+    if(state != Abort) üst_kural_abort()
+    üst_kural_tehdit()
+    state'in kendi adımı
+    kayda state adı yazılır
+
+üst kurallar:
+    üst_kural_abort:   - Abort dışındaki her state'te
+        if(menzil <= MAR) goto->Abort
+
+    üst_kural_tehdit:  - Commit, Support, Chase, Recommit ve 4 Reassess'te
+                         (Out, Abort, Defend, Trade, Support_w_Threat'te çalışmaz)
+        if(tehlikeli füze geliyor)
+            trade_or_defend()                                   [BOŞ]
+            - karşılıklı vuruşma:  goto->Trade
+            - savunma:             goto->Defend
+
+    - "füze_range + hız <= kritik_mesafe -> Out" kuralı YOK (kritik_mesafe tanımsız)
+
+
+Commit: - başlangıç state'i
+    fire_timing()                                               [YARIM: yaklaşma hep PurePursuit]
+        if(atacak füzem kalmadı)                        goto->Reassess_Mid_Engagement
+        else if(düşman cold)
+            if(R_cold içinde && |ATA| <= radar gimbal)  fire & goto->Support      - tail WEZ
+        else if(WEZ'de && menzil <= TR + 1 NM && |ATA| <= radar gimbal)
+                                                        fire & goto->Support      - hot/flank/beam
+        else                                            pure pursuit ile yaklaş
+    - düşman cold olsa da Commit'te kalınır
+
+
+Support: - atış sonrası destek
+    crank yap
+    when_to_stop_support()
+        if(DOR'a girdim)                    goto->Out
+        else if(füze henüz uçmadı)          desteğe devam
+        else if(füzem bitti)                goto->Reassess_Mid_Engagement
+        else if(füzem pitbull)              goto->Reassess_Mid_Engagement
+        else if(füzem yetişemiyor)          goto->Reassess_Mid_Engagement
+        else if(füzem DOR'dan önce pitbull olamıyor)  goto->Out
+        else                                desteğe devam
+    (düşman ateş ederse üst_kural_tehdit -> Trade/Defend)
+
+
+Support_w_Threat: - atış sonrası, havada düşman füzesi varken destek
+    crank yap
+    when_to_stop_support_with_threat()                          [BOŞ]
+    - desteğe devam
+    - füzem pitbull | lost:     goto->Reassess_Mid_Engagement
+    - üst kurallar sağlandı:    goto->Defend
+
+
+Trade: - karşılıklı vuruşma
+    trade_break_point()                                         [BOŞ]
+    havada füzem var:
+    - füzem pitbull:                                    goto->Defend
+    - düşman füzesinden önce / vurulmadan önce pitbull: goto->Support_w_Threat
+    - pitbull'a sokamadan kaçmam gerekir:               goto->Defend
+    havada füzem yok:
+    - şimdi atarsam yetişiyor:  fire & goto->Support_w_Threat
+    - henüz yetişmiyor:         nasıl yaklaşacağım ile yaklaş, her adım yeniden bak
+    - savunmalıyım:             goto->Defend
+
+
+Defend: - gelen füzeye savunma (Trade'den ya da üst_kural_tehdit'ten girilir)
+    defense_type()                                              [BOŞ]
+        want_to_fire_at_enemy()                                 [BOŞ]  - düşmana füze atmak istiyor muyum
+        if(füze etkisiz)                                        goto->Reassess_After_Defence
+        else if(atmak istiyorum && crank ile savunabiliyorum)
+            if(füze etkisiz olmadan trade'i kazanır hale geldim)  fire & goto->Support_w_Threat
+            else                                                hot defend: crank, Defend'de kal
+        else                                                    cold defend:
+            if(out dönüşü bitti)    out uçmaya devam, Defend'de kal
+            else                    goto->Out
+    - drag / notch: şimdilik seçenek olarak duruyor, o manevrayı uç
+    !! DİKKAT: "füze etkisiz" ile üst_kural_tehdit'in "tehlikeli füze" tanımı aynı olmalı,
+       yoksa Defend <-> Reassess_After_Defence döner.
+
+
+Out: - çıkış manevrası (karar yok)
+    out() - düşmanı kuyruğa al
+    if(dönüş tamamlandı)        - |ATA| > 177
+        if(tehdit var)          goto->Defend
+        else                    goto->Reassess_After_Out
+    - dönüş sırasında yeni füze gelirse tepki yok (bilinçli)
+
+
+Chase: - düşman cold, kovala
+    keep_chasing()                                              [BOŞ]
+    - kovalamaya devam:         nasıl kovalayacağım ile yaklaş
+    - menzile girdi:            fire & goto->Support
+    - düşman bana döndü:        goto->Commit
+    - bırak:                    kovalamayı_bıraktım = true, goto->Out
+
+
+Recommit: - şimdi recommit edebilir miyim, nasıl recommit edeceğim
+    recommit_timing(kovalamayı_bıraktım)                        [BOŞ]
+    - bekle:                    hold (out yönünde devam)
+    - recommit:                 recommit manevrası (kısa taraftan, atış ATA'sına dön)
+        if(dönüş tamamlandı)    kovalamayı_bıraktım = false, goto->Commit
+
+
+Reassess_Mid_Engagement: - füzem bitti / pitbull / yetişemiyor
+    hold
+    next_after_my_missile()                                     [YARIM]
+    - füzem kalmadı:            goto->Abort
+    - füzem var:                şimdilik hep goto->Out   (2. atış -> Commit kararı yok)
+
+Reassess_After_Out: - out tamamlandı
+    hold
+    recommit_or_leave()                                         [BOŞ]
+    - recommit etmek istiyorum: goto->Recommit
+    - angajmanı bırakıyorum:    goto->Abort
+
+Reassess_After_Defence: - savunma bitti
+    hold
+    next_after_defence()                                        [BOŞ]
+    - tekrar angajman:          goto->Commit
+    - çık:                      goto->Out
+    - bırak:                    goto->Abort
+
+Reassess_Enemy_Cold: - düşman cold'a döndü
+    hold
+    chase_or_let_go()                                           [BOŞ]
+    - kovala:                   goto->Chase
+    - bırak:                    kovalamayı_bıraktım = true, goto->Out
+    - füzem yok:                goto->Abort
+
+
+Abort: - son state, çıkışı yok
+    out()
+
+
+Görev (hedef, risk, erken atış): yok, sonra eklenecek

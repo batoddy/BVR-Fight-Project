@@ -1,0 +1,152 @@
+fsm_kararlar.txt'ye göre durum (2026-11-26, güncel)
+
+==========================================================================================
+1) KODDA EKSİK KALANLAR  (yer: dosya:satır)
+==========================================================================================
+
+Commit
+- fire_timing boş: füzem var mı, WEZ, pitbull'a kadar destek (is_pitbull_before_exit_range hazır), ATA atış limiti yok
+    decisions_fsm.cpp:90
+- "Nerede atmalıyım" kodda yok                                                    decisions_fsm.cpp:90
+- Yaklaşma: fly_approach + ApproachMethod hazır, ama method'u seçecek karar boş (fire_timing)   decisions_fsm.cpp:90
+- FLANK_TA_DEG sabit 40° yer tutucu (TODO: açı kararla gelecek)                   otopilot_fsm.cpp:6, 363
+
+Support
+- Tamam (DOR, füze bitti, pitbull, düşman cold, yetişemiyor [catch_margin_nm], pitbull DOR'dan sonra)
+    decisions_fsm.cpp:102
+
+Support_w_Threat
+- step_support_w_threat yazıldı (crank uçar), when_to_stop_support_with_threat boş  otopilot_fsm.cpp:88, decisions_fsm.cpp:142
+- Girişi Trade'den (SupportWithThreat, FireAndSupportWithThreat); check_threat'te kesilemez listesinde
+
+Trade
+- step_trade yazıldı (WaitToFire → fly_approach, FireNow, Support_w_Threat, Defend); karar boş   otopilot_fsm.cpp:108
+- trade_break_point boş                                                           decisions_fsm.cpp:160
+- TradeAction::FireNow Trade'de kalıyor, karar her adım FireNow dönerse her adım ateş eder   otopilot_fsm.cpp:118
+
+Defend
+- step_defend yazıldı (Beam/Drag/Notch uçar, EndDefense → ReassessAfterDefence)   otopilot_fsm.cpp:138
+- defense_type boş; karar değiştirme koruması (gidip gelme) buraya gelecek        decisions_fsm.cpp:175
+- defense_type üstündeki yorum kaldırılmış picture.threat_escape_margin_nm'e atıf yapıyor   decisions_fsm.cpp:170
+- Hot/cold defend ayrımı yok (txt'de hot/cold defend, kodda Beam/Drag/Notch; şimdilik bırakıldı)
+
+Out
+- Tamam: dönüş bitince (out.status Done) tehdit varsa Defend, yoksa ReassessAfterOut   otopilot_fsm.cpp:162
+
+Chase
+- step_chase yazıldı (KeepChasing → fly_approach, FireAndSupport → Support,
+  EnemyTurnedHot → Commit, GiveUp → Out); karar boş                              otopilot_fsm.cpp:177
+- keep_chasing boş                                                                decisions_fsm.cpp:198
+- Girişi var: ReassessEnemyCold → Chase
+
+Recommit
+- step_recommit yazıldı (Wait → hold, Recommit → recommit manevrası, bitince Commit)   otopilot_fsm.cpp:203
+- recommit_timing boş                                                             decisions_fsm.cpp:188
+- Wait'ten çıkış yok: yalnız karar Recommit dönerse çıkılır                      otopilot_fsm.cpp:210
+- gave_up_chase_: Chase GiveUp ve EnemyCold LetGo'da true, Commit'e dönünce false  otopilot_fsm.cpp:205
+- Girişi var: ReassessAfterOut → Recommit
+
+Reassess (4 state)
+- Her reassess kendi enum'unu kullanıyor (AfterMyMissileAction, AfterOutAction, AfterDefenseAction, EnemyColdAction)   decisions_fsm.hpp:21-24
+- next_after_my_missile YARIM: füzem yoksa Abort, varsa geçici Out; Reengage/2. atış kararı yok   decisions_fsm.cpp:45
+- recommit_or_leave, next_after_defence, chase_or_let_go boş                      decisions_fsm.cpp:57, 64, 71
+- next_after_defence: etkisiz füze havadayken ne yapılacağı da burada kararlaşacak   decisions_fsm.cpp:64
+- Stepler yazıldı (hold + yönlendirme)                                            otopilot_fsm.cpp:221-295
+
+Abort / üst kurallar
+- Tamam: check_abort → is_abort_needed (in_mar) → Abort                          otopilot_fsm.cpp:308, decisions_fsm.cpp:41
+- Tamam: Abort son state, çıkışı yok (kullanıcı kararı); step_abort out uçar      otopilot_fsm.cpp:346
+- "füze_range + hız ≤ kritik_mesafe → Out" üst kuralı yok                         otopilot_fsm.cpp:328
+- trade_or_defend boş                                                             decisions_fsm.cpp:90
+- has_active_threat artık bütün listeye bakıyor; "yetişebiliyor" koşulu füze işlerinde is_dangerous_threat'e eklenecek
+- Defend "füze yetişemiyor" ile de bitecek (EndDefense); füze işlerinde
+
+Genel
+- decide:: gövdeleri boş (yalnız when_to_stop_support tam, next_after_my_missile yarım); boşlarda return yok
+  (derleme uyarısı, çağrılırsa tanımsız davranış):
+  fire_timing, trade_or_defend, recommit_or_leave, next_after_defence, chase_or_let_go,
+  when_to_stop_support_with_threat, trade_break_point, defense_type, recommit_timing, keep_chasing
+
+
+==========================================================================================
+2) fsm_kararlar.txt'DE ALGORİTMANIN TAMAMLANMASI İÇİN EKSİKLER
+==========================================================================================
+
+- Commit "Nerede atmalıyım?" boş (!!!!!); düşmanın hot/cold/flank/beam olmasının atışa etkisi tanımsız
+- Commit "ATA atış limiti" değeri yok
+- Flank açısı (TA) tanımsız, kodda 40° geçici
+- Support: "füzenin enerjisi biterse" TODO
+- Support_w_Threat: "üst kurallar sağlanmadı" hangi kurallar, belirsiz
+- Trade: trade_hesapla() tanımsız; "x sn/nm sonra at, a° ATA ile yaklaş" beklemesi nasıl modellenecek belirsiz;
+  "fire & goto→Trade" kendine dönüyor, sonrası belirsiz
+- Defend: hot defend / cold defend seçim kriteri yok; hangi savunma manevrası (beam/drag/notch) ne zaman, txt'de yok;
+  savunmanın ne zaman bittiği (EndDefense) tanımsız
+- Out: "out tamamlandı" tanımı yok (süre mi, mesafe mi, MRR mi?)
+- Chase: yalnız başlık var; nasıl kovalanır, ne zaman atılır, ne zaman bırakılır, düşman hot'a dönerse ne olur yok
+- Recommit: yalnız başlık var; "skate" geçiyor ama Skate state'i yok; ne zaman ve nasıl dönüleceği yok
+- Reassess: her reassess'ten hangi state'lere gidilebileceği txt'de tanımsız (kodda enum'larla belirlendi)
+- Üst kural: "kritik_mesafe" tanımsız
+- Görev / risk politikası (game_plan): supporttan ne zaman çıkılacağı gibi kararların üst policy'si tanımsız
+
+
+==========================================================================================
+3) KODDA fsm_kararlar.txt'DEN FARKLI YAZDIKLARIMIZ
+==========================================================================================
+
+- Reassess tek state değil, 4 state: ReassessMidEngagement, ReassessAfterOut, ReassessEnemyCold, ReassessAfterDefence;
+  hangisine gidileceğini çağıran state seçiyor; her birinin kendi karar enum'u var
+- Görev paylaşımı (kullanıcı kararı): ReassessAfterOut (recommit_or_leave) yalnız "recommit mi edeyim, angajmanı mı bırakayım"
+  kararını verir; Recommit state'i (recommit_timing) "şimdi recommit edebilir miyim, nasıl edeceğim" kararını verir
+- Başlangıç state'i Commit
+- Support'un öncelik sırası farklı: önce DOR → Out, sonra füze/pitbull kontrolleri
+- Support'a txt'de olmayan çıkışlar eklendi:
+    düşman cold → ReassessEnemyCold
+    füzem 0.5 NM'den fazla eksik kalıyor (catch_margin_nm) → ReassessMidEngagement
+    füzem DOR + 5 s'den önce pitbull olamıyor → Out
+- txt'de "DOR'dan 5 s sonra pitbull" bir ATIŞ şartı (Commit/1); kodda şimdilik SUPPORT'tan çıkış şartı
+  (is_pitbull_before_exit_range, mesafe parametreli, Commit'te de kullanılabilir)
+- Düşman cold: txt'de Commit → Chase doğrudan; kodda Commit/Support → ReassessEnemyCold, oradan Chase ya da LetGo → Out
+- "Düşman ateş etti → Trade" Support'un içinde değil, tüm state'lerde check_threat ile (trade_or_defend)
+- Üst kural: txt'de tehdit → Out; kodda check_threat → Trade ya da Defend.
+  Out, Abort, Trade, Defend ve Support_w_Threat kesilemez (txt'de Out bitince tehdit varsa Defend)
+- Defend'den çıkış txt'de "füze tehlikesiz → Reassess"; kodda DefenseType::EndDefense → ReassessAfterDefence
+- Defend: txt'de hot/cold defend, kodda Beam/Drag/Notch (kullanıcı: şimdilik böyle kalsın)
+- Yaklaşma: txt'de "pursuit / flank-crank"; kodda Decision<Choice, Method> ile ApproachMethod
+  {PurePursuit, LeadPursuit, LagPursuit, CollisionPursuit, Flank}; fly_approach() FSM'de, Commit/Trade/Chase kullanır
+- Crank tarafı TA'ya göre otomatik değişiyor (txt'de yok, manevra detayı)
+- txt'de olmayan Recommit kararı (recommit_timing / RecommitAction {Wait, Recommit}) kodda tanımlı
+
+
+==========================================================================================
+4) CLAUDE'UN KENDİ EKSİK LİSTESİ  (txt'de olmayan, kodu incelerken görülenler)
+==========================================================================================
+
+Model / hesap
+- Füze hesapları doğrusal modelde (−18.5 kt/s). Önceki sim doğrulamasında doğrusal model gerçek füze hızından
+  ~8 NM kötümser çıkmıştı (v² modeli 0.6–1.7 NM). catch_margin_nm ve pitbull_time_left_s bu yüzden füzeyi
+  olduğundan erken "yetişemiyor" sayabilir → support erken bırakılabilir
+- Trade ve Defend için tehdit füzesinin bana yetişme süresi / kaçış payı gibi metrikler yok
+  (threat_escape_margin_nm vb. son commit'te kaldırıldı); trade_break_point ve defense_type bunlarsız yazılamaz
+- Dönüş hesaplarında TurnResult.displacement_nm kullanılmıyor; çıkış hızı = anlık TAS (dönüşte hız kaybı yok)
+- is_pitbull_before_exit_range decisions_fsm.cpp'de; TODO: missile_geometry'ye taşınacak   decisions_fsm.cpp:10
+- Aktif füze takibi: weapons.active_missile() havada 2 füze varken karışabilir          decisions_fsm.cpp:104
+
+Kaynaksız değerler (seçim, test ile ayarlanmalı)
+- LATE_PITBULL_MARGIN_S = 5 s, CATCH_SHORTFALL_TOLERANCE_NM = 0.5 NM, Crank SIDE_SWITCH_TA_DEG = 10°,
+  FLANK_TA_DEG = 40°
+
+FSM davranışı
+- Trade/Defend/Support_w_Threat kesilemez olduğu için savunma sırasında gelen İKİNCİ füze check_threat'e görünmüyor;
+  bunu defense_type / trade_break_point kendisi ele almalı
+- picture.threats en tehlikeliden sıralı (calculations/threats); sıralama şimdilik mesafe/kapanma,
+  füze işlerinde catch_time_left_s ve catch_margin_nm'e geçecek
+- Otopilotun adım hızı (Hz) kodda tek yerde tanımlı değil, Aircraft'ta zaman yok;
+  süreye bağlı kararlar (bekleme, sayaç) için sim_time_s FSM'e verilmeli
+- game_plan (üst görev/risk katmanı) konuşuldu, eklenmedi
+- ApproachMethod'a hız, irtifa ve heading eklenecek (TODO)                        decisions_fsm.hpp:19
+
+Derleme / test
+- Tam derleme kırık: boş karar fonksiyonları (return yok), legacy kod (decisions_legacy.cpp, otopilot_legacy.cpp)
+  kaldırılmış alanlara (threat_escape_margin_nm, threat_recommit_margin_nm, threat_alive, has_guided_threat),
+  units_test kaldırılmış is_spiked'a bakıyor → testler koşulamıyor
+- Yeni FSM için test yok

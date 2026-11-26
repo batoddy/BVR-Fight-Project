@@ -4,13 +4,15 @@
 
 bool Weapons::fire()
 {
-    if (has_launch_order || missiles_left() == 0)
+    bool is_launch_ordered = false;   // bu step emir zaten verildiyse ya da füze kalmadıysa false
+    if (!has_launch_order && missiles_left() != 0)
     {
-        return false;
+        has_launch_order = true;
+        is_launch_ordered = true;
     }
-    has_launch_order = true;
-    return true;
+    return is_launch_ordered;
 }
+
 
 void Weapons::record_launch(Missile& missile)
 {

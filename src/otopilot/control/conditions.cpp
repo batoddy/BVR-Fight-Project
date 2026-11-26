@@ -1,5 +1,6 @@
 #include "control/conditions.hpp"
 
+#include <algorithm>
 #include <cmath>
 
 #include "model/missile.hpp"
@@ -14,20 +15,22 @@ namespace
     {
         const double size_deg = std::abs(angle_deg);
 
+        Aspect aspect = Aspect::Cold;
         if (size_deg <= HOT_MAX_DEG)
         {
-            return Aspect::Hot;
+            aspect = Aspect::Hot;
         }
-        if (size_deg <= FLANK_MAX_DEG)
+        else if (size_deg <= FLANK_MAX_DEG)
         {
-            return Aspect::Flank;
+            aspect = Aspect::Flank;
         }
-        if (size_deg <= BEAM_MAX_DEG)
+        else if (size_deg <= BEAM_MAX_DEG)
         {
-            return Aspect::Beam;
+            aspect = Aspect::Beam;
         }
-        return Aspect::Cold;
+        return aspect;
     }
+
 }
 
 bool condition::in_mar(const Aircraft& own)
@@ -52,7 +55,8 @@ bool condition::enemy_in_my_tr(const Aircraft& own)
 
 bool condition::enemy_in_my_tr_plus(const Aircraft& own, double extra_nm)
 {
-    return own.weapons.tr_nm && own.picture.range_3d_nm <= *own.weapons.tr_nm + extra_nm;
+    const bool is_enemy_within_tr_plus = (own.weapons.tr_nm && own.picture.range_3d_nm <= *own.weapons.tr_nm + extra_nm);
+    return is_enemy_within_tr_plus;
 }
 
 bool condition::enemy_in_my_msr(const Aircraft& own)
@@ -62,12 +66,14 @@ bool condition::enemy_in_my_msr(const Aircraft& own)
 
 bool condition::enemy_in_my_r_cold(const Aircraft& own)
 {
-    return own.picture.range_3d_nm <= own.weapons.r_cold_nm;
+    const bool is_enemy_within_r_cold = (own.picture.range_3d_nm <= own.weapons.r_cold_nm);
+    return is_enemy_within_r_cold;
 }
 
 bool condition::beyond_mrr(const Aircraft& own)
 {
-    return own.picture.range_3d_nm >= own.picture.mrr_nm;
+    const bool is_beyond_mrr = (own.picture.range_3d_nm >= own.picture.mrr_nm);
+    return is_beyond_mrr;
 }
 
 Aspect condition::enemy_aspect(const Aircraft& own)
@@ -82,46 +88,60 @@ Aspect condition::my_aspect(const Aircraft& own)
 
 bool condition::enemy_cold(const Aircraft& own)
 {
-    return enemy_aspect(own) == Aspect::Cold;
+    const bool is_enemy_cold = (enemy_aspect(own) == Aspect::Cold);
+    return is_enemy_cold;
 }
 
 bool condition::enemy_hot(const Aircraft& own)
 {
     const Aspect aspect = enemy_aspect(own);
-    return aspect == Aspect::Hot || aspect == Aspect::Flank;
+    const bool is_enemy_hot = (aspect == Aspect::Hot || aspect == Aspect::Flank);
+    return is_enemy_hot;
 }
 
 bool condition::has_live_missile(const Aircraft& own)
 {
-    return own.weapons.launch_pending() || own.weapons.active_missile() != nullptr;
+    const bool is_my_missile_live = (own.weapons.launch_pending() || own.weapons.active_missile() != nullptr);
+    return is_my_missile_live;
 }
 
 bool condition::out_of_missiles(const Aircraft& own)
 {
-    return own.weapons.missiles_left() == 0 && !has_live_missile(own);
+    const bool is_out_of_missiles = (own.weapons.missiles_left() == 0 && !has_live_missile(own));
+    return is_out_of_missiles;
 }
 
 bool condition::has_alive_threat(const Aircraft& own)
 {
-    return !own.picture.threats.empty();
+    const bool is_any_threat_in_air = (!own.picture.threats.empty());
+    return is_any_threat_in_air;
 }
 
-// Zararsız füze: benden yavaş.
-bool condition::threat_harmless(const Aircraft& own) //TODO:: harmless ama hangisi harmless? 1.si harmless 2.si aktif olabilir
+bool condition::is_harmless_threat(const Aircraft& own, const Missile& threat)
 {
-    return has_alive_threat(own) && own.picture.threat->kinematics.tas_kt < own.kinematics.tas_kt;
+    const bool is_threat_slower_than_me = ((threat.kinematics.tas_kt < own.kinematics.tas_kt));
+    return is_threat_slower_than_me;
 }
 
-bool condition::has_active_threat(const Aircraft& own) //TODO: sadece en sonuncuya bakıyor tüm listeyi dönmesi lazım
+bool condition::is_dangerous_threat(const Aircraft& own, const Missile& threat)
 {
-    return has_alive_threat(own) && own.picture.threat->target.is_guided && !threat_harmless(own);
+    const bool is_threat_dangerous = ((threat.target.is_guided && !is_harmless_threat(own, threat)));
+    return is_threat_dangerous;
+}
 
+bool condition::has_active_threat(const Aircraft& own)
+{
+    const std::vector<const Missile*>& threats = own.picture.threats;
+    const bool is_any_threat_dangerous = std::any_of(threats.begin(), threats.end(),
+                                                     [&own](const Missile* threat) { return is_dangerous_threat(own, *threat); });
+    return is_any_threat_dangerous;
 }
 
 bool condition::supporting(const Aircraft& own)
 {
     const Missile* missile = own.weapons.active_missile();
-    return own.weapons.launch_pending() || (missile != nullptr && !missile->target.is_pitbull);
+    const bool is_supporting = (own.weapons.launch_pending() || (missile != nullptr && !missile->target.is_pitbull));
+    return is_supporting;
 }
 
 

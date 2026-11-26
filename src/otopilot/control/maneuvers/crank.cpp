@@ -8,12 +8,14 @@ namespace
 {
     ManeuverSide crank_side_for(const Aircraft& own)
     {
+        ManeuverSide side = ManeuverSide::Right;   // düşmanın burnunun solundayım: sağa dönerim
         if (own.picture.ta_deg >= 0.0)
         {
-            return ManeuverSide::Left;    // düşmanın burnunun sağındayım: sola dönerim
+            side = ManeuverSide::Left;             // düşmanın burnunun sağındayım: sola dönerim
         }
-        return ManeuverSide::Right;       // düşmanın burnunun solundayım: sağa dönerim
+        return side;
     }
+
 }
 
 void Crank::enter(const Aircraft& own)
@@ -24,6 +26,16 @@ void Crank::enter(const Aircraft& own)
 // ATA = bearing − heading. Right: düşman burnun solunda kalır (ATA −), Left: sağında (ATA +).
 FlightCommand Crank::update(const Aircraft& own)
 {
+    const double ta_deg = own.picture.ta_deg; //TODO: hızlıca sağ sol yaparsa uçak kafayı yiyebilir!
+    if (side_ == ManeuverSide::Left && ta_deg < -SIDE_SWITCH_TA_DEG)
+    {
+        side_ = ManeuverSide::Right;   // düşmanın burnunun soluna geçtim
+    }
+    else if (side_ == ManeuverSide::Right && ta_deg > SIDE_SWITCH_TA_DEG)
+    {
+        side_ = ManeuverSide::Left;    // düşmanın burnunun sağına geçtim
+    }
+
     const double limit_deg = own.profile.radar_gimbal_deg - OFFSET_DEG;
     FlightCommand command = own.command;   // irtifa aynı
     command.set_throttle(THROTTLE)
@@ -41,7 +53,8 @@ FlightCommand Crank::update(const Aircraft& own)
 
 bool Crank::in_radar_sight(const Aircraft& own) const
 {
-    return std::abs(own.picture.ata_deg) < own.profile.radar_gimbal_deg;
+    const bool is_enemy_in_gimbal = (std::abs(own.picture.ata_deg) < own.profile.radar_gimbal_deg);
+    return is_enemy_in_gimbal;
 }
 
 ManeuverStatus Crank::status(const Aircraft& own) const
@@ -52,9 +65,12 @@ ManeuverStatus Crank::status(const Aircraft& own) const
         target_ata_deg = -target_ata_deg;
     }
     const double angle_error_deg = wrap_180(target_ata_deg - own.picture.ata_deg);
+
+    ManeuverStatus status = ManeuverStatus::Running;
     if (in_radar_sight(own) && std::abs(angle_error_deg) <= ANGLE_TOLERANCE_DEG)
     {
-        return ManeuverStatus::Satisfied;
+        status = ManeuverStatus::Satisfied;
     }
-    return ManeuverStatus::Running;
+    return status;
 }
+

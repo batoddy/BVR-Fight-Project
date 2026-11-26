@@ -15,21 +15,26 @@ inline constexpr double travel_time_s(double distance_nm, double speed_kt) { ret
 
 inline constexpr double accel_travel_distance_nm(double start_kt, double accel_kt_s, double time_s)   // NM; accel_kt_s negatifse yavaşlama
 {
-    return (start_kt * time_s + 0.5 * accel_kt_s * time_s * time_s) / SECONDS_PER_HOUR;
+    const double distance_covered_nm = (start_kt * time_s + 0.5 * accel_kt_s * time_s * time_s) / SECONDS_PER_HOUR;
+    return distance_covered_nm;
 }
 
 inline std::optional<double> accel_travel_time_s(double distance_nm, double start_kt, double accel_kt_s)   // s; hız sıfıra inmeden erişilemezse yok
 {
+    std::optional<double> arrival_time_s;   // kök içi negatifse o yola erişilemez, boş kalır
     if (accel_kt_s == 0.0)
     {
-        return travel_time_s(distance_nm, start_kt);   // ivme yok: sabit hız
+        arrival_time_s = travel_time_s(distance_nm, start_kt);   // ivme yok: sabit hız
     }
-
-    const double distance_kt_s = distance_nm * SECONDS_PER_HOUR;
-    const double discriminant = start_kt * start_kt + 2.0 * accel_kt_s * distance_kt_s;
-    if (discriminant < 0.0)
+    else
     {
-        return std::nullopt;                           // kök içi negatif: o yola erişilemez
+        const double distance_kt_s = distance_nm * SECONDS_PER_HOUR;
+        const double discriminant = start_kt * start_kt + 2.0 * accel_kt_s * distance_kt_s;
+        if (discriminant >= 0.0)
+        {
+            arrival_time_s = (-start_kt + std::sqrt(discriminant)) / accel_kt_s;
+        }
     }
-    return (-start_kt + std::sqrt(discriminant)) / accel_kt_s;
+    return arrival_time_s;
 }
+

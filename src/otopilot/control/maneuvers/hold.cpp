@@ -29,10 +29,13 @@ ManeuverStatus Hold::status(const Aircraft& own) const
 {
     const double heading_error_deg = wrap_180(target_heading_deg_ - own.kinematics.heading_deg);
     const double altitude_error_ft = target_altitude_ft_ - own.kinematics.altitude_ft;
+
+    ManeuverStatus status = ManeuverStatus::Running;
     if (has_target_ && std::abs(heading_error_deg) <= ANGLE_TOLERANCE_DEG
         && std::abs(altitude_error_ft) <= ALTITUDE_TOLERANCE_FT)
     {
-        return ManeuverStatus::Satisfied;
+        status = ManeuverStatus::Satisfied;
     }
-    return ManeuverStatus::Running;
+    return status;
 }
+

@@ -77,7 +77,8 @@ std::optional<double> engagement::a_pole_nm(const Aircraft& own, const Aircraft&
     {
         return std::nullopt;   // füze o mesafeye erişemez
     }
-    return range_nm - travel_distance_nm(own.picture.closure_kt, *flight_time_s) - POLE_MARGIN_NM;
+    const double distance_diff_at_pitbull_nm = range_nm - travel_distance_nm(own.picture.closure_kt, *flight_time_s) - POLE_MARGIN_NM;
+    return distance_diff_at_pitbull_nm;
 }
 
 // F-pole: füze hedefe vardığında iki uçak arasında kalan mesafe.
@@ -92,7 +93,8 @@ std::optional<double> engagement::f_pole_nm(const Aircraft& own, const Aircraft&
     {
         return std::nullopt;   // füze o mesafeye erişemez
     }
-    return range_nm - travel_distance_nm(own.picture.closure_kt, *flight_time_s) - POLE_MARGIN_NM;
+    const double distance_diff_at_impact_nm = range_nm - travel_distance_nm(own.picture.closure_kt, *flight_time_s) - POLE_MARGIN_NM;
+    return distance_diff_at_impact_nm;
 }
 
 // TR: en kısa atış menzili; buradan atarsam füze pitbull olduğunda (A-pole) DOR'umun dışında kalırım.
@@ -119,13 +121,15 @@ std::optional<double> engagement::tr_nm(const Aircraft& own, const Aircraft& ene
     {
         return std::nullopt;   // füze bu kapanmayla pitbull'a erişemez
     }
-    return dor_nm + POLE_MARGIN_NM + travel_distance_nm(closure_kt, *flight_time_s) + 0.5;
+    const double shortest_launch_range_nm = dor_nm + POLE_MARGIN_NM + travel_distance_nm(closure_kt, *flight_time_s) + 0.5;
+    return shortest_launch_range_nm;
 }
 
 bool engagement::in_tr(const Aircraft& own, const Aircraft& enemy)
 {
     const double range_nm = geometry::range_3d_nm(own.kinematics, enemy.kinematics);
-    return range_nm <= tr_nm(own, enemy);
+    const bool is_within_tr = (range_nm <= tr_nm(own, enemy));
+    return is_within_tr;
 }
 
 std::optional<double> engagement::msr_nm(const Aircraft& own, const Aircraft& enemy)
@@ -147,13 +151,15 @@ std::optional<double> engagement::msr_nm(const Aircraft& own, const Aircraft& en
     {
         return std::nullopt;   // füze bu kapanmayla pitbull'a erişemez
     }
-    return mar_nm + POLE_MARGIN_NM + travel_distance_nm(closure_kt, *flight_time_s) + 0.5;
+    const double min_shot_range_nm = mar_nm + POLE_MARGIN_NM + travel_distance_nm(closure_kt, *flight_time_s) + 0.5;
+    return min_shot_range_nm;
 }
 
 bool engagement::in_msr(const Aircraft& own, const Aircraft& enemy)
 {
     const double range_nm = geometry::range_3d_nm(own.kinematics, enemy.kinematics);
-    return range_nm <= msr_nm(own, enemy);
+    const bool is_within_msr = (range_nm <= msr_nm(own, enemy));
+    return is_within_msr;
 }
 
 
@@ -162,7 +168,8 @@ bool engagement::in_nez(const Aircraft& own, const Aircraft& enemy)
 {
     const double range_nm = geometry::range_3d_nm(own.kinematics, enemy.kinematics);
     const double min_nm = own.profile.main_weapon.min_range_nm;
-    return range_nm > min_nm && range_nm <= nez_nm(enemy, own);
+    const bool is_within_nez = (range_nm > min_nm && range_nm <= nez_nm(enemy, own));
+    return is_within_nez;
 }
 
 
@@ -243,7 +250,8 @@ double engagement::r_cold_nm(const Aircraft& own, const Aircraft& enemy)
     const double exponent = fit.a + fit.b * x + fit.c * y + fit.d * x * y;
 
     // Güvenlik çarpanı (1.1): formül bazı noktalarda gerçeğinden küçük çıkıyordu; kaçış hesabı güvenli tarafta kalsın.
-    return fit.safety * std::exp(exponent);
+    const double max_reach_while_fleeing_nm = fit.safety * std::exp(exponent);
+    return max_reach_while_fleeing_nm;
 }
 
 
@@ -263,7 +271,8 @@ double engagement::nez_nm(const Aircraft& own, const Aircraft& enemy, double ata
     const OutPlan out = out_plan(own, enemy, ata_deg);
 
     const double lost_while_turning_nm = travel_distance_nm(out.escape_kt, out.turn.time_s);
-    return r_cold_nm(own, enemy) + out.approach_nm + lost_while_turning_nm;
+    const double no_escape_range_nm = r_cold_nm(own, enemy) + out.approach_nm + lost_while_turning_nm;
+    return no_escape_range_nm;
 }
 
 
@@ -292,13 +301,15 @@ double engagement::mar_nm(const Aircraft& own, const Aircraft& enemy, double ata
 
     const double worst_case_nm = std::max(fire_at_start_nm, fire_at_end_nm);
     const double blast_radius_nm = feet_to_nmile(enemy.profile.main_weapon.blast_radius_ft);
-    return worst_case_nm + blast_radius_nm + own.profile.out_offset_nm;
+    const double minimum_abort_range_nm = worst_case_nm + blast_radius_nm + own.profile.out_offset_nm;
+    return minimum_abort_range_nm;
 }
 
 bool engagement::in_mar(const Aircraft& own, const Aircraft& enemy)
 {
     const double range_nm = geometry::range_3d_nm(own.kinematics, enemy.kinematics);
-    return range_nm <= mar_nm(own, enemy);
+    const bool is_within_mar = (range_nm <= mar_nm(own, enemy));
+    return is_within_mar;
 }
 
 // MRR (Minimum Recommit Range): Cold Ops'ta (out sonrası düşmanı arkada tutup uzaklaşırken) bakılır:
@@ -311,7 +322,8 @@ double engagement::mrr_nm(const Aircraft& own, const Aircraft& enemy)
     const double planned_mar_nm = mar_nm(own, enemy, own.profile.recommit_fire_ata_deg);
     const double enemy_approach_nm = travel_distance_nm(enemy.kinematics.tas_kt, recommit_turn_s(own));
 
-    return planned_mar_nm + enemy_approach_nm + 0.5;
+    const double minimum_recommit_range_nm = planned_mar_nm + enemy_approach_nm + 0.5;
+    return minimum_recommit_range_nm;
 }
 
 // DR (Decision Range): STERN WEZ + düşmanın notch beklemesi boyunca yaklaştığı yol + mesafe payı.
@@ -321,7 +333,8 @@ double engagement::dr_nm(const Aircraft& own, const Aircraft& enemy)
 {
     const double stern_wez_nm = engagement::r_cold_nm(own, enemy);
     const double enemy_approach_nm = travel_distance_nm(enemy.kinematics.tas_kt, own.profile.dr_notch_time_s);
-    return stern_wez_nm + enemy_approach_nm + 0.5;
+    const double decision_range_nm = stern_wez_nm + enemy_approach_nm + 0.5;
+    return decision_range_nm;
 }
 
 // DOR = MAR + recommit dönüşüm boyunca düşmanın yaklaşması + 0,5 NM.
@@ -335,13 +348,15 @@ double engagement::dor_nm(const Aircraft& own, const Aircraft& enemy)
 double engagement::dor_nm(const Aircraft& own, const Aircraft& enemy, double ata_deg)
 {
     const double enemy_approach_nm = travel_distance_nm(enemy.kinematics.tas_kt, recommit_turn_s(own));
-    return engagement::mar_nm(own, enemy, ata_deg) + enemy_approach_nm + 0.5;
+    const double out_decision_range_nm = engagement::mar_nm(own, enemy, ata_deg) + enemy_approach_nm + 0.5;
+    return out_decision_range_nm;
 }
 
 bool engagement::in_dor(const Aircraft& own, const Aircraft& enemy)
 {
     const double range_nm = geometry::range_3d_nm(own.kinematics, enemy.kinematics);
-    return range_nm <= dor_nm(own, enemy);
+    const bool is_within_dor = (range_nm <= dor_nm(own, enemy));
+    return is_within_dor;
 }
 
 // Sabit g'li dönüş süresi, şu anki hızımla: Δt = |Δψ| · r / V   (r = V² / (g·√(n²−1)), turn::)
@@ -349,12 +364,14 @@ double engagement::recommit_turn_s(const Aircraft& own)
 {
     const double speed_kt = own.kinematics.tas_kt;
     const double radius_m = turn::radius_m(speed_kt, own.profile.out_g);
-    return turn::time_s(180 - own.profile.recommit_fire_ata_deg, radius_m, speed_kt);
+    const double recommit_turn_time_s = turn::time_s(180 - own.profile.recommit_fire_ata_deg, radius_m, speed_kt);
+    return recommit_turn_time_s;
 }
 
 double engagement::notch_turn_s(const Aircraft& own)
 {
     const double speed_kt = own.kinematics.tas_kt;
     const double radius_m = turn::radius_m(speed_kt, own.profile.out_g);
-    return turn::time_s(90, radius_m, speed_kt);
+    const double notch_turn_time_s = turn::time_s(90, radius_m, speed_kt);
+    return notch_turn_time_s;
 }

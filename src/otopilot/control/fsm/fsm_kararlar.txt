@@ -12,7 +12,7 @@ Commit:
     1- Atabilir miyim?
     - Atacak füzem var
     - Hedef atış alanımda (wez) ?
-    - Attıktan sonra pitbul olana kadar destek verebilir miyim?
+    - Attıktan sonra pitbul olana kadar destek verebilir miyim? - Ben dor'da çıktıktan 5 saniye sonra'dan önce pitbul oluyorsa destekle yoksa boşa gidecek
     - Burun yönüm atışa uygun mu ? (düşmana bakıyor mu  (|ATA| ≤ atış limiti))
 
     2- Nerede atmalıyım?
@@ -27,7 +27,7 @@ Commit:
 
     
 
-Support: - atış sonrası destek
+Support: - atış sonrası destek  ---TODO: füzenin enerjisi biterse de birşey yapabiliriz
     while(!(pitbull || lost))
         crank yap
 
@@ -36,6 +36,10 @@ Support: - atış sonrası destek
 
     if(pitbull|lost)
         goto->Reasses
+
+    if(range <= DOR)
+        goto->out
+
 
  
 Support_w_Threat: - atış sonrası havada düşman füzesi varken destek
@@ -107,9 +111,6 @@ Recommit: skate veya out sonrası nasıl ve ne zaman recommit edeceğine karar v
 
 
 Reasses: - state amacına ulaştı ise buraya bakar (ör: uçak support statinde füzeyi pitbula soktu ise reasses yaparak sonraki adımda ne yapması gerektiğine burada karar verir)
-
-if(füzem bitti) 
-    goto->Abort
 
 Abort:
  abort()

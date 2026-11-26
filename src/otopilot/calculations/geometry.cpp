@@ -41,51 +41,63 @@ Ned geometry::los_unit(const Kinematics& own, const Kinematics& other)
 
     if (length < meter_to_nmile(1.0))
     {
-        return Ned{};   // aynı noktadalar: yön tanımsız, sıfır vektör
+        los = Ned{};   // aynı noktadalar: yön tanımsız, sıfır vektör
     }
-
-    los.north /= length;
-    los.east /= length;
-    los.down /= length;
+    else
+    {
+        los.north /= length;
+        los.east /= length;
+        los.down /= length;
+    }
     return los;
 }
+
 
 // los değişim hızı = v_dik / range
 double geometry::los_rate_deg_s(const Kinematics& own, const Kinematics& other)
 {
     const double range_nm = range_2d_nm(own, other);
+
+    double rate_deg_s = 0.0;
     if (range_nm < meter_to_nmile(1.0))
     {
-        return 0.0;   // aynı noktadalar: yön tanımsız
+        rate_deg_s = 0.0;   // aynı noktadalar: yön tanımsız
     }
+    else
+    {
+        const Ned los = los_nm(own, other);
+        const double v_north_kt = other.velocity_ned_kt.north - own.velocity_ned_kt.north;
+        const double v_east_kt = other.velocity_ned_kt.east - own.velocity_ned_kt.east;
 
-    const Ned los = los_nm(own, other);
-    const double v_north_kt = other.velocity_ned_kt.north - own.velocity_ned_kt.north;
-    const double v_east_kt = other.velocity_ned_kt.east - own.velocity_ned_kt.east;
-
-    const double v_dik_kt = (los.north * v_east_kt - los.east * v_north_kt) / range_nm;
-    return v_dik_kt / range_nm / SECONDS_PER_HOUR * RAD_TO_DEG;
+        const double v_dik_kt = (los.north * v_east_kt - los.east * v_north_kt) / range_nm;
+        rate_deg_s = v_dik_kt / range_nm / SECONDS_PER_HOUR * RAD_TO_DEG;
+    }
+    return rate_deg_s;
 }
+
 
 // LOS'un sağındaki yatay birim vektör (-sin bearing, cos bearing) ile hızın skaler çarpımı.
 double geometry::lateral_speed_kt(double bearing_deg, const Ned& velocity_ned_kt)
 {
     const double bearing_rad = bearing_deg * DEG_TO_RAD;
-    return velocity_ned_kt.east * std::cos(bearing_rad) - velocity_ned_kt.north * std::sin(bearing_rad);
+    const double speed_right_of_los_kt = velocity_ned_kt.east * std::cos(bearing_rad) - velocity_ned_kt.north * std::sin(bearing_rad);
+    return speed_right_of_los_kt;
 }
 
 // Yatay mesafe, Pisagor: √(kuzey² + doğu²)
 double geometry::range_2d_nm(const Kinematics& own, const Kinematics& other)
 {
     const Ned los = los_nm(own, other);
-    return std::sqrt(los.north * los.north + los.east * los.east);
+    const double horizontal_range_nm = std::sqrt(los.north * los.north + los.east * los.east);
+    return horizontal_range_nm;
 }
 
 // 3B mesafe, Pisagor: √(kuzey² + doğu² + aşağı²)
 double geometry::range_3d_nm(const Kinematics& own, const Kinematics& other)
 {
     const Ned los = los_nm(own, other);
-    return std::sqrt(los.north * los.north + los.east * los.east + los.down * los.down);
+    const double slant_range_nm = std::sqrt(los.north * los.north + los.east * los.east + los.down * los.down);
+    return slant_range_nm;
 }
 
 double geometry::bearing_deg(const Kinematics& own, const Kinematics& other)
@@ -93,21 +105,24 @@ double geometry::bearing_deg(const Kinematics& own, const Kinematics& other)
     // atan2(doğu, kuzey): açı kuzeyden saat yönünde ölçülür (0 kuzey, +90 doğu).
     // atan2 iki işarete de baktığı için hangi çeyrekte olduğunu doğru bulur.
     const Ned los = los_nm(own, other);
-    return std::atan2(los.east, los.north) * RAD_TO_DEG;
+    const double bearing_to_other_deg = std::atan2(los.east, los.north) * RAD_TO_DEG;
+    return bearing_to_other_deg;
 }
 
 double geometry::ata_deg(const Kinematics& own, const Kinematics& other)
 {
     // ATA = bearing - heading: kuzeye göre yönden kendi burun yönümü çıkarırım, burnuma göre açı kalır.
     // Fark ±180'i aşabilir (170 - (-170) = 340); wrap_180 -20 yapar.
-    return wrap_180(bearing_deg(own, other) - own.heading_deg);
+    const double other_angle_off_my_nose_deg = wrap_180(bearing_deg(own, other) - own.heading_deg);
+    return other_angle_off_my_nose_deg;
 }
 
 double geometry::ta_deg(const Kinematics& own, const Kinematics& other)
 {
     // other'ın gözünden ATA: other'dan bana bearing − other'ın burun yönü. 0: burnu bana dönük (hot).
     const double other_to_own_bearing_deg = bearing_deg(other, own);
-    return wrap_180(other_to_own_bearing_deg - other.heading_deg);
+    const double my_angle_off_other_nose_deg = wrap_180(other_to_own_bearing_deg - other.heading_deg);
+    return my_angle_off_other_nose_deg;
 }
 
 // Hedef nokta = düşman konumu + range_nm uzaklıkta hedef TA yönündeki vektör.
@@ -127,22 +142,30 @@ double geometry::flank_heading_deg(const Kinematics& own, const Picture& picture
     const double desired_north_kt = picture.enemy_velocity_ned_kt.north + correction_north_kt;
     const double desired_east_kt = picture.enemy_velocity_ned_kt.east + correction_east_kt;
 
+    double heading_deg = 0.0;
     if (std::abs(desired_north_kt) < MIN_GUIDANCE_SPEED_KT && std::abs(desired_east_kt) < MIN_GUIDANCE_SPEED_KT)
     {
-        return own.heading_deg;
+        heading_deg = own.heading_deg;
     }
-    return std::atan2(desired_east_kt, desired_north_kt) * RAD_TO_DEG;
+    else
+    {
+        heading_deg = std::atan2(desired_east_kt, desired_north_kt) * RAD_TO_DEG;
+    }
+    return heading_deg;
 }
+
 
 double geometry::closure_kt(const Kinematics& own, const Kinematics& other)
 {
     // Ben other'a doğru gittikçe ve other bana doğru geldikçe mesafe azalır.
     const Ned unit = los_unit(own, other);
-    return dot(own.velocity_ned_kt, unit) - dot(other.velocity_ned_kt, unit);
+    const double closure_between_us_kt = dot(own.velocity_ned_kt, unit) - dot(other.velocity_ned_kt, unit);
+    return closure_between_us_kt;
 }
 
 double geometry::other_closure_kt(const Kinematics& own, const Kinematics& other)
 {
     const Ned unit = los_unit(own, other);
-    return -dot(other.velocity_ned_kt, unit);   // other LOS'un tersine gidiyorsa bana geliyor: +
+    const double other_speed_toward_me_kt = -dot(other.velocity_ned_kt, unit);   // other LOS'un tersine gidiyorsa bana geliyor: +
+    return other_speed_toward_me_kt;
 }

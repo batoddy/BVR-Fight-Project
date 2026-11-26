@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Otopilot FSM Grafı</title>
+<style>
+:root{--bg:#fafafa;--fg:#1c1e21;--muted:#5f6670;--edge:#2b3440;--box:#ffffff;--boxs:#6b7480;
+--th:#fff4dc;--ths:#c98a1a;--re:#d8ecff;--res:#3b82c4;--reedge:#6f9bc2;--ab:#fbd5d5;--abs:#c0392b;
+--int:#8e44ad;--cell:#e3e6ea;--head:#eceff3}
+@media (prefers-color-scheme:dark){:root{--bg:#14171b;--fg:#e6e8eb;--muted:#9aa3ad;--edge:#c3cad3;--box:#1f242a;--boxs:#7d8793;
+--th:#3a3020;--ths:#d9a441;--re:#1d3550;--res:#5aa3e0;--reedge:#6d9bc4;--ab:#4a2222;--abs:#e5675a;
+--int:#c08be0;--cell:#2c333b;--head:#232930}}
+html,body{background:var(--bg);color:var(--fg);margin:0}
+body{font-family:Segoe UI,Arial,sans-serif;padding:16px 16px 40px;max-width:1500px;margin:0 auto}
+h1{font-size:20px;margin:4px 0 12px}h2{font-size:16px;margin:26px 0 8px}
+.wrap{overflow-x:auto;border:1px solid var(--cell);border-radius:8px;background:var(--bg)}
+svg{width:100%;min-width:900px;height:auto;display:block}
+svg text{fill:var(--fg);font-family:Segoe UI,Arial,sans-serif}
+.b{fill:var(--box);stroke:var(--boxs);stroke-width:1.5}
+.th{fill:var(--th);stroke:var(--ths);stroke-width:1.5}
+.re{fill:var(--re);stroke:var(--res);stroke-width:1.5}
+.ab{fill:var(--ab);stroke:var(--abs);stroke-width:2}
+.hx{fill:none;stroke:var(--int);stroke-width:1.8;stroke-dasharray:6 4}
+.n{font-size:12px;font-weight:600;text-anchor:middle;font-family:Consolas,monospace}
+.hd{font-size:13px;font-weight:700;text-anchor:middle;fill:var(--muted)}
+.l{font-size:11px;paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}
+.lm{text-anchor:middle}
+.lr{fill:var(--muted);font-style:italic}
+.e{fill:none;stroke:var(--edge);stroke-width:1.5;marker-end:url(#ah)}
+.g{fill:none;stroke:var(--reedge);stroke-width:1.2}
+.ga{marker-end:url(#ag)}
+.i{fill:none;stroke:var(--int);stroke-width:1.5;stroke-dasharray:6 4;marker-end:url(#ai)}
+.dot{fill:var(--reedge)}
+.note{font-size:11px;fill:var(--muted)}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{border:1px solid var(--cell);padding:6px 10px;text-align:left;vertical-align:top}
+th{background:var(--head)}td:first-child{font-family:Consolas,monospace;white-space:nowrap}
+.lg{display:flex;flex-wrap:wrap;gap:18px;font-size:14px;align-items:center}
+.lg span{display:inline-flex;align-items:center;gap:8px}
+ul{line-height:1.6}
+</style>
+</head>
+<body>
+<h1>Otopilot FSM — durum geçiş grafı</h1>
+<div class="wrap">
+<svg viewBox="0 0 1500 820" role="img" aria-label="Otopilot FSM durum diyagramı">
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--edge)"/></marker>
+<marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--reedge)"/></marker>
+<marker id="ai" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--int)"/></marker>
+</defs>
+
+<!-- sütun başlıkları -->
+<text class="hd" x="145" y="20">ANGAJMAN</text>
+<text class="hd" x="615" y="20">REASSESS</text>
+<text class="hd" x="1075" y="20">TEHDİT ALTINDA</text>
+
+<!-- ===== KENAR ÇİZGİLERİ (kutulardan önce) ===== -->
+<!-- reassess -> ABORT (ince, otobüs x=785) -->
+<path class="g ga" d="M760,108 H785 V695 H760"/>
+<path class="g" d="M760,308 H785"/><path class="g" d="M760,408 H785"/><path class="g" d="M760,508 H785"/>
+<!-- reassess -> OUT (otobüs x=810) -->
+<path class="g ga" d="M760,138 H810 V605 H960"/>
+<path class="g" d="M760,338 H810"/><path class="g" d="M760,438 H810"/><path class="g" d="M760,538 H810"/>
+<!-- reassess -> COMMIT / CHASE / RECOMMIT (otobüs x=445) -->
+<path class="g ga" d="M470,126 H230"/>
+<path class="g" d="M445,534 V126"/>
+<path class="g" d="M470,422 H445"/>
+<path class="g ga" d="M470,334 H230"/>
+<path class="g ga" d="M470,534 H230"/>
+<circle class="dot" cx="445" cy="334" r="3"/><circle class="dot" cx="445" cy="422" r="3"/><circle class="dot" cx="445" cy="534" r="3"/>
+<circle class="dot" cx="785" cy="308" r="3"/><circle class="dot" cx="785" cy="408" r="3"/><circle class="dot" cx="785" cy="508" r="3"/>
+<circle class="dot" cx="810" cy="338" r="3"/><circle class="dot" cx="810" cy="438" r="3"/><circle class="dot" cx="810" cy="538" r="3"/>
+
+<!-- START -->
+<circle cx="145" cy="52" r="8" style="fill:var(--edge)"/>
+<path class="e" d="M145,60 V100"/>
+<text class="l" x="151" y="84">başlangıç</text>
+
+<!-- angajman içi -->
+<path class="e" d="M145,160 V200"/><text class="l" x="151" y="184">fire</text>
+<path class="e" d="M145,300 V244"/><text class="l" x="151" y="276">fire</text>
+<path class="e" d="M60,534 H45 V126 H60"/><text class="l" x="52" y="430">dönüş bitti</text>
+
+<!-- angajman -> reassess / OUT -->
+<path class="e" d="M230,108 H470"/><text class="l lm" x="350" y="102">füze yok</text>
+<path class="e" d="M230,150 L470,306"/><text class="l lm" x="403" y="262">düşman cold</text>
+<path class="e" d="M230,212 L470,138"/><text class="l lm" x="362" y="171">bitti / pitbull / yetişmez</text>
+<path class="e" d="M230,236 L470,314"/><text class="l lm" x="314" y="263">düşman cold</text>
+<path class="e" d="M60,222 H30 V790 H1020 V620"/><text class="l lm" x="500" y="784">DOR / pitbull geç</text>
+
+<!-- reassess etiketleri -->
+<text class="l lm lr" x="300" y="139">→ COMMIT</text>
+<text class="l lm lr" x="340" y="328">→ CHASE</text>
+<text class="l lm lr" x="340" y="528">→ RECOMMIT</text>
+<text class="l lr" x="440" y="556" style="text-anchor:end">reassess → COMMIT</text>
+<text class="l lr" x="792" y="672">reassess → ABORT</text>
+<text class="l lr" x="816" y="598">reassess → OUT</text>
+
+<!-- tehdit -> reassess -->
+<path class="e" d="M960,122 H760"/><text class="l lm" x="885" y="116">pitbull / lost</text>
+<path class="e" d="M960,422 H760"/><text class="l lm" x="885" y="416">EndDefense</text>
+<path class="e" d="M960,575 H925 V522 H760"/><text class="l lm" x="868" y="516">dönüş bitti</text>
+
+<!-- tehdit içi -->
+<path class="e" d="M990,250 V144"/><text class="l" x="996" y="200">bekle+at / destek</text>
+<path class="e" d="M1140,250 C1130,200 1190,200 1180,250"/><text class="l lm" x="1160" y="194">şimdi at</text>
+<path class="e" d="M1075,294 V400"/><text class="l" x="1081" y="352">savun</text>
+<path class="e" d="M1075,560 V444"/><text class="l" x="1081" y="510">dönüş bitti + tehdit</text>
+<path class="e" d="M1190,122 H1215 V410 H1190"/><text class="l" x="1221" y="200">kural</text>
+
+<!-- kesintiler (kesikli) -->
+<path class="i" d="M1299,350 H1275 V272 H1190"/><text class="l" x="1281" y="312">tehdit</text>
+<path class="i" d="M1299,380 H1275 V435 H1190"/><text class="l" x="1281" y="425">tehdit</text>
+<path class="i" d="M1385,400 V718 H760"/><text class="l lm" x="1200" y="712">MAR (BOŞ)</text>
+
+<!-- ===== KUTULAR ===== -->
+<rect class="b" x="60" y="100" width="170" height="60" rx="6"/><text class="n" x="145" y="135">COMMIT</text>
+<rect class="b" x="60" y="200" width="170" height="44" rx="6"/><text class="n" x="145" y="227">SUPPORT</text>
+<rect class="b" x="60" y="300" width="170" height="44" rx="6"/><text class="n" x="145" y="327">CHASE</text>
+<rect class="b" x="60" y="500" width="170" height="44" rx="6"/><text class="n" x="145" y="527">RECOMMIT</text>
+
+<rect class="re" x="470" y="100" width="290" height="44" rx="6"/><text class="n" x="615" y="127">REASSESS_MID_ENGAGEMENT</text>
+<rect class="re" x="470" y="300" width="290" height="44" rx="6"/><text class="n" x="615" y="327">REASSESS_ENEMY_COLD</text>
+<rect class="re" x="470" y="400" width="290" height="44" rx="6"/><text class="n" x="615" y="427">REASSESS_AFTER_DEFENCE</text>
+<rect class="re" x="470" y="500" width="290" height="44" rx="6"/><text class="n" x="615" y="527">REASSESS_AFTER_OUT</text>
+
+<rect class="th" x="960" y="100" width="230" height="44" rx="6"/><text class="n" x="1075" y="127">SUPPORT_W_THREAT</text>
+<rect class="th" x="960" y="250" width="230" height="44" rx="6"/><text class="n" x="1075" y="277">TRADE</text>
+<rect class="th" x="960" y="400" width="230" height="44" rx="6"/><text class="n" x="1075" y="427">DEFEND</text>
+<rect class="th" x="960" y="560" width="230" height="60" rx="6"/><text class="n" x="1075" y="595">OUT</text>
+
+<rect class="ab" x="560" y="680" width="200" height="50" rx="6"/><text class="n" x="660" y="709">ABORT</text>
+
+<polygon class="hx" points="1310,330 1460,330 1480,365 1460,400 1310,400 1290,365"/>
+<text class="n" x="1385" y="369">KESİNTİLER (her adım)</text>
+<text class="note" x="1290" y="228">check_threat: OUT, ABORT,</text>
+<text class="note" x="1290" y="242">DEFEND, TRADE, SUPPORT_W_THREAT</text>
+<text class="note" x="1290" y="256">dışındaki her state'te çalışır</text>
+</svg>
+</div>
+
+<h2>Gösterim</h2>
+<div class="lg">
+<span><svg width="44" height="12"><path d="M2,6 H38" stroke="currentColor" stroke-width="1.5" style="stroke:var(--edge)"/><path d="M34,2 L42,6 L34,10z" style="fill:var(--edge)"/></svg>normal ok = geçiş</span>
+<span><svg width="44" height="12"><path d="M2,6 H38" stroke-width="1.5" stroke-dasharray="6 4" style="stroke:var(--int)"/><path d="M34,2 L42,6 L34,10z" style="fill:var(--int)"/></svg>kesikli = kesinti</span>
+<span><svg width="30" height="16"><rect x="1" y="1" width="28" height="14" rx="3" class="re"/></svg>mavi = reassess</span>
+<span><svg width="30" height="16"><rect x="1" y="1" width="28" height="14" rx="3" class="ab"/></svg>kırmızı = bitiş</span>
+<span><svg width="30" height="16"><rect x="1" y="1" width="28" height="14" rx="3" class="th"/></svg>sarı = tehdit altında</span>
+<span><svg width="44" height="12"><path d="M2,6 H38" stroke-width="1.2" style="stroke:var(--reedge)"/></svg>ince çizgi = reassess çıkışları (ortak hat)</span>
+</div>
+
+<h2>State | Çıkışlar</h2>
+<table>
+<tr><th>State</th><th>Çıkışlar</th></tr>
+<tr><td>START</td><td>COMMIT (başlangıç)</td></tr>
+<tr><td>COMMIT</td><td>SUPPORT (fire); REASSESS_MID_ENGAGEMENT (füze yok); REASSESS_ENEMY_COLD (düşman cold)</td></tr>
+<tr><td>SUPPORT</td><td>OUT (DOR / pitbull geç); REASSESS_MID_ENGAGEMENT (bitti / pitbull / yetişmez); REASSESS_ENEMY_COLD (düşman cold)</td></tr>
+<tr><td>SUPPORT_W_THREAT</td><td>REASSESS_MID_ENGAGEMENT (pitbull / lost); DEFEND (kural)</td></tr>
+<tr><td>TRADE</td><td>TRADE (şimdi at); SUPPORT_W_THREAT (bekle+at / destek); DEFEND (savun)</td></tr>
+<tr><td>DEFEND</td><td>REASSESS_AFTER_DEFENCE (EndDefense)</td></tr>
+<tr><td>OUT</td><td>DEFEND (dönüş bitti + tehdit); REASSESS_AFTER_OUT (dönüş bitti)</td></tr>
+<tr><td>CHASE</td><td>SUPPORT (fire)</td></tr>
+<tr><td>RECOMMIT</td><td>COMMIT (dönüş bitti)</td></tr>
+<tr><td>REASSESS_MID_ENGAGEMENT</td><td>ABORT, COMMIT, OUT</td></tr>
+<tr><td>REASSESS_AFTER_OUT</td><td>ABORT, COMMIT, OUT, RECOMMIT</td></tr>
+<tr><td>REASSESS_AFTER_DEFENCE</td><td>ABORT, COMMIT, OUT</td></tr>
+<tr><td>REASSESS_ENEMY_COLD</td><td>ABORT, COMMIT, OUT, CHASE</td></tr>
+<tr><td>ABORT</td><td>(yok)</td></tr>
+<tr><td>KESİNTİLER (her adım)</td><td>ABORT (MAR (BOŞ)); TRADE (tehdit); DEFEND (tehdit) — check_threat: OUT, ABORT, DEFEND, TRADE, SUPPORT_W_THREAT dışındaki her state'te çalışır</td></tr>
+</table>
+
+<h2>Bilinen sorunlar</h2>
+<ul>
+<li>CHASE'in çıkışı yok (yalnız fire → SUPPORT)</li>
+<li>RECOMMIT'te Wait'in çıkışı yok</li>
+<li>TRADE'de FireNow her adım dönerse her adım atış</li>
+<li>ABORT'un çıkışı yok (RTB/bitiş tanımsız)</li>
+</ul>
+</body>
+</html>

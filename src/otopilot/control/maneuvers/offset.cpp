@@ -37,9 +37,12 @@ ManeuverStatus Offset::status(const Aircraft& own) const
     {
         target_ata_deg = offset_deg_;
     }
+
+    ManeuverStatus status = ManeuverStatus::Running;
     if (std::abs(wrap_180(target_ata_deg - own.picture.ata_deg)) <= ANGLE_TOLERANCE_DEG)
     {
-        return ManeuverStatus::Satisfied;
+        status = ManeuverStatus::Satisfied;
     }
-    return ManeuverStatus::Running;
+    return status;
 }
+

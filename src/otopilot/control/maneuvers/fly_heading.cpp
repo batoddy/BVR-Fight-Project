@@ -26,9 +26,11 @@ FlightCommand FlyHeading::update(const Aircraft& own)
 
 ManeuverStatus FlyHeading::status(const Aircraft& own) const
 {
+    ManeuverStatus status = ManeuverStatus::Running;
     if (std::abs(wrap_180(heading_deg_ - own.kinematics.heading_deg)) <= ANGLE_TOLERANCE_DEG)
     {
-        return ManeuverStatus::Satisfied;
+        status = ManeuverStatus::Satisfied;
     }
-    return ManeuverStatus::Running;
+    return status;
 }
+

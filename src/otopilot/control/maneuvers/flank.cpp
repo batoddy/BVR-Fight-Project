@@ -35,9 +35,12 @@ FlightCommand Flank::update(const Aircraft& own)
 ManeuverStatus Flank::status(const Aircraft& own) const
 {
     const double angle_error_deg = wrap_180(target_ta_deg_ - own.picture.ta_deg);
+
+    ManeuverStatus status = ManeuverStatus::Running;
     if (std::abs(angle_error_deg) <= tolerance_deg_)
     {
-        return ManeuverStatus::Satisfied;
+        status = ManeuverStatus::Satisfied;
     }
-    return ManeuverStatus::Running;
+    return status;
 }
+

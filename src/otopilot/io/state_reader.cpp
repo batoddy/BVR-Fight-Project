@@ -1,5 +1,6 @@
 #include "io/state_reader.hpp"
 
+#include <algorithm>
 #include <stdexcept>
 
 #include "common/angles.hpp"
@@ -10,15 +11,16 @@ namespace
 {
     const Json& find_hello_aircraft(const Json& data, const std::string& id)   // hello aircraft listesinde id; yoksa hata
     {
-        for (const Json& json : data.at("aircraft"))
+        const Json& aircraft_list = data.at("aircraft");
+        const auto found_aircraft = std::find_if(aircraft_list.begin(), aircraft_list.end(),
+                                                 [&id](const Json& json) { return (json.at("id").get<std::string>() == id); });
+        if (found_aircraft == aircraft_list.end())
         {
-            if (json.at("id").get<std::string>() == id)
-            {
-                return json;
-            }
+            throw std::runtime_error("hello aircraft icinde ucak yok: " + id);
         }
-        throw std::runtime_error("hello aircraft icinde ucak yok: " + id);
+        return *found_aircraft;
     }
+
 
     const Json& find_packet(const Json& data, const std::string& id)   // state aircraft nesnesinde id'nin paketi; yoksa hata
     {
@@ -163,59 +165,73 @@ void StateReader::read_weapons(const Json& weapons, Aircraft& aircraft)
 
 MissileState StateReader::read_missile_state(const std::string& text)
 {
+    MissileState state = MissileState::Ready;
     if (text == "ready")
     {
-        return MissileState::Ready;
+        state = MissileState::Ready;
     }
-    if (text == "in_flight")
+    else if (text == "in_flight")
     {
-        return MissileState::InFlight;
+        state = MissileState::InFlight;
     }
-    if (text == "ended")
+    else if (text == "ended")
     {
-        return MissileState::Ended;
+        state = MissileState::Ended;
     }
-
-    throw std::runtime_error("Bilinmeyen fuze durumu: " + text);
+    else
+    {
+        throw std::runtime_error("Bilinmeyen fuze durumu: " + text);
+    }
+    return state;
 }
+
 
 GuidanceMode StateReader::read_guidance_mode(const std::string& text)
 {
+    GuidanceMode mode = GuidanceMode::None;
     if (text == "none")
     {
-        return GuidanceMode::None;
+        mode = GuidanceMode::None;
     }
-    if (text == "datalink")
+    else if (text == "datalink")
     {
-        return GuidanceMode::Datalink;
+        mode = GuidanceMode::Datalink;
     }
-    if (text == "inertial")
+    else if (text == "inertial")
     {
-        return GuidanceMode::Inertial;
+        mode = GuidanceMode::Inertial;
     }
-    if (text == "seeker")
+    else if (text == "seeker")
     {
-        return GuidanceMode::Seeker;
+        mode = GuidanceMode::Seeker;
     }
-
-    throw std::runtime_error("Bilinmeyen gudum kipi: " + text);
+    else
+    {
+        throw std::runtime_error("Bilinmeyen gudum kipi: " + text);
+    }
+    return mode;
 }
+
 
 std::optional<MissileOutcome> StateReader::read_outcome(const Json& json)
 {
-    if (json.is_null())
+    std::optional<MissileOutcome> outcome;   // null ise boş kalır
+    if (!json.is_null())
     {
-        return std::nullopt;
+        const std::string text = json.get<std::string>();
+        if (text == "hit")
+        {
+            outcome = MissileOutcome::Hit;
+        }
+        else if (text == "lost")
+        {
+            outcome = MissileOutcome::Lost;
+        }
+        else
+        {
+            throw std::runtime_error("Bilinmeyen fuze sonucu: " + text);
+        }
     }
-    const std::string text = json.get<std::string>();
-    if (text == "hit")
-    {
-        return MissileOutcome::Hit;
-    }
-    if (text == "lost")
-    {
-        return MissileOutcome::Lost;
-    }
-
-    throw std::runtime_error("Bilinmeyen fuze sonucu: " + text);
+    return outcome;
 }
+

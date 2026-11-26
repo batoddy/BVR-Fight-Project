@@ -37,36 +37,38 @@ void CommandWriter::add_launches(const std::string& id, const std::string& targe
 
 Json CommandWriter::to_json(const std::string& id, const FlightCommand& command)
 {
+    Json json;
     if (command.mode() == CommandMode::Direct)
     {
-        return to_direct_json(id, command);
+        json = to_direct_json(id, command);
     }
-
-    const bool finite = std::isfinite(command.heading_deg()) && std::isfinite(command.altitude_ft())
-                        && std::isfinite(command.throttle());   // aralığı setter'lar korur; NaN/sonsuz onlardan da geçer
-    if (!finite)
+    else
     {
-        throw std::runtime_error(id + ": komut sayi degil (NaN/sonsuz)");
-    }
-
-    Json json;
-    json["id"] = id;
-    json["mode"] = "target";
-    json["heading_deg"] = wrap_360(command.heading_deg());          // ±180 -> 0..360
-    json["altitude_m"] = feet_to_meter(command.altitude_ft());      // Python komutu metre bekler
-    json["throttle"] = command.throttle();                          // 0..1
-
-    if (const std::optional<double> g_limit = command.g_limit())   // yoksa alan yazılmaz, Python varsayılanı
-    {
-        if (!std::isfinite(*g_limit))
+        const bool finite = (std::isfinite(command.heading_deg()) && std::isfinite(command.altitude_ft())
+                             && std::isfinite(command.throttle()));   // aralığı setter'lar korur; NaN/sonsuz onlardan da geçer
+        if (!finite)
         {
-            throw std::runtime_error(id + ": g_limit sayi degil (NaN/sonsuz)");
+            throw std::runtime_error(id + ": komut sayi degil (NaN/sonsuz)");
         }
-        json["g_limit"] = *g_limit;
-    }
 
+        json["id"] = id;
+        json["mode"] = "target";
+        json["heading_deg"] = wrap_360(command.heading_deg());          // ±180 -> 0..360
+        json["altitude_m"] = feet_to_meter(command.altitude_ft());      // Python komutu metre bekler
+        json["throttle"] = command.throttle();                          // 0..1
+
+        if (const std::optional<double> g_limit = command.g_limit())   // yoksa alan yazılmaz, Python varsayılanı
+        {
+            if (!std::isfinite(*g_limit))
+            {
+                throw std::runtime_error(id + ": g_limit sayi degil (NaN/sonsuz)");
+            }
+            json["g_limit"] = *g_limit;
+        }
+    }
     return json;
 }
+
 
 Json CommandWriter::to_direct_json(const std::string& id, const FlightCommand& command)
 {

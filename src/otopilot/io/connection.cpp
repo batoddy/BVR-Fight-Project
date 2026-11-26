@@ -128,41 +128,47 @@ void Connection::Impl::write(const Message& message)   // tek satır JSON, tamam
 // TCP akıştır: bir satır parça parça ya da iki satır birlikte gelebilir. Tam bir satır gelene kadar okunur.
 Message Connection::Impl::read()
 {
-    while (true)
+    std::string line;
+    bool has_line = false;
+    while (!has_line)
     {
         std::size_t newline = buffer_.find('\n');
-        if (newline != std::string::npos)   // tamponda tam satır var: onu döndür, kalanı sakla
+        if (newline != std::string::npos)   // tamponda tam satır var: onu al, kalanı sakla
         {
             if (newline + 1 > MAX_MESSAGE_BYTES)
             {
                 throw std::runtime_error("Mesaj 1 MiB sinirini asiyor.");
             }
 
-            std::string line = buffer_.substr(0, newline);
+            line = buffer_.substr(0, newline);
             buffer_.erase(0, newline + 1);
-            return Message::decode(line);
+            has_line = true;
         }
-
-        if (buffer_.size() >= MAX_MESSAGE_BYTES)
+        else
         {
-            throw std::runtime_error("Mesaj tamamlanmadi veya boyut sinirini asiyor.");
-        }
+            if (buffer_.size() >= MAX_MESSAGE_BYTES)
+            {
+                throw std::runtime_error("Mesaj tamamlanmadi veya boyut sinirini asiyor.");
+            }
 
-        char chunk[4096];   // satır henüz tamamlanmadı: biraz daha oku
-        int received = recv(socket_, chunk, sizeof(chunk), 0);
+            char chunk[4096];   // satır henüz tamamlanmadı: biraz daha oku
+            int received = recv(socket_, chunk, sizeof(chunk), 0);
 
-        if (received == SOCKET_ERROR)
-        {
-            throw std::runtime_error("TCP alim hatasi: " + std::to_string(WSAGetLastError()));
-        }
-        if (received == 0)
-        {
-            throw std::runtime_error("Python baglantiyi end mesajindan once kapatti.");
-        }
+            if (received == SOCKET_ERROR)
+            {
+                throw std::runtime_error("TCP alim hatasi: " + std::to_string(WSAGetLastError()));
+            }
+            if (received == 0)
+            {
+                throw std::runtime_error("Python baglantiyi end mesajindan once kapatti.");
+            }
 
-        buffer_.append(chunk, static_cast<std::size_t>(received));
+            buffer_.append(chunk, static_cast<std::size_t>(received));
+        }
     }
+    return Message::decode(line);
 }
+
 
 Connection::Connection(const std::string& host, unsigned short port)
     : impl_(std::make_unique<Impl>(host, port))
@@ -190,41 +196,44 @@ Message Connection::receive_hello()   // hello'nun tick'i ilk state'inkiyle ayn�
 
 bool Connection::receive(Message& message)   // Python "end" gönderdiyse false
 {
-    if (impl_->finished_)
+    bool has_state = false;
+    if (!impl_->finished_)
     {
-        return false;
-    }
-    if (!impl_->hello_received_)
-    {
-        throw std::runtime_error("Olcumden once hello alinmali.");
-    }
-    if (impl_->awaiting_command_)
-    {
-        throw std::runtime_error("Yeni olcumden once onceki komut gonderilmeli.");
-    }
+        if (!impl_->hello_received_)
+        {
+            throw std::runtime_error("Olcumden once hello alinmali.");
+        }
+        if (impl_->awaiting_command_)
+        {
+            throw std::runtime_error("Yeni olcumden once onceki komut gonderilmeli.");
+        }
 
-    message = impl_->read();
+        message = impl_->read();
 
-    if (message.tick != impl_->expected_tick_)
-    {
-        throw std::runtime_error("Olcum adim sirasi yanlis.");
+        if (message.tick != impl_->expected_tick_)
+        {
+            throw std::runtime_error("Olcum adim sirasi yanlis.");
+        }
+
+        if (message.kind == "end")
+        {
+            impl_->finished_ = true;
+            std::cout << "Simulasyon bitti. Son tick: " << message.tick << std::endl;
+        }
+        else
+        {
+            if (message.kind != "state")
+            {
+                throw std::runtime_error("Olcum mesaji bekleniyordu.");
+            }
+
+            impl_->awaiting_command_ = true;
+            has_state = true;
+        }
     }
-
-    if (message.kind == "end")
-    {
-        impl_->finished_ = true;
-        std::cout << "Simulasyon bitti. Son tick: " << message.tick << std::endl;
-        return false;
-    }
-
-    if (message.kind != "state")
-    {
-        throw std::runtime_error("Olcum mesaji bekleniyordu.");
-    }
-
-    impl_->awaiting_command_ = true;
-    return true;
+    return has_state;
 }
+
 
 void Connection::send(const Message& message)   // komut, son alınan ölçümün adımına ait olmalı
 {

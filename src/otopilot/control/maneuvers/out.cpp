@@ -31,9 +31,12 @@ FlightCommand Out::update(const Aircraft& own)
 ManeuverStatus Out::status(const Aircraft& own) const
 {
     const double enemy_angle_off_nose_deg = std::abs(own.picture.ata_deg);
+
+    ManeuverStatus status = ManeuverStatus::Running;
     if (enemy_angle_off_nose_deg > DONE_ATA_DEG)   // düşman arkamda kaldı
     {
-        return ManeuverStatus::Done;
+        status = ManeuverStatus::Done;
     }
-    return ManeuverStatus::Running;
+    return status;
 }
+
