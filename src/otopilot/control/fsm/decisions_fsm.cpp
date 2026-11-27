@@ -51,62 +51,18 @@ Decision<AbortDecision> decide::is_abort_needed(const Aircraft& own)
 }
 
 // ========================================================================================================
-// REASSESS  —  taahhüt bitti: savunma, destek ya da kovalama
-// ========================================================================================================
-
-// Angajman ortası: füzem bitti, pitbull oldu ya da yetişemiyor. //puanlamalı karar
-Decision<AfterMyMissileAction> decide::next_after_my_missile(const Aircraft& own)
-{
-    // TODO: füzem varken karar yazılmadı: 2. atış (Reengage) / Out / …; şimdilik geçici olarak Out
-    Decision<AfterMyMissileAction> decision = {AfterMyMissileAction::Out, "füzem var: karar henüz yazılmadı"};
-    if (condition::out_of_missiles(own))
-    {
-        decision = {AfterMyMissileAction::Abort, "Füze Kalmadı"};
-    }
-    return decision;
-}
-
-// Out tamamlandı, güvendeyim. //puanlamalı karar
-Decision<AfterOutAction> decide::recommit_or_leave(const Aircraft& own)
-{
-    // TODO: BOŞ — recommit etmek mi istiyorum, angajmanı mı bırakıyorum (ne zaman/nasıl dönüleceği recommit_timing'de)
-
-}
-
-// Savunma bitti: füze öldü ya da etkisiz kaldı.
-Decision<AfterDefenseAction> decide::next_after_defence(const Aircraft& own)
-{
-    // TODO: BOŞ — etkisiz füze (yetişemiyor/zararsız) havadayken ne yapılacağı da burada (recommit, out sürdürme, bekleme)
-
-}
-
-// Düşman cold'a döndü.
-Decision<EnemyColdAction> decide::chase_or_let_go(const Aircraft& own)
-{
-    // TODO: BOŞ — kovalamaya değer mi: menzil, düşman hızı, füzem var mı
-
-}
-
-
-// Havada füzem yoksa riske göre karşı atış; füzem pitbull değilse TRADE; diğer durumda savunma. //puanlamalı karar
-Decision<ThreatResponse> decide::trade_or_defend(const Aircraft& own)
-{
-    // TODO: BOŞ — havada füzem yoksa karşı atış mı savunma mı; füzem pitbull değilse Trade
-
-}
-
-// ========================================================================================================
 // COMMIT  —  ilk atış noktası: TR + görevin erken atış payı (Pk ikinci aşamada)
 // ========================================================================================================
 
 // Sıra: atacak füzem kalmadı → Reassess; atış noktasındayım (cold: R_cold, hot/flank/beam: WEZ ve TR + ofset) ve burun limitindeyim → at; yoksa yaklaş.
 Decision<FireAction, ApproachMethod> decide::fire_timing(const Aircraft& own)
 {
+    const double firing_ata_deg_limit = 15.0;
     const bool is_enemy_cold = (condition::enemy_aspect(own) == Aspect::Cold);
     const bool is_at_tail_fire_point = (condition::enemy_in_my_r_cold(own));                                                        // cold: tail WEZ
     const bool is_at_front_fire_point = (condition::enemy_in_my_wez(own) && condition::enemy_in_my_tr_plus(own, FIRE_OFFSET_NM));   // hot/flank/beam: TR + ofset
     const bool is_at_fire_point = (is_enemy_cold) ? is_at_tail_fire_point : is_at_front_fire_point;
-    const bool is_enemy_in_fire_limit = (std::abs(own.picture.ata_deg) <= own.profile.radar_gimbal_deg);   // radar hedefi görüyor
+    const bool is_enemy_in_fire_limit = (std::abs(own.picture.ata_deg) <= firing_ata_deg_limit);   
 
     Decision<FireAction, ApproachMethod> decision = {FireAction::HoldFire, "atış noktasına yaklaşıyorum", ApproachMethod::PurePursuit};
     if (own.weapons.missiles_left() == 0)
@@ -131,7 +87,7 @@ Decision<SupportAction> decide::when_to_stop_support(const Aircraft& own)
     const Missile* my_missile = own.weapons.active_missile(); //TODO:: bu aktif missile nın handle edilmesi lazım atılan füzenın takip edilmesi ve onun üzerinden işlem yapılması lazım havada 2 füze varken kafayı yiyebilir.
 
     Decision<SupportAction> decision = {SupportAction::KeepSupporting, "destek sürüyor"};
-    if (condition::in_dor(own))
+    if (condition::in_dor(own)) // değiştirilebilir !!
     {
         decision = {SupportAction::Out, "DOR'a ulaşıldı"};
     }
@@ -164,7 +120,7 @@ Decision<SupportAction> decide::when_to_stop_support(const Aircraft& own)
 
 Decision<SupportWithThreatAction> decide::when_to_stop_support_with_threat(const Aircraft& own)
 {
-    // TODO: BOŞ — üst kurallar sağlandı mı (→ Defend), füzem pitbull/lost mu (→ ReassessMidEngagement)
+    // TODO: BOŞ — üst kurallar sağlandı mı (→ ColdDefend), füzem pitbull/lost mu (→ ReassessMidEngagement)
 
 }
 
@@ -182,26 +138,42 @@ Decision<SupportWithThreatAction> decide::when_to_stop_support_with_threat(const
 // Tehdit zaten pitbull ise yalnız A. Hiçbiri tutmazsa da t_kritik'e kadar crank sürer: bu sırada düşman kırabilir.
 Decision<TradeAction, ApproachMethod> decide::trade_break_point(const Aircraft& own)
 {
-    // TODO: BOŞ — füzem var: pitbull mu, düşman füzesinden önce pitbull'a sokar mıyım (A/B1/B2); yok: trade_hesapla, şimdi/sonra atış, nasıl yaklaşacağım
-    void();
+    // TODO: KARAR BOŞ — havada füzem var: pitbull → ColdDefend; t_pb_ben ≤ t_pb_düşman → SWT; t_pb_ben ≤ t_kritik → SWT; yoksa ColdDefend
+    //                    füzem yok: atabilirim ve t_pb_şimdi ≤ t_kritik → FireAndSupportWithThreat; henüz atamıyorum ve t_kritik > 0 → WaitToFire; atmak istiyorum ve crank ile savunabilirim → HotDefend; yoksa ColdDefend
+    //                    kapanmalar: bugünkü, ben crank, ikimiz crank; hangisiyle karar verileceği sonra seçilecek
+    (void)own;
+    Decision<TradeAction, ApproachMethod> decision = {TradeAction::ColdDefend, "trade kararı henüz yazılmadı: kaç"};
+    return decision;
 }
 
 // ========================================================================================================
-// DEFEND  —  hot defend (crank) mı cold defend (out) mı
+// DEFEND  —  HotDefend: crank ile savun, ColdDefend: kaç
 // ========================================================================================================
 
 Decision<FireIntent> decide::want_to_fire_at_enemy(const Aircraft& own)
 {
-    // TODO: BOŞ — düşmana füze atmak istiyor muyum
-    void();
+    (void)own;   // şimdilik kullanılmıyor
+    Decision<FireIntent> decision = {FireIntent::WantToFire, "düşmana atmak istiyorum"};
+    return decision;
 }
 
-// Sıra: füze etkisiz → EndDefense; atmak istiyorum ve crank ile savunabiliyorum → (trade'i kazanır hale geldiysem FireAndSupportWithThreat) HotDefend; değilse ColdDefend.
-// Drag / Notch şimdilik seçenek olarak duruyor.
-Decision<DefenseType> decide::defense_type(const Aircraft& own)
+Decision<HotDefenseAction> decide::keep_hot_defending(const Aircraft& own)
 {
-    // TODO: BOŞ — "füze etkisiz" has_active_threat ile aynı tanım; "trade'i kazanır hale geldim" Trade'in "şimdi atarsam yetişir mi" hesabıyla aynı
-    void();
+    // TODO: KARAR BOŞ — füze etkisiz → EndDefense; füze etkisiz olmadan trade'i kazandım → FireAndSupportWithThreat; crank ile savunamıyorum → GoCold; yoksa KeepCranking
+    (void)own;
+    Decision<HotDefenseAction> decision = {HotDefenseAction::GoCold, "hot savunma kararı henüz yazılmadı: kaç"};
+    return decision;
+}
+
+Decision<ColdDefenseAction> decide::keep_cold_defending(const Aircraft& own)
+{
+    // TODO: YARIM — "füze etkisiz" has_active_threat ile aynı tanım (tehlikeli füze tanımı sonra); drag / notch seçimi yok
+    Decision<ColdDefenseAction> decision = {ColdDefenseAction::KeepRunning, "tehdit sürüyor: kaçmaya devam"};
+    if (!condition::has_active_threat(own))
+    {
+        decision = {ColdDefenseAction::EndDefense, "tehdit kalmadı"};
+    }
+    return decision;
 }
 
 
@@ -210,12 +182,6 @@ Decision<DefenseType> decide::defense_type(const Aircraft& own)
 // COLD  —  cold ops: MRR'ye açıl, recommit anını bekle
 // ========================================================================================================
 
-// Recommit kaçış payı (picture.threat_recommit_margin_nm): havada bana gelen füze varken dönsem yetişir mi.
-Decision<RecommitAction> decide::recommit_timing(const Aircraft& own, bool gave_up_chase)
-{
-    // TODO: BOŞ — şimdi recommit edebilir miyim (Wait / Recommit), nasıl recommit edeceğim
-    void();
-}
 
 // ========================================================================================================
 // CHASE  —  İmha, düşman kaçıyor
@@ -226,3 +192,60 @@ Decision<ChaseAction, ApproachMethod> decide::keep_chasing(const Aircraft& own)
     // TODO: BOŞ — nasıl kovalayacağım, menzile girdi mi, ne zaman atacağım, düşman hot'a döndü mü, ne zaman bırakacağım
     void();
 }
+
+// ========================================================================================================
+// REASSESS  —  taahhüt bitti: savunma, destek ya da kovalama
+// ========================================================================================================
+
+// Angajman ortası: füzem bitti, pitbull oldu ya da yetişemiyor. //puanlamalı karar
+Decision<AfterMyMissileAction> decide::next_after_my_missile(const Aircraft& own)
+{
+    // TODO: füzem varken karar yazılmadı: 2. atış (Reengage) / Out / …; şimdilik geçici olarak Out
+    Decision<AfterMyMissileAction> decision = {AfterMyMissileAction::Out, "füzem var: karar henüz yazılmadı"};
+    if (own.weapons.missiles_left() == 0)
+    {
+        decision = {AfterMyMissileAction::Abort, "atacak füzem kalmadı: kaçıyorum"};
+    }
+    return decision;
+}
+
+// Out tamamlandı, güvendeyim. //puanlamalı karar
+Decision<AfterOutAction> decide::recommit_or_leave(const Aircraft& own)
+{
+    Decision<AfterOutAction> decision = {AfterOutAction::Recommit, "MRR dışındayım: recommit"};
+    if (own.weapons.missiles_left() == 0)
+    {
+        decision = {AfterOutAction::Abort, "atacak füzem kalmadı"};
+    }
+    else if (own.picture.range_3d_nm > own.profile.radar_range_nm)
+    {
+        decision = {AfterOutAction::Abort, "düşman radar menzilimin dışında: temas kayboldu"};
+    }
+    else if (!condition::beyond_mrr(own))
+    {
+        decision = {AfterOutAction::Wait, "MRR içindeyim: açılmaya devam"};
+    }
+    return decision;
+}
+
+// Hot savunma bitti: füze etkisiz kaldı, düşman önümde. Savaş planı burada yapılır.
+Decision<AfterDefenseAction, ApproachMethod> decide::next_after_defence(const Aircraft& own)
+{
+    // TODO: KARAR BOŞ — atacak füzem kalmadı → Abort (kaç); refire_timing Fire → FireAndSupport; Out'un koşulu; beklerken Approach + yaklaşma yolu
+    void();
+}
+
+Decision<RefireAction> decide::refire_timing(const Aircraft& own)
+{
+    // TODO: KARAR BOŞ — düşmanın ve benim durumuma göre şimdi mi atarım, beklerim mi (Reassess_Mid de kullanabilir)
+    void();
+}
+
+// Düşman cold'a döndü.
+Decision<EnemyColdAction> decide::chase_or_let_go(const Aircraft& own)
+{
+    // TODO: BOŞ — kovalamaya değer mi: menzil, düşman hızı, füzem var mı
+
+}
+
+

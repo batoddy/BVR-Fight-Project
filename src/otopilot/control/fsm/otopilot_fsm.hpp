@@ -17,7 +17,8 @@ private:
     void step_support(Aircraft& own);
     void step_support_w_threat(Aircraft& own);
     void step_trade(Aircraft& own);
-    void step_defend(Aircraft& own);
+    void step_hot_defend(Aircraft& own);
+    void step_cold_defend(Aircraft& own);
     void step_out(Aircraft& own);
     void step_chase(Aircraft& own);
     void step_recommit(Aircraft& own);
@@ -28,7 +29,7 @@ private:
     void step_abort(Aircraft& own);
 
     void check_abort(Aircraft& own);       // üst kural: enemy_range ≤ MAR → Abort
-    void check_threat(Aircraft& own);   // üst kural: füze_range + hız ≤ kritik_mesafe → Out
+    void check_threat(Aircraft& own);   // üst kural: bana tehlikeli füze geliyor → Trade
 
     void fly_approach(Aircraft& own, ApproachMethod method);   // kararın seçtiği yaklaşma manevrasını uçar
 
@@ -38,5 +39,4 @@ private:
 
     Maneuvers maneuvers_;
     OtopilotState state_ = OtopilotState::Commit;
-    bool gave_up_chase_ = false;   // kovalamayı bırakıp out'a mı çıktım; recommit_timing okur, Commit'e dönünce sıfırlanır
 };
