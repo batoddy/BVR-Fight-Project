@@ -69,12 +69,13 @@ AIRCRAFT_MODEL = "F-16"       # görüntüleyici dosya adındaki modelden 3B gö
 
 
 class Recorder:
-    def __init__(self, directory, scenario=None, name=None):
+    def __init__(self, directory, scenario=None, name=None, live=None):   # operatör kontrolü: live
         if name is None:
             name = datetime.now().strftime("%Y%m%d_%H%M%S_%f")
         self.directory = Path(directory) / name
         self.directory.mkdir(parents=True)            # aynı adlı kayıt varsa hata: üzerine yazılmaz
         self.scenario = scenario
+        self.live = live                              # operatör kontrolü: {"operator", "control_port"}; normal koşuda None
         self.created_at = datetime.now().isoformat(timespec="seconds")
         self.files, self.writers, self.objects = {}, {}, {}
         self.snapshots = 0
@@ -243,6 +244,7 @@ class Recorder:
             simulation=dict(engine="JSBSim", physics_dt_s=PHYSICS_DT_S,
                             aircraft_control_time_step=steps),   # görüntüleyicinin oturum panelindeki alan adı
             scenario=self.scenario,
+            live=self.live,                           # operatör kontrolü
             objects=list(self.objects.values()),
             files=dict(events="events.jsonl", calculations=CALCULATIONS_FILE),
             calculations=dict(rows=self.calculation_rows,
@@ -251,3 +253,13 @@ class Recorder:
         )
         (self.directory / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2),
                                                       encoding="utf-8")
+
+    # =========================================================================
+    # OPERATÖR KONTROLÜ (protokol v2.2, canlı kip) — bu kiple yönetmek için burası
+    # Ayrıca: __init__'teki live parametresi ve self.live, manifest'teki live alanı ("operatör kontrolü" yorumlu).
+    # =========================================================================
+
+    def record_operator(self, agent_key, events):
+        """Operatör emirleri: o uçağın son yazılan satırının zamanıyla."""
+        for kind, fields in events:
+            self._event(self.last_time[agent_key], agent_key, kind, **fields)

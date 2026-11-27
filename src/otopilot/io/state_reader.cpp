@@ -235,3 +235,24 @@ std::optional<MissileOutcome> StateReader::read_outcome(const Json& json)
     return outcome;
 }
 
+// =============================================================================
+// OPERATÖR KONTROLÜ (protokol v2.2, sim --live) — bu kiple yönetmek için burası
+// =============================================================================
+
+void StateReader::read_operator(const Json& data, const std::string& id, OperatorOrder& order)
+{
+    const bool is_present = (data.contains("operator") && data.at("operator").contains(id));
+    order.is_present = is_present;
+    if (is_present)
+    {
+        const Json& json = data.at("operator").at(id);
+        order.seq = json.at("seq").get<int>();
+        order.maneuver = json.at("maneuver").get<std::string>();
+        order.angle_deg = json.value("angle_deg", 0.0);           // yalnız flank ve offset'te var
+        order.side = json.value("side", std::string());
+        order.mode = json.value("mode", std::string());
+        order.heading_deg = json.value("heading_deg", 0.0);
+        order.fire_seq = json.at("fire_seq").get<int>();
+    }
+}
+

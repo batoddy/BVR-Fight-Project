@@ -247,6 +247,52 @@ Zarf değişmez: satır başına bir JSON, `{"kind", "tick", "data"}`. Python su
 
 C++ tarafında yalnız altyapı: `FlightCommand` doğrudan modu taşıyabilir, yazıcı yazar. Hiçbir manevra henüz kullanmaz.
 
+### v2.2 eklemesi: operatör kontrolü (karar 2026-11-27)
+
+Red'i insan yönetir, blue FSM'de kalır. Normal koşu değişmez; yalnız `--live` kipinde açılır.
+
+**Çalıştırma.** `python src/simulator/main.py --live` (sim gerçek zamanlı, duraklatılmış başlar) ve
+`main.exe --operator red` (C++ red'i FSM yerine operatör emriyle uçurur). Biri olmadan öteki çalışır:
+`--live` var `--operator` yoksa emirler yok sayılır; `--operator` var `--live` yoksa red Hold'da kalır.
+
+**Kontrol portu** (sim, `127.0.0.1:6001`, `--control-port` ile değişir). Bağlantı başına bir istek
+satırı, bir cevap satırı (JSON). Görüntüleyici sunucusu bağlanır; tarayıcı doğrudan bağlanmaz.
+
+| İstek | Alanlar | Etkisi |
+|---|---|---|
+| `{"type":"order","maneuver":...}` | aşağıdaki tablo | Yeni emir; eskisinin yerine geçer, `seq` +1 |
+| `{"type":"fire"}` | — | `fire_seq` +1; C++ red'in atanmış düşmanına bir atış emri verir |
+| `{"type":"pause"}` / `{"type":"resume"}` | — | Sim adım atmaz / devam eder |
+| `{"type":"speed","value":2}` | 0.5–4 | Gerçek zaman çarpanı |
+| `{"type":"status"}` | — | Yalnız durum döner |
+
+Cevap: `{"ok":true,"status":{"paused","speed","time_s","finished","order","fire_seq"}}` ya da
+`{"ok":false,"error":"..."}`.
+
+| `maneuver` | Parametre | C++ |
+|---|---|---|
+| `hold`, `commit`, `out`, `crank`, `beam`, `notch`, `drag`, `recommit` | — | `maneuvers.<ad>` |
+| `pursuit` | `mode`: `pure` / `lag` / `lead` / `collision` | `pursuit.set(mode)` |
+| `flank` | `angle_deg` −180..180 (+ sağ, − sol) | `flank.set(angle_deg)` |
+| `offset` | `angle_deg` 0..180, `side`: `left` / `right` | `offset.set(angle_deg, side)` |
+| `fly_heading` | `heading_deg` 0..360 | `fly_heading.set(heading_deg)` |
+
+**`state` mesajı.** `--live` kipinde `data` içinde üst seviye `operator` (sensör bilgisi olmadığı için
+uçak paketinde değil). Sim her tick son emri gönderir:
+
+```json
+"operator": {"red": {"seq": 7, "maneuver": "flank", "angle_deg": 40.0, "fire_seq": 2}}
+```
+
+- Başlangıç: `seq: 0`, `maneuver: "hold"`, `fire_seq: 0`.
+- C++ `seq` artınca manevrayı değiştirir; kendi biten manevra (`Done`) Hold'a döner.
+- C++ `fire_seq` artınca bir kez `fire()` der (hedef: red'in düşman ataması); sonuç mevcut `launch_accepted` / `launch_rejected`.
+- C++ `decision` alanına `OPERATÖR · <manevra>` yazar.
+
+**Kayıt.** `events.jsonl`'a red için `operator_order {order_seq, maneuver, ...parametreler}` (olayın kendi `seq`'i kayıt sırasıdır) ve
+`operator_fire {fire_seq}`, emrin uygulandığı adımın zamanıyla. `manifest.json`'da
+`live: {"operator": "red", "control_port": 6001}`; normal koşuda `live: null`.
+
 ### `end`
 
 Değişmedi: `{"kind": "end", "tick": N, "data": {}}`.

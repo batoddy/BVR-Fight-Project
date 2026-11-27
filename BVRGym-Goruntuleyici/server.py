@@ -22,6 +22,8 @@ FILES['/units.js'] = ('units.js', 'text/javascript; charset=utf-8')
 FILES['/inventory.js'] = ('inventory.js', 'text/javascript; charset=utf-8')
 FILES['/basemap.js'] = ('basemap.js', 'text/javascript; charset=utf-8')
 FILES['/ruler.js'] = ('ruler.js', 'text/javascript; charset=utf-8')
+FILES['/operator/operator-panel.js'] = ('operator/operator-panel.js', 'text/javascript; charset=utf-8')   # operatör kontrolü
+FILES['/operator/operator.css'] = ('operator/operator.css', 'text/css; charset=utf-8')                    # operatör kontrolü
 
 
 def make_server(store, port=8765, directory_picker=choose_directory):
@@ -62,7 +64,8 @@ def make_server(store, port=8765, directory_picker=choose_directory):
 
         def do_POST(self):
             request = urlsplit(self.path)
-            if request.path not in ('/api/directory', '/api/choose-directory', '/api/open', '/api/delete'):
+            if request.path not in ('/api/directory', '/api/choose-directory', '/api/open', '/api/delete',
+                                    '/api/control', '/api/mode'):   # operatör kontrolü: sim'e emir, oynatma/kontrol kipi
                 self.send_error(405, 'No flight-control endpoints')
                 return
             origin = self.headers.get('Origin')
@@ -90,6 +93,11 @@ def make_server(store, port=8765, directory_picker=choose_directory):
                     store.change_directory(payload.get('path'))
                 elif request.path == '/api/delete':
                     store.delete_catalog(payload.get('id'))
+                elif request.path == '/api/control':   # operatör kontrolü: sim'in cevabı olduğu gibi döner
+                    self.send_data(200, json.dumps(store.control(payload), ensure_ascii=False).encode('utf-8'), 'application/json; charset=utf-8')
+                    return
+                elif request.path == '/api/mode':      # operatör kontrolü: playback / control
+                    store.set_mode(payload.get('mode'))
                 else:
                     store.open_catalog(payload.get('id'))
             except (ValueError, OSError, csv.Error) as exc:

@@ -249,3 +249,7 @@ cmake --build src/otopilot/build
 ```
 
 Konsol gözlemi için `control/sim.hpp` içindeki `PRINT_LOG`'u `true` yap. Ayrıntılı zaman ve alan incelemesi için CSV dosyaları esas alınır.
+
+## Operatör kontrolü (`--operator red`)
+
+`main.exe --operator red [IPv4] [port]`: red'in FSM'i çalışmaz; `control/operator/OperatorPilot` sim'in `state.operator.red` emrindeki manevrayı mevcut `Maneuvers` ile uçurur ve `fire_seq` artınca `fire()` der. Sim `--live` ile çalışmalı; değilse red Hold'da kalır ve bir kez uyarı yazılır. Ekler: `io/state_reader` (`read_operator`), `control/sim` (`set_hostile_by_operator`, `step_operator`), `main.cpp`; hepsi "operatör kontrolü" yorumuyla işaretli. Kullanım: [görüntüleyici README](../../BVRGym-Goruntuleyici/README.md#operatör-kontrolü-canlı-kip).

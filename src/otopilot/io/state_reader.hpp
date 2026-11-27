@@ -6,6 +6,7 @@
 #include "io/messages.hpp"
 #include "model/flight_command.hpp"
 #include "model/world.hpp"
+#include "control/operator/operator_order.hpp"   // operatör kontrolü
 
 // JSON -> C++ nesneleri. Nesne oluşturmaz: verilen nesnenin içini doldurur.
 // Protokol v2: docs/mimari/MESAJ_PROTOKOLU_V2.md. read_hello bir kez, read_world her step.
@@ -27,4 +28,8 @@ private:
     static MissileState read_missile_state(const std::string& text);         // "ready" / "in_flight" / "ended"; bilinmeyende hata
     static GuidanceMode read_guidance_mode(const std::string& text);         // "none" / "datalink" / "inertial" / "seeker"; bilinmeyende hata
     static std::optional<MissileOutcome> read_outcome(const Json& json);     // null → yok, "hit" / "lost"; bilinmeyende hata
+
+    // OPERATÖR KONTROLÜ (protokol v2.2, sim --live) — bu kiple yönetmek için burası
+public:
+    static void read_operator(const Json& data, const std::string& id, OperatorOrder& order);   // operator.<id>; yoksa is_present false
 };

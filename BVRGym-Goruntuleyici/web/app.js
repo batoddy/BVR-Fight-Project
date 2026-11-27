@@ -5,6 +5,7 @@ import {setupRecordingMenu} from './recording-menu.js';
 import {ALTITUDE_UNITS,SPEED_UNITS,DISTANCE_UNITS,ENEMY_ZONES,altitudeValue,altitudeReferenceInfo,speedValue,distanceLabel,munitionState,angleLabel,sideAngleLabel,closureLabel,radarColor} from './units.js';
 import {inventoryPanel} from './inventory.js';
 import {Ruler} from './ruler.js';
+import {OperatorPanel} from './operator/operator-panel.js';   // operatör kontrolü
 
 const el=id=>document.getElementById(id);
 const defaults={left:210,right:280,dock:76,list:true,detail:true,mode:'3d',camera:'orbit',follow:true,
@@ -23,6 +24,7 @@ const playbackRates=[.25,.5,1,2,5,10,20,50],hiddenObjects=new Set();
 const teamOrder={blue:0,red:1};
 let selected=null,viewTime=null,paused=true,scrubbing=false,lastReceive=0,connectionError=null,
   lastLabels=0,listSignature='',filter='all',query='',scene,webglError=null;
+const operatorPanel=new OperatorPanel({container:document.querySelector('.surface'),toolbar:document.querySelector('.toolbar-actions'),buffer,formatTime});   // operatör kontrolü: canlı kayıtta görünür
 
 function theme(){el('toggle-theme').setAttribute('aria-checked',String(document.documentElement.dataset.theme==='dark'));}
 theme();el('toggle-theme').onclick=()=>{
@@ -213,9 +215,9 @@ el('reset-units').onclick=()=>{el('speed-unit').value=defaults.speedUnit;el('alt
 
 const number=(value,digits=0)=>Number(value).toLocaleString('tr-TR',{minimumFractionDigits:digits,maximumFractionDigits:digits});
 function formatTime(value){const ticks=Math.round(Math.max(0,value)*10),m=Math.floor(ticks/600),s=(ticks%600)/10;return String(m).padStart(2,'0')+':'+s.toFixed(1).padStart(4,'0');}
-function seek(time,pausePlayback=true){const bounds=buffer.bounds();if(!bounds||!Number.isFinite(time))return;viewTime=Math.max(bounds.first,Math.min(bounds.last,time));if(pausePlayback)paused=true;replayClock.seek(viewTime,performance.now()/1000);renderList();updateTimeline();}
+function seek(time,pausePlayback=true){const bounds=buffer.bounds();if(!bounds||!Number.isFinite(time))return;operatorPanel.stopFollow();/* operatör kontrolü: geçmişe bakış */viewTime=Math.max(bounds.first,Math.min(bounds.last,time));if(pausePlayback)paused=true;replayClock.seek(viewTime,performance.now()/1000);renderList();updateTimeline();}
 function updateTimeline(){
-  const bounds=buffer.complete?buffer.bounds():null;
+  const loaded=buffer.complete?buffer.bounds():null,bounds=loaded&&{first:loaded.first,last:operatorPanel.timelineEnd(loaded)};   // operatör kontrolü: canlıda çubuk senaryo süresi kadar
   for(const id of ['timeline','play-pause','restart-playback','record-end','seek-time','step-back','step-forward'])el(id).disabled=!bounds;
   if(bounds){el('timeline').min=bounds.first;el('timeline').max=bounds.last;if(!scrubbing)el('timeline').value=viewTime??bounds.first;
     el('timeline-last').textContent=formatTime(bounds.last);el('timeline').setAttribute('aria-valuetext',formatTime(viewTime??bounds.first));}
@@ -223,6 +225,7 @@ function updateTimeline(){
   el('play-icon').hidden=!paused;el('pause-icon').hidden=paused;
   el('play-pause').setAttribute('aria-label',paused?'Oynat':'Duraklat');el('play-pause').setAttribute('aria-pressed',String(paused));
   drawEventMarks(bounds);drawPhaseStrip(bounds);
+  for(const control of [el('playback-speed'),...document.querySelectorAll('[data-rate]')])control.disabled=operatorPanel.isLive();   // operatör kontrolü: canlıda hız sim'in, paneldedir
 }
 // Kayittaki olaylar zaman cubuguna isaretlenir; olay yoksa cubuk eskisi gibi bos kalir.
 const eventLabels={target_assigned:'Hedef atandı',target_cleared:'Hedef kaldırıldı',missile_launched:'Fırlatma',
@@ -304,7 +307,8 @@ function step(direction){
   if(index>=0&&index<samples.length)seek(samples[index].sim_time_s);
 }
 el('step-back').onclick=()=>step(-1);el('step-forward').onclick=()=>step(1);
-function playPause(){const bounds=buffer.bounds();if(!bounds)return;if(paused&&viewTime>=bounds.last)seek(bounds.first);paused=!paused;replayClock.seek(viewTime,performance.now()/1000);updateTimeline();}
+function playPause(){if(operatorPanel.isLive())operatorPanel.togglePause();else playPauseReplay();}   // operatör kontrolü: canlı kayıtta sim'i duraklatır
+function playPauseReplay(){const bounds=buffer.bounds();if(!bounds)return;if(paused&&viewTime>=bounds.last)seek(bounds.first);paused=!paused;replayClock.seek(viewTime,performance.now()/1000);updateTimeline();}
 el('play-pause').onclick=playPause;
 el('restart-playback').onclick=()=>{seek(buffer.bounds()?.first);paused=false;};el('record-end').onclick=()=>seek(buffer.bounds()?.last);
 el('seek-time').onchange=()=>{const parts=el('seek-time').value.trim().replace(',','.').split(':');const time=parts.length===1?Number(parts[0]):parts.length===2?Number(parts[0])*60+Number(parts[1]):NaN;if(Number.isFinite(time)&&time>=0)seek(time);else{el('seek-time').value=formatTime(viewTime??0);}};
@@ -482,17 +486,20 @@ async function poll(){
     if(!response.ok)throw new Error('Kayıt bağlantısı açılamadı');
     const packet=await response.json();if(packet.schema_version!==3||packet.source!=='tacview-csv')throw new Error('Görüntüleyiciyi yeniden başlatıp sayfayı yenile');
     if(buffer.consume(packet)){viewTime=null;selected=null;paused=true;replayClock.reset();hiddenObjects.clear();listSignature='';scene.clear?.();}
+    if(operatorPanel.update(packet))paused=true;   // operatör kontrolü: sim bitince kayıt duraklatılmış kalır
     if(buffer.complete&&viewTime===null&&buffer.bounds()){
       viewTime=buffer.bounds().first;replayClock.seek(viewTime,performance.now()/1000);renderList();
       if(!webglError&&preferences.camera==='top')scene.setView('top');
     }
     renderList();updateTimeline();lastReceive=performance.now();connectionError=null;
     if(!buffer.complete)again=0;
+    else if(operatorPanel.isLive())again=100;   // operatör kontrolü: canlı kayıtta sık yokla
   }catch(error){connectionError=error.message;again=1000;}
   setTimeout(poll,again);
 }
 function labels(){
   updateTimeline();updateFollow();
+  operatorPanel.render(viewTime);   // operatör kontrolü
   const packet=buffer.packet,bounds=buffer.bounds();
   el('map-attribution').hidden=!preferences.basemap;
   el('map-status').textContent=scene.basemap.status;
@@ -507,6 +514,8 @@ function labels(){
   else if(!buffer.complete){status='Yükleniyor';notice='Kayıt ölçümleri yükleniyor…';}
   else if(packet.phase==='waiting'&&bounds){status='Yeni kayıt bekleniyor';notice='Önceki kayıt gösteriliyor. Yeni dosyalar tamamlanınca açılacak.';}
   else if(bounds)status=paused?(viewTime>=bounds.last?'Kayıt sonu':'Duraklatıldı'):replayClock.speed.toLocaleString('tr-TR')+'×';
+  if(operatorPanel.isLive()&&bounds&&!error)status='Canlı · '+(operatorPanel.simPaused()?'sim duraklatıldı':'sim akıyor');   // operatör kontrolü
+  const operatorNotice=operatorPanel.notice();if(operatorNotice&&!error)notice+=(notice?' · ':'')+operatorNotice;           // operatör kontrolü: sim bekleniyor / erken bitti
   if(webglError)notice+=(notice?' · ':'')+webglError;
   el('status').textContent=status;el('status').classList.toggle('error',error);
   el('scene-message').hidden=!notice;el('scene-message').textContent=notice;el('scene-message').classList.toggle('error',error);
@@ -604,8 +613,10 @@ el('close-info').onclick=()=>el('record-info-options').open=false;
 
 function render(timestamp){
   const canPlay=!connectionError&&timestamp-lastReceive<6000&&buffer.complete&&buffer.packet.phase==='ready'&&!paused&&!scrubbing;
-  if(buffer.complete)viewTime=replayClock.tick(buffer,timestamp/1000,canPlay);
-  const bounds=buffer.bounds();if(canPlay&&bounds&&viewTime>=bounds.last)paused=true;
+  const liveTime=operatorPanel.follow(timestamp/1000);   // operatör kontrolü: canlı izlemede gösterim zamanı; değilse null
+  if(liveTime!==null){viewTime=liveTime;paused=operatorPanel.simPaused();replayClock.seek(viewTime,timestamp/1000);}
+  else if(buffer.complete)viewTime=replayClock.tick(buffer,timestamp/1000,canPlay);
+  const bounds=buffer.bounds();if(canPlay&&liveTime===null&&bounds&&viewTime>=bounds.last)paused=true;
   renderList();scene.analysis=analysis();const entities=buffer.complete?renderEntities():[];
   scene.draw(entities,buffer,viewTime??0,selected);ruler.draw(entities,buffer,viewTime??0);
   if(!webglError&&preferences.mode==='3d'){const north=scene.controls.target.clone().set(0,0,-1).applyQuaternion(scene.camera.quaternion.clone().invert());el('north-arrow').style.transform=`rotate(${Math.atan2(north.x,north.y)*180/Math.PI}deg)`;}

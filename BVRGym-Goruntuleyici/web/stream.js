@@ -59,6 +59,7 @@ export class SampleBuffer {
       if(item.kind==='missile'&&before?.is_pitbull===true)item.is_pitbull=true;
       item.start_s=samples[0].sim_time_s;
       item.path_m=before?before.path_m+Math.hypot(item.east_m-before.east_m,item.north_m-before.north_m,item.altitude_m-before.altitude_m):0;
+      samples[0].record_end_s=item.record_end_s;   // operatör kontrolü: canlı kayıtta iz uzar; at() ilk örneğin bitişine bakar
       this.cursor=item.sequence;
     }
     this.cursor=Math.max(this.cursor,packet.cursor);

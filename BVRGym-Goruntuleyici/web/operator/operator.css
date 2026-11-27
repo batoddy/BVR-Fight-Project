@@ -1,0 +1,20 @@
+/* Operatör kontrolü (protokol v2.2): üst çubuktaki kip seçimi ve canlı kayıtta sahnenin sağ üstündeki panel. */
+.mode-switch{display:flex}.mode-switch button{border-radius:0}.mode-switch button:first-child{border-radius:6px 0 0 6px}.mode-switch button:last-child{border-radius:0 6px 6px 0;margin-left:-1px}
+.operator-panel{position:absolute;top:44px;right:14px;width:300px;max-width:calc(100% - 28px);max-height:calc(100% - 104px);overflow:auto;z-index:5;display:grid;gap:8px;padding:10px 12px;background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--red);border-radius:6px;box-shadow:0 4px 18px #0003;font-size:13px}
+.operator-panel header{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.operator-panel h2{margin:0;font-size:15px;color:var(--red)}
+.operator-panel .operator-collapse{min-height:24px;width:26px;padding:0;margin-left:auto;font-size:16px;line-height:1}
+.operator-panel.collapsed>:not(header){display:none}
+.operator-state{font-size:12px;color:var(--accent);font-variant-numeric:tabular-nums}.operator-state.paused{color:var(--muted)}
+.operator-panel button{min-height:30px;padding:4px 8px;font-size:13px}
+.operator-panel input,.operator-panel select{min-height:30px;padding:3px 6px;font-size:13px;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:6px}
+.operator-panel input[type=number]{width:64px}
+.operator-sim{display:flex;gap:4px;flex-wrap:wrap}.operator-pause{min-width:96px}.operator-live{margin-left:auto;border-color:var(--accent)}
+.operator-current{margin:0;overflow-wrap:anywhere}.operator-decision{color:var(--muted);font-size:12px}
+.operator-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+.operator-param{display:flex;align-items:center;gap:5px}.operator-param>button{min-width:96px}.operator-param small{color:var(--muted)}
+.operator-fire-row{display:flex;align-items:center;gap:8px;padding-top:6px;border-top:1px solid var(--line)}
+.operator-fire{min-width:96px;font-weight:600;color:#fff;background:var(--red);border-color:var(--red)}.operator-fire:hover{background:var(--red);filter:brightness(1.1)}
+:root[data-theme=dark] .operator-fire{color:#2a0d0d}
+.operator-ammo{font-variant-numeric:tabular-nums}.operator-wez{margin-left:auto;font-size:12px;color:var(--accent)}.operator-wez.outside{color:var(--error)}
+.operator-note{margin:0;font-size:12px;color:var(--muted);overflow-wrap:anywhere}.operator-note.error{color:var(--error)}

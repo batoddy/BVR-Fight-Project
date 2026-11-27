@@ -14,6 +14,7 @@ import threading
 import time
 import uuid
 from telemetry import estimate_motion, add_velocity_vectors
+from operator_control.live_link import LIVE_POLL_S, LiveTail, new_rows, safe_horizon, send_control   # operatör kontrolü
 
 
 class EmptyRecording(ValueError):
@@ -557,10 +558,12 @@ class RecordingStore:
         self.pending_since = 0
         self.stop = threading.Event()
         self.thread = None
+        self._init_live()                                  # operatör kontrolü: canlı kayıt durumu
 
     def refresh(self, now=None):
         with self.update_lock:
-            self._refresh(now)
+            if not self._refresh_live():                   # operatör kontrolü: canlı kayıtta klasörün oturması beklenmez
+                self._refresh(now)
 
     def _refresh(self, now=None):
         now = time.monotonic() if now is None else now
@@ -585,7 +588,7 @@ class RecordingStore:
                 return
             with self.lock:
                 self.samples, self.entities = samples, entities
-                self.session = str(uuid.uuid4())
+                self.session = self._session_after_live() or str(uuid.uuid4())   # operatör kontrolü: canlı bitince oturum sürer
                 self.loaded_signature = signature
                 self.active_directory = self.directory
                 self.recording_name = self.directory.name
@@ -662,7 +665,7 @@ class RecordingStore:
         def watch():
             while not self.stop.is_set():
                 self.refresh()
-                self.stop.wait(self.poll_seconds)
+                self.stop.wait(LIVE_POLL_S if self.live_status else self.poll_seconds)   # operatör kontrolü: canlıda sık oku
         self.thread = threading.Thread(target=watch, name='tacview-csv-reader', daemon=True)
         self.thread.start()
 
@@ -670,6 +673,8 @@ class RecordingStore:
         self.stop.set()
         if self.thread:
             self.thread.join(timeout=5)
+        if self.live_tail is not None:   # operatör kontrolü: canlı okumanın geçici ayna klasörü
+            self.live_tail.close()
 
     def packet(self, after=0, limit=2000, session=None):
         with self.lock:
@@ -689,4 +694,114 @@ class RecordingStore:
                         events=self.entities[0].get('events', []) if self.entities else [],
                         manifest=session_info(self.entities[0].get('manifest')) if self.entities else None,
                         bounds=dict(first=self.samples[0]['sim_time_s'], last=self.samples[-1]['sim_time_s'])
-                        if self.samples else None)
+                        if self.samples else None,
+                        live=self.live_status,                 # operatör kontrolü: canlı değilse None
+                        mode=self.mode, sim_connected=self.sim_connected, control_port=self.control_port)   # operatör kontrolü
+
+    # =========================================================================
+    # OPERATÖR KONTROLÜ (protokol v2.2, canlı kip) — bu kiple yönetmek için burası
+    # Ayrıca "operatör kontrolü" yorumlu satırlar: __init__ sonu, refresh, _refresh'teki oturum, start'taki aralık, close, packet'teki alanlar.
+    # Kip "playback": eski davranış (klasör oturunca okunur). Kip "control": sim'in kontrol portu yoklanır, sim'in bildirdiği
+    # kayıt kendiliğinden açılır ve canlı akar; klasörün oturması beklenmez, yeni satırlar aynı oturuma eklenir.
+    # =========================================================================
+
+    MODES = ('playback', 'control')
+
+    def _init_live(self):
+        self.mode = 'playback'
+        self.control_port = 6001      # sim'in kontrol portu (main.py --control-port)
+        self.sim_connected = False    # kontrol kipinde sim cevap veriyor mu
+        self.live_status = None       # canlı kayıtta sim'in durumu + control_port, operator; değilse None
+        self.live_directory = None    # canlı olarak açılan klasör; canlı bitince tam okuma aynı oturumla yapılır
+        self.live_tail = None         # canlı klasörün yalnız yeni satırlarını okuyan LiveTail
+
+    def set_mode(self, mode, control_port=None):
+        if mode not in self.MODES:
+            raise ValueError('Kip playback ya da control olmalı')
+        is_valid_port = (control_port is None or (type(control_port) is int and 1 <= control_port <= 65535))
+        if not is_valid_port:
+            raise ValueError('Kontrol portu 1–65535 arasında olmalı')
+        with self.lock:
+            self.mode = mode
+            self.control_port = control_port or self.control_port
+            if mode == 'playback':
+                self.sim_connected, self.live_status = False, None
+
+    def _refresh_live(self):
+        """Kontrol kipinde sim cevap veriyorsa kaydını açar, yeni satırları yayınlar ve True döner; değilse False (eski yol)."""
+        status = None
+        if self.mode == 'control':
+            try:
+                status = send_control(self.control_port, {'type': 'status'})['status']
+            except (OSError, ValueError):
+                status = None                                  # sim yok ya da kapandı: eski yol son hâli okur
+        is_live = (status is not None and not status.get('finished') and isinstance(status.get('recording'), str))
+        if is_live:
+            self._attach(Path(status['recording']))
+            manifest, _ = read_manifest(self.directory)
+            self._publish_live(self.control_port, manifest or {}, status)
+        with self.lock:
+            self.sim_connected = is_live
+            if not is_live:
+                self.live_status = None
+        if not is_live and self.live_tail is not None:
+            self.live_tail.close()
+            self.live_tail = None
+        return is_live
+
+    def _attach(self, directory):
+        """Sim'in kaydı açık kayıt değilse ona geç (open_catalog'un yaptığı sıfırlama; update_lock zaten tutuluyor)."""
+        directory = directory.resolve()
+        if directory != self.directory and directory.is_dir():
+            with self.lock:
+                self.directory = directory
+                self.loaded_signature = self.pending_signature = self.attempted_signature = None
+                self.phase, self.error = 'waiting', None
+
+    def _publish_live(self, port, manifest, status):
+        if self.live_tail is None or self.live_tail.directory != self.directory:
+            if self.live_tail is not None:
+                self.live_tail.close()
+            self.live_tail = LiveTail(self.directory)
+        with self.lock:
+            is_same_session = (self.live_directory == self.directory and bool(self.samples))
+            since_s = self.samples[-1]['sim_time_s'] if is_same_session else -math.inf
+        try:
+            samples, entities = self.live_tail.read(read_recording, since_s)   # kayıt baştan okunmaz
+        except (OSError, ValueError, csv.Error):              # satır yarım yazılmış olabilir: sonraki yoklamada yine denenir
+            samples, entities = None, None
+        with self.lock:
+            if self.live_directory != self.directory:         # canlı kayıt ilk kez açıldı: yeni oturum
+                self.live_directory = self.directory
+                self.session = str(uuid.uuid4())
+                self.samples, self.entities = [], []
+                self.active_directory = self.directory
+                self.recording_name = self.directory.name
+            if samples is not None:
+                published_last = self.samples[-1]['sim_time_s'] if self.samples else -math.inf
+                for row in new_rows(samples, published_last, safe_horizon(samples), bool(status.get('paused'))):
+                    row['sequence'] = len(self.samples) + 1
+                    self.samples.append(row)
+                self.entities = entities
+                self.warnings = recording_warnings(entities)
+            self.loaded_signature = self.pending_signature = self.attempted_signature = None   # canlı bitince tam okunur
+            self.phase, self.error = ('ready' if self.samples else 'waiting'), None
+            self.live_status = dict(status, control_port=port, operator=(manifest.get('live') or {}).get('operator'))
+
+    def _session_after_live(self):
+        """Canlı açılan klasörün tam okuması aynı oturumla yayınlanır: tarayıcı kalan satırları alır, baştan yüklemez."""
+        session = self.session if self.live_directory == self.directory else None
+        self.live_directory = None
+        return session
+
+    def control(self, request):
+        """Tarayıcının emrini sim'in kontrol portuna iletir; açık kayıt canlı değilse hata."""
+        with self.lock:
+            status = self.live_status
+        if status is None:
+            raise ValueError('Açık kayıt canlı değil; emir gönderilemez')
+        reply = send_control(status['control_port'], request)
+        with self.lock:
+            if self.live_status is not None:
+                self.live_status = dict(self.live_status, **reply['status'])
+        return reply

@@ -90,3 +90,31 @@ Harita uçaklarla aynı yerel koordinat referansına yerleştirilir. Arazi yüks
 Hatalı CSV/olay verisi hata olarak gösterilir ve önceki geçerli kayıt korunur. Eksik yönelim bilinmiyor olarak belirtilir. Uçağın ölçümleri bittiğinde son konum soluk gösterilir. Füze uçuşu yalnız kayıt aralığında oynatılır; sonuç yalnız olaydan öğrenilir. Aynı takımda birden fazla olası taşıyıcı varsa sahiplik tahmin edilmez.
 
 Kodun veri akışı [VERI_AKISI.md](VERI_AKISI.md), testler ve doğrulama kapsamı [Dogrulama.md](Dogrulama.md) içinde açıklanır.
+
+## Operatör kontrolü (canlı kip)
+
+Red'i sen yönetirsin, blue C++ FSM'de kalır. Protokol: [MESAJ_PROTOKOLU_V2.md](../docs/mimari/MESAJ_PROTOKOLU_V2.md) §v2.2. Workspace içinden üç ayrı terminalde:
+
+```
+python BVRGym-Goruntuleyici/viewer.py --mode control        # önce ya da sonra açılabilir; kontrol portu 6001 (--control-port)
+python src/simulator/main.py --live                          # gerçek zamanlı, duraklatılmış başlar
+src/otopilot/main.exe --operator red                         # red FSM yerine operatör emriyle uçar
+```
+
+Görüntüleyicinin iki kipi var; üst çubuktaki **Oynatma / Kontrol** ile de değişir:
+
+- **Oynatma** (varsayılan): kayıtları açıp izlersin; yazılmakta olan kayıt bittikten sonra açılır.
+- **Kontrol**: görüntüleyici sim'in kontrol portunu yoklar, çalışan sim'in kaydını kendisi açar ve canlı akıtır. Sim yoksa "sim bekleniyor" der; yeni sim başlayınca ona geçer.
+
+Kontrol kipinde sahnenin sağ üstünde **Operatör** paneli çıkar:
+
+| Kontrol | Etkisi |
+|---|---|
+| Duraklat / Devam, oynatma çubuğundaki ▶ ve Space | Sim'in kendisini durdurur / sürdürür |
+| 0,5× 1× 2× 4× | Sim'in gerçek zamana göre hızı (oynatma çubuğundaki hız canlıda kapalıdır) |
+| Hold … Recommit | Manevra emri; yenisi eskisinin yerine geçer. Out ve Recommit bitince Hold'a döner |
+| Pursuit, Flank, Offset, Fly heading | Yanındaki mod / açı / yönle emir. Flank: + sağ, − sol |
+| Ateş | Red'in düşmanına bir füze. Füze sayısı ve WEZ içi/dışı yanında; WEZ dışında da atar |
+| Canlıya dön | Zaman çubuğunda geriye bakarken gösterimi sim'in şu anına getirir |
+
+Panelde verilen emir ve C++'ın decision'ı (`OPERATÖR · crank`) görünür. Koşu süresi dolmadan biterse (C++ ya da sim kapandı) sahnede uyarı çıkar; nedeni terminal çıktısındadır. Emirler `events.jsonl`'a `operator_order` / `operator_fire` olarak yazılır; sim bitince kayıt kaldığı yerden normal kayıt olarak açık kalır. Canlı kayıtta sunucu klasörün oturmasını beklemez, yeni satırları aynı oturuma ekler. Kod: `operator_control/`, `web/operator/`; diğer dosyalardaki ekler "operatör kontrolü" yorumuyla işaretlidir.

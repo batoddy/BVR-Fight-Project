@@ -70,3 +70,7 @@ flowchart TB
 | `Simulation.fire(shooter_id, target_id)` | Hazır füze varsa atar → True. Faz 2'ye kadar füze yok → False. |
 | `FlightControl.update(command, model, dt_s)` | Her fizik adımında kumanda girdilerini üretir. AML katmanları (plan §3.2). |
 | `JSBSimModel` | SI birimli okuyucular, kumanda yazıcıları; `fdm` kayıt için açıktır |
+
+## Operatör kontrolü (`--live`)
+
+`--live`: gerçek zamanlı akar, duraklatılmış başlar; red'in emirleri `127.0.0.1:6001` kontrol portundan gelir (`--control-port`). `--port` C++ bağlantı portunu YAML yerine verir. Kod `operator_control/live_control.py`; `main.py` ve `recorder.py`'deki ekler dosya/sınıf sonundaki "OPERATÖR KONTROLÜ" bölümündedir. Kullanım: [görüntüleyici README](../../BVRGym-Goruntuleyici/README.md#operatör-kontrolü-canlı-kip), protokol: [MESAJ_PROTOKOLU_V2.md](../../docs/mimari/MESAJ_PROTOKOLU_V2.md) §v2.2.
