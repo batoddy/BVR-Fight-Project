@@ -18,6 +18,7 @@ struct AircraftProfile
 
     double radar_range_nm = 0;     // NM, algılama menzili
     double radar_gimbal_deg = 0;   // derece, yarım açı: burundan sağa VE sola tarama açısı (60 = ±60)
+    double crank_gimbal_offset_deg = 0;   // derece, crank'te düşman gimbal sınırının bu kadar içinde tutulur; crank manevrası ve TR/MSR/destek hesapları (engagement::crank_ata_deg)
 
     double out_g = 0.0;                    // g, out dönüşünde kullanılan yük faktörü (out planı ve Out manevrası)
     double out_offset_nm = 0;              // NM, MAR'a eklenen out payı
@@ -29,10 +30,11 @@ struct AircraftProfile
 //   F16  max_g, radar: açık kaynak (F-16C Block 50/52, AN/APG-68).
 //   Su57, CustomAircraft: tamamen örnek. Fizik modeli her tipte F-16.
 //   Out g'si ve payı: yaklaşık simülasyon ayarları; ölçülmüş performans verisi değil. Menziller NM'dir.
-//                                        type              name               main_weapon  g     radar  gimbal  out_g  out_offset_nm
-inline const AircraftProfile F16             = {"F16",            "F-16",            AIM120C,     9.0,  200,    60,     6.0,   0.5};
-inline const AircraftProfile SU57            = {"Su57",           "Su-57",           AIM120C,     9.0,  200,    60,     6.0,   0.5};
-inline const AircraftProfile CUSTOM_AIRCRAFT = {"CustomAircraft", "Ornek ozel ucak", AIM7M,       4.0,  200,    45,     6.0,   0.5};
+//   Crank payı: kaynaksız, geçici (eski Crank::OFFSET_DEG).
+//                                        type              name               main_weapon  g     radar  gimbal  crank_offset  out_g  out_offset_nm
+inline const AircraftProfile F16             = {"F16",            "F-16",            AIM120C,     9.0,  200,    60,     3.0,          6.0,   0.5};
+inline const AircraftProfile SU57            = {"Su57",           "Su-57",           AIM120C,     9.0,  200,    60,     3.0,          6.0,   0.5};
+inline const AircraftProfile CUSTOM_AIRCRAFT = {"CustomAircraft", "Ornek ozel ucak", AIM7M,       4.0,  200,    45,     3.0,          6.0,   0.5};
 
 inline const AircraftProfile& aircraft_profile(const std::string& type)   // hello'daki type → profil; tabloda yoksa hata
 {

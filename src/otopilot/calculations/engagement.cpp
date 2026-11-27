@@ -60,68 +60,67 @@ bool engagement::in_wez(const Aircraft& own, const Aircraft& enemy)
 }
 
 // Pole'lar own.picture'dan (menzil, kapanma) okur: World::update'te compute_picture'dan sonra çağrılır.
-// Füze uyumdaki gibi uçar, hedef yerinde kabul edilir; iki uçak arası kapanma şu anki closure_kt ile sürer.
-// POLE_MARGIN_NM (1 NM) A-pole, F-pole ve TR'de aynı güvenlik payıdır.
+// Füze uçuş tablosuyla uçar (atış anı t_f = 0); düşman füzeye doğru enemy_closure_kt ile gelir; iki uçak arası kapanma şu anki closure_kt ile sürer.
+// POLE_MARGIN_NM (1 NM) A-pole, F-pole, TR ve MSR'de aynı güvenlik payıdır.
 
 // A-pole: füze pitbull olduğu anda iki uçak arasında kalan mesafe.
-//   füzenin pitbull'a kadar yolu = menzil − pitbull mesafesi
-//   t = füzenin bu yolu alma süresi
-//   A-pole = menzil − kapanma × t − pay
+//   füze–düşman: menzil − x(t) − düşmanın_kapanması·t = pitbull   → t
+//   A-pole = menzil − kapanma·t − pay
 std::optional<double> engagement::a_pole_nm(const Aircraft& own, const Aircraft& enemy)
 {
     (void)enemy;   // menzil ve kapanma own.picture'da
     const double range_nm = own.picture.range_3d_nm;
-    const double missile_path_nm = range_nm - own.profile.main_weapon.pitbull_range_nm;
-    const std::optional<double> flight_time_s = missile_geometry::time_at_distance_s(own.profile.main_weapon, missile_path_nm);
-    if (!flight_time_s)
+    const MissileProfile& missile = own.profile.main_weapon;
+    const std::optional<double> pitbull_time_s = missile_geometry::time_to_close_s(missile.flight_table, 0.0, own.picture.enemy_closure_kt, range_nm - missile.pitbull_range_nm);
+
+    std::optional<double> range_at_pitbull_nm;   // füze o mesafeye erişemezse yok
+    if (pitbull_time_s)
     {
-        return std::nullopt;   // füze o mesafeye erişemez
+        range_at_pitbull_nm = range_nm - travel_distance_nm(own.picture.closure_kt, *pitbull_time_s) - POLE_MARGIN_NM;
     }
-    const double distance_diff_at_pitbull_nm = range_nm - travel_distance_nm(own.picture.closure_kt, *flight_time_s) - POLE_MARGIN_NM;
-    return distance_diff_at_pitbull_nm;
+    return range_at_pitbull_nm;
 }
 
 // F-pole: füze hedefe vardığında iki uçak arasında kalan mesafe.
-//   t = füzenin menzil kadar yolu alma süresi
-//   F-pole = menzil − kapanma × t − pay
-std::optional<double> engagement::f_pole_nm(const Aircraft& own, const Aircraft& enemy) // 30.000 ft
+//   füze–düşman: menzil − x(t) − düşmanın_kapanması·t = 0   → t
+//   F-pole = menzil − kapanma·t − pay
+std::optional<double> engagement::f_pole_nm(const Aircraft& own, const Aircraft& enemy)
 {
     (void)enemy;   // menzil ve kapanma own.picture'da
     const double range_nm = own.picture.range_3d_nm;
-    const std::optional<double> flight_time_s = missile_geometry::time_at_distance_s(own.profile.main_weapon, range_nm);
-    if (!flight_time_s)
+    const std::optional<double> impact_time_s = missile_geometry::time_to_close_s(own.profile.main_weapon.flight_table, 0.0, own.picture.enemy_closure_kt, range_nm);
+
+    std::optional<double> range_at_impact_nm;   // füze o mesafeye erişemezse yok
+    if (impact_time_s)
     {
-        return std::nullopt;   // füze o mesafeye erişemez
+        range_at_impact_nm = range_nm - travel_distance_nm(own.picture.closure_kt, *impact_time_s) - POLE_MARGIN_NM;
     }
-    const double distance_diff_at_impact_nm = range_nm - travel_distance_nm(own.picture.closure_kt, *flight_time_s) - POLE_MARGIN_NM;
-    return distance_diff_at_impact_nm;
+    return range_at_impact_nm;
 }
 
-// TR: en kısa atış menzili; buradan atarsam füze pitbull olduğunda (A-pole) DOR'umun dışında kalırım.
-//   A-pole = TR − kapanma × t − pay = DOR   →   TR = DOR + pay + kapanma × t
-//   füzenin pitbull'a kadar yolu = TR − pitbull = DOR + pay − pitbull + kapanma × t
-//   Füze yolu: v0·t + a·t²/2. İki denklem birleşince kapanma füzenin hızından düşülür:
-//     (v0 − kapanma)·t + a·t²/2 = DOR + pay − pitbull   →   t = accel_travel_time_s(yol, v0 − kapanma, a)
+// TR: en kısa atış menzili; buradan atarsam füze pitbull olduğunda aramızda DOR + pay kalır.
+//   (1) füze–düşman: TR − x(t) − düşmanın_kapanması·t = pitbull
+//   (2) ben–düşman:  TR − (benim_kapanmam + düşmanın_kapanması)·t = DOR + pay
+//   (1) − (2):       x(t) − benim_kapanmam·t = DOR + pay − pitbull   → t (füzenin benden açılması)
+//   TR = DOR + pay + (benim_kapanmam + düşmanın_kapanması)·t + 0,5
 std::optional<double> engagement::tr_nm(const Aircraft& own, const Aircraft& enemy)
 {
     const MissileProfile& missile = own.profile.main_weapon;
-    const double crank_ata_deg = own.profile.radar_gimbal_deg - 5;   // pitbull anında crank'teyim: ATA'dan bağımsız
-    const double closure_kt = own.picture.enemy_closure_kt + own.kinematics.tas_kt * std::cos(crank_ata_deg * DEG_TO_RAD);
+    const double crank_ata_deg = engagement::crank_ata_deg(own);        // pitbull anında crank'teyim: ATA'dan bağımsız
+    const double my_closure_kt = engagement::crank_own_closure_kt(own);
+    const double closure_kt = engagement::crank_closure_kt(own);
     const double dor_nm = engagement::dor_nm(own, enemy, crank_ata_deg);
+    const double missile_gap_from_me_nm = dor_nm + POLE_MARGIN_NM - missile.pitbull_range_nm;   // füzenin pitbull'a kadar benden açılacağı yol
 
-    const double gap_nm = dor_nm + POLE_MARGIN_NM - missile.pitbull_range_nm;
-    if (gap_nm < 0.0)
+    std::optional<double> shortest_launch_range_nm;   // DOR pitbull mesafesinden kısaysa ya da füze erişemezse yok
+    if (missile_gap_from_me_nm >= 0.0)
     {
-        return std::nullopt;   // DOR pitbull mesafesinden kısa: bu tanımla TR yok
+        const std::optional<double> pitbull_time_s = missile_geometry::time_to_close_s(missile.flight_table, 0.0, -my_closure_kt, missile_gap_from_me_nm);
+        if (pitbull_time_s)
+        {
+            shortest_launch_range_nm = dor_nm + POLE_MARGIN_NM + travel_distance_nm(closure_kt, *pitbull_time_s) + 0.5;
+        }
     }
-
-    const double relative_start_kt = missile.start_speed_kt - closure_kt;
-    const std::optional<double> flight_time_s = accel_travel_time_s(gap_nm, relative_start_kt, missile.slowing_accel_kt_s);
-    if (!flight_time_s)
-    {
-        return std::nullopt;   // füze bu kapanmayla pitbull'a erişemez
-    }
-    const double shortest_launch_range_nm = dor_nm + POLE_MARGIN_NM + travel_distance_nm(closure_kt, *flight_time_s) + 0.5;
     return shortest_launch_range_nm;
 }
 
@@ -132,26 +131,44 @@ bool engagement::in_tr(const Aircraft& own, const Aircraft& enemy)
     return is_within_tr;
 }
 
+// Crank: destekte düşmanı gimbal sınırının profile.crank_gimbal_offset_deg içinde tutarım. Manevra ve TR/MSR/destek hesapları aynı açıyı kullanır.
+double engagement::crank_ata_deg(const Aircraft& own)
+{
+    const double crank_ata = own.profile.radar_gimbal_deg - own.profile.crank_gimbal_offset_deg;
+    return crank_ata;
+}
+
+double engagement::crank_own_closure_kt(const Aircraft& own)
+{
+    const double own_closure_kt = own.kinematics.tas_kt * std::cos(crank_ata_deg(own) * DEG_TO_RAD);
+    return own_closure_kt;
+}
+
+double engagement::crank_closure_kt(const Aircraft& own)
+{
+    const double closure_kt = own.picture.enemy_closure_kt + crank_own_closure_kt(own);
+    return closure_kt;
+}
+
+// MSR: TR ile aynı hesap, DOR yerine MAR: füze pitbull olduğunda aramızda MAR + pay kalır.
 std::optional<double> engagement::msr_nm(const Aircraft& own, const Aircraft& enemy)
 {
     const MissileProfile& missile = own.profile.main_weapon;
-    const double crank_ata_deg = own.profile.radar_gimbal_deg - 5;   // pitbull anında crank'teyim: ATA'dan bağımsız
-    const double closure_kt = own.picture.enemy_closure_kt + own.kinematics.tas_kt * std::cos(crank_ata_deg * DEG_TO_RAD);
+    const double crank_ata_deg = engagement::crank_ata_deg(own);        // pitbull anında crank'teyim: ATA'dan bağımsız
+    const double my_closure_kt = engagement::crank_own_closure_kt(own);
+    const double closure_kt = engagement::crank_closure_kt(own);
     const double mar_nm = engagement::mar_nm(own, enemy, crank_ata_deg);
+    const double missile_gap_from_me_nm = mar_nm + POLE_MARGIN_NM - missile.pitbull_range_nm;   // füzenin pitbull'a kadar benden açılacağı yol
 
-    const double gap_nm = mar_nm + POLE_MARGIN_NM - missile.pitbull_range_nm;
-    if (gap_nm < 0.0)
+    std::optional<double> min_shot_range_nm;   // MAR pitbull mesafesinden kısaysa ya da füze erişemezse yok
+    if (missile_gap_from_me_nm >= 0.0)
     {
-        return std::nullopt;   // DOR pitbull mesafesinden kısa: bu tanımla TR yok
+        const std::optional<double> pitbull_time_s = missile_geometry::time_to_close_s(missile.flight_table, 0.0, -my_closure_kt, missile_gap_from_me_nm);
+        if (pitbull_time_s)
+        {
+            min_shot_range_nm = mar_nm + POLE_MARGIN_NM + travel_distance_nm(closure_kt, *pitbull_time_s) + 0.5;
+        }
     }
-
-    const double relative_start_kt = missile.start_speed_kt - closure_kt;
-    const std::optional<double> flight_time_s = accel_travel_time_s(gap_nm, relative_start_kt, missile.slowing_accel_kt_s);
-    if (!flight_time_s)
-    {
-        return std::nullopt;   // füze bu kapanmayla pitbull'a erişemez
-    }
-    const double min_shot_range_nm = mar_nm + POLE_MARGIN_NM + travel_distance_nm(closure_kt, *flight_time_s) + 0.5;
     return min_shot_range_nm;
 }
 

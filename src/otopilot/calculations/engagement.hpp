@@ -28,6 +28,11 @@ namespace engagement
     std::optional<double> msr_nm(const Aircraft& own, const Aircraft& enemy);      // NM, MSR; çözüm yoksa yok
     bool in_msr(const Aircraft& own, const Aircraft& enemy);                    // menzil ≤ MSR; MSR yoksa false
 
+    // --- Crank: destekte düşmanı radar gimbal sınırının biraz içinde tutarım ---
+    double crank_ata_deg(const Aircraft& own);               // derece, crank'teki |ATA| = gimbal − profile.crank_gimbal_offset_deg
+    double crank_own_closure_kt(const Aircraft& own);        // kt, crank'teyken benim kapanmam = TAS·cos(crank ATA)
+    double crank_closure_kt(const Aircraft& own);            // kt, crank'teyken kapanma = düşmanın bana doğru hızı + benim kapanmam
+
     // --- Kaçış: düşmanın füzesi ---
     OutPlan out_plan(const Aircraft& own, const Aircraft& enemy);                    // şimdi out yapsam: dönüş, kaçış hızı, dönüşte yaklaşma
     OutPlan out_plan(const Aircraft& own, const Aircraft& enemy, double ata_deg);    // aynısı, düşman burnuma göre ata_deg'deyken

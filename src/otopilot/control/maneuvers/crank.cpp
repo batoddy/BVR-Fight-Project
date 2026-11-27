@@ -2,6 +2,7 @@
 
 #include <cmath>
 
+#include "calculations/engagement.hpp"
 #include "common/angles.hpp"
 
 namespace
@@ -26,17 +27,19 @@ void Crank::enter(const Aircraft& own)
 // ATA = bearing − heading. Right: düşman burnun solunda kalır (ATA −), Left: sağında (ATA +).
 FlightCommand Crank::update(const Aircraft& own)
 {
-    const double ta_deg = own.picture.ta_deg; //TODO: hızlıca sağ sol yaparsa uçak kafayı yiyebilir!
-    if (side_ == ManeuverSide::Left && ta_deg < -SIDE_SWITCH_TA_DEG)
+    const double ta_deg = own.picture.ta_deg;
+    const bool is_clearly_left_of_nose = (ta_deg < -SIDE_SWITCH_TA_DEG && ta_deg > -(180.0 - SIDE_SWITCH_TA_DEG));   // düşmanın burnunun solundayım; tam önünde ya da arkasında değil
+    const bool is_clearly_right_of_nose = (ta_deg > SIDE_SWITCH_TA_DEG && ta_deg < 180.0 - SIDE_SWITCH_TA_DEG);     // düşmanın burnunun sağındayım; tam önünde ya da arkasında değil
+    if (side_ == ManeuverSide::Left && is_clearly_left_of_nose)
     {
         side_ = ManeuverSide::Right;   // düşmanın burnunun soluna geçtim
     }
-    else if (side_ == ManeuverSide::Right && ta_deg > SIDE_SWITCH_TA_DEG)
+    else if (side_ == ManeuverSide::Right && is_clearly_right_of_nose)
     {
         side_ = ManeuverSide::Left;    // düşmanın burnunun sağına geçtim
     }
 
-    const double limit_deg = own.profile.radar_gimbal_deg - OFFSET_DEG;
+    const double limit_deg = engagement::crank_ata_deg(own);
     FlightCommand command = own.command;   // irtifa aynı
     command.set_throttle(THROTTLE)
            .set_g_limit(G_LIMIT, own.profile.max_g);
@@ -59,7 +62,7 @@ bool Crank::in_radar_sight(const Aircraft& own) const
 
 ManeuverStatus Crank::status(const Aircraft& own) const
 {
-    double target_ata_deg = own.profile.radar_gimbal_deg - OFFSET_DEG;
+    double target_ata_deg = engagement::crank_ata_deg(own);
     if (side_ == ManeuverSide::Right)
     {
         target_ata_deg = -target_ata_deg;

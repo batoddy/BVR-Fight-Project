@@ -150,6 +150,8 @@ void StateReader::read_weapons(const Json& weapons, Aircraft& aircraft)
         missile.outcome = read_outcome(json.at("outcome"));
         missile.target.is_pitbull = json.at("is_pitbull").get<bool>();   // sim'de bir kez true olunca kalır
         missile.target.is_guided = json.at("is_locked").get<bool>();     // datalink ya da seeker
+        const Json& flight_time = json.at("flight_time_s");
+        missile.flight_time_s = (flight_time.is_null()) ? 0.0 : flight_time.get<double>();   // hazır slotta null
 
         const Json& target_id = json.at("target_id");
         missile.target_id = target_id.is_string() ? target_id.get<std::string>() : "";

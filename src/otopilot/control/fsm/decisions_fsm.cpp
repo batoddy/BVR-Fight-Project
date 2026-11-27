@@ -4,6 +4,7 @@
 #include <cmath>
 #include <optional>
 
+#include "calculations/engagement.hpp"
 #include "common/formulas.hpp"
 #include "control/conditions.hpp"
 #include "model/missile.hpp"
@@ -17,7 +18,7 @@ namespace //TODO::  şimdi burada kalsın daha sonra missile_geometry'e taşına
     bool is_pitbull_before_exit_range(const Aircraft& own, const Missile& my_missile, double exit_range_nm)   // füzem, ben exit_range_nm'ye varana kadar (LATE_PITBULL_MARGIN_S payıyla) pitbull olur mu
     {
         const std::optional<double> pitbull_time_left_s = my_missile.target.pitbull_time_left_s;
-        const double closure_kt = own.picture.closure_kt;
+        const double closure_kt = engagement::crank_closure_kt(own);   // destekte crank'teyim (TR ile aynı)
 
         bool is_before_exit_range = true;
         if (!pitbull_time_left_s || closure_kt <= 0.0)

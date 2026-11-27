@@ -3,6 +3,8 @@
 #include <stdexcept>
 #include <string>
 
+#include "model/profiles/missile_flight_table.hpp"
+
 // R_cold üstel uyumu: kaçan hedefe karşı bu füzenin yetişebileceği en büyük mesafe.
 //   R_cold = safety · exp(a + b·x + c·y + d·x·y)   NM
 //   x = h − 10 (km), y = V_kaçış − 700 (kt)
@@ -49,18 +51,17 @@ struct MissileProfile
     double blast_radius_ft = 0;    // ft, patlama yarıçapı
     RColdFit r_cold;               // bu füzeden kaçış hesabının uyumu
     RmaxFit r_max;                 // bu füzenin WEZ dış sınırının (Rmax) uyumu
-    double slowing_accel_kt_s = 0;   // kt/s, uçuş uyumunun yavaşlaması; negatif
-    double start_speed_kt = 0;       // kt, uçuş uyumunun başlangıç hızı (boost bitişi)
+    MissileFlightTable flight_table;   // atıştan itibaren havada alınan yol (missile_flight_table.hpp)
 };
 
 // Füzeler. Atış: own.weapons.fire()
 //
-// Değerler ÖRNEK. BVRGym hepsini AIM-120 fiziğiyle uçurduğu için R_cold, Rmax uyumu ve uçuş modeli hepsinde aynı.
-// AIM-120C uçuş uyumu: 10 km yanma sonrası yol uyumu (olcumler/faz4_olcum/hiz_zaman.csv); blast 65 m = OPRF max-report-distance
-//                                     name        min_nm  pitbull_nm  blast_ft  r_cold          r_max          accel_kt_s start_kt
-inline const MissileProfile AIM7M   = {"AIM-7M",   1,      9,          10,       AIM120C_R_COLD, AIM120C_R_MAX, -18.5,     1925};
-inline const MissileProfile AIM9X   = {"AIM-9X",   0.2,    0.0,        10,       AIM120C_R_COLD, AIM120C_R_MAX, -18.5,     1925};
-inline const MissileProfile AIM120C = {"AIM-120C", 1,      10,         213,      AIM120C_R_COLD, AIM120C_R_MAX, -18.5,     1925};
+// Değerler ÖRNEK. BVRGym hepsini AIM-120 fiziğiyle uçurduğu için R_cold, Rmax uyumu ve uçuş tablosu hepsinde aynı.
+// blast 65 m = OPRF max-report-distance
+//                                     name        min_nm  pitbull_nm  blast_ft  r_cold          r_max          flight_table
+inline const MissileProfile AIM7M   = {"AIM-7M",   1,      9,          10,       AIM120C_R_COLD, AIM120C_R_MAX, AIM120C_FLIGHT_TABLE};
+inline const MissileProfile AIM9X   = {"AIM-9X",   0.2,    0.0,        10,       AIM120C_R_COLD, AIM120C_R_MAX, AIM120C_FLIGHT_TABLE};
+inline const MissileProfile AIM120C = {"AIM-120C", 1,      10,         213,      AIM120C_R_COLD, AIM120C_R_MAX, AIM120C_FLIGHT_TABLE};
 
 inline const MissileProfile& missile_profile(const std::string& designation)   // hello'daki designation → profil; tabloda yoksa hata
 {

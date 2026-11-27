@@ -1,6 +1,6 @@
 # Süre: simülasyon saniyesi; sleep: her dış adım sonunda gerçek saniye.
 world:
-  duration_s: 420
+  duration_s: 700
   sleep_s: 0.0           # 0 = beklemeden; 0.08 ≈ gerçek zaman
   physics_steps_per_tick: 10   # bir C++ adımı = 10 × 1/120 s = 1/12 s (BVRGym f16_config Control_time_step)
   sensors: false        # false: düşman hep görünür (gerçek veri), RWR boş, veri bağı yalnız ±60° açı. true: radar (menzil, notch), RWR

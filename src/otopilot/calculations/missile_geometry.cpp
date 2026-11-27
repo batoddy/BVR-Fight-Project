@@ -7,95 +7,164 @@
 #include "common/formulas.hpp"
 #include "common/units.hpp"
 
+namespace
+{
+    // Hedefin füzeye doğru ne kadar hızla geldiğini hesaplar.
+    // Füzenin burnunun hedefe dönük olduğunu kabul eder.
+    //   Parametre: missile: Havadaki füze.
+    //   Döndürür:  Hedefin füzeye doğru hızı (kt). Hedef füzeye geliyorsa artı, füzeden kaçıyorsa eksidir.
+    double target_closing_to_missile_kt(const Missile& missile)
+    {
+        const double target_closing_kt = missile.target.closure_kt - missile.kinematics.tas_kt;
+        return target_closing_kt;
+    }
+
+    // Füze ile hedef arasındaki mesafenin belli bir sürede ne kadar kapanacağını hesaplar.
+    // Kapanan mesafe, füzenin bu sürede aldığı yol ile ek hızın bu sürede aldığı yolun toplamıdır.
+    //   Parametre: table: Füzenin uçuş tablosu.
+    //              flight_time_s: Füzenin atıldığından beri geçen süre (s).
+    //              flown_now_nm: Füzenin şu ana kadar aldığı yol (NM). Döngüde her seferinde yeniden hesaplanmasın diye dışarıdan verilir.
+    //              added_speed_kt: Mesafeyi füzeden başka kapatan hız (kt). Artıysa mesafeyi kapatır, eksiyse açar.
+    //              time_ahead_s: Şu andan sonra geçecek süre (s).
+    //   Döndürür:  Bu sürede kapanan mesafe (NM).
+    double closed_distance_nm(const MissileFlightTable& table, double flight_time_s, double flown_now_nm, double added_speed_kt, double time_ahead_s)
+    {
+        const double missile_path_nm = missile_geometry::flown_distance_nm(table, flight_time_s + time_ahead_s) - flown_now_nm;
+        const double closed_nm = missile_path_nm + travel_distance_nm(added_speed_kt, time_ahead_s);
+        return closed_nm;
+    }
+}
+
+// Füze ile hedefi arasındaki mesafeyi hesaplar.
+//   Parametre: missile: Havadaki füze.
+//              target: Füzenin hedefi olan uçak.
+//   Döndürür:  Füze ile hedef arasındaki 3 boyutlu mesafe (NM).
 double missile_geometry::range_nm(const Missile& missile, const Aircraft& target)
 {
     return geometry::range_3d_nm(missile.kinematics, target.kinematics);
 }
 
+// Füze ile hedefi arasındaki mesafenin ne kadar hızlı azaldığını hesaplar.
+//   Parametre: missile: Havadaki füze.
+//              target: Füzenin hedefi olan uçak.
+//   Döndürür:  Mesafenin azalma hızı (kt). Füze hedefe yaklaşıyorsa artı, uzaklaşıyorsa eksidir.
 double missile_geometry::closure_kt(const Missile& missile, const Aircraft& target)
 {
     return geometry::closure_kt(missile.kinematics, target.kinematics);
 }
 
-// Füzenin sabit ivmeli uçuş uyumu (boost bitişinden sayılır).
-//   hız v(t) = v0 + a·t         (kt, a: kt/s, negatif)
-//   yol x(t) = v0·t + a·t²/2    (kt·s; NM için 3600'e bölünür)
-
-double missile_geometry::speed_at_time_kt(const MissileProfile& missile_profile, double t_s)
+// Füzenin atıldığından beri havada aldığı yolu tablodan okur.
+// Süre tablodaki iki satırın arasına düşerse iki satırın arasından orantılı bir değer alır.
+//   Parametre: table: Füzenin uçuş tablosu.
+//              flight_time_s: Füzenin atıldığından beri geçen süre (s).
+//   Döndürür:  Füzenin aldığı yol (NM). Füze bittiyse tablonun son değerini döndürür.
+double missile_geometry::flown_distance_nm(const MissileFlightTable& table, double flight_time_s)
 {
-    const double missile_speed_kt = missile_profile.start_speed_kt + missile_profile.slowing_accel_kt_s * t_s;
-    return missile_speed_kt;
+    const std::size_t last_index = table.distance_nm.size() - 1;
+    const double index = std::clamp(flight_time_s / table.step_s, 0.0, static_cast<double>(last_index));
+    const std::size_t lower_index = static_cast<std::size_t>(index);
+    const std::size_t upper_index = std::min(lower_index + 1, last_index);
+    const double fraction = index - static_cast<double>(lower_index);
+    const double flown_nm = table.distance_nm[lower_index] + fraction * (table.distance_nm[upper_index] - table.distance_nm[lower_index]);
+    return flown_nm;
 }
 
-double missile_geometry::distance_at_time_nm(const MissileProfile& missile_profile, double t_s)
+// Verilen mesafenin kaç saniyede kapanacağını hesaplar.
+// Süreyi tablonun adımıyla (1 s) ilerletir. Mesafe iki adımın arasında kapanırsa iki adımın arasından orantılı bir süre alır.
+//   Parametre: table: Füzenin uçuş tablosu.
+//              flight_time_s: Füzenin atıldığından beri geçen süre (s). Füze henüz atılmadıysa 0 verilir.
+//              added_speed_kt: Mesafeyi füzeden başka kapatan hız (kt). Örneğin hedefin füzeye doğru hızı. Artıysa mesafeyi kapatır, eksiyse açar.
+//              distance_nm: Kapatılacak mesafe (NM).
+//   Döndürür:  Mesafenin şu andan itibaren kapanma süresi (s).
+//              Mesafe 0 ya da daha küçükse 0 döndürür.
+//              Füze bitene kadar mesafe kapanmazsa boş döndürür.
+std::optional<double> missile_geometry::time_to_close_s(const MissileFlightTable& table, double flight_time_s, double added_speed_kt, double distance_nm)
 {
-    return accel_travel_distance_nm(missile_profile.start_speed_kt, missile_profile.slowing_accel_kt_s, t_s);
-}
+    const double flown_now_nm = flown_distance_nm(table, flight_time_s);
+    const double time_left_s = table.flight_end_s - flight_time_s;
 
-std::optional<double> missile_geometry::time_at_distance_s(const MissileProfile& missile_profile, double distance_nm)
-{
-    if (distance_nm < 0.0)
+    std::optional<double> time_to_close;
+    if (distance_nm <= 0.0)
     {
-        return std::nullopt;   // negatif yol: füze zaten geçmiş
+        time_to_close = 0.0;   // zaten kapanmış
     }
-
-    return accel_travel_time_s(distance_nm, missile_profile.start_speed_kt, missile_profile.slowing_accel_kt_s);   // hız sıfıra inmeden erişemezse yok
+    double time_ahead_s = 0.0;
+    double closed_nm = 0.0;
+    while (!time_to_close && time_ahead_s < time_left_s)
+    {
+        const double next_ahead_s = std::min(time_ahead_s + table.step_s, time_left_s);
+        const double next_closed_nm = closed_distance_nm(table, flight_time_s, flown_now_nm, added_speed_kt, next_ahead_s);
+        if (next_closed_nm >= distance_nm)
+        {
+            const double fraction = (distance_nm - closed_nm) / (next_closed_nm - closed_nm);
+            time_to_close = time_ahead_s + fraction * (next_ahead_s - time_ahead_s);
+        }
+        time_ahead_s = next_ahead_s;
+        closed_nm = next_closed_nm;
+    }
+    return time_to_close;
 }
 
-// Füzenin hedefe yetişmesine kalan süre. Hedefin hareketi kapanma hızıyla hesaba girer:
-//   kapatılacak yol = füze ile hedef arası mesafe − patlama yarıçapı
-//   kapanma şu an target.closure_kt; füze uyumdaki gibi yavaşlar, hedef hızını korur kabul edilir
-//   t = accel_travel_time_s(kapatılacak yol, kapanma, yavaşlama)
-// Kapanma, yol kapanmadan sıfıra inerse füze yetişemez: std::nullopt.
+// Füze bitene kadar en fazla ne kadar mesafe kapanabileceğini hesaplar.
+// Hedef kaçıyorsa kapanan mesafe önce artar, füze yavaşlayınca azalır. Bu yüzden en büyük değeri arar.
+//   Parametre: table: Füzenin uçuş tablosu.
+//              flight_time_s: Füzenin atıldığından beri geçen süre (s). Füze henüz atılmadıysa 0 verilir.
+//              added_speed_kt: Mesafeyi füzeden başka kapatan hız (kt). Artıysa mesafeyi kapatır, eksiyse açar.
+//   Döndürür:  Kapanabilecek en büyük mesafe (NM). Mesafe hiç kapanmıyorsa 0 döndürür.
+double missile_geometry::most_closed_nm(const MissileFlightTable& table, double flight_time_s, double added_speed_kt)
+{
+    const double flown_now_nm = flown_distance_nm(table, flight_time_s);
+    const double time_left_s = table.flight_end_s - flight_time_s;
+
+    double most_closed = 0.0;
+    double time_ahead_s = 0.0;
+    while (time_ahead_s < time_left_s)
+    {
+        time_ahead_s = std::min(time_ahead_s + table.step_s, time_left_s);
+        most_closed = std::max(most_closed, closed_distance_nm(table, flight_time_s, flown_now_nm, added_speed_kt, time_ahead_s));
+    }
+    return most_closed;
+}
+
+// Füzenin hedefe kaç saniyede yetişeceğini hesaplar.
+// Kapatılacak mesafe, füze ile hedef arasındaki mesafeden patlama yarıçapı çıkarılarak bulunur.
+// Hedefin hızını değiştirmeden füzeye doğru gelmeye devam ettiğini kabul eder.
+//   Parametre: missile: Havadaki füze. Füzenin hedefe olan mesafesi, kapanma hızı ve uçuş süresi bu adımda güncellenmiş olmalıdır.
+//   Döndürür:  Füzenin hedefe yetişmesine kalan süre (s).
+//              Hedef patlama yarıçapının içindeyse 0 döndürür.
+//              Füze bitene kadar yetişemezse boş döndürür.
 std::optional<double> missile_geometry::catch_time_left_s(const Missile& missile)
 {
-    const double blast_radius_nm = feet_to_nmile(missile.profile.blast_radius_ft);
-    const double gap_nm = missile.target.range_nm - blast_radius_nm;
-    if (gap_nm <= 0.0)
-    {
-        return 0.0;   // hedef zaten patlama yarıçapının içinde
-    }
-
-    return accel_travel_time_s(gap_nm, missile.target.closure_kt, missile.profile.slowing_accel_kt_s);
+    const double gap_nm = missile.target.range_nm - feet_to_nmile(missile.profile.blast_radius_ft);
+    const std::optional<double> catch_time_left = time_to_close_s(missile.profile.flight_table, missile.flight_time_s, target_closing_to_missile_kt(missile), gap_nm);
+    return catch_time_left;
 }
 
-// Pitbull'a kalan süre: catch_time_left_s ile aynı uyum, yol pitbull mesafesine kadar.
-//   kapatılacak yol = füze–hedef mesafesi − pitbull_range_nm
-//   t = accel_travel_time_s(kapatılacak yol, kapanma, yavaşlama)
+// Füzenin kaç saniye sonra pitbull olacağını hesaplar.
+// Kapatılacak mesafe, füze ile hedef arasındaki mesafeden pitbull mesafesi (10 NM) çıkarılarak bulunur.
+//   Parametre: missile: Havadaki füze. Füzenin hedefe olan mesafesi, kapanma hızı, pitbull durumu ve uçuş süresi bu adımda güncellenmiş olmalıdır.
+//   Döndürür:  Füzenin pitbull olmasına kalan süre (s).
+//              Füze zaten pitbull olduysa ya da pitbull mesafesinin içindeyse 0 döndürür.
+//              Füze bitene kadar pitbull mesafesine gelemezse boş döndürür.
 std::optional<double> missile_geometry::pitbull_time_left_s(const Missile& missile)
 {
     const double gap_nm = missile.target.range_nm - missile.profile.pitbull_range_nm;
-    if (missile.target.is_pitbull || gap_nm <= 0.0)
+    std::optional<double> pitbull_time_left = 0.0;   // zaten pitbull
+    if (!missile.target.is_pitbull)
     {
-        return 0.0;   // zaten pitbull
+        pitbull_time_left = time_to_close_s(missile.profile.flight_table, missile.flight_time_s, target_closing_to_missile_kt(missile), gap_nm);
     }
-
-    return accel_travel_time_s(gap_nm, missile.target.closure_kt, missile.profile.slowing_accel_kt_s);
+    return pitbull_time_left;
 }
 
-// Füzenin hedefe yetişme payı: kapanma sıfıra inene kadar alabileceği yol − kapatılacak yol.
-//   kapatılacak yol = füze–hedef mesafesi − patlama yarıçapı
-//   kapanmanın sıfıra indiği an = −kapanma / yavaşlama
-//   alınabilen yol = accel_travel_distance_nm(kapanma, yavaşlama, o an)
-// catch_time_left_s ile aynı uyum: füze uyumdaki gibi yavaşlar, hedef hızını korur.
+// Füzenin hedefe ne kadar farkla yetiştiğini ya da yetişemediğini hesaplar.
+// Füzenin bitene kadar kapatabileceği en büyük mesafeden kapatması gereken mesafeyi çıkarır.
+// Kapatılacak mesafe, füze ile hedef arasındaki mesafeden patlama yarıçapı çıkarılarak bulunur.
+//   Parametre: missile: Havadaki füze. Füzenin hedefe olan mesafesi, kapanma hızı ve uçuş süresi bu adımda güncellenmiş olmalıdır.
+//   Döndürür:  Yetişme payı (NM). Artıysa füze hedefe bu kadar farkla yetişir. Eksiyse füze hedefe bu kadar eksik kalır.
 double missile_geometry::catch_margin_nm(const Missile& missile)
 {
-    const double blast_radius_nm = feet_to_nmile(missile.profile.blast_radius_ft);
-    const double gap_nm = missile.target.range_nm - blast_radius_nm;
-    const double closure_kt = missile.target.closure_kt;
-    const double slowing_accel_kt_s = missile.profile.slowing_accel_kt_s;   // her zaman negatif
-
-    double margin_nm = 0.0;
-    if (closure_kt <= 0.0)
-    {
-        margin_nm = -gap_nm;   // füze hedeften açılıyor: hiç yol alamaz
-    }
-    else
-    {
-        const double time_to_zero_closure_s = -closure_kt / slowing_accel_kt_s;
-        const double reachable_nm = accel_travel_distance_nm(closure_kt, slowing_accel_kt_s, time_to_zero_closure_s);
-        margin_nm = reachable_nm - gap_nm;
-    }
+    const double gap_nm = missile.target.range_nm - feet_to_nmile(missile.profile.blast_radius_ft);
+    const double margin_nm = most_closed_nm(missile.profile.flight_table, missile.flight_time_s, target_closing_to_missile_kt(missile)) - gap_nm;
     return margin_nm;
 }
-
