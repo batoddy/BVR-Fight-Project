@@ -5,7 +5,7 @@ import {munitionState} from '../units.js';
 
 const MANEUVERS=[['hold','Hold'],['commit','Commit'],['out','Out'],['crank','Crank'],['beam','Beam'],['notch','Notch'],['drag','Drag'],['recommit','Recommit']];
 const PURSUIT_MODES=[['pure','Pure'],['lag','Lag'],['lead','Lead'],['collision','Collision']];
-const SPEEDS=[.5,1,2,4];          // sim'in kabul ettiği aralık: 0,5–4× (live_control.py)
+const SPEEDS=[.5,1,2,4,10,20];   // sim'in kabul ettiği aralık: 0,5–20× (live_control.py)
 // Canlı gösterim en yeni ölçümün gerisinden akar, çünkü veri parça parça gelir: gecikme = (1,5 × geliş aralığı + 0,1 s) × hız.
 // Geliş aralığı ölçülür (sunucu kaydı her yoklamada baştan okur; uzun kayıtta aralık büyür).
 const ARRIVAL_START_S=.25,ARRIVAL_SMOOTHING=.2;

@@ -111,7 +111,7 @@ Kontrol kipinde sahnenin sağ üstünde **Operatör** paneli çıkar:
 | Kontrol | Etkisi |
 |---|---|
 | Duraklat / Devam, oynatma çubuğundaki ▶ ve Space | Sim'in kendisini durdurur / sürdürür |
-| 0,5× 1× 2× 4× | Sim'in gerçek zamana göre hızı (oynatma çubuğundaki hız canlıda kapalıdır) |
+| 0,5× 1× 2× 4× 10× 20× | Sim'in gerçek zamana göre hızı (oynatma çubuğundaki hız canlıda kapalıdır) |
 | Hold … Recommit | Manevra emri; yenisi eskisinin yerine geçer. Out ve Recommit bitince Hold'a döner |
 | Pursuit, Flank, Offset, Fly heading | Yanındaki mod / açı / yönle emir. Flank: + sağ, − sol |
 | Ateş | Red'in düşmanına bir füze. Füze sayısı ve WEZ içi/dışı yanında; WEZ dışında da atar |

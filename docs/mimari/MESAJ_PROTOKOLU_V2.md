@@ -263,7 +263,7 @@ satırı, bir cevap satırı (JSON). Görüntüleyici sunucusu bağlanır; taray
 | `{"type":"order","maneuver":...}` | aşağıdaki tablo | Yeni emir; eskisinin yerine geçer, `seq` +1 |
 | `{"type":"fire"}` | — | `fire_seq` +1; C++ red'in atanmış düşmanına bir atış emri verir |
 | `{"type":"pause"}` / `{"type":"resume"}` | — | Sim adım atmaz / devam eder |
-| `{"type":"speed","value":2}` | 0.5–4 | Gerçek zaman çarpanı |
+| `{"type":"speed","value":2}` | 0.5–20 | Gerçek zaman çarpanı |
 | `{"type":"status"}` | — | Yalnız durum döner |
 
 Cevap: `{"ok":true,"status":{"paused","speed","time_s","finished","order","fire_seq"}}` ya da

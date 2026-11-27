@@ -8,7 +8,7 @@ import socket
 import time
 
 OPERATOR_AIRCRAFT = "red"
-SPEED_LIMITS = (0.5, 4.0)
+SPEED_LIMITS = (0.5, 20.0)
 WAIT_STEP_S = 0.01          # beklerken istekler bu aralıkla yoklanır
 MAX_LAG_S = 0.5             # sim gerçek zamanın bu kadar gerisine düşerse yetişmeye çalışmaz, saati yeniden kurar
 REQUEST_TIMEOUT_S = 0.5     # bağlanan istemcinin isteğini göndermesi için süre
