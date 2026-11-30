@@ -4,6 +4,7 @@
 #include "calculations/geometry.hpp"
 #include "calculations/missile_geometry.hpp"
 #include "calculations/threats.hpp"
+#include "calculations/trade.hpp"
 
 namespace
 {
@@ -61,6 +62,29 @@ namespace
         picture.threat = (picture.threats.empty()) ? nullptr : picture.threats.front();
     }
 
+    void compute_trade(Aircraft& own, const Aircraft& enemy)   // own.picture.trade; picture, tehditler ve out planından sonra
+    {
+        TradePicture& trade_picture = own.picture.trade;
+        trade_picture = TradePicture{};   // tehdit yoksa tehditle ilgili alanlar boş kalır
+
+        const Missile* threat = own.picture.threat;
+        if (threat != nullptr)
+        {
+            trade_picture.latest_break_time_left_s = trade::latest_break_time_left_s(own, *threat);
+            trade_picture.crank_defends = trade::crank_defends(own, *threat);
+            trade_picture.threat_pitbull_time_left_if_i_crank_s = trade::threat_pitbull_time_left_if_i_crank_s(own, *threat);
+        }
+
+        const Missile* my_missile = own.weapons.active_missile();
+        if (my_missile != nullptr)
+        {
+            trade_picture.my_pitbull_time_left_if_enemy_cranks_s = trade::my_pitbull_time_left_if_enemy_cranks_s(enemy, *my_missile);
+        }
+
+        trade_picture.my_pitbull_time_left_if_fire_now_s = trade::pitbull_time_left_if_fire_now_s(own, own.picture.enemy_closure_kt);
+        trade_picture.my_pitbull_time_left_if_fire_now_enemy_cranks_s = trade::pitbull_time_left_if_fire_now_s(own, engagement::crank_own_closure_kt(enemy));
+    }
+
     void compute_weapons(Aircraft& own, const Aircraft& enemy)   // own.weapons'ın hesaplanan alanları; picture'dan sonra (pole'lar ve TR okur)
     {
         Weapons& weapons = own.weapons;
@@ -79,7 +103,7 @@ namespace
 
 // Hesap sırası:
 //   1. füze bilgileri: tehdit seçimi karşı tarafın füze bilgisini kullanır
-//   2. picture ve tehditler, 3. weapons: pole'lar ve TR picture'ı okur
+//   2. picture, tehditler ve trade (trade tehditleri ve out planını okur), 3. weapons: pole'lar ve TR picture'ı okur
 //   4. karşı tarafın değerlerinin kopyası: ikisi de bu step hesaplandıktan sonra; önce kopyalansa önceki step'in değeri gelirdi
 void World::update()
 {
@@ -93,6 +117,8 @@ void World::update()
     compute_picture(hostile, fighter);
     compute_threats(fighter, hostile);
     compute_threats(hostile, fighter);
+    compute_trade(fighter, hostile);
+    compute_trade(hostile, fighter);
 
     compute_weapons(fighter, hostile);
     compute_weapons(hostile, fighter);

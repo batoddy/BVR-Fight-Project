@@ -14,8 +14,10 @@ Her adım:
         if(menzil <= MAR) goto->Abort
 
     üst_kural_tehdit:  - Commit, Support, Chase, Recommit ve 4 Reassess'te
-                         (Out, Abort, HotDefend, ColdDefend, Trade, Support_w_Threat'te çalışmaz)
-        if(tehlikeli füze geliyor)  goto->Trade   - hot mu cold mu savunacağıma Trade karar verir
+                         (Out, Abort, ColdDefend, Trade, Support_w_Threat'te çalışmaz)
+        if(tehlikeli füze geliyor)
+            if(desteklediğim füzem havada: atış emri bekliyor ya da pitbull değil)  goto->Support_w_Threat
+            else                                                                  goto->Trade
 
     - "füze_range + hız <= kritik_mesafe -> Out" kuralı YOK (kritik_mesafe tanımsız)
 
@@ -41,44 +43,44 @@ Support: - atış sonrası destek
         else if(füzem yetişemiyor)          goto->Reassess_Mid_Engagement
         else if(füzem DOR'dan önce pitbull olamıyor)  goto->Out
         else                                desteğe devam
-    (düşman ateş ederse üst_kural_tehdit -> Trade)
+    (düşman ateş ederse üst_kural_tehdit -> Support_w_Threat)
 
 
-Support_w_Threat: - atış sonrası, havada düşman füzesi varken destek
+Support_w_Threat: - atış sonrası, havada düşman füzesi varken destek; üst_kural_tehdit'ten girilir
     crank yap
-    when_to_stop_support_with_threat()                          [BOŞ]
-    - desteğe devam
-    - füzem pitbull | lost:     goto->Reassess_Mid_Engagement
-    - üst kurallar sağlandı:    goto->ColdDefend
+    when_to_stop_support_with_threat()
+    - füzem henüz uçmadı:                         desteğe devam
+    - füzem pitbull / bitti / yetişemiyor:        goto->Reassess_Mid_Engagement
+    - tehdit etkisiz kaldı:                       goto->Support
+    - tehdit pitbull ya da t_kritik yok:          goto->ColdDefend
+    - my_pitbull ≤ threat_pitbull ya da my_pitbull ≤ t_kritik:  desteğe devam
+    - diğer:                                      goto->ColdDefend
 
 
-Trade: - karşılıklı vuruşma
-    trade_break_point()                                         [İSKELET: hep ColdDefend]
-    havada füzem var:
-    - füzem pitbull:                                    goto->ColdDefend
-    - düşman füzesinden önce / vurulmadan önce pitbull: goto->Support_w_Threat
-    - pitbull'a sokamadan kaçmam gerekir:               goto->ColdDefend
-    havada füzem yok:
-    - şimdi atarsam yetişiyor:  fire & goto->Support_w_Threat
-    - henüz yetişmiyor:         nasıl yaklaşacağım ile yaklaş, her adım yeniden bak
-    - atarsam vuramam ama atmak istiyorum (want_to_fire_at_enemy): goto->HotDefend
-    - savunmalıyım:             goto->ColdDefend
+Trade: - bana tehlikeli füze geliyor, desteklediğim füzem yok; üst_kural_tehdit'ten girilir
+    trade_decision()
+    - tehdit etkisiz kaldı:                       goto->Reassess_Mid_Engagement   (out yapmadan savundum)
+    - tehdit pitbull ya da t_kritik yok:          goto->ColdDefend
+    - pitbull füzem var ve yetişiyor (ikinci atış yok):
+        crank savunuyor:                          crank, Trade'de kal
+        savunmuyor:                               goto->ColdDefend
+      yetişmiyorsa aşağıdan devam
+    - atabilirim ve şimdi_at_pitbull ≤ t_kritik:  fire & goto->Support_w_Threat
+    - henüz atamıyorum ve t_kritik var:           pursuit ile yaklaş, Trade'de kal
+    - atmak istiyorum ve crank savunuyor:         crank, Trade'de kal
+    - diğer:                                      goto->ColdDefend
+    - "atabilirim": füzem var + WEZ; şimdilik ATA sınırı yok; TurnToFire eklenecek
+    - senaryo: tehdit için ben crank, füzem için ikimiz crank (TradePicture, calculations/trade)
+    - TODO: pursuit ↔ crank gidip gelmesi için histerezis
 
 
-HotDefend: - crank ile savun (atmak istiyorum); Trade'den girilir
-    keep_hot_defending()                                        [İSKELET: hep kaç]
-        if(füze etkisiz)                                    goto->Reassess_After_Defence   - savaş planı
-        else if(füze etkisiz olmadan trade'i kazandım)      fire & goto->Support_w_Threat
-        else if(crank ile savunamıyorum)                    goto->ColdDefend
-        else                                                crank, HotDefend'de kal
-
-ColdDefend: - kaç; Trade, Support_w_Threat, HotDefend ve Out'tan girilir
+ColdDefend: - kaç; Trade, Support_w_Threat ve Out'tan girilir
     keep_cold_defending()                                       [YARIM]
-        if(tehdit kalmadı)                                  goto->Reassess_After_Out
+        if(tehdit kalmadı)                                  goto->Reassess_After_Defence   (out ile savundum)
         else                                                out uç
     - drag / notch: seçenek olarak duruyor
-    - HotDefend'e geri dönüş yok
-    !! DİKKAT: "füze etkisiz" ile üst_kural_tehdit'in "tehlikeli füze" tanımı aynı olmalı
+    - Trade'e geri dönüş yok
+    !! DİKKAT: "tehdit etkisiz" ile üst_kural_tehdit'in "tehlikeli füze" tanımı aynı olmalı
 
 
 Out: - çıkış manevrası (karar yok)
@@ -115,13 +117,8 @@ Reassess_After_Out: - out tamamlandı, ne zaman recommit
         else if(menzil < MRR)                       bekle (Reassess'te kal)
         else                                        goto->Recommit
 
-Reassess_After_Defence: - hot savunma bitti, düşman önümde: savaş planı (yalnız HotDefend'den girilir)
-    next_after_defence()                                        [BOŞ]
-        refire_timing()                                         [BOŞ]  - şimdi at mı, bekle mi
-        - atacak füzem kalmadı:     goto->Abort (kaç)
-        - at:                       fire & goto->Support
-        - bekle:                    nasıl yaklaşacağım ile yaklaş, Reassess'te kal
-        - çık:                      goto->Out
+Reassess_After_Defence: - kaçarak savunma bitti (yalnız ColdDefend'den girilir)
+    next_after_defence()                                        [BOŞ]  - kuralları yeniden konuşulacak
 
 Reassess_Enemy_Cold: - düşman cold'a döndü
     hold

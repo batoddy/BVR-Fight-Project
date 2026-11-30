@@ -3,6 +3,7 @@
 #include <optional>
 #include <vector>
 
+#include "calculations/trade.hpp"
 #include "common/ned.hpp"
 #include "model/turn_result.hpp"
 
@@ -52,4 +53,6 @@ struct Picture
     // Tehditler: enemy.weapons.missiles içine adres; her step baştan taranır. Bilgileri missile->target'ta; sonraki step'e saklanmaz.
     std::vector<const Missile*> threats;   // bana gelen bütün düşman füzeleri, en tehlikeliden en az tehlikeliye sıralı (threats::incoming); yoksa boş
     const Missile* threat = nullptr;       // en tehlikelisi (threats.front()); yoksa nullptr
+
+    TradePicture trade;                    // trade kararlarının ortak sayıları | trade::
 };

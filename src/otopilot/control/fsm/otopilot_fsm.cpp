@@ -8,6 +8,7 @@ namespace
 
 void OtopilotFSM::step(Aircraft& own)
 {
+    transitioned_this_step_ = false;
     if (state_ != OtopilotState::Abort)
     {
         check_abort(own);
@@ -20,7 +21,6 @@ void OtopilotFSM::step(Aircraft& own)
     case OtopilotState::Support: step_support(own); break;
     case OtopilotState::Support_w_Threat: step_support_w_threat(own); break;
     case OtopilotState::Trade: step_trade(own); break;
-    case OtopilotState::HotDefend: step_hot_defend(own); break;
     case OtopilotState::ColdDefend: step_cold_defend(own); break;
     case OtopilotState::Out: step_out(own); break;
     case OtopilotState::Chase: step_chase(own); break;
@@ -44,6 +44,7 @@ void OtopilotFSM::step_commit(Aircraft& own)
     {
     case FireAction::HoldFire:
         fly_approach(own, decision.method);   // txt "0- Nasıl yaklaşacağım?"
+        record_keep(own, " COMMIT: YAKLAŞ", decision.reason);
         break;
 
     case FireAction::FireAndSupport:
@@ -67,6 +68,7 @@ void OtopilotFSM::step_support(Aircraft& own) // TODO: supportta çıkış mesaf
     switch (decision.choice)
     {
     case SupportAction::KeepSupporting:
+        record_keep(own, " SUPPORT: DESTEĞE DEVAM", decision.reason);
         break;
 
     case SupportAction::Out:
@@ -82,12 +84,16 @@ void OtopilotFSM::step_support(Aircraft& own) // TODO: supportta çıkış mesaf
 void OtopilotFSM::step_support_w_threat(Aircraft& own)
 {
     maneuvers_.fly(own, maneuvers_.crank);
-    // TODO: BOŞ karar — üst kurallar, füzem pitbull/lost
     const Decision<SupportWithThreatAction> decision = decide::when_to_stop_support_with_threat(own);
 
     switch (decision.choice)
     {
     case SupportWithThreatAction::KeepSupporting:
+        record_keep(own, " SUPPORT_W_THREAT: DESTEĞE DEVAM", decision.reason);
+        break;
+
+    case SupportWithThreatAction::Support:   // tehdit etkisiz kaldı: tehditsiz desteğe devam
+        go_to(own, OtopilotState::Support, " SUPPORT_W_THREAT -> SUPPORT", decision.reason);
         break;
 
     case SupportWithThreatAction::ReassessMidEngagement:
@@ -102,61 +108,39 @@ void OtopilotFSM::step_support_w_threat(Aircraft& own)
 
 void OtopilotFSM::step_trade(Aircraft& own)
 {
-    // TODO: BOŞ karar — füzem var: pitbull mu, önce pitbull'a sokar mıyım; yok: trade_hesapla
-    const Decision<TradeAction, ApproachMethod> decision = decide::trade_break_point(own);
+    const Decision<TradeAction, TradeManeuver> decision = decide::trade_decision(own);
 
     switch (decision.choice)
     {
-    case TradeAction::WaitToFire:   // şimdi atarsam yetişmiyor, yaklaşmaya devam
-        fly_approach(own, decision.method);   // flank mı pursuit mi, karar seçti
+    case TradeAction::KeepTrading:   // atış anını bekle: yaklaş ya da crank ile savun
+        if (decision.method == TradeManeuver::Crank)
+        {
+            maneuvers_.fly(own, maneuvers_.crank);
+            record_keep(own, " TRADE: CRANK", decision.reason);
+        }
+        else
+        {
+            fly_approach(own, ApproachMethod::PurePursuit);
+            record_keep(own, " TRADE: PURE PURSUIT", decision.reason);
+        }
         break;
 
-    case TradeAction::FireAndSupportWithThreat:   // şimdi atarsam yetişiyor
+    case TradeAction::FireAndSupportWithThreat:
         go_to(own, OtopilotState::Support_w_Threat, " TRADE -> FIRE & SUPPORT_W_THREAT", decision.reason);
         own.weapons.fire();
         break;
 
-    case TradeAction::SupportWithThreat:   // füzem düşman füzesinden önce ya da vurulmadan önce pitbull olur
-        go_to(own, OtopilotState::Support_w_Threat, " TRADE -> SUPPORT_W_THREAT", decision.reason);
-        break;
-
-    case TradeAction::HotDefend:    // atarsam vuramam ama atmak istiyorum
-        go_to(own, OtopilotState::HotDefend, " TRADE -> HOT_DEFEND", decision.reason);
-        break;
-
-    case TradeAction::ColdDefend:   // pitbull'a sokamadan kaçmam gerekiyor ya da füzem pitbull
+    case TradeAction::ColdDefend:
         go_to(own, OtopilotState::ColdDefend, " TRADE -> COLD_DEFEND", decision.reason);
         break;
-    }
-}
 
-void OtopilotFSM::step_hot_defend(Aircraft& own)
-{
-    // TODO: BOŞ karar — füze etkisiz mi, trade'i kazandım mı, crank yetiyor mu
-    const Decision<HotDefenseAction> decision = decide::keep_hot_defending(own);
-
-    switch (decision.choice)
-    {
-    case HotDefenseAction::KeepCranking:
-        maneuvers_.fly(own, maneuvers_.crank);
-        break;
-
-    case HotDefenseAction::FireAndSupportWithThreat:   // füze etkisiz olmadan trade'i kazandım
-        go_to(own, OtopilotState::Support_w_Threat, " HOT_DEFEND -> FIRE & SUPPORT_W_THREAT", decision.reason);
-        own.weapons.fire();
-        break;
-
-    case HotDefenseAction::GoCold:   // crank yetmiyor
-        go_to(own, OtopilotState::ColdDefend, " HOT_DEFEND -> COLD_DEFEND", decision.reason);
-        break;
-
-    case HotDefenseAction::EndDefense:   // füze etkisiz: savaş planı
-        go_to(own, OtopilotState::ReassessAfterDefence, " HOT_DEFEND -> REASSESS_AFTER_DEFENCE", decision.reason);
+    case TradeAction::ThreatGone:   // out yapmadan savundum: angajman ortası değerlendirme
+        go_to(own, OtopilotState::ReassessMidEngagement, " TRADE -> REASSESS_MID_ENGAGEMENT", decision.reason);
         break;
     }
 }
 
-void OtopilotFSM::step_cold_defend(Aircraft& own)   // HotDefend'e geri dönüş yok
+void OtopilotFSM::step_cold_defend(Aircraft& own)   // Trade'e geri dönüş yok
 {
     // TODO: DİKKAT döngü — "füze etkisiz" has_active_threat ile aynı tanım olmalı; yoksa Reassess'te check_threat uçağı yeniden Trade'e atar
     const Decision<ColdDefenseAction> decision = decide::keep_cold_defending(own);
@@ -165,18 +149,21 @@ void OtopilotFSM::step_cold_defend(Aircraft& own)   // HotDefend'e geri dönüş
     {
     case ColdDefenseAction::KeepRunning:
         maneuvers_.fly(own, maneuvers_.out);   // düşmanı kuyruğa al, kaç
+        record_keep(own, " COLD_DEFEND: KAÇ", decision.reason);
         break;
 
     case ColdDefenseAction::Drag:   // şimdilik seçenek olarak duruyor
         maneuvers_.fly(own, maneuvers_.drag);
+        record_keep(own, " COLD_DEFEND: DRAG", decision.reason);
         break;
 
     case ColdDefenseAction::Notch:   // şimdilik seçenek olarak duruyor
         maneuvers_.fly(own, maneuvers_.notch);
+        record_keep(own, " COLD_DEFEND: NOTCH", decision.reason);
         break;
 
-    case ColdDefenseAction::EndDefense:   // füze etkisiz: açıl, recommit ya da bırak
-        go_to(own, OtopilotState::ReassessAfterOut, " COLD_DEFEND -> REASSESS_AFTER_OUT", decision.reason);
+    case ColdDefenseAction::EndDefense:   // out ile savundum: savunma sonrası değerlendirme
+        go_to(own, OtopilotState::ReassessAfterDefence, " COLD_DEFEND -> REASSESS_AFTER_DEFENCE", decision.reason);
         break;
     }
 }
@@ -205,6 +192,7 @@ void OtopilotFSM::step_chase(Aircraft& own) // bakılacak
     {
     case ChaseAction::KeepChasing:
         fly_approach(own, decision.method);
+        record_keep(own, " CHASE: KOVALA", decision.reason);
         break;
 
     case ChaseAction::FireAndSupport:
@@ -264,6 +252,7 @@ void OtopilotFSM::step_reassess_after_out(Aircraft& own)
     switch (decision.choice)
     {
     case AfterOutAction::Wait:   // hold: out yönünde açılmaya devam
+        record_keep(own, " REASSESS_AFTER_OUT: BEKLE", decision.reason);
         break;
 
     case AfterOutAction::Recommit:
@@ -276,16 +265,16 @@ void OtopilotFSM::step_reassess_after_out(Aircraft& own)
     }
 }
 
-void OtopilotFSM::step_reassess_after_defence(Aircraft& own)   // hot savunma bitti: savaş planı
+void OtopilotFSM::step_reassess_after_defence(Aircraft& own)   // kaçarak savunma bitti (ColdDefend'den)
 {
-    // TODO: BOŞ karar — savaş planı, atış anı (refire_timing)
-    // TODO: DİKKAT döngü — HotDefend'in EndDefense dediği füze has_active_threat'te hâlâ aktifse check_threat uçağı yeniden Trade'e atar
+    // TODO: BOŞ karar — kaçarak savunma sonrası ne yapılacak (yeniden konuşulacak)
     const Decision<AfterDefenseAction, ApproachMethod> decision = decide::next_after_defence(own);
 
     switch (decision.choice)
     {
     case AfterDefenseAction::Approach:   // atış anını bekle
         fly_approach(own, decision.method);
+        record_keep(own, " REASSESS_AFTER_DEFENCE: YAKLAŞ", decision.reason);
         break;
 
     case AfterDefenseAction::FireAndSupport:
@@ -335,16 +324,23 @@ void OtopilotFSM::check_abort(Aircraft& own)
     }
 }
 
-void OtopilotFSM::check_threat(Aircraft& own)   // tehdit gelince her zaman Trade; hot mu cold mu savunacağıma Trade karar verir
+void OtopilotFSM::check_threat(Aircraft& own)   // tehdit gelince: desteklediğim füzem varsa Support_w_Threat, yoksa Trade
 {
     const bool uninterruptible = (state_ == OtopilotState::Out || state_ == OtopilotState::Abort
-                               || state_ == OtopilotState::HotDefend || state_ == OtopilotState::ColdDefend
-                               || state_ == OtopilotState::Trade || state_ == OtopilotState::Support_w_Threat);   // tehdit zaten biliniyor
+                               || state_ == OtopilotState::ColdDefend || state_ == OtopilotState::Trade
+                               || state_ == OtopilotState::Support_w_Threat);   // tehdit zaten biliniyor
 
     // TODO: "füze menzili + hızı ≤ kritik mesafe → Out" üst kuralı yok
     if (!uninterruptible && condition::has_active_threat(own))
     {
-        go_to(own, OtopilotState::Trade, " -> TRADE", "bana tehlikeli füze geliyor");
+        if (condition::supporting(own))   // atış emrim bekliyor ya da desteklediğim füze henüz pitbull değil
+        {
+            go_to(own, OtopilotState::Support_w_Threat, " -> SUPPORT_W_THREAT", "desteklerken bana tehlikeli füze geliyor");
+        }
+        else
+        {
+            go_to(own, OtopilotState::Trade, " -> TRADE", "bana tehlikeli füze geliyor");
+        }
     }
 }
 
@@ -398,10 +394,19 @@ void OtopilotFSM::go_to(Aircraft& own, OtopilotState next, const char* text, con
 {
     record(own, text, reason);
     state_ = next;
+    transitioned_this_step_ = true;
 }
 
 void OtopilotFSM::record(Aircraft& own, const char* text, const char* reason) const
 {
     own.decision = std::string(text) + " — " + "(" + reason + ")";
+}
+
+void OtopilotFSM::record_keep(Aircraft& own, const char* text, const char* reason) const
+{
+    if (!transitioned_this_step_)
+    {
+        record(own, text, reason);
+    }
 }
 

@@ -26,10 +26,9 @@ enum class EnemyColdAction { Chase, Abort };                // düşman cold: ko
 enum class AbortDecision{ KeepEngaging, Abort };
 enum class FireAction { HoldFire, FireAndSupport, ReassessMidEngagement };
 enum class SupportAction { KeepSupporting, Out, ReassessMidEngagement };
-enum class SupportWithThreatAction { KeepSupporting, ReassessMidEngagement, ColdDefend };
-enum class TradeAction { HotDefend, ColdDefend, SupportWithThreat, WaitToFire, FireAndSupportWithThreat };
-enum class FireIntent { WantToFire, DontWantToFire };   // düşmana füze atmak istiyor muyum
-enum class HotDefenseAction { KeepCranking, FireAndSupportWithThreat, GoCold, EndDefense };   // crank'e devam, trade'i kazandım: at, crank yetmiyor: kaç, füze etkisiz
+enum class SupportWithThreatAction { KeepSupporting, Support, ReassessMidEngagement, ColdDefend };   // Support: tehdit etkisiz kaldı, tehditsiz desteğe devam
+enum class TradeAction { KeepTrading, FireAndSupportWithThreat, ColdDefend, ThreatGone };   // ThreatGone: tehdit etkisiz kaldı (→ Reassess_Mid)
+enum class TradeManeuver { PurePursuit, Crank };                                            // KeepTrading'de ne uçulacağı: yaklaş ya da crank ile savun
 enum class ColdDefenseAction { KeepRunning, Drag, Notch, EndDefense };                       // out ile kaç, drag / notch (şimdilik seçenek), füze etkisiz
 enum class ChaseAction { KeepChasing, FireAndSupport, EnemyTurnedHot, GiveUp };   // kovala, at, düşman bana döndü (→ Commit), pes ettim (→ Abort)
 
@@ -45,9 +44,7 @@ namespace decide
     Decision<RefireAction> refire_timing(const Aircraft& own);                       // tekrar atış anı: şimdi at mı, bekle mi
     Decision<EnemyColdAction> chase_or_let_go(const Aircraft& own);                 // düşman cold: kovalamak mı, bırakmak mı
 
-    Decision<TradeAction, ApproachMethod> trade_break_point(const Aircraft& own);   // trade: şimdi mi sonra mı atış, desteğe mi savunmaya mı; beklerken nasıl yaklaşacağım
-    Decision<FireIntent> want_to_fire_at_enemy(const Aircraft& own);                // düşmana füze atmak istiyor muyum; Trade'de hot mu cold mu savunacağımı seçtirir
-    Decision<HotDefenseAction> keep_hot_defending(const Aircraft& own);             // crank ile savunurken: devam mı, atış mı, kaçış mı, bitti mi
+    Decision<TradeAction, TradeManeuver> trade_decision(const Aircraft& own);       // tehdit altında, desteklediğim füze yok: at, yaklaş, crank ile savun, kaç
     Decision<ColdDefenseAction> keep_cold_defending(const Aircraft& own);           // kaçarken: devam mı, bitti mi
     Decision<ChaseAction, ApproachMethod> keep_chasing(const Aircraft& own);        // kaçan düşmanı kovalamaya devam mı, atış mı, düşman döndü mü, bırakıyor muyum; nasıl kovalayacağım
 }

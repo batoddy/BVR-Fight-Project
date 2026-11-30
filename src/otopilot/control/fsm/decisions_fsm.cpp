@@ -119,52 +119,114 @@ Decision<SupportAction> decide::when_to_stop_support(const Aircraft& own)
 // SUPPORT_W_THREAT  —  füzem havada, bana gelen füze de var
 // ========================================================================================================
 
+// Sırayla: füzem uçmadı → füzem bitti / pitbull / yetişemiyor → tehdit etkisiz → tehdit pitbull ya da kaçış anı geçti → desteğe devam → kaç
+// Senaryo: tehdit için "ben crank", füzem için "ikimiz crank".
 Decision<SupportWithThreatAction> decide::when_to_stop_support_with_threat(const Aircraft& own)
 {
-    // TODO: BOŞ — üst kurallar sağlandı mı (→ ColdDefend), füzem pitbull/lost mu (→ ReassessMidEngagement)
+    const Missile* threat = own.picture.threat;
+    const Missile* my_missile = own.weapons.active_missile();
 
+    const std::optional<double> latest_break_time_left_s = own.picture.trade.latest_break_time_left_s;
+    const std::optional<double> my_pitbull_time_left_s = own.picture.trade.my_pitbull_time_left_if_enemy_cranks_s;      // senaryo: ikimiz crank (bugünkü: my_missile->target.pitbull_time_left_s)
+    const std::optional<double> threat_pitbull_time_left_s = own.picture.trade.threat_pitbull_time_left_if_i_crank_s;   // senaryo: ben crank (bugünkü: threat->target.pitbull_time_left_s)
+
+    const bool is_threat_gone = (!condition::has_active_threat(own));
+    const bool is_threat_pitbull = (threat != nullptr && threat->target.is_pitbull);
+    const bool is_my_pitbull_before_threat = (my_pitbull_time_left_s && threat_pitbull_time_left_s
+                                              && *my_pitbull_time_left_s <= *threat_pitbull_time_left_s);   // füzem tehditten önce aktif olur
+    const bool is_my_pitbull_before_break = (my_pitbull_time_left_s && latest_break_time_left_s
+                                             && *my_pitbull_time_left_s <= *latest_break_time_left_s);      // füzem kaçmam gerekmeden pitbull olur
+
+    Decision<SupportWithThreatAction> decision = {SupportWithThreatAction::ColdDefend, "füzem vaktinde pitbull olmuyor: kaç"};
+    if (own.weapons.launch_pending())
+    {
+        decision = {SupportWithThreatAction::KeepSupporting, "füzem henüz uçmadı"};
+    }
+    else if (my_missile == nullptr)
+    {
+        decision = {SupportWithThreatAction::ReassessMidEngagement, "füzem bitti"};
+    }
+    else if (my_missile->target.is_pitbull)
+    {
+        decision = {SupportWithThreatAction::ReassessMidEngagement, "füzem pitbull"};
+    }
+    else if (my_missile->target.catch_margin_nm < -CATCH_SHORTFALL_TOLERANCE_NM)
+    {
+        decision = {SupportWithThreatAction::ReassessMidEngagement, "füzem düşmana yetişemiyor"};
+    }
+    else if (is_threat_gone)
+    {
+        decision = {SupportWithThreatAction::Support, "tehdit etkisiz kaldı: desteğe devam"};
+    }
+    else if (!latest_break_time_left_s)
+    {
+        decision = {SupportWithThreatAction::ColdDefend, (is_threat_pitbull) ? "tehdit pitbull: kaç" : "kaçış anı geldi: kaç"};
+    }
+    else if (is_my_pitbull_before_threat || is_my_pitbull_before_break)
+    {
+        decision = {SupportWithThreatAction::KeepSupporting, (is_my_pitbull_before_threat) ? "füzem tehditten önce pitbull olur" : "füzem kaçmam gerekmeden pitbull olur"};
+    }
+    return decision;
 }
 
 
 // ========================================================================================================
-// TRADE —  iki füze havada, benimki pitbull değil
+// TRADE  —  bana tehlikeli füze geliyor, desteklediğim füzem yok
 // ========================================================================================================
 
-// Crank'i en geç t_kritik'te bırakırım:  t_kritik = t_vur_tehdit − (out dönüşü + pay)
-//   A  (her risk)    : t_pb_ben ≤ t_kritik                              füzem kritik andan önce pitbull
-//   B2 (Dengeli+)    : t_kritik_düşman < t_pb_tehdit ve
-//                      t_kritik_düşman + pay < t_kritik                düşman benden önce kırmak zorunda, füzesi ölür
-//                      t_kritik_düşman = t_vur_ben − (düşmanın out dönüşü + pay)
-//   B1 (Riskli)      : t_vur_ben + pay < t_pb_tehdit                    füzem tehdit pitbull olmadan vurur
-// Tehdit zaten pitbull ise yalnız A. Hiçbiri tutmazsa da t_kritik'e kadar crank sürer: bu sırada düşman kırabilir.
-Decision<TradeAction, ApproachMethod> decide::trade_break_point(const Aircraft& own)
+// Sırayla: tehdit etkisiz → tehdit pitbull ya da kaçış anı geçti → pitbull füzem yetişiyor → şimdi at → yaklaş → crank ile savun → kaç
+// Senaryo: tehdit için "ben crank" (latest_break_time_left_s, crank_defends), füzem için "ikimiz crank".
+// "Atabilirim" şimdilik ATA sınırı içermez; TurnToFire eklenecek. TODO: pursuit ↔ crank gidip gelmesi için histerezis.
+Decision<TradeAction, TradeManeuver> decide::trade_decision(const Aircraft& own)
 {
-    // TODO: KARAR BOŞ — havada füzem var: pitbull → ColdDefend; t_pb_ben ≤ t_pb_düşman → SWT; t_pb_ben ≤ t_kritik → SWT; yoksa ColdDefend
-    //                    füzem yok: atabilirim ve t_pb_şimdi ≤ t_kritik → FireAndSupportWithThreat; henüz atamıyorum ve t_kritik > 0 → WaitToFire; atmak istiyorum ve crank ile savunabilirim → HotDefend; yoksa ColdDefend
-    //                    kapanmalar: bugünkü, ben crank, ikimiz crank; hangisiyle karar verileceği sonra seçilecek
-    (void)own;
-    Decision<TradeAction, ApproachMethod> decision = {TradeAction::ColdDefend, "trade kararı henüz yazılmadı: kaç"};
+    const TradePicture& trade_picture = own.picture.trade;
+    const Missile* threat = own.picture.threat;
+    const Missile* my_missile = own.weapons.active_missile();
+
+    const std::optional<double> latest_break_time_left_s = trade_picture.latest_break_time_left_s;
+    const std::optional<double> my_pitbull_time_left_if_fire_now_s = trade_picture.my_pitbull_time_left_if_fire_now_enemy_cranks_s;   // senaryo: ikimiz crank (bugünkü: my_pitbull_time_left_if_fire_now_s)
+
+    const bool is_threat_gone = (!condition::has_active_threat(own));
+    const bool is_threat_pitbull = (threat != nullptr && threat->target.is_pitbull);
+    const bool has_catching_pitbull_missile = (my_missile != nullptr && my_missile->target.is_pitbull
+                                               && my_missile->target.catch_margin_nm >= -CATCH_SHORTFALL_TOLERANCE_NM);   // ikinci atış yok
+    const bool has_missile_to_fire = (own.weapons.missiles_left() > 0);
+    const bool is_enemy_in_wez = (condition::enemy_in_my_wez(own));
+    const bool is_fire_in_time = (my_pitbull_time_left_if_fire_now_s && latest_break_time_left_s
+                                  && *my_pitbull_time_left_if_fire_now_s <= *latest_break_time_left_s);   // şimdi atarsam kaçmam gerekmeden pitbull olur
+
+    Decision<TradeAction, TradeManeuver> decision = {TradeAction::ColdDefend, "savunamıyorum: kaç"};
+    if (is_threat_gone)
+    {
+        decision = {TradeAction::ThreatGone, "tehdit etkisiz kaldı"};
+    }
+    else if (is_threat_pitbull || !latest_break_time_left_s)
+    {
+        decision = {TradeAction::ColdDefend, (is_threat_pitbull) ? "tehdit pitbull: kaç" : "kaçış anı geldi: kaç"};
+    }
+    else if (has_catching_pitbull_missile)
+    {
+        decision = (trade_picture.crank_defends) ? Decision<TradeAction, TradeManeuver>{TradeAction::KeepTrading, "pitbull füzem yetişiyor, crank savunuyor", TradeManeuver::Crank}
+                                                 : Decision<TradeAction, TradeManeuver>{TradeAction::ColdDefend, "pitbull füzem yetişiyor, crank savunmuyor: kaç"};
+    }
+    else if (has_missile_to_fire && is_enemy_in_wez && is_fire_in_time)
+    {
+        decision = {TradeAction::FireAndSupportWithThreat, "şimdi atarsam kaçmadan pitbull olur"};
+    }
+    else if (has_missile_to_fire && !is_enemy_in_wez)
+    {
+        decision = {TradeAction::KeepTrading, "WEZ dışındayım, kaçış anına vakit var: yaklaş", TradeManeuver::PurePursuit};
+    }
+    else if (has_missile_to_fire && trade_picture.crank_defends)
+    {
+        decision = {TradeAction::KeepTrading, "atmak istiyorum, crank savunuyor", TradeManeuver::Crank};
+    }
     return decision;
 }
 
 // ========================================================================================================
-// DEFEND  —  HotDefend: crank ile savun, ColdDefend: kaç
+// COLD DEFEND  —  kaç
 // ========================================================================================================
-
-Decision<FireIntent> decide::want_to_fire_at_enemy(const Aircraft& own)
-{
-    (void)own;   // şimdilik kullanılmıyor
-    Decision<FireIntent> decision = {FireIntent::WantToFire, "düşmana atmak istiyorum"};
-    return decision;
-}
-
-Decision<HotDefenseAction> decide::keep_hot_defending(const Aircraft& own)
-{
-    // TODO: KARAR BOŞ — füze etkisiz → EndDefense; füze etkisiz olmadan trade'i kazandım → FireAndSupportWithThreat; crank ile savunamıyorum → GoCold; yoksa KeepCranking
-    (void)own;
-    Decision<HotDefenseAction> decision = {HotDefenseAction::GoCold, "hot savunma kararı henüz yazılmadı: kaç"};
-    return decision;
-}
 
 Decision<ColdDefenseAction> decide::keep_cold_defending(const Aircraft& own)
 {
@@ -191,7 +253,9 @@ Decision<ColdDefenseAction> decide::keep_cold_defending(const Aircraft& own)
 Decision<ChaseAction, ApproachMethod> decide::keep_chasing(const Aircraft& own)
 {
     // TODO: BOŞ — nasıl kovalayacağım, menzile girdi mi, ne zaman atacağım, düşman hot'a döndü mü, ne zaman bırakacağım
-    void();
+    // GEÇİCİ — BAKILACAK: PROGRAM ÇÖKMESİN DİYE HEP BIRAKIYOR
+    Decision<ChaseAction, ApproachMethod> decision = {ChaseAction::GiveUp, "GEÇİCİ: kovalama kararı yazılmadı"};
+    return decision;
 }
 
 // ========================================================================================================
@@ -229,24 +293,34 @@ Decision<AfterOutAction> decide::recommit_or_leave(const Aircraft& own)
     return decision;
 }
 
-// Hot savunma bitti: füze etkisiz kaldı, düşman önümde. Savaş planı burada yapılır.
+// Kaçarak savunma bitti (ColdDefend'den): tehdit etkisiz kaldı.
 Decision<AfterDefenseAction, ApproachMethod> decide::next_after_defence(const Aircraft& own)
 {
     // TODO: KARAR BOŞ — atacak füzem kalmadı → Abort (kaç); refire_timing Fire → FireAndSupport; Out'un koşulu; beklerken Approach + yaklaşma yolu
-    void();
+    // GEÇİCİ — BAKILACAK: PROGRAM ÇÖKMESİN DİYE FÜZEM VARSA OUT (SONRA AFTER_OUT → RECOMMIT), YOKSA ABORT
+    Decision<AfterDefenseAction, ApproachMethod> decision = {AfterDefenseAction::Out, "GEÇİCİ: savunma sonrası karar yazılmadı"};
+    if (own.weapons.missiles_left() == 0)
+    {
+        decision = {AfterDefenseAction::Abort, "atacak füzem kalmadı"};
+    }
+    return decision;
 }
 
 Decision<RefireAction> decide::refire_timing(const Aircraft& own)
 {
     // TODO: KARAR BOŞ — düşmanın ve benim durumuma göre şimdi mi atarım, beklerim mi (Reassess_Mid de kullanabilir)
-    void();
+    // GEÇİCİ — BAKILACAK: PROGRAM ÇÖKMESİN DİYE HEP BEKLE (ŞU AN HİÇBİR YERDEN ÇAĞRILMIYOR)
+    Decision<RefireAction> decision = {RefireAction::HoldFire, "GEÇİCİ: tekrar atış kararı yazılmadı"};
+    return decision;
 }
 
 // Düşman cold'a döndü.
 Decision<EnemyColdAction> decide::chase_or_let_go(const Aircraft& own)
 {
     // TODO: BOŞ — kovalamaya değer mi: menzil, düşman hızı, füzem var mı
-
+    // GEÇİCİ — BAKILACAK: PROGRAM ÇÖKMESİN DİYE HEP BIRAKIYOR (ABORT)
+    Decision<EnemyColdAction> decision = {EnemyColdAction::Abort, "GEÇİCİ: kovalama kararı yazılmadı"};
+    return decision;
 }
 
 
