@@ -6,8 +6,6 @@
 #include "calculations/missile_geometry.hpp"
 #include "common/formulas.hpp"
 #include "common/units.hpp"
-#include "model/aircraft.hpp"
-#include "model/missile.hpp"
 
 // Crank'i en geç ne zaman bırakıp kaçabileceğimi bulur.
 // Bekleme süresini tablonun adımıyla 0'dan başlayarak artırır. Her bekleme süresi için şunu sınar:
@@ -15,14 +13,14 @@
 //   2. Sonra out dönüşü yaparım. Dönüş out planındaki süre kadar sürer. Bu sırada tehdit yol almaya devam eder,
 //      ben de out planındaki kadar yaklaşırım.
 //   3. Sonra out planındaki kaçış hızıyla kaçarım. Tehdit bitene kadar kapatabileceği en büyük yol,
-//      dönüş sonundaki aradan kısaysa kaçabilirim.
+//      dönüş sonundaki aradan en az escape_safety_nm kısaysa kaçabilirim: füze arkamda en az bu kadar mesafede biter.
 // Kaçabildiğim en uzun bekleme süresini döndürür. Kaçamadığım ilk süreden sonra aramayı bırakır.
-// Kaçış payı burada yok; kararlar decide::break_time_left_with_margin_s ile payı düşer.
 //   Parametre: own: Benim uçağım. picture.out (out planı) bu adımda hesaplanmış olmalıdır.
 //              threat: Bana gelen füze. Mesafesi ve uçuş süresi bu adımda güncellenmiş olmalıdır.
-//   Döndürür:  Crank'te kalabileceğim en uzun süre (s). Şimdi bile kaçamıyorsam boş döndürür.
+//              escape_safety_nm: Emniyet mesafesi (NM). Kararlar verir.
+//   Döndürür:  Crank'te kalabileceğim en uzun süre (s). Şimdi bile bu emniyetle kaçamıyorsam boş döndürür.
 //              Tehdit, dönüşümü bitirmeden ölüyorsa, tehdidin ömrü boyunca kaçabildiğim en uzun süreyi döndürür.
-std::optional<double> trade::latest_break_time_left_s(const Aircraft& own, const Missile& threat)
+std::optional<double> trade::latest_break_time_left_s(const Aircraft& own, const Missile& threat, double escape_safety_nm)
 {
     const MissileFlightTable& table = threat.profile.flight_table;
     const double threat_flight_time_s = threat.flight_time_s;
@@ -46,7 +44,7 @@ std::optional<double> trade::latest_break_time_left_s(const Aircraft& own, const
         const double gap_after_turn_nm = gap_at_break_nm - threat_path_in_turn_nm - out_turn_approach_nm;
         const double threat_reach_in_escape_nm = missile_geometry::most_closed_nm(table, turn_end_flight_time_s, -escape_kt);
 
-        can_escape = (threat_reach_in_escape_nm < gap_after_turn_nm);
+        can_escape = (threat_reach_in_escape_nm < gap_after_turn_nm - escape_safety_nm);
         if (can_escape)
         {
             latest_break_time_left = crank_time_s;
@@ -60,12 +58,13 @@ std::optional<double> trade::latest_break_time_left_s(const Aircraft& own, const
 // Crank'te tehdide crank kapanmamla yaklaşmaya devam ederim. Bu hız, tehdidin kapattığı yola eklenir.
 //   Parametre: own: Benim uçağım.
 //              threat: Bana gelen füze. Mesafesi ve uçuş süresi bu adımda güncellenmiş olmalıdır.
-//   Döndürür:  Tehdit bitene kadar kapatabileceği en büyük yol aradaki mesafeden kısaysa true döndürür.
-bool trade::crank_defends(const Aircraft& own, const Missile& threat)
+//              escape_safety_nm: Emniyet mesafesi (NM). Kararlar verir.
+//   Döndürür:  Tehdit bitene kadar kapatabileceği en büyük yol aradaki mesafeden en az escape_safety_nm kısaysa true döndürür.
+bool trade::crank_defends(const Aircraft& own, const Missile& threat, double escape_safety_nm)
 {
     const double gap_now_nm = threat.target.range_nm - feet_to_nmile(threat.profile.blast_radius_ft);
     const double threat_reach_nm = missile_geometry::most_closed_nm(threat.profile.flight_table, threat.flight_time_s, engagement::crank_own_closure_kt(own));
-    const bool is_defended = (threat_reach_nm < gap_now_nm);
+    const bool is_defended = (threat_reach_nm < gap_now_nm - escape_safety_nm);
     return is_defended;
 }
 
@@ -86,46 +85,31 @@ std::optional<double> trade::threat_pitbull_time_left_if_i_crank_s(const Aircraf
 }
 
 // Düşman crank'teyken havadaki füzemin kaç saniye sonra pitbull olacağını hesaplar.
-//   Parametre: enemy: Düşman uçağı. Crank kapanması onun profilinden ve hızından hesaplanır.
+//   Parametre: own: Benim uçağım. Düşmanın crank'teki hızı picture.enemy_crank_closing_kt'den okunur.
 //              my_missile: Havadaki füzem. Mesafesi, pitbull durumu ve uçuş süresi bu adımda güncellenmiş olmalıdır.
 //   Döndürür:  Pitbull'a kalan süre (s). Füzem zaten pitbull olduysa 0 döndürür.
 //              Füzem bitene kadar pitbull mesafesine gelemezse boş döndürür.
-std::optional<double> trade::my_pitbull_time_left_if_enemy_cranks_s(const Aircraft& enemy, const Missile& my_missile)
+std::optional<double> trade::my_pitbull_time_left_if_enemy_cranks_s(const Aircraft& own, const Missile& my_missile)
 {
     std::optional<double> pitbull_time_left = 0.0;
     if (!my_missile.target.is_pitbull)
     {
         const double gap_nm = my_missile.target.range_nm - my_missile.profile.pitbull_range_nm;
-        pitbull_time_left = missile_geometry::time_to_close_s(my_missile.profile.flight_table, my_missile.flight_time_s, engagement::crank_own_closure_kt(enemy), gap_nm);
+        pitbull_time_left = missile_geometry::time_to_close_s(my_missile.profile.flight_table, my_missile.flight_time_s, own.picture.enemy_crank_closing_kt, gap_nm);
     }
     return pitbull_time_left;
 }
 
-// Şimdi atarsam füzemin kaç saniye sonra pitbull olacağını hesaplar.
-//   Parametre: own: Benim uçağım. Ana silahımın uçuş tablosu ve düşmana mesafem kullanılır.
-//              enemy_closing_kt: Düşmanın bana (füzeme) doğru hızı (kt). Senaryoyu bu seçer: bugünkü ya da crank'teki hızı.
+// Şimdi atarsam, düşman crank'teyken füzemin kaç saniye sonra pitbull olacağını hesaplar.
+//   Parametre: own: Benim uçağım. Ana silahımın uçuş tablosu, düşmana mesafem ve düşmanın crank'teki hızı
+//              (picture.enemy_crank_closing_kt) kullanılır.
 //   Döndürür:  Pitbull'a kalan süre (s). Füze bitene kadar pitbull mesafesine gelemezse boş döndürür.
-std::optional<double> trade::pitbull_time_left_if_fire_now_s(const Aircraft& own, double enemy_closing_kt)
+std::optional<double> trade::my_pitbull_time_left_if_fire_now_s(const Aircraft& own)
 {
     const MissileProfile& missile = own.profile.main_weapon;
     const double gap_nm = own.picture.range_3d_nm - missile.pitbull_range_nm;
-    const std::optional<double> pitbull_time_left = missile_geometry::time_to_close_s(missile.flight_table, 0.0, enemy_closing_kt, gap_nm);
+    const std::optional<double> pitbull_time_left = missile_geometry::time_to_close_s(missile.flight_table, 0.0, own.picture.enemy_crank_closing_kt, gap_nm);
     return pitbull_time_left;
-}
-
-// Crank'te güvenle kalabileceğim süreyi hesaplar: en geç kaçış anından emniyet payını düşer.
-//   Parametre: own: Benim uçağım. picture.trade bu adımda hesaplanmış olmalıdır.
-//              safety_s: Emniyet payı (s). Kararlar verir.
-//   Döndürür:  Süre (s). Şimdi bile kaçamıyorsam ya da süre paydan kısaysa boş döndürür: kaçış anı geldi.
-std::optional<double> trade::safe_break_time_left_s(const Aircraft& own, double safety_s)
-{
-    const std::optional<double> latest_break_time_left_s = own.picture.trade.latest_break_time_left_s;
-    std::optional<double> safe_break_time_left;
-    if (latest_break_time_left_s && *latest_break_time_left_s >= safety_s)
-    {
-        safe_break_time_left = *latest_break_time_left_s - safety_s;
-    }
-    return safe_break_time_left;
 }
 
 // Füzemi crank'le desteklerken çıkış mesafesine kaç saniyede varacağımı hesaplar.

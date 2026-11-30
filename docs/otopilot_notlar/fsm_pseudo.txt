@@ -17,15 +17,16 @@ Her adım:
                          (Out, Abort, ColdDefend, Trade, Support_w_Threat'te çalışmaz)
         tehlikeli = Commit / Chase / Recommit'te (hot uçuyorum) "hot'ta yetişebilir", diğerlerinde "crank'te yetişebilir"
         if(tehlikeli füze geliyor)
-            if(t_kritik − BREAK_MARGIN_S yok: kritik mesafe)                        goto->ColdDefend
+            if(t_kritik yok: kritik mesafe)                                         goto->ColdDefend
             else if(desteklediğim füzem havada: atış emri bekliyor ya da pitbull değil)  goto->Support_w_Threat
             else                                                                  goto->Trade
 
     tehlike kademeleri (uçuş tablosuyla, kanonik senaryo):
         crank'te yetişebilir   = güdümlü && benden hızlı && crank payı >= 0       (has_active_threat)
         hot'ta yetişebilir     = güdümlü && hot payı >= 0; yavaş füze de sayılır    (has_active_threat_if_i_go_hot)
-        t_kritik               = trade.latest_break_time_left_s; kararlarda BREAK_MARGIN_S (10 s, kaynaksız) düşülür
-                                 (trade::safe_break_time_left_s(own, decide::BREAK_MARGIN_S))
+        t_kritik               = crank'te en fazla kalıp sonra out ile kaçabileceğim süre; füze arkamda en az
+                                 ESCAPE_SAFETY_NM (1 NM, kaynaksız) mesafede bitmeli
+                                 (trade::latest_break_time_left_s(own, threat, decide::ESCAPE_SAFETY_NM); kararda çağrılır)
     tehdit bitti çıkışları gidilen state'in payıyla tutarlı:
         Trade -> Reassess_Mid: hot | Support_w_Threat -> Support: crank | ColdDefend, Out sonu: crank
         Reassess_After_Out / After_Defence -> Recommit kapısı: hot
@@ -79,7 +80,7 @@ Trade: - bana tehlikeli füze geliyor, desteklediğim füzem yok; üst_kural_teh
     - atmak istiyorum ve crank savunuyor:         crank, Trade'de kal
     - diğer:                                      goto->ColdDefend
     - "atabilirim": füzem var + WEZ; şimdilik ATA sınırı yok; TurnToFire eklenecek
-    - senaryo: tehdit için ben crank, füzem için ikimiz crank (TradePicture, calculations/trade)
+    - senaryo: tehdit için ben crank, füzem için ikimiz crank (calculations/trade; kararda çağrılır, picture'da tutulmaz)
     - TODO: pursuit ↔ crank gidip gelmesi için histerezis
 
 

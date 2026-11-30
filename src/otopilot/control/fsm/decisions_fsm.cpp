@@ -7,9 +7,7 @@
 #include "control/conditions.hpp"
 #include "model/missile.hpp"
 
-namespace   // politika sayıları: kaynaksız, testte ayarlanacak; görev konsepti gelince göreve bağlanacak (BREAK_MARGIN_S başlıkta)
-{
-}
+// Politika sayıları (ESCAPE_SAFETY_NM ...) decisions_fsm.hpp'de: kaynaksız, testte ayarlanacak; görev konsepti gelince göreve bağlanacak
 
 // ========================================================================================================
 // KESİNTİLER
@@ -105,16 +103,16 @@ Decision<SupportWithThreatAction> decide::when_to_stop_support_with_threat(const
     const Missile* threat = own.picture.threat;
     const Missile* my_missile = own.weapons.active_missile();
 
-    const std::optional<double> safe_break_time_left_s = trade::safe_break_time_left_s(own, BREAK_MARGIN_S);   // kaçış payı düşülmüş
-    const std::optional<double> my_pitbull_time_left_s = own.picture.trade.my_pitbull_time_left_if_enemy_cranks_s;      // senaryo: ikimiz crank (bugünkü: my_missile->target.pitbull_time_left_s)
-    const std::optional<double> threat_pitbull_time_left_s = own.picture.trade.threat_pitbull_time_left_if_i_crank_s;   // senaryo: ben crank (bugünkü: threat->target.pitbull_time_left_s)
+    const std::optional<double> latest_break_time_left_s = (threat != nullptr) ? trade::latest_break_time_left_s(own, *threat, ESCAPE_SAFETY_NM) : std::nullopt;   // t_kritik, mesafe payıyla
+    const std::optional<double> threat_pitbull_time_left_s = (threat != nullptr) ? trade::threat_pitbull_time_left_if_i_crank_s(own, *threat) : std::nullopt;   // senaryo: ben crank
+    const std::optional<double> my_pitbull_time_left_s = (my_missile != nullptr) ? trade::my_pitbull_time_left_if_enemy_cranks_s(own, *my_missile) : std::nullopt;   // senaryo: düşman crank
 
     const bool is_threat_gone = (!condition::has_active_threat(own));
     const bool is_threat_pitbull = (threat != nullptr && threat->target.is_pitbull);
     const bool is_my_pitbull_before_threat = (my_pitbull_time_left_s && threat_pitbull_time_left_s
                                               && *my_pitbull_time_left_s <= *threat_pitbull_time_left_s);   // füzem tehditten önce aktif olur
-    const bool is_my_pitbull_before_break = (my_pitbull_time_left_s && safe_break_time_left_s
-                                             && *my_pitbull_time_left_s <= *safe_break_time_left_s);      // füzem kaçmam gerekmeden pitbull olur
+    const bool is_my_pitbull_before_break = (my_pitbull_time_left_s && latest_break_time_left_s
+                                             && *my_pitbull_time_left_s <= *latest_break_time_left_s);      // füzem kaçmam gerekmeden pitbull olur
 
     Decision<SupportWithThreatAction> decision = {SupportWithThreatAction::ColdDefend, "füzem vaktinde pitbull olmuyor: kaç"};
     if (own.weapons.launch_pending())
@@ -137,7 +135,7 @@ Decision<SupportWithThreatAction> decide::when_to_stop_support_with_threat(const
     {
         decision = {SupportWithThreatAction::Support, "tehdit etkisiz kaldı: desteğe devam"};
     }
-    else if (!safe_break_time_left_s)
+    else if (!latest_break_time_left_s)
     {
         decision = {SupportWithThreatAction::ColdDefend, (is_threat_pitbull) ? "tehdit pitbull: kaç" : "kaçış anı geldi: kaç"};
     }
@@ -154,16 +152,16 @@ Decision<SupportWithThreatAction> decide::when_to_stop_support_with_threat(const
 // ========================================================================================================
 
 // Sırayla: tehdit etkisiz → tehdit pitbull ya da kaçış anı geçti → pitbull füzem yetişiyor → şimdi at → yaklaş → crank ile savun → kaç
-// Senaryo: tehdit için "ben crank" (safe_break_time_left_s, crank_defends), füzem için "ikimiz crank".
+// Senaryo: tehdit için "ben crank" (latest_break_time_left_s, crank_defends), füzem için "ikimiz crank".
 // "Atabilirim" şimdilik ATA sınırı içermez; TurnToFire eklenecek. TODO: pursuit ↔ crank gidip gelmesi için histerezis.
 Decision<TradeAction, TradeManeuver> decide::trade_decision(const Aircraft& own)
 {
-    const TradePicture& trade_picture = own.picture.trade;
     const Missile* threat = own.picture.threat;
     const Missile* my_missile = own.weapons.active_missile();
 
-    const std::optional<double> safe_break_time_left_s = trade::safe_break_time_left_s(own, BREAK_MARGIN_S);   // kaçış payı düşülmüş
-    const std::optional<double> my_pitbull_time_left_if_fire_now_s = trade_picture.my_pitbull_time_left_if_fire_now_enemy_cranks_s;   // senaryo: ikimiz crank (bugünkü: my_pitbull_time_left_if_fire_now_s)
+    const std::optional<double> latest_break_time_left_s = (threat != nullptr) ? trade::latest_break_time_left_s(own, *threat, ESCAPE_SAFETY_NM) : std::nullopt;   // t_kritik, mesafe payıyla
+    const bool crank_defends = (threat != nullptr && trade::crank_defends(own, *threat, ESCAPE_SAFETY_NM));
+    const std::optional<double> my_pitbull_time_left_if_fire_now_s = trade::my_pitbull_time_left_if_fire_now_s(own);   // senaryo: düşman crank
 
     const bool is_threat_gone = (!condition::has_active_threat_if_i_go_hot(own));   // hot payı: Trade pursuit de uçar, çıkışı Reassess_Mid → Commit'e gidebilir
     const bool is_threat_pitbull = (threat != nullptr && threat->target.is_pitbull);
@@ -171,22 +169,22 @@ Decision<TradeAction, TradeManeuver> decide::trade_decision(const Aircraft& own)
                                                && my_missile->target.catch_margin_nm >= -CATCH_SHORTFALL_TOLERANCE_NM);   // ikinci atış yok
     const bool has_missile_to_fire = (own.weapons.missiles_left() > 0);
     const bool is_enemy_in_wez = (condition::enemy_in_my_wez(own));
-    const bool is_fire_in_time = (my_pitbull_time_left_if_fire_now_s && safe_break_time_left_s
-                                  && *my_pitbull_time_left_if_fire_now_s <= *safe_break_time_left_s);   // şimdi atarsam kaçmam gerekmeden pitbull olur
+    const bool is_fire_in_time = (my_pitbull_time_left_if_fire_now_s && latest_break_time_left_s
+                                  && *my_pitbull_time_left_if_fire_now_s <= *latest_break_time_left_s);   // şimdi atarsam kaçmam gerekmeden pitbull olur
 
     Decision<TradeAction, TradeManeuver> decision = {TradeAction::ColdDefend, "savunamıyorum: kaç"};
     if (is_threat_gone)
     {
         decision = {TradeAction::ThreatGone, "tehdit etkisiz kaldı"};
     }
-    else if (is_threat_pitbull || !safe_break_time_left_s)
+    else if (is_threat_pitbull || !latest_break_time_left_s)
     {
         decision = {TradeAction::ColdDefend, (is_threat_pitbull) ? "tehdit pitbull: kaç" : "kaçış anı geldi: kaç"};
     }
     else if (has_catching_pitbull_missile)
     {
-        decision = (trade_picture.crank_defends) ? Decision<TradeAction, TradeManeuver>{TradeAction::KeepTrading, "pitbull füzem yetişiyor, crank savunuyor", TradeManeuver::Crank}
-                                                 : Decision<TradeAction, TradeManeuver>{TradeAction::ColdDefend, "pitbull füzem yetişiyor, crank savunmuyor: kaç"};
+        decision = (crank_defends) ? Decision<TradeAction, TradeManeuver>{TradeAction::KeepTrading, "pitbull füzem yetişiyor, crank savunuyor", TradeManeuver::Crank}
+                                           : Decision<TradeAction, TradeManeuver>{TradeAction::ColdDefend, "pitbull füzem yetişiyor, crank savunmuyor: kaç"};
     }
     else if (has_missile_to_fire && is_enemy_in_wez && is_fire_in_time)
     {
@@ -196,7 +194,7 @@ Decision<TradeAction, TradeManeuver> decide::trade_decision(const Aircraft& own)
     {
         decision = {TradeAction::KeepTrading, "WEZ dışındayım, kaçış anına vakit var: yaklaş", TradeManeuver::PurePursuit};
     }
-    else if (has_missile_to_fire && trade_picture.crank_defends)
+    else if (has_missile_to_fire && crank_defends)
     {
         decision = {TradeAction::KeepTrading, "atmak istiyorum, crank savunuyor", TradeManeuver::Crank};
     }

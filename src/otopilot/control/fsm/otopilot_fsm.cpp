@@ -342,10 +342,10 @@ void OtopilotFSM::check_threat(Aircraft& own)   // tehdit gelince: kaçış anı
     const bool is_flying_hot = (state_ == OtopilotState::Commit || state_ == OtopilotState::Chase
                              || state_ == OtopilotState::Recommit);   // füzeye doğru uçuyorum: hot payı
     const bool has_threat = (is_flying_hot) ? condition::has_active_threat_if_i_go_hot(own) : condition::has_active_threat(own);
-    const bool is_break_time_passed = (!trade::safe_break_time_left_s(own, decide::BREAK_MARGIN_S));   // kritik mesafe (kaçış payıyla): şimdi kaçmazsam kaçamam
 
     if (!uninterruptible && has_threat)
     {
+        const bool is_break_time_passed = (!trade::latest_break_time_left_s(own, *own.picture.threat, decide::ESCAPE_SAFETY_NM));   // kritik mesafe: şimdi kaçmazsam füze payın içinde biter
         if (is_break_time_passed)
         {
             go_to(own, OtopilotState::ColdDefend, " -> COLD_DEFEND", "kaçış anı geldi: kaç");

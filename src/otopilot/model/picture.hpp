@@ -3,7 +3,6 @@
 #include <optional>
 #include <vector>
 
-#include "calculations/trade.hpp"
 #include "common/ned.hpp"
 #include "model/turn_result.hpp"
 
@@ -36,6 +35,7 @@ struct Picture
     double los_rate_deg_s = 0;     // derece/s, bearing'in değişimi; + saat yönünde
     Ned enemy_velocity_ned_kt;     // kt, hedefin yer hızı; hareketli yan konum takibi için | World::update
     double enemy_health = 0;       // 0..1, düşmanın sağlığı; 0 vuruldu (sim her vuruşta 1 düşer) | World::update
+    double enemy_crank_closing_kt = 0;   // kt, düşman crank'teyken bana doğru hızı: onun TAS·cos(crank ATA'sı) | engagement::crank_own_closure_kt(enemy)
 
     // Kaçış: düşmanın füzesine karşı | engagement::
     OutPlan out;                       // şimdi out yapsam
@@ -54,6 +54,4 @@ struct Picture
     // Tehditler: enemy.weapons.missiles içine adres; her step baştan taranır. Bilgileri missile->target'ta; sonraki step'e saklanmaz.
     std::vector<const Missile*> threats;   // bana gelen bütün düşman füzeleri, en tehlikeliden en az tehlikeliye sıralı (threats::incoming); yoksa boş
     const Missile* threat = nullptr;       // en tehlikelisi (threats.front()); yoksa nullptr
-
-    TradePicture trade;                    // trade kararlarının ortak sayıları | trade::
 };

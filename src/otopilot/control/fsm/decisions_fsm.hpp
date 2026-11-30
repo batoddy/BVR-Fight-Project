@@ -37,7 +37,7 @@ namespace decide
     inline constexpr double CATCH_SHORTFALL_TOLERANCE_NM = 0.5;   // NM, füzem bundan fazla eksik kalıyorsa destek bırakılır; ufak hatada bırakılmaz
     inline constexpr double FIRE_OFFSET_NM = 1.0;   // NM, TR'nin bu kadar dışında atılır
     inline constexpr double LATE_PITBULL_MARGIN_S = 5.0;   // s, füzem çıkış mesafesine varmamdan bu kadar sonrasına kadar pitbull olacaksa yetişiyor sayılır; 1-2 s'lik farkla bırakılmaz
-    inline constexpr double BREAK_MARGIN_S = 10.0;   // s, politika, kaynaksız: en geç kaçış anından bu kadar önce kaçarım (2026-11-07 "savunma payı" başlangıcı); Trade, SWT ve check_threat kullanır
+    inline constexpr double ESCAPE_SAFETY_NM = 1.0;   // NM, politika, kaynaksız: kaçarken füze arkamda en az bu kadar mesafede bitmeli (2026-11-07 "zararsız füze ≥ 1 NM" başlangıcı); simde ölçülüp ayarlanacak; Trade, SWT ve check_threat kullanır
 
     Decision<AbortDecision> is_abort_needed(const Aircraft& own);                   // kesinti: MAR ihlali
     Decision<FireAction, ApproachMethod> fire_timing(const Aircraft& own);          // şimdi ateş mi, beklemek mi, vazgeçmek mi; beklerken nasıl yaklaşacağım; TR + mission.early_shot_nm
