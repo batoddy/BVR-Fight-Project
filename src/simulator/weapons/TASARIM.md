@@ -43,7 +43,7 @@ Kural: her sayı kaynaklı; kaynak yoksa "geçici + gerekçe" ve raporlanır.
 | Azami G | 30 | `f16-payload.xml` max-g |
 | Güdüm için en düşük hız | Mach 0.6 altında güdüm yok | `f16-payload.xml` min-speed-for-guiding-mach |
 | Kurulma | 1.6 s | `f16-payload.xml` arming-time-sec |
-| Tapa | Kurulduktan sonra hedefe mesafe ≤ 65 m ve mesafe artmaya başladı → isabet | `missile-code.nas` satır 2027, `max-report-distance` (metre) |
+| Tapa | Kurulduktan sonra mesafe 60 m içinde artmaya başlarsa füze geçmiştir: iki adım arası en yakın geçiş < 30 m → isabet, değilse ıska (kayıp) | akış `missile-code.nas` proximity_detection / explode; değerler kullanıcı kararı 2026-11-30 (OPRF 250 m / 65 m) |
 | Bitiş (kayıp) | Yanma bittikten sonra hız < güdüm alt sınırı; ya da kendini imha süresi (110 s); ya da yere çarpma | `f16-payload.xml` self-destruct-time-sec (OPRF notu: "guess") |
 
 İsabette hedefin `health` değeri 1 azalır (eski sim davranışı). Ölen uçak uçmaya devam eder; kullanıcı kararı "şimdilik kalsın".

@@ -15,11 +15,20 @@ Her adım:
 
     üst_kural_tehdit:  - Commit, Support, Chase, Recommit ve 4 Reassess'te
                          (Out, Abort, ColdDefend, Trade, Support_w_Threat'te çalışmaz)
+        tehlikeli = Commit / Chase / Recommit'te (hot uçuyorum) "hot'ta yetişebilir", diğerlerinde "crank'te yetişebilir"
         if(tehlikeli füze geliyor)
-            if(desteklediğim füzem havada: atış emri bekliyor ya da pitbull değil)  goto->Support_w_Threat
+            if(t_kritik − BREAK_MARGIN_S yok: kritik mesafe)                        goto->ColdDefend
+            else if(desteklediğim füzem havada: atış emri bekliyor ya da pitbull değil)  goto->Support_w_Threat
             else                                                                  goto->Trade
 
-    - "füze_range + hız <= kritik_mesafe -> Out" kuralı YOK (kritik_mesafe tanımsız)
+    tehlike kademeleri (uçuş tablosuyla, kanonik senaryo):
+        crank'te yetişebilir   = güdümlü && benden hızlı && crank payı >= 0       (has_active_threat)
+        hot'ta yetişebilir     = güdümlü && hot payı >= 0; yavaş füze de sayılır    (has_active_threat_if_i_go_hot)
+        t_kritik               = trade.latest_break_time_left_s; kararlarda BREAK_MARGIN_S (10 s, kaynaksız) düşülür
+                                 (trade::safe_break_time_left_s(own, decide::BREAK_MARGIN_S))
+    tehdit bitti çıkışları gidilen state'in payıyla tutarlı:
+        Trade -> Reassess_Mid: hot | Support_w_Threat -> Support: crank | ColdDefend, Out sonu: crank
+        Reassess_After_Out / After_Defence -> Recommit kapısı: hot
 
 
 Commit: - başlangıç state'i
@@ -41,7 +50,7 @@ Support: - atış sonrası destek
         else if(füzem bitti)                goto->Reassess_Mid_Engagement
         else if(füzem pitbull)              goto->Reassess_Mid_Engagement
         else if(füzem yetişemiyor)          goto->Reassess_Mid_Engagement
-        else if(füzem DOR'dan önce pitbull olamıyor)  goto->Out
+        else if(füzem DOR'dan önce pitbull olamıyor)  goto->Out   (DOR'a varış + 5 s içinde; pitbull hiç olamıyorsa da)
         else                                desteğe devam
     (düşman ateş ederse üst_kural_tehdit -> Support_w_Threat)
 
@@ -59,7 +68,7 @@ Support_w_Threat: - atış sonrası, havada düşman füzesi varken destek; üst
 
 Trade: - bana tehlikeli füze geliyor, desteklediğim füzem yok; üst_kural_tehdit'ten girilir
     trade_decision()
-    - tehdit etkisiz kaldı:                       goto->Reassess_Mid_Engagement   (out yapmadan savundum)
+    - tehdit etkisiz kaldı (hot'ta da yetişemez): goto->Reassess_Mid_Engagement   (out yapmadan savundum)
     - tehdit pitbull ya da t_kritik yok:          goto->ColdDefend
     - pitbull füzem var ve yetişiyor (ikinci atış yok):
         crank savunuyor:                          crank, Trade'de kal
@@ -76,11 +85,11 @@ Trade: - bana tehlikeli füze geliyor, desteklediğim füzem yok; üst_kural_teh
 
 ColdDefend: - kaç; Trade, Support_w_Threat ve Out'tan girilir
     keep_cold_defending()                                       [YARIM]
-        if(tehdit kalmadı)                                  goto->Reassess_After_Defence   (out ile savundum)
+        if(crank'te yetişebilen tehdit kalmadı)             goto->Reassess_After_Defence   (out ile savundum)
         else                                                out uç
     - drag / notch: seçenek olarak duruyor
     - Trade'e geri dönüş yok
-    !! DİKKAT: "tehdit etkisiz" ile üst_kural_tehdit'in "tehlikeli füze" tanımı aynı olmalı
+    !! DİKKAT: her "tehdit bitti" çıkışı gidilen state'in üst_kural_tehdit payıyla tutarlı olmalı (yukarıda)
 
 
 Out: - çıkış manevrası (karar yok)
@@ -92,7 +101,7 @@ Out: - çıkış manevrası (karar yok)
 
 
 Chase: - düşman cold, kovala
-    keep_chasing()                                              [BOŞ]
+    keep_chasing()                                              [GEÇİCİ: hep pes et -> Abort]
     - kovalamaya devam:         nasıl kovalayacağım ile yaklaş
     - menzile girdi:            fire & goto->Support
     - düşman bana döndü:        goto->Commit
@@ -104,25 +113,41 @@ Recommit: - karar yok: ne zaman recommit edileceğine Reassess_After_Out / Reass
     if(dönüş tamamlandı)        goto->Commit
 
 
-Reassess_Mid_Engagement: - füzem bitti / pitbull / yetişemiyor
-    hold
-    next_after_my_missile()                                     [YARIM]
-    - füzem kalmadı:            goto->Abort
-    - füzem var:                şimdilik hep goto->Out   (2. atış -> Commit kararı yok)
+Reassess_Mid_Engagement: - füzem bitti / pitbull / yetişemiyor; Trade'de tehdit etkisiz kaldı
+    next_after_my_missile()                                     - double_shooting = true (fonksiyon içi)
+        if(düşman vuruldu: health <= 0)                                     goto->Abort
+        else if(pitbull füzem yetişiyor && double_shooting && füzem var
+                && düşman cold değil && DOR dışında)                        goto->Commit   (çift atış)
+        else if(pitbull füzem yetişiyor && DOR dışında)                     crank ile izle (Reassess'te kal)
+        else if(pitbull füzem yetişiyor)                                    goto->Out
+        else if(atacak füzem kalmadı)                                       goto->Abort
+        else if(düşman cold)                                                goto->Reassess_Enemy_Cold
+        else if(DOR dışında)                                                goto->Commit   (tekrar angajman)
+        else                                                                goto->Out
+    - izlerken değilse hold (geçiş adımı)
 
 Reassess_After_Out: - out tamamlandı, ne zaman recommit
     hold (out yönünde açılmaya devam)
     recommit_or_leave()                                         [YARIM: bırakma koşulu yok]
         if(atacak füzem kalmadı)                    goto->Abort
         else if(menzil < MRR)                       bekle (Reassess'te kal)
+        else if(tehdit hot'ta yetişebilir)          bekle (Reassess'te kal)
         else                                        goto->Recommit
 
 Reassess_After_Defence: - kaçarak savunma bitti (yalnız ColdDefend'den girilir)
-    next_after_defence()                                        [BOŞ]  - kuralları yeniden konuşulacak
+    hold (kaçış yönünde açılmaya devam)
+    next_after_defence()
+        if(düşman vuruldu: health <= 0)             goto->Abort
+        else if(atacak füzem kalmadı)               goto->Abort
+        else if(menzil > radar menzili)             goto->Abort   (temas kayboldu)
+        else if(pitbull füzem yetişiyor)            bekle (Reassess'te kal)
+        else if(menzil < MRR)                       bekle (Reassess'te kal)
+        else if(tehdit hot'ta yetişebilir)          bekle (Reassess'te kal)
+        else                                        goto->Recommit
 
-Reassess_Enemy_Cold: - düşman cold'a döndü
+Reassess_Enemy_Cold: - düşman cold'a döndü (Reassess_Mid'den girilir)
     hold
-    chase_or_let_go()                                           [BOŞ]
+    chase_or_let_go()                                           [GEÇİCİ: hep goto->Abort]
     - kovala:                   goto->Chase
     - füzem yok:                goto->Abort
 

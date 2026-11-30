@@ -18,9 +18,9 @@ struct Decision
 
 enum class ApproachMethod { PurePursuit, LeadPursuit, LagPursuit, CollisionPursuit, Flank };   // yaklaşma manevrası; TODO: method'a hız, irtifa ve heading eklenecek
 
-enum class AfterMyMissileAction { Reengage, Out, Abort };   // füzem bitti/pitbull/yetişemiyor: tekrar angajman (2. atış), çık, ya da füzem kalmadı
+enum class AfterMyMissileAction { Watch, Reengage, Out, EnemyCold, Abort };   // füzem bitti/pitbull/yetişemiyor: izle (crank), tekrar angajman, çık, düşman cold, bırak
 enum class AfterOutAction { Wait, Recommit, Abort };        // out bitti: açılmaya devam, recommit zamanı geldi, angajmanı bırak
-enum class AfterDefenseAction { Approach, FireAndSupport, Out, Abort };   // hot savunma bitti: yaklaş (atış anını bekle), at, çık, füzem kalmadı: kaç
+enum class AfterDefenseAction { KeepRunning, Recommit, Abort };   // kaçarak savunma bitti: açılmaya devam, recommit, bırak
 enum class RefireAction { HoldFire, Fire };                               // tekrar atış anı
 enum class EnemyColdAction { Chase, Abort };                // düşman cold: kovala, ya da bırak (pes ettim / füzem yok)
 enum class AbortDecision{ KeepEngaging, Abort };
@@ -34,13 +34,18 @@ enum class ChaseAction { KeepChasing, FireAndSupport, EnemyTurnedHot, GiveUp }; 
 
 namespace decide
 {
+    inline constexpr double CATCH_SHORTFALL_TOLERANCE_NM = 0.5;   // NM, füzem bundan fazla eksik kalıyorsa destek bırakılır; ufak hatada bırakılmaz
+    inline constexpr double FIRE_OFFSET_NM = 1.0;   // NM, TR'nin bu kadar dışında atılır
+    inline constexpr double LATE_PITBULL_MARGIN_S = 5.0;   // s, füzem çıkış mesafesine varmamdan bu kadar sonrasına kadar pitbull olacaksa yetişiyor sayılır; 1-2 s'lik farkla bırakılmaz
+    inline constexpr double BREAK_MARGIN_S = 10.0;   // s, politika, kaynaksız: en geç kaçış anından bu kadar önce kaçarım (2026-11-07 "savunma payı" başlangıcı); Trade, SWT ve check_threat kullanır
+
     Decision<AbortDecision> is_abort_needed(const Aircraft& own);                   // kesinti: MAR ihlali
     Decision<FireAction, ApproachMethod> fire_timing(const Aircraft& own);          // şimdi ateş mi, beklemek mi, vazgeçmek mi; beklerken nasıl yaklaşacağım; TR + mission.early_shot_nm
     Decision<SupportAction> when_to_stop_support(const Aircraft& own);              // desteğe devam mı, out mu, reassess mi
     Decision<SupportWithThreatAction> when_to_stop_support_with_threat(const Aircraft& own);   // tehdit altında desteğe devam mı, reassess mi, savunma mı
     Decision<AfterMyMissileAction> next_after_my_missile(const Aircraft& own);      // füzem bitti/pitbull/yetişemiyor: tekrar angajman, out ya da abort
     Decision<AfterOutAction> recommit_or_leave(const Aircraft& own);                // out bitti: ne zaman recommit, ya da bırak
-    Decision<AfterDefenseAction, ApproachMethod> next_after_defence(const Aircraft& own);   // hot savunma bitti: savaş planı; beklerken nasıl yaklaşacağım
+    Decision<AfterDefenseAction> next_after_defence(const Aircraft& own);           // kaçarak savunma bitti: açılmaya devam, recommit ya da bırak
     Decision<RefireAction> refire_timing(const Aircraft& own);                       // tekrar atış anı: şimdi at mı, bekle mi
     Decision<EnemyColdAction> chase_or_let_go(const Aircraft& own);                 // düşman cold: kovalamak mı, bırakmak mı
 

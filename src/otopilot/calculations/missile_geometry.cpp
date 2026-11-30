@@ -168,3 +168,15 @@ double missile_geometry::catch_margin_nm(const Missile& missile)
     const double margin_nm = most_closed_nm(missile.profile.flight_table, missile.flight_time_s, target_closing_to_missile_kt(missile)) - gap_nm;
     return margin_nm;
 }
+
+// Hedef füzeye doğru belli bir hızla gelirse füzenin hedefe ne kadar farkla yetişeceğini hesaplar.
+// Kapatılacak mesafe, füze ile hedef arasındaki mesafeden patlama yarıçapı çıkarılarak bulunur.
+//   Parametre: missile: Havadaki füze. Füzenin hedefe olan mesafesi ve uçuş süresi bu adımda güncellenmiş olmalıdır.
+//              target_closing_kt: Hedefin füzeye doğru hızı (kt). Senaryoyu bu seçer: crank'te TAS·cos(crank ATA), hot'ta TAS.
+//   Döndürür:  Yetişme payı (NM). Artıysa füze hedefe bu kadar farkla yetişir. Eksiyse bu senaryoda yetişemez.
+double missile_geometry::catch_margin_if_target_closes_nm(const Missile& missile, double target_closing_kt)
+{
+    const double gap_nm = missile.target.range_nm - feet_to_nmile(missile.profile.blast_radius_ft);
+    const double margin_nm = most_closed_nm(missile.profile.flight_table, missile.flight_time_s, target_closing_kt) - gap_nm;
+    return margin_nm;
+}

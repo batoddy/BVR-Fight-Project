@@ -24,4 +24,5 @@ namespace missile_geometry
     std::optional<double> catch_time_left_s(const Missile& missile);       // s, hedefe yetişmesine kalan süre; yetişemezse yok. target.range/closure ve flight_time_s'ten sonra
     std::optional<double> pitbull_time_left_s(const Missile& missile);    // s, pitbull'a kalan süre; pitbull ise 0, erişemezse yok. target.range/closure/is_pitbull ve flight_time_s'ten sonra
     double catch_margin_nm(const Missile& missile);                       // NM; + ise füze bu kadar fazlasıyla yetişir, − ise bu kadar eksik kalır. target.range/closure ve flight_time_s'ten sonra
+    double catch_margin_if_target_closes_nm(const Missile& missile, double target_closing_kt);   // NM, hedef füzeye target_closing_kt ile gelirse yetişme payı; target.range ve flight_time_s'ten sonra
 }

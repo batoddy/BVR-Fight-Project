@@ -1,5 +1,7 @@
 #include "calculations/trade.hpp"
 
+#include <algorithm>
+
 #include "calculations/engagement.hpp"
 #include "calculations/missile_geometry.hpp"
 #include "common/formulas.hpp"
@@ -15,6 +17,7 @@
 //   3. Sonra out planındaki kaçış hızıyla kaçarım. Tehdit bitene kadar kapatabileceği en büyük yol,
 //      dönüş sonundaki aradan kısaysa kaçabilirim.
 // Kaçabildiğim en uzun bekleme süresini döndürür. Kaçamadığım ilk süreden sonra aramayı bırakır.
+// Kaçış payı burada yok; kararlar decide::break_time_left_with_margin_s ile payı düşer.
 //   Parametre: own: Benim uçağım. picture.out (out planı) bu adımda hesaplanmış olmalıdır.
 //              threat: Bana gelen füze. Mesafesi ve uçuş süresi bu adımda güncellenmiş olmalıdır.
 //   Döndürür:  Crank'te kalabileceğim en uzun süre (s). Şimdi bile kaçamıyorsam boş döndürür.
@@ -108,4 +111,35 @@ std::optional<double> trade::pitbull_time_left_if_fire_now_s(const Aircraft& own
     const double gap_nm = own.picture.range_3d_nm - missile.pitbull_range_nm;
     const std::optional<double> pitbull_time_left = missile_geometry::time_to_close_s(missile.flight_table, 0.0, enemy_closing_kt, gap_nm);
     return pitbull_time_left;
+}
+
+// Crank'te güvenle kalabileceğim süreyi hesaplar: en geç kaçış anından emniyet payını düşer.
+//   Parametre: own: Benim uçağım. picture.trade bu adımda hesaplanmış olmalıdır.
+//              safety_s: Emniyet payı (s). Kararlar verir.
+//   Döndürür:  Süre (s). Şimdi bile kaçamıyorsam ya da süre paydan kısaysa boş döndürür: kaçış anı geldi.
+std::optional<double> trade::safe_break_time_left_s(const Aircraft& own, double safety_s)
+{
+    const std::optional<double> latest_break_time_left_s = own.picture.trade.latest_break_time_left_s;
+    std::optional<double> safe_break_time_left;
+    if (latest_break_time_left_s && *latest_break_time_left_s >= safety_s)
+    {
+        safe_break_time_left = *latest_break_time_left_s - safety_s;
+    }
+    return safe_break_time_left;
+}
+
+// Füzemi crank'le desteklerken çıkış mesafesine kaç saniyede varacağımı hesaplar.
+//   Parametre: own: Benim uçağım.
+//              exit_range_nm: Çıkış mesafesi (NM), örneğin DOR.
+//   Döndürür:  Süre (s). Zaten içindeysem 0 döndürür. Düşmana yaklaşmıyorsam boş döndürür: hiç varmam.
+std::optional<double> trade::time_to_exit_range_in_crank_s(const Aircraft& own, double exit_range_nm)
+{
+    const double closure_kt = engagement::crank_closure_kt(own);
+    std::optional<double> time_to_exit_range;
+    if (closure_kt > 0.0)
+    {
+        const double distance_to_exit_range_nm = std::max(0.0, own.picture.range_3d_nm - exit_range_nm);   // mesafenin içindeysem 0
+        time_to_exit_range = travel_time_s(distance_to_exit_range_nm, closure_kt);
+    }
+    return time_to_exit_range;
 }

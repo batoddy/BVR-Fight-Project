@@ -57,11 +57,11 @@ struct MissileProfile
 // Füzeler. Atış: own.weapons.fire()
 //
 // Değerler ÖRNEK. BVRGym hepsini AIM-120 fiziğiyle uçurduğu için R_cold, Rmax uyumu ve uçuş tablosu hepsinde aynı.
-// blast 65 m = OPRF max-report-distance
+// AIM-120C blast 30 m (98 ft): kullanıcı kararı 2026-11-30, sim fuze_radius_m ile aynı (OPRF max-report-distance 65 m)
 //                                     name        min_nm  pitbull_nm  blast_ft  r_cold          r_max          flight_table
 inline const MissileProfile AIM7M   = {"AIM-7M",   1,      9,          10,       AIM120C_R_COLD, AIM120C_R_MAX, AIM120C_FLIGHT_TABLE};
 inline const MissileProfile AIM9X   = {"AIM-9X",   0.2,    0.0,        10,       AIM120C_R_COLD, AIM120C_R_MAX, AIM120C_FLIGHT_TABLE};
-inline const MissileProfile AIM120C = {"AIM-120C", 1,      10,         213,      AIM120C_R_COLD, AIM120C_R_MAX, AIM120C_FLIGHT_TABLE};
+inline const MissileProfile AIM120C = {"AIM-120C", 1,      10,         98,     AIM120C_R_COLD, AIM120C_R_MAX, AIM120C_FLIGHT_TABLE};
 
 inline const MissileProfile& missile_profile(const std::string& designation)   // hello'daki designation → profil; tabloda yoksa hata
 {

@@ -27,4 +27,4 @@ pitbull_nm: 10.0               # OPRF station-manager.nas AIM-120
 seeker_field_deg: 135.0        # OPRF seeker-field-deg (toplam açı)
 seeker_range_nm: 38.8          # OPRF detect-range tanımsız → max-fire-range-nm
 navigation_constant: 3.0       # OPRF proportionality-constant varsayılanı ("normally 3-6")
-fuze_radius_m: 65.0            # OPRF max-report-distance (metre, missile-code.nas satır 2027)
+fuze_radius_m: 30.0            # kullanıcı kararı 2026-11-30, kaynaksız (OPRF max-report-distance 65 m)

@@ -35,6 +35,7 @@ struct Picture
     double enemy_closure_kt = 0;   // kt, yalnız düşmanın bana doğru hızı; + bana geliyor
     double los_rate_deg_s = 0;     // derece/s, bearing'in değişimi; + saat yönünde
     Ned enemy_velocity_ned_kt;     // kt, hedefin yer hızı; hareketli yan konum takibi için | World::update
+    double enemy_health = 0;       // 0..1, düşmanın sağlığı; 0 vuruldu (sim her vuruşta 1 düşer) | World::update
 
     // Kaçış: düşmanın füzesine karşı | engagement::
     OutPlan out;                       // şimdi out yapsam

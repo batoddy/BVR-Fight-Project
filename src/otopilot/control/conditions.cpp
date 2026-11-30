@@ -123,9 +123,10 @@ bool condition::is_harmless_threat(const Aircraft& own, const Missile& threat)
     return is_threat_slower_than_me;
 }
 
-bool condition::is_dangerous_threat(const Aircraft& own, const Missile& threat)
+bool condition::is_dangerous_threat(const Aircraft& own, const Missile& threat)   // crank'teyken bana yetişebiliyor
 {
-    const bool is_threat_dangerous = ((threat.target.is_guided && !is_harmless_threat(own, threat)));
+    const bool can_reach_me_in_crank = (threat.target.catch_margin_if_target_cranks_nm >= 0.0);
+    const bool is_threat_dangerous = (threat.target.is_guided && !is_harmless_threat(own, threat) && can_reach_me_in_crank);
     return is_threat_dangerous;
 }
 
@@ -134,6 +135,21 @@ bool condition::has_active_threat(const Aircraft& own)
     const std::vector<const Missile*>& threats = own.picture.threats;
     const bool is_any_threat_dangerous = std::any_of(threats.begin(), threats.end(),
                                                      [&own](const Missile* threat) { return is_dangerous_threat(own, *threat); });
+    return is_any_threat_dangerous;
+}
+
+bool condition::is_dangerous_threat_if_i_go_hot(const Missile& threat)   // füzeye doğru dönsem bana yetişebiliyor; yavaş füze de çarpabilir
+{
+    const bool can_reach_me_hot = (threat.target.catch_margin_if_target_hot_nm >= 0.0);
+    const bool is_threat_dangerous = (threat.target.is_guided && can_reach_me_hot);
+    return is_threat_dangerous;
+}
+
+bool condition::has_active_threat_if_i_go_hot(const Aircraft& own)
+{
+    const std::vector<const Missile*>& threats = own.picture.threats;
+    const bool is_any_threat_dangerous = std::any_of(threats.begin(), threats.end(),
+                                                     [](const Missile* threat) { return is_dangerous_threat_if_i_go_hot(*threat); });
     return is_any_threat_dangerous;
 }
 

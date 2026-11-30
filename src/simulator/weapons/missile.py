@@ -52,7 +52,7 @@ class Missile:
         self.velocity = np.zeros(3)     # ECEF, m/s
         self.mass_kg = profile.mass_launch_kg
         self.lateral_g = 0.0            # son adımdaki güdüm yükü (kayıt için)
-        self.target_range_m = None
+        self.target_relative = None     # hedef − füze (ECEF, m), son adım; tapa için
         self.area_m2 = math.pi * profile.diameter_m ** 2 / 4.0
         impulse = profile.thrust_n * profile.burn_s + profile.sustain_thrust_n * profile.sustain_s
         self.burn_rate_per_impulse = profile.propellant_kg / impulse   # kg/(N·s): itici, verilen itkiyle orantılı tükenir
@@ -109,11 +109,15 @@ class Missile:
         return 0.0
 
     def _check_end(self, target, mach):
-        previous = self.target_range_m
-        self.target_range_m = float(np.linalg.norm(self.position - target.position_ecef()))
-        if fuze.detonates(self, self.target_range_m, previous):
+        previous = self.target_relative
+        self.target_relative = target.position_ecef() - self.position
+        result = fuze.proximity_result(self, self.target_relative, previous)
+        if result == "hit":
             self.state, self.outcome = "ended", "hit"
             target.health -= 1                                                # eski sim davranışı
+            return
+        if result == "miss":
+            self.state, self.outcome = "ended", "lost"                        # yanından geçti, yarıçap dışında (OPRF "missed")
             return
         _, _, alt = earth.ecef_to_geodetic(self.position)
         burned_out = self.time_s >= self.profile.burn_s + self.profile.sustain_s

@@ -20,6 +20,8 @@ namespace
                 info.catch_time_left_s = missile_geometry::catch_time_left_s(missile);                      // range ve closure'dan sonra
                 info.pitbull_time_left_s = missile_geometry::pitbull_time_left_s(missile);                  // is_pitbull sim'den (StateReader)
                 info.catch_margin_nm = missile_geometry::catch_margin_nm(missile);                          // range ve closure'dan sonra
+                info.catch_margin_if_target_cranks_nm = missile_geometry::catch_margin_if_target_closes_nm(missile, engagement::crank_own_closure_kt(target));
+                info.catch_margin_if_target_hot_nm = missile_geometry::catch_margin_if_target_closes_nm(missile, target.kinematics.tas_kt);
             }
         }
     }
@@ -41,6 +43,7 @@ namespace
         picture.enemy_closure_kt = geometry::other_closure_kt(own_k, enemy_k);
         picture.los_rate_deg_s = geometry::los_rate_deg_s(own_k, enemy_k);
         picture.enemy_velocity_ned_kt = enemy_k.velocity_ned_kt;
+        picture.enemy_health = enemy.health;
 
         picture.out = engagement::out_plan(own, enemy);           // kaçış: düşmanın ana silahından
         picture.r_cold_nm = engagement::r_cold_nm(own, enemy);

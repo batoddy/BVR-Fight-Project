@@ -1,4 +1,5 @@
 #include "control/fsm/otopilot_fsm.hpp"
+#include "calculations/trade.hpp"
 #include "control/conditions.hpp"
 
 namespace
@@ -142,7 +143,7 @@ void OtopilotFSM::step_trade(Aircraft& own)
 
 void OtopilotFSM::step_cold_defend(Aircraft& own)   // Trade'e geri dönüş yok
 {
-    // TODO: DİKKAT döngü — "füze etkisiz" has_active_threat ile aynı tanım olmalı; yoksa Reassess'te check_threat uçağı yeniden Trade'e atar
+    // DİKKAT döngü: her "tehdit bitti" çıkışı, gidilen state'in check_threat payıyla tutarlı olmalı (crank / hot)
     const Decision<ColdDefenseAction> decision = decide::keep_cold_defending(own);
 
     switch (decision.choice)
@@ -173,7 +174,7 @@ void OtopilotFSM::step_out(Aircraft& own)
     maneuvers_.fly(own, maneuvers_.out);
     const bool turn_done = (maneuvers_.out.status(own) == ManeuverStatus::Done);   // düşman arkamda
 
-    if (turn_done && condition::has_active_threat(own)) // TODO: buraya hıza göre değil de bana gelene kadar hızı düşecek olanları da ekleyebiliriz, bakılacak
+    if (turn_done && condition::has_active_threat(own))   // crank'teyken yetişebilen tehdit
     {
         go_to(own, OtopilotState::ColdDefend, " OUT -> COLD_DEFEND", "out bitti, tehdit sürüyor");
     }
@@ -225,17 +226,32 @@ void OtopilotFSM::step_recommit(Aircraft& own)   // karar yok: ne zaman recommit
 // Her reassess kendi kararını verir: state amacına ulaştı, sırada ne var.
 void OtopilotFSM::step_reassess_mid_engagement(Aircraft& own)
 {
-    maneuvers_.fly(own, maneuvers_.hold);
-    // TODO: YARIM karar — füzem varken geçici olarak Out dönüyor
     const Decision<AfterMyMissileAction> decision = decide::next_after_my_missile(own);
+    if (decision.choice == AfterMyMissileAction::Watch)
+    {
+        maneuvers_.fly(own, maneuvers_.crank);   // füzem pitbull: crank'le sonucu izle
+    }
+    else
+    {
+        maneuvers_.fly(own, maneuvers_.hold);    // geçiş adımı: yönü tut
+    }
+
     switch (decision.choice)
     {
+    case AfterMyMissileAction::Watch:
+        record_keep(own, " REASSESS_MID_ENGAGEMENT: İZLE (CRANK)", decision.reason);
+        break;
+
     case AfterMyMissileAction::Reengage:
         go_to(own, OtopilotState::Commit, " REASSESS_MID_ENGAGEMENT -> COMMIT", decision.reason);
         break;
 
     case AfterMyMissileAction::Out:
         go_to(own, OtopilotState::Out, " REASSESS_MID_ENGAGEMENT -> OUT", decision.reason);
+        break;
+
+    case AfterMyMissileAction::EnemyCold:
+        go_to(own, OtopilotState::ReassessEnemyCold, " REASSESS_MID_ENGAGEMENT -> REASSESS_ENEMY_COLD", decision.reason);
         break;
 
     case AfterMyMissileAction::Abort:
@@ -267,26 +283,20 @@ void OtopilotFSM::step_reassess_after_out(Aircraft& own)
 
 void OtopilotFSM::step_reassess_after_defence(Aircraft& own)   // kaçarak savunma bitti (ColdDefend'den)
 {
-    // TODO: BOŞ karar — kaçarak savunma sonrası ne yapılacak (yeniden konuşulacak)
-    const Decision<AfterDefenseAction, ApproachMethod> decision = decide::next_after_defence(own);
+    maneuvers_.fly(own, maneuvers_.hold);   // kaçış yönünde açılmaya devam
+    const Decision<AfterDefenseAction> decision = decide::next_after_defence(own);
 
     switch (decision.choice)
     {
-    case AfterDefenseAction::Approach:   // atış anını bekle
-        fly_approach(own, decision.method);
-        record_keep(own, " REASSESS_AFTER_DEFENCE: YAKLAŞ", decision.reason);
+    case AfterDefenseAction::KeepRunning:
+        record_keep(own, " REASSESS_AFTER_DEFENCE: AÇILMAYA DEVAM", decision.reason);
         break;
 
-    case AfterDefenseAction::FireAndSupport:
-        go_to(own, OtopilotState::Support, " REASSESS_AFTER_DEFENCE -> FIRE & SUPPORT", decision.reason);
-        own.weapons.fire();
+    case AfterDefenseAction::Recommit:
+        go_to(own, OtopilotState::Recommit, " REASSESS_AFTER_DEFENCE -> RECOMMIT", decision.reason);
         break;
 
-    case AfterDefenseAction::Out:
-        go_to(own, OtopilotState::Out, " REASSESS_AFTER_DEFENCE -> OUT", decision.reason);
-        break;
-
-    case AfterDefenseAction::Abort:   // atacak füzem kalmadı: kaç
+    case AfterDefenseAction::Abort:
         go_to(own, OtopilotState::Abort, " REASSESS_AFTER_DEFENCE -> ABORT", decision.reason);
         break;
     }
@@ -324,16 +334,23 @@ void OtopilotFSM::check_abort(Aircraft& own)
     }
 }
 
-void OtopilotFSM::check_threat(Aircraft& own)   // tehdit gelince: desteklediğim füzem varsa Support_w_Threat, yoksa Trade
+void OtopilotFSM::check_threat(Aircraft& own)   // tehdit gelince: kaçış anı geçtiyse ColdDefend; desteklediğim füzem varsa Support_w_Threat, yoksa Trade
 {
     const bool uninterruptible = (state_ == OtopilotState::Out || state_ == OtopilotState::Abort
                                || state_ == OtopilotState::ColdDefend || state_ == OtopilotState::Trade
                                || state_ == OtopilotState::Support_w_Threat);   // tehdit zaten biliniyor
+    const bool is_flying_hot = (state_ == OtopilotState::Commit || state_ == OtopilotState::Chase
+                             || state_ == OtopilotState::Recommit);   // füzeye doğru uçuyorum: hot payı
+    const bool has_threat = (is_flying_hot) ? condition::has_active_threat_if_i_go_hot(own) : condition::has_active_threat(own);
+    const bool is_break_time_passed = (!trade::safe_break_time_left_s(own, decide::BREAK_MARGIN_S));   // kritik mesafe (kaçış payıyla): şimdi kaçmazsam kaçamam
 
-    // TODO: "füze menzili + hızı ≤ kritik mesafe → Out" üst kuralı yok
-    if (!uninterruptible && condition::has_active_threat(own))
+    if (!uninterruptible && has_threat)
     {
-        if (condition::supporting(own))   // atış emrim bekliyor ya da desteklediğim füze henüz pitbull değil
+        if (is_break_time_passed)
+        {
+            go_to(own, OtopilotState::ColdDefend, " -> COLD_DEFEND", "kaçış anı geldi: kaç");
+        }
+        else if (condition::supporting(own))   // atış emrim bekliyor ya da desteklediğim füze henüz pitbull değil
         {
             go_to(own, OtopilotState::Support_w_Threat, " -> SUPPORT_W_THREAT", "desteklerken bana tehlikeli füze geliyor");
         }
