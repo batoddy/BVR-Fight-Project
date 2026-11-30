@@ -115,6 +115,7 @@ Kontrol kipinde sahnenin sağ üstünde **Operatör** paneli çıkar:
 | Hold … Recommit | Manevra emri; yenisi eskisinin yerine geçer. Out ve Recommit bitince Hold'a döner |
 | Pursuit, Flank, Offset, Fly heading | Yanındaki mod / açı / yönle emir. Flank: + sağ, − sol |
 | Ateş | Red'in düşmanına bir füze. Füze sayısı ve WEZ içi/dışı yanında; WEZ dışında da atar |
+| Ateş & Crank | Önce bir füze atar; sim atışı kabul edince hemen Crank'e geçer (Crank tarafını kendisi seçer) |
 | Canlıya dön | Zaman çubuğunda geriye bakarken gösterimi sim'in şu anına getirir |
 
 Panelde verilen emir ve C++'ın decision'ı (`OPERATÖR · crank`) görünür. Koşu süresi dolmadan biterse (C++ ya da sim kapandı) sahnede uyarı çıkar; nedeni terminal çıktısındadır. Emirler `events.jsonl`'a `operator_order` / `operator_fire` olarak yazılır; sim bitince kayıt kaldığı yerden normal kayıt olarak açık kalır. Canlı kayıtta sunucu klasörün oturmasını beklemez, yeni satırları aynı oturuma ekler. Kod: `operator_control/`, `web/operator/`; diğer dosyalardaki ekler "operatör kontrolü" yorumuyla işaretlidir.

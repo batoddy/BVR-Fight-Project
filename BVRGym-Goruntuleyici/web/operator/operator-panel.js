@@ -42,21 +42,30 @@ export class OperatorPanel{
     };
     this.fireButton=make('button',{className:'operator-fire',title:'Red\'in düşmanına bir füze'},'Ateş');
     this.fireButton.onclick=()=>{this.lastFireRequest=performance.now();this.send({type:'fire'});};
+    this.fireCrankButton=make('button',{className:'operator-fire',title:'Bir füze at, ardından crank'},'Ateş & Crank');
+    this.fireCrankButton.onclick=()=>this.fireAndCrank();
     this.ammo=make('span',{className:'operator-ammo'});this.wez=make('span',{className:'operator-wez'});
     this.note=make('p',{className:'operator-note',role:'status'});
     this.title=make('h2',{},'Operatör');
     this.collapse=make('button',{className:'operator-collapse',title:'Paneli küçült',ariaLabel:'Paneli küçült',ariaExpanded:'true'},'−');
     this.collapse.onclick=()=>{const collapsed=this.element.classList.toggle('collapsed');this.collapse.textContent=collapsed?'+':'−';this.collapse.ariaExpanded=String(!collapsed);};
+    const section=(title,...children)=>make('div',{className:'operator-section'},make('h3',{},title),...children);
+    const param=(button,...controls)=>[button,make('div',{className:'operator-param-controls'},...controls)];
     this.element=make('section',{id:'operator-panel',className:'operator-panel',hidden:true,ariaLabel:'Operatör kontrolü'},
-      make('header',{},this.title,this.state,this.collapse),
-      make('div',{className:'operator-sim'},this.pauseButton,...this.speedButtons,this.liveButton),
-      make('p',{className:'operator-current'},'Emir: ',this.order,this.decision),
-      make('div',{className:'operator-grid'},...Object.values(this.maneuverButtons)),
-      make('div',{className:'operator-param'},applied('pursuit',()=>({mode:this.pursuitMode.value})),this.pursuitMode),
-      make('div',{className:'operator-param'},applied('flank',()=>{const value=angle(this.flankAngle,-180,180);return value===null?null:{angle_deg:value};}),this.flankAngle,make('small',{},'° · + sağ, − sol')),
-      make('div',{className:'operator-param'},applied('offset',()=>{const value=angle(this.offsetAngle,0,180);return value===null?null:{angle_deg:value,side:this.offsetSide.value};}),this.offsetAngle,this.offsetSide),
-      make('div',{className:'operator-param'},applied('fly_heading',()=>{const value=angle(this.heading,0,360);return value===null?null:{heading_deg:value};}),this.heading,make('small',{},'°')),
-      make('div',{className:'operator-fire-row'},this.fireButton,this.ammo,this.wez),
+      make('header',{},make('div',{className:'operator-heading'},this.title,this.state,
+        make('small',{className:'operator-current'},'Emir: ',this.order,this.decision)),this.collapse),
+      section('Sim',
+        make('div',{className:'operator-sim'},this.pauseButton,this.liveButton),
+        make('div',{className:'operator-speeds',role:'group',ariaLabel:'Sim hızı'},...this.speedButtons)),
+      section('Manevra',make('div',{className:'operator-grid'},...Object.values(this.maneuverButtons))),
+      section('Parametreli',make('div',{className:'operator-params'},
+        ...param(applied('pursuit',()=>({mode:this.pursuitMode.value})),this.pursuitMode),
+        ...param(applied('flank',()=>{const value=angle(this.flankAngle,-180,180);return value===null?null:{angle_deg:value};}),this.flankAngle,make('small',{},'° · + sağ, − sol')),
+        ...param(applied('offset',()=>{const value=angle(this.offsetAngle,0,180);return value===null?null:{angle_deg:value,side:this.offsetSide.value};}),this.offsetAngle,make('small',{},'°'),this.offsetSide),
+        ...param(applied('fly_heading',()=>{const value=angle(this.heading,0,360);return value===null?null:{heading_deg:value};}),this.heading,make('small',{},'°')))),
+      section('Atış',
+        make('div',{className:'operator-weapon'},this.ammo,this.wez),
+        make('div',{className:'operator-fire-row'},this.fireButton,this.fireCrankButton)),
       this.note);
     container.append(this.element);
     // Üst çubuk: oynatma / kontrol kipi (sunucu tutar; viewer.py --mode ile de açılır).
@@ -122,15 +131,25 @@ export class OperatorPanel{
   }
   stopFollow(){if(this.live)this.following=false;}
   togglePause(){if(this.live)this.send({type:this.live.paused?'resume':'pause'});}
-  order_(params){this.send({type:'order',...params});}
+  order_(params){return this.send({type:'order',...params});}
+  // Sim emri kabul ettiyse true.
   async send(request){
+    let isAccepted=false;
     try{
       const response=await fetch('/api/control',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(request)});
       const reply=await response.json();
       if(reply.status&&this.live)this.live={...this.live,...reply.status};
-      this.show(response.ok&&reply.ok?'':reply.error||'Sim emri kabul etmedi',!(response.ok&&reply.ok));
+      isAccepted=(response.ok&&Boolean(reply.ok));
+      this.show(isAccepted?'':reply.error||'Sim emri kabul etmedi',!isAccepted);
     }catch(error){this.show('Sim\'e ulaşılamadı: '+error.message,true);}
     this.render(null);
+    return isAccepted;
+  }
+  // Ateş & Crank: atış kabul edilince hemen crank emri (sim duraklatılmışsa ikisi aynı tick'te uygulanır).
+  async fireAndCrank(){
+    this.lastFireRequest=performance.now();
+    const isFired=await this.send({type:'fire'});
+    if(isFired)await this.order_({maneuver:'crank'});
   }
   show(text,isError){this.message=text;this.messageIsError=isError;}
   operatorTrack(){
@@ -152,13 +171,13 @@ export class OperatorPanel{
     const detail=order.maneuver==='flank'?` ${order.angle_deg}°`:order.maneuver==='offset'?` ${order.angle_deg}° ${order.side==='right'?'sağ':'sol'}`
       :order.maneuver==='fly_heading'?` ${order.heading_deg}°`:order.maneuver==='pursuit'?' '+order.mode:'';
     this.order.textContent=(NAMES[order.maneuver]||order.maneuver)+detail;
-    this.decision.textContent=calc?.decision?' · C++: '+calc.decision:'';
+    this.decision.textContent=calc?.decision?' · C++: '+calc.decision.replace(/^OPERATÖR · /,''):'';
     for(const [name,button] of Object.entries(this.maneuverButtons))button.setAttribute('aria-pressed',String(name===order.maneuver));
     // Kalan füze: kayıttaki envanterden, sim'in şu anına göre.
     const track=this.operatorTrack(),inventory=track?this.buffer.packet.inventory?.[track.samples[0].id]??[]:[];
     const ready=inventory.filter(munition=>munitionState(munition,live.time_s)==='carried').length;
     this.ammo.textContent=inventory.length?`Füze ${ready}/${inventory.length}`:'';
-    this.fireButton.disabled=inventory.length>0&&ready===0;
+    this.fireButton.disabled=this.fireCrankButton.disabled=(inventory.length>0&&ready===0);
     const inWez=calc?.enemy_in_my_wez??calc?.in_wez;
     this.wez.textContent=inWez==null?'':inWez?'WEZ içinde':'WEZ dışı';this.wez.classList.toggle('outside',inWez===false);
     // C++'tan gelen uyarılar: red FSM'de mi, son atış reddedildi mi.
