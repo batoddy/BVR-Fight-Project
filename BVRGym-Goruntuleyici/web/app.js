@@ -9,15 +9,16 @@ import {OperatorPanel} from './operator/operator-panel.js';   // operatör kontr
 import {DecisionLog} from './decision-log.js';
 
 const el=id=>document.getElementById(id);
-const defaults={left:210,right:280,dock:76,list:true,detail:true,mode:'3d',camera:'orbit',follow:true,
+const defaults={layout:2,left:300,right:280,dock:76,list:true,detail:true,mode:'3d',camera:'orbit',follow:true,
   altitudeGuides:true,velocityGuides:true,objectScale:1,trail:true,trailDuration:300,history:true,grid:true,basemap:false,missileOutcomes:false,labelMode:'all',labelNames:true,labelAltitude:true,labelSpeed:true,speedUnit:'mps',altitudeUnit:'ft',distanceUnit:'nm',
   overlayLine:true,overlayAta:true,overlayBearing:true,overlayRange:true,overlayAspect:false,overlayClosure:true,overlayRadar:true,overlayOwnWez:true,overlayEnemyWez:true,
   overlaySternWez:false,overlayNez:false,overlayMar:false,overlayDr:false,overlayDor:false,overlayTr:false,overlayMsr:false,
-  decisionTransitionsOnly:false,decisionOverlay:true};
+  decisionTransitionsOnly:false,decisionOverlay:false,decisionSplit:0};
 const preferences={...defaults};
 try{
   const saved=JSON.parse(localStorage.getItem('bvrgym-layout-v2')||'{}');
   if(typeof saved.velocityGuides!=='boolean'&&typeof saved.headingGuides==='boolean')saved.velocityGuides=saved.headingGuides;
+  if(saved.layout!==2){if(saved.left===210)delete saved.left;delete saved.decisionOverlay;saved.layout=2;}   // kararlar sol panele taşındı: eski varsayılanlar yenilenir
   for(const key of Object.keys(defaults))if(typeof saved[key]===typeof defaults[key])preferences[key]=saved[key];
 }catch{}
 const save=()=>{try{localStorage.setItem('bvrgym-layout-v2',JSON.stringify(preferences));}catch{}};
@@ -27,7 +28,8 @@ const teamOrder={blue:0,red:1};
 let selected=null,viewTime=null,paused=true,scrubbing=false,lastReceive=0,connectionError=null,
   lastLabels=0,listSignature='',filter='all',query='',scene,webglError=null;
 const operatorPanel=new OperatorPanel({container:document.querySelector('.surface'),toolbar:document.querySelector('.toolbar-actions'),buffer,formatTime});   // operatör kontrolü: canlı kayıtta görünür
-const decisionLog=new DecisionLog({panel:el('relative-empty'),surface:document.querySelector('.surface'),buffer,seek,preferences,save});
+const decisionLog=new DecisionLog({pane:el('decision-pane'),aircraftPane:el('aircraft-pane'),splitter:el('decision-splitter'),surface:document.querySelector('.surface'),
+  buffer,seek,preferences,save,phaseName:phase=>phaseName(phase),phaseColor:phase=>phaseColor(phase)});
 
 function theme(){el('toggle-theme').setAttribute('aria-checked',String(document.documentElement.dataset.theme==='dark'));}
 theme();el('toggle-theme').onclick=()=>{
@@ -50,7 +52,7 @@ el('toggle-detail').onclick=()=>panel('detail',el('detail-content').hidden);
 narrow.addEventListener('change',event=>{panel('objects',event.matches?false:preferences.list,false);panel('detail',event.matches?false:preferences.detail,false);});
 
 function panelWidth(side,width,persist=false){
-  const minimum=side==='left'?170:240,maximum=side==='left'?350:420;
+  const minimum=side==='left'?170:240,maximum=side==='left'?460:420;
   const other=side==='left'?(preferences.detail?preferences.right:32):(preferences.list?preferences.left:32);
   const available=el('layout').clientWidth-other-350;
   preferences[side]=Math.round(Math.max(minimum,Math.min(maximum,width,Math.max(minimum,available))));
@@ -277,7 +279,7 @@ function phaseSegments(id){
   const segments=[];let current=null;
   for(const sample of samples){
     const phase=sample.calc?.phase;
-    if(!Number.isFinite(phase)){current=null;continue;}
+    if(!Number.isFinite(phase)&&!phase){current=null;continue;}   // eski kayıtta sıra numarası, protokol v2'de ad
     if(current)current.end=sample.sim_time_s;
     if(current?.phase===phase)continue;
     current={phase,start:sample.sim_time_s,end:sample.sim_time_s,decision:sample.calc.decision};segments.push(current);
@@ -299,9 +301,9 @@ function drawPhaseStrip(bounds){
     mark.onclick=()=>seek(segment.start);host.append(mark);
   }
 }
-// Bir kayıt örneği ileri/geri: seçili nesnenin, yoksa bakış uçağının örnekleri.
-function step(direction){
-  const samples=(buffer.tracks.get(selected)??buffer.tracks.get(perspectiveId()))?.samples;
+// Bir kayıt örneği ileri/geri: verilen nesnenin, verilmezse seçili nesnenin, o da yoksa bakış uçağının örnekleri.
+function step(direction,id=selected){
+  const samples=(buffer.tracks.get(id)??buffer.tracks.get(perspectiveId()))?.samples;
   if(!samples?.length||viewTime===null)return;
   let lo=0,hi=samples.length;
   const before=direction>0?time=>time<=viewTime+1e-6:time=>time<viewTime-1e-6;
@@ -323,6 +325,11 @@ el('playback-speed').oninput=event=>setSpeed(playbackRates[Number(event.target.v
 for(const [index,button] of [...document.querySelectorAll('[data-rate]')].entries()){button.style.left=(100*index/(playbackRates.length-1))+'%';button.onclick=()=>setSpeed(Number(button.dataset.rate));}
 document.addEventListener('keydown',event=>{
   const target=event.target instanceof Element?event.target:null;
+  const isStepKey=event.ctrlKey&&!event.altKey&&!event.metaKey&&['ArrowLeft','ArrowRight'].includes(event.key);
+  if(isStepKey&&buffer.complete&&!toolbarMenus.some(menu=>menu.open)&&!target?.closest('input:not([type=range],[type=checkbox]),textarea,select')){
+    event.preventDefault();step(event.key==='ArrowRight'?1:-1,perspectiveId());   // uçağın her kaydı bir simülasyon adımıdır
+    return;
+  }
   if(toolbarMenus.some(menu=>menu.open)||event.altKey||event.ctrlKey||event.metaKey)return;
   if(event.code==='Space'){
     if(target?.closest('input:not([type="range"]),select,textarea,summary,[contenteditable]:not([contenteditable="false"])'))return;
@@ -392,25 +399,6 @@ function paintSwatches(entity,target){
     swatch.dataset.style=zone?zone.style:key==='line'?'line':'dash';
   }
 }
-let phaseLogKey='',phaseLogIndex=-1;
-function updatePhaseLog(id){
-  const segments=phaseSegments(id),list=el('phase-log');
-  if(phaseLogKey!==phaseCache.key){
-    phaseLogKey=phaseCache.key;phaseLogIndex=-1;
-    list.replaceChildren(...segments.slice(0,500).map(segment=>{
-      const item=document.createElement('li'),button=document.createElement('button'),swatch=document.createElement('i'),time=document.createElement('time'),name=document.createElement('span');
-      swatch.style.background=phaseColor(segment.phase);time.textContent=formatTime(segment.start);name.textContent=phaseName(segment.phase);
-      button.title=segment.decision||'';button.append(swatch,time,name);button.onclick=()=>seek(segment.start);item.append(button);return item;
-    }));
-    el('phase-log-count').textContent=segments.length?String(segments.length):'';
-  }
-  let lo=0,hi=segments.length;
-  while(lo<hi){const mid=(lo+hi)>>1;if(segments[mid].start<=viewTime)lo=mid+1;else hi=mid;}
-  const index=lo-1;
-  if(index===phaseLogIndex)return;
-  list.children[phaseLogIndex]?.firstChild.classList.remove('current');
-  list.children[index]?.firstChild.classList.add('current');phaseLogIndex=index;
-}
 // Hesaplar bakış uçağının gözünden: seçili uçak, füze seçiliyse taşıyıcısı, seçim yoksa dost uçak.
 function relativePanel(){
   const id=perspectiveId(),first=buffer.tracks.get(id)?.samples[0];
@@ -442,7 +430,7 @@ function relativePanel(){
   }
   el('calc-threat').textContent=!Number.isFinite(calc?.threat_range_nm)?'—':calc.threat_range_nm<=0?'Yok'
     :distance(calc.threat_range_m)+' · M'+number(calc.threat_mach,2)+(calc.threat_pitbull?' · pitbull':'');
-  paintSwatches(first,target);updatePhaseLog(id);
+  paintSwatches(first,target);
 }
 function renderList(){
   if(!buffer.complete)return;
@@ -503,7 +491,7 @@ async function poll(){
 function labels(){
   updateTimeline();updateFollow();
   operatorPanel.render(viewTime);   // operatör kontrolü
-  decisionLog.update({id:perspectiveId(),viewTime,paused,now:performance.now()/1000});
+  decisionLog.update({perspectiveId:perspectiveId(),isPanelHidden:el('objects-content').hidden,viewTime,paused,now:performance.now()/1000});
   const packet=buffer.packet,bounds=buffer.bounds();
   el('map-attribution').hidden=!preferences.basemap;
   el('map-status').textContent=scene.basemap.status;

@@ -74,6 +74,7 @@
   <dl class="shortcuts">
     <dt><kbd>Boşluk</kbd></dt><dd>Oynat / duraklat</dd>
     <dt><kbd>←</kbd> <kbd>→</kbd></dt><dd>1 s geri / ileri · <kbd>Shift</kbd> ile 10 s</dd>
+    <dt><kbd>Ctrl</kbd> <kbd>←</kbd> <kbd>→</kbd></dt><dd>Bir simülasyon adımı geri / ileri</dd>
     <dt><kbd>,</kbd> <kbd>.</kbd></dt><dd>Bir kayıt örneği geri / ileri</dd>
     <dt><kbd>↑</kbd> <kbd>↓</kbd></dt><dd>Oynatma hızı</dd>
     <dt><kbd>C</kbd></dt><dd>Cetvel · <kbd>Esc</kbd> temizle/kapat</dd>
@@ -87,11 +88,15 @@
   <div id="layout" class="content">
     <aside id="objects" class="objects">
       <button id="toggle-list" class="panel-arrow" aria-label="Nesne panelini kapat" aria-expanded="true" aria-controls="objects-content">‹</button>
-      <div id="objects-content" class="panel-body">
+      <div id="objects-content" class="objects-content">
+       <div id="aircraft-pane" class="panel-body">
         <h2>Uçaklar <span id="object-count" class="count">0</span></h2>
         <input id="object-search" type="search" placeholder="Nesne ara…" aria-label="Nesne ara">
         <select id="object-filter" aria-label="Takım filtresi"><option value="all">Tüm uçaklar</option><option value="blue">Dost takım</option><option value="red">Karşı takım</option></select>
         <div id="entity-list"></div><p id="list-empty" class="muted">Kayıt açarak başla.</p>
+       </div>
+       <div id="decision-splitter" class="dock-resizer" role="separator" tabindex="0" aria-label="Uçak listesi ile kararların sınırı" aria-orientation="horizontal" title="Sürükle · çift tık: otomatik"><span></span></div>
+       <section id="decision-pane" class="decision-log" aria-label="Kararlar"></section>
       </div>
       <div id="objects-resizer" class="panel-resizer" role="separator" tabindex="0" aria-label="Nesne paneli genişliği" aria-orientation="vertical"></div>
     </aside>
@@ -176,10 +181,6 @@
               <div class="wide"><dt title="Bana gelen en yakın düşman füzesi: mesafe · Mach · arayıcı">Tehdit füzesi</dt><dd id="calc-threat">—</dd></div>
             </dl>
           </section>
-          <details class="phase-log">
-            <summary>Manevra geçişleri <span id="phase-log-count" class="count"></span></summary>
-            <ol id="phase-log"></ol>
-          </details>
         </section>
       </div>
       <div id="detail-resizer" class="panel-resizer" role="separator" tabindex="0" aria-label="Bilgi paneli genişliği" aria-orientation="vertical"></div>

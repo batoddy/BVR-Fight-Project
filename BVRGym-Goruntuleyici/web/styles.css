@@ -78,10 +78,6 @@ main{grid-column:2;grid-row:1}
 .relative input[type=checkbox]{width:14px;height:14px;margin:0}
 .swatch{display:inline-block;width:14px;height:0;border-top:2px solid currentColor;flex:none}.swatch[data-style=dash]{border-top-style:dashed}
 .swatch[data-style=hatch]{height:9px;border:1.5px solid currentColor;border-radius:50%;background:repeating-linear-gradient(45deg,currentColor 0 1px,transparent 1px 3px)}
-.phase-log{margin-top:12px;padding-top:10px;border-top:1px solid var(--line)}.phase-log summary{min-height:28px;border:0;padding:0;justify-content:flex-start;background:transparent;font-size:13px;font-weight:600}
-.phase-log ol{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:2px;max-height:260px;overflow:auto}
-.phase-log button{width:100%;min-height:26px;display:flex;align-items:center;gap:8px;padding:2px 6px;border:1px solid transparent;font-size:12px;text-align:left;background:transparent;font-variant-numeric:tabular-nums}
-.phase-log button.current{background:var(--tint);border-color:var(--line)}.phase-log button i{width:8px;height:14px;border-radius:2px;flex:none}.phase-log time{color:var(--muted)}
 .zone-label{position:absolute;top:0;left:0;padding:1px 5px;font-size:11px;font-weight:600;line-height:1.3;white-space:nowrap;background:var(--panel);border:1px solid;border-radius:3px;pointer-events:none;opacity:.7}.zone-label.active{opacity:1}
 .analysis-label{position:absolute;top:0;left:0;padding:3px 7px;font-size:12px;line-height:1.35;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--text);background:var(--panel);border:1px solid var(--accent);border-radius:3px;box-shadow:0 1px 4px #0002;pointer-events:none}
 
