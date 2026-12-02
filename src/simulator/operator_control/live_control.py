@@ -31,6 +31,7 @@ class LiveControl:
         self.is_finished = False
         self.order = dict(seq=0, maneuver="hold")
         self.fire_seq = 0
+        self.throttle_norm = None             # None: gazı manevra belirler; manevra değişince de kalır
         self.new_events = []                  # (tür, alanlar): bir sonraki state'le kayda girer
         self.anchor_wall_s = self.anchor_sim_s = None   # devam ve hız değişiminde yeniden kurulur
 
@@ -72,7 +73,10 @@ class LiveControl:
     # =========================================================================
 
     def operator_packet(self):
-        packet = {OPERATOR_AIRCRAFT: dict(self.order, fire_seq=self.fire_seq)}
+        operator = dict(self.order, fire_seq=self.fire_seq)
+        if self.throttle_norm is not None:
+            operator["throttle_norm"] = self.throttle_norm
+        packet = {OPERATOR_AIRCRAFT: operator}
         return packet
 
     def take_events(self):
@@ -81,7 +85,7 @@ class LiveControl:
 
     def status(self):
         status = dict(paused=self.is_paused, speed=self.speed, time_s=self.time_s, finished=self.is_finished,
-                      order=self.order, fire_seq=self.fire_seq, recording=self.recording)
+                      order=self.order, fire_seq=self.fire_seq, throttle_norm=self.throttle_norm, recording=self.recording)
         return status
 
     # =========================================================================
@@ -123,6 +127,10 @@ class LiveControl:
         elif kind == "fire":
             self.fire_seq += 1
             self.new_events.append(("operator_fire", dict(fire_seq=self.fire_seq)))
+        elif kind == "throttle":
+            is_automatic = (request.get("value") is None)
+            self.throttle_norm = None if is_automatic else self._number(request, "value", 0.0, 1.0)
+            self.new_events.append(("operator_throttle", dict(throttle_norm=self.throttle_norm)))
         elif kind == "pause":
             self.is_paused = True
         elif kind == "resume":

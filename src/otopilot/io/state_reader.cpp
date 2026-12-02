@@ -255,6 +255,7 @@ void StateReader::read_operator(const Json& data, const std::string& id, Operato
         order.mode = json.value("mode", std::string());
         order.heading_deg = json.value("heading_deg", 0.0);
         order.fire_seq = json.at("fire_seq").get<int>();
+        order.throttle_norm = json.contains("throttle_norm") ? std::optional<double>(json.at("throttle_norm").get<double>()) : std::nullopt;   // yoksa gaz otomatik
     }
 }
 

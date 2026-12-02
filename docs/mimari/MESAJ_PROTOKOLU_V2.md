@@ -262,11 +262,12 @@ satırı, bir cevap satırı (JSON). Görüntüleyici sunucusu bağlanır; taray
 |---|---|---|
 | `{"type":"order","maneuver":...}` | aşağıdaki tablo | Yeni emir; eskisinin yerine geçer, `seq` +1 |
 | `{"type":"fire"}` | — | `fire_seq` +1; C++ red'in atanmış düşmanına bir atış emri verir |
+| `{"type":"throttle","value":1.0}` | 0–1 ya da `null` | Gaz, manevranınkinin yerine geçer ve manevra değişse de kalır; `null` otomatik |
 | `{"type":"pause"}` / `{"type":"resume"}` | — | Sim adım atmaz / devam eder |
 | `{"type":"speed","value":2}` | 0.5–20 | Gerçek zaman çarpanı |
 | `{"type":"status"}` | — | Yalnız durum döner |
 
-Cevap: `{"ok":true,"status":{"paused","speed","time_s","finished","order","fire_seq"}}` ya da
+Cevap: `{"ok":true,"status":{"paused","speed","time_s","finished","order","fire_seq","throttle_norm","recording"}}` ya da
 `{"ok":false,"error":"..."}`.
 
 | `maneuver` | Parametre | C++ |
@@ -285,12 +286,13 @@ uçak paketinde değil). Sim her tick son emri gönderir:
 ```
 
 - Başlangıç: `seq: 0`, `maneuver: "hold"`, `fire_seq: 0`.
-- C++ `seq` artınca manevrayı değiştirir; kendi biten manevra (`Done`) Hold'a döner.
+- C++ `seq` artınca manevrayı değiştirir; kendi biten manevra (`Done`) Hold'a döner, `out` hariç: kaçış yeni emre kadar sürer (karar 2026-12-02).
+- `throttle_norm` yalnız elle gaz verilmişse vardır; C++ manevranın yazdığı gazın üstüne yazar.
 - C++ `fire_seq` artınca bir kez `fire()` der (hedef: red'in düşman ataması); sonuç mevcut `launch_accepted` / `launch_rejected`.
 - C++ `decision` alanına `OPERATÖR · <manevra>` yazar.
 
 **Kayıt.** `events.jsonl`'a red için `operator_order {order_seq, maneuver, ...parametreler}` (olayın kendi `seq`'i kayıt sırasıdır) ve
-`operator_fire {fire_seq}`, emrin uygulandığı adımın zamanıyla. `manifest.json`'da
+`operator_fire {fire_seq}`, `operator_throttle {throttle_norm}`, emrin uygulandığı adımın zamanıyla. `manifest.json`'da
 `live: {"operator": "red", "control_port": 6001}`; normal koşuda `live: null`.
 
 ### `end`

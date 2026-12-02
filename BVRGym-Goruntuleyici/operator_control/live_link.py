@@ -12,7 +12,7 @@ import tempfile
 CONTROL_HOST = '127.0.0.1'   # sim yalnız yerel adreste dinler
 TIMEOUT_S = 0.5
 MAX_REPLY_BYTES = 64 * 1024
-REQUEST_TYPES = ('order', 'fire', 'pause', 'resume', 'speed', 'status')
+REQUEST_TYPES = ('order', 'fire', 'throttle', 'pause', 'resume', 'speed', 'status')
 CALCULATIONS = 'calculations.csv'   # recordings.CALCULATIONS; nesne dosyası değildir, ilk satırı tutulmaz
 LIVE_POLL_S = 0.1                   # canlı kayıtta sunucunun okuma aralığı (değilse RecordingStore.poll_seconds)
 

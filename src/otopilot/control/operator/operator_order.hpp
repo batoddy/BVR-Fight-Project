@@ -1,5 +1,6 @@
 #pragma once
 
+#include <optional>
 #include <string>
 
 // Operatör emri (protokol v2.2, sim --live): state'in operator.<id> alanı | StateReader::read_operator
@@ -14,4 +15,5 @@ struct OperatorOrder
     std::string mode;               // pursuit: "pure" / "lag" / "lead" / "collision"
     double heading_deg = 0;         // fly_heading: 0..360
     int fire_seq = 0;               // atış isteğinde artar
+    std::optional<double> throttle_norm;   // 0..1, manevranın gazının yerine geçer; boşsa gazı manevra belirler
 };

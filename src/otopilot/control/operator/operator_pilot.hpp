@@ -7,7 +7,8 @@
 #include "control/operator/operator_order.hpp"
 #include "model/aircraft.hpp"
 
-// Operatör pilotu (protokol v2.2): FSM yerine emirdeki manevrayı uçar. Karar vermez; kendi biten manevra (Done) Hold'a döner.
+// Operatör pilotu (protokol v2.2): FSM yerine emirdeki manevrayı uçar. Karar vermez; kendi biten manevra (Done) Hold'a döner,
+// Out hariç: kaçış, yeni emre kadar sürer. Emirde gaz varsa manevranın gazının yerine geçer.
 class OperatorPilot
 {
 public:

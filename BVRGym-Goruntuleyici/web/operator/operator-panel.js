@@ -5,6 +5,7 @@ import {munitionState} from '../units.js';
 
 const MANEUVERS=[['hold','Hold'],['commit','Commit'],['out','Out'],['crank','Crank'],['beam','Beam'],['notch','Notch'],['drag','Drag'],['recommit','Recommit']];
 const PURSUIT_MODES=[['pure','Pure'],['lag','Lag'],['lead','Lead'],['collision','Collision']];
+const THROTTLES=[[null,'Oto','Gazı manevra belirler'],[.1,'Rölanti','%10'],[.45,'Seyir','%45'],[.5,'Askeri','%50: art yakıcısız en yüksek'],[1,'AB','%100: tam art yakıcı']];   // seviyeler: C++ throttle:: (flight_command.hpp)
 const SPEEDS=[.5,1,2,4,10,20];   // sim'in kabul ettiği aralık: 0,5–20× (live_control.py)
 // Canlı gösterim en yeni ölçümün gerisinden akar, çünkü veri parça parça gelir: gecikme = (1,5 × geliş aralığı + 0,1 s) × hız.
 // Geliş aralığı ölçülür (sunucu kaydı her yoklamada baştan okur; uzun kayıtta aralık büyür).
@@ -24,6 +25,8 @@ export class OperatorPanel{
     this.pauseButton=make('button',{className:'operator-pause',title:'Sim\'i duraklat / devam ettir · Space'});
     this.pauseButton.onclick=()=>this.togglePause();
     this.speedButtons=SPEEDS.map(rate=>{const button=make('button',{title:'Sim hızı'},rate.toLocaleString('tr-TR')+'×');button.onclick=()=>this.send({type:'speed',value:rate});return button;});
+    this.throttleButtons=THROTTLES.map(([value,text,title])=>{const button=make('button',{title},text);button.onclick=()=>this.send({type:'throttle',value});return button;});
+    this.throttleNow=make('span',{className:'operator-throttle-now'});
     this.liveButton=make('button',{className:'operator-live',title:'Gösterimi sim\'in şu anına getir'},'Canlıya dön');
     this.liveButton.onclick=()=>{this.following=true;this.render(null);};
     this.state=make('span',{className:'operator-state'});
@@ -63,6 +66,7 @@ export class OperatorPanel{
         ...param(applied('flank',()=>{const value=angle(this.flankAngle,-180,180);return value===null?null:{angle_deg:value};}),this.flankAngle,make('small',{},'° · + sağ, − sol')),
         ...param(applied('offset',()=>{const value=angle(this.offsetAngle,0,180);return value===null?null:{angle_deg:value,side:this.offsetSide.value};}),this.offsetAngle,make('small',{},'°'),this.offsetSide),
         ...param(applied('fly_heading',()=>{const value=angle(this.heading,0,360);return value===null?null:{heading_deg:value};}),this.heading,make('small',{},'°')))),
+      section('Gaz',this.throttleNow,make('div',{className:'operator-speeds operator-throttles',role:'group',ariaLabel:'Gaz'},...this.throttleButtons)),
       section('Atış',
         make('div',{className:'operator-weapon'},this.ammo,this.wez),
         make('div',{className:'operator-fire-row'},this.fireButton,this.fireCrankButton)),
@@ -167,6 +171,9 @@ export class OperatorPanel{
     this.pauseButton.textContent=live.paused?'▶ Devam':'⏸ Duraklat';
     for(const [index,button] of this.speedButtons.entries())button.setAttribute('aria-pressed',String(SPEEDS[index]===live.speed));
     this.liveButton.hidden=this.following;
+    const throttle=live.throttle_norm??null;
+    for(const [index,button] of this.throttleButtons.entries())button.setAttribute('aria-pressed',String(THROTTLES[index][0]===throttle));
+    this.throttleNow.textContent=Number.isFinite(latest?.throttle_norm)?`Uçakta %${Math.round(latest.throttle_norm*100)}`+(throttle===null?' · manevra belirliyor':' · elle'):'';
     const order=live.order||{maneuver:'hold'};
     const detail=order.maneuver==='flank'?` ${order.angle_deg}°`:order.maneuver==='offset'?` ${order.angle_deg}° ${order.side==='right'?'sağ':'sol'}`
       :order.maneuver==='fly_heading'?` ${order.heading_deg}°`:order.maneuver==='pursuit'?' '+order.mode:'';

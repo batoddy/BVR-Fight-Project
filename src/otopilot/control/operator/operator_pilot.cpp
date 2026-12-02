@@ -1,5 +1,6 @@
 #include "control/operator/operator_pilot.hpp"
 
+#include <cmath>
 #include <stdexcept>
 
 #include "io/roles.hpp"
@@ -12,12 +13,19 @@ void OperatorPilot::step(Aircraft& own, const OperatorOrder& order)
         applied_seq_ = order.seq;
         label_ = order.maneuver;
     }
-    else if (active_->status(own) == ManeuverStatus::Done)   // Out ve Recommit kendi biter
+    else if (active_ != &maneuvers_.out && active_->status(own) == ManeuverStatus::Done)   // Recommit kendi biter; Out'ta kaçış sürer
     {
         active_ = &maneuvers_.hold;
         label_ = order.maneuver + " bitti → hold";
     }
     maneuvers_.fly(own, *active_);
+
+    std::string throttle_text;
+    if (order.throttle_norm)
+    {
+        own.command.set_throttle(*order.throttle_norm);   // manevranın yazdığı gazın üstüne
+        throttle_text = " · gaz %" + std::to_string(std::lround(*order.throttle_norm * 100.0));
+    }
 
     std::string fire_text;
     if (order.fire_seq > applied_fire_seq_)
@@ -26,7 +34,7 @@ void OperatorPilot::step(Aircraft& own, const OperatorOrder& order)
         fire_text = own.weapons.fire() ? " · atış emri" : " · atış yok: füze kalmadı";
     }
     own.state = "OPERATOR";
-    own.decision = "OPERATÖR · " + label_ + fire_text;
+    own.decision = "OPERATÖR · " + label_ + throttle_text + fire_text;
 }
 
 Maneuver& OperatorPilot::select(const OperatorOrder& order)
