@@ -22,6 +22,8 @@ FILES['/units.js'] = ('units.js', 'text/javascript; charset=utf-8')
 FILES['/inventory.js'] = ('inventory.js', 'text/javascript; charset=utf-8')
 FILES['/basemap.js'] = ('basemap.js', 'text/javascript; charset=utf-8')
 FILES['/ruler.js'] = ('ruler.js', 'text/javascript; charset=utf-8')
+FILES['/decision-log.js'] = ('decision-log.js', 'text/javascript; charset=utf-8')
+FILES['/decision-log.css'] = ('decision-log.css', 'text/css; charset=utf-8')
 FILES['/operator/operator-panel.js'] = ('operator/operator-panel.js', 'text/javascript; charset=utf-8')   # operatör kontrolü
 FILES['/operator/operator.css'] = ('operator/operator.css', 'text/css; charset=utf-8')                    # operatör kontrolü
 

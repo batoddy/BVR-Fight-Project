@@ -1,0 +1,22 @@
+/* Karar günlüğü (decision-log.js): bilgi panelindeki liste ve sahnenin solundaki son kararlar. */
+.decision-log{margin:8px 0 12px;padding:8px 0;border-top:1px solid var(--line)}
+.decision-log summary{min-height:28px;border:0;padding:0;justify-content:flex-start;background:transparent;font-size:13px;font-weight:600}
+.decision-tools{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:4px 0 6px}.decision-tools button{min-height:28px;padding:2px 6px;font-size:12px}
+.decision-options{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12px}.decision-options label{display:flex;align-items:center;gap:5px;font-size:12px}
+.decision-log ol{list-style:none;margin:6px 0 0;padding:0;display:grid;grid-template-columns:minmax(0,1fr);gap:2px;max-height:300px;overflow:auto}
+
+.decision-row{white-space:normal;display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px;align-items:baseline;font-size:12px;line-height:1.35;text-align:left;font-variant-numeric:tabular-nums}
+.decision-row span{display:grid;min-width:0;overflow-wrap:anywhere}.decision-row b{font-weight:600}.decision-row small{font-size:11px;color:var(--muted)}.decision-row time{color:var(--muted)}
+.decision-row.keep b{font-weight:400;color:var(--muted)}
+.decision-row.fire b{color:var(--red)}
+.decision-row.loop b{color:var(--missile)}
+.decision-log .decision-row{width:100%;min-height:26px;padding:3px 6px;border:1px solid transparent;border-left:3px solid transparent;background:transparent;border-radius:4px}
+.decision-log .decision-row.transition{border-left-color:var(--accent)}.decision-log .decision-row.fire{border-left-color:var(--red)}.decision-log .decision-row.loop{border-left-color:var(--missile)}
+.decision-log .decision-row.member{margin-left:12px;width:calc(100% - 12px)}
+.decision-log .decision-row:hover,.decision-log .decision-row.current{background:var(--tint)}
+
+.decision-toasts{position:absolute;left:14px;top:92px;z-index:3;width:330px;max-width:calc(100% - 28px);display:grid;gap:3px;pointer-events:none}
+.decision-toasts[hidden]{display:none}
+.decision-toasts>strong{font-size:12px;text-shadow:0 1px 4px var(--bg)}
+.decision-toasts .decision-row{padding:4px 8px;background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:4px}
+.decision-toasts .decision-row.keep{border-left-color:var(--line)}.decision-toasts .decision-row.fire{border-left-color:var(--red)}.decision-toasts .decision-row.loop{border-left-color:var(--missile)}

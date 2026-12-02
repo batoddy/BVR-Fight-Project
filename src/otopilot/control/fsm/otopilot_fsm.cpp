@@ -409,7 +409,9 @@ void OtopilotFSM::go_to(OtopilotState next)
 
 void OtopilotFSM::go_to(Aircraft& own, OtopilotState next, const char* text, const char* reason)
 {
+    const std::string earlier_decisions = (transitioned_this_step_) ? own.decision + " | " : "";   // aynı step'teki önceki geçişler ezilmesin
     record(own, text, reason);
+    own.decision = earlier_decisions + own.decision;
     state_ = next;
     transitioned_this_step_ = true;
 }

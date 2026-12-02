@@ -6,12 +6,14 @@ import {ALTITUDE_UNITS,SPEED_UNITS,DISTANCE_UNITS,ENEMY_ZONES,altitudeValue,alti
 import {inventoryPanel} from './inventory.js';
 import {Ruler} from './ruler.js';
 import {OperatorPanel} from './operator/operator-panel.js';   // operatör kontrolü
+import {DecisionLog} from './decision-log.js';
 
 const el=id=>document.getElementById(id);
 const defaults={left:210,right:280,dock:76,list:true,detail:true,mode:'3d',camera:'orbit',follow:true,
   altitudeGuides:true,velocityGuides:true,objectScale:1,trail:true,trailDuration:300,history:true,grid:true,basemap:false,missileOutcomes:false,labelMode:'all',labelNames:true,labelAltitude:true,labelSpeed:true,speedUnit:'mps',altitudeUnit:'ft',distanceUnit:'nm',
   overlayLine:true,overlayAta:true,overlayBearing:true,overlayRange:true,overlayAspect:false,overlayClosure:true,overlayRadar:true,overlayOwnWez:true,overlayEnemyWez:true,
-  overlaySternWez:false,overlayNez:false,overlayMar:false,overlayDr:false,overlayDor:false,overlayTr:false,overlayMsr:false};
+  overlaySternWez:false,overlayNez:false,overlayMar:false,overlayDr:false,overlayDor:false,overlayTr:false,overlayMsr:false,
+  decisionTransitionsOnly:false,decisionOverlay:true};
 const preferences={...defaults};
 try{
   const saved=JSON.parse(localStorage.getItem('bvrgym-layout-v2')||'{}');
@@ -25,6 +27,7 @@ const teamOrder={blue:0,red:1};
 let selected=null,viewTime=null,paused=true,scrubbing=false,lastReceive=0,connectionError=null,
   lastLabels=0,listSignature='',filter='all',query='',scene,webglError=null;
 const operatorPanel=new OperatorPanel({container:document.querySelector('.surface'),toolbar:document.querySelector('.toolbar-actions'),buffer,formatTime});   // operatör kontrolü: canlı kayıtta görünür
+const decisionLog=new DecisionLog({panel:el('relative-empty'),surface:document.querySelector('.surface'),buffer,seek,preferences,save});
 
 function theme(){el('toggle-theme').setAttribute('aria-checked',String(document.documentElement.dataset.theme==='dark'));}
 theme();el('toggle-theme').onclick=()=>{
@@ -500,6 +503,7 @@ async function poll(){
 function labels(){
   updateTimeline();updateFollow();
   operatorPanel.render(viewTime);   // operatör kontrolü
+  decisionLog.update({id:perspectiveId(),viewTime,paused,now:performance.now()/1000});
   const packet=buffer.packet,bounds=buffer.bounds();
   el('map-attribution').hidden=!preferences.basemap;
   el('map-status').textContent=scene.basemap.status;
