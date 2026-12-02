@@ -70,6 +70,20 @@ bool condition::enemy_in_my_r_cold(const Aircraft& own)
     return is_enemy_within_r_cold;
 }
 
+bool condition::in_desired_fire_range(const Aircraft& own, double tr_offset_nm)
+{
+    const bool is_cold_fire_range = (enemy_cold(own) && enemy_in_my_r_cold(own));
+    const bool is_front_fire_range = (!enemy_cold(own) && enemy_in_my_wez(own) && enemy_in_my_tr_plus(own, tr_offset_nm));
+    const bool is_in_desired_range = (is_cold_fire_range || is_front_fire_range);
+    return is_in_desired_range;
+}
+
+bool condition::in_fire_ata_limit(const Aircraft& own, double fire_ata_limit_deg)
+{
+    const bool is_nose_aligned = (std::abs(own.picture.ata_deg) <= fire_ata_limit_deg);
+    return is_nose_aligned;
+}
+
 bool condition::beyond_mrr(const Aircraft& own)
 {
     const bool is_beyond_mrr = (own.picture.range_3d_nm >= own.picture.mrr_nm);
@@ -123,10 +137,10 @@ bool condition::is_harmless_threat(const Aircraft& own, const Missile& threat)
     return is_threat_slower_than_me;
 }
 
-bool condition::is_dangerous_threat(const Aircraft& own, const Missile& threat)   // crank'teyken bana yetişebiliyor
+bool condition::is_dangerous_threat(const Missile& threat)   // crank'teyken bana yetişebiliyor
 {
     const bool can_reach_me_in_crank = (threat.target.catch_margin_if_target_cranks_nm >= 0.0);
-    const bool is_threat_dangerous = (threat.target.is_guided && !is_harmless_threat(own, threat) && can_reach_me_in_crank);
+    const bool is_threat_dangerous = (threat.target.is_guided && can_reach_me_in_crank);
     return is_threat_dangerous;
 }
 
@@ -134,7 +148,7 @@ bool condition::has_active_threat(const Aircraft& own)
 {
     const std::vector<const Missile*>& threats = own.picture.threats;
     const bool is_any_threat_dangerous = std::any_of(threats.begin(), threats.end(),
-                                                     [&own](const Missile* threat) { return is_dangerous_threat(own, *threat); });
+                                                     [](const Missile* threat) { return is_dangerous_threat(*threat); });
     return is_any_threat_dangerous;
 }
 
@@ -153,10 +167,12 @@ bool condition::has_active_threat_if_i_go_hot(const Aircraft& own)
     return is_any_threat_dangerous;
 }
 
-bool condition::supporting(const Aircraft& own)
+bool condition::supporting(const Aircraft& own, double shortfall_tolerance_nm)
 {
     const Missile* missile = own.weapons.active_missile();
-    const bool is_supporting = (own.weapons.launch_pending() || (missile != nullptr && !missile->target.is_pitbull));
+    const bool is_missile_supporting = (missile != nullptr && !missile->target.is_pitbull
+                                        && missile->target.catch_margin_nm >= -shortfall_tolerance_nm);
+    const bool is_supporting = (own.weapons.launch_pending() || is_missile_supporting);
     return is_supporting;
 }
 

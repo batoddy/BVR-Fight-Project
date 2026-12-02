@@ -1,6 +1,5 @@
 #include "control/fsm/decisions_fsm.hpp"
 
-#include <cmath>
 #include <optional>
 
 #include "calculations/trade.hpp"
@@ -28,22 +27,19 @@ Decision<AbortDecision> decide::is_abort_needed(const Aircraft& own)
 // COMMIT  —  ilk atış noktası: TR + görevin erken atış payı (Pk ikinci aşamada)
 // ========================================================================================================
 
-// Sıra: atacak füzem kalmadı → Reassess; atış noktasındayım (cold: R_cold, hot/flank/beam: WEZ ve TR + ofset) ve burun limitindeyim → at; yoksa yaklaş.
+// Sıra: atacak füzem kalmadı → Reassess; istediğim atış noktasındayım ve burun limitindeyim → at; yoksa yaklaş.
 Decision<FireAction, ApproachMethod> decide::fire_timing(const Aircraft& own)
 {
-    const double firing_ata_deg_limit = 15.0;
-    const bool is_enemy_cold = (condition::enemy_aspect(own) == Aspect::Cold);
-    const bool is_at_tail_fire_point = (condition::enemy_in_my_r_cold(own));                                                        // cold: tail WEZ
-    const bool is_at_front_fire_point = (condition::enemy_in_my_wez(own) && condition::enemy_in_my_tr_plus(own, FIRE_OFFSET_NM));   // hot/flank/beam: TR + ofset
-    const bool is_at_fire_point = (is_enemy_cold) ? is_at_tail_fire_point : is_at_front_fire_point;
-    const bool is_enemy_in_fire_limit = (std::abs(own.picture.ata_deg) <= firing_ata_deg_limit);   
+    const bool is_enemy_cold = condition::enemy_cold(own);
+    const bool is_at_fire_point = condition::in_desired_fire_range(own, FIRE_OFFSET_NM);
+    const bool is_nose_in_fire_limit = condition::in_fire_ata_limit(own, FIRING_ATA_LIMIT_DEG);
 
     Decision<FireAction, ApproachMethod> decision = {FireAction::HoldFire, "atış noktasına yaklaşıyorum", ApproachMethod::PurePursuit};
     if (own.weapons.missiles_left() == 0)
     {
         decision = {FireAction::ReassessMidEngagement, "atacak füzem kalmadı"};
     }
-    else if (is_at_fire_point && is_enemy_in_fire_limit)
+    else if (is_at_fire_point && is_nose_in_fire_limit)
     {
         decision = {FireAction::FireAndSupport, (is_enemy_cold) ? "düşman cold, tail WEZ'de" : "TR + ofsete girdim"};
     }
@@ -151,52 +147,79 @@ Decision<SupportWithThreatAction> decide::when_to_stop_support_with_threat(const
 // TRADE  —  bana tehlikeli füze geliyor, desteklediğim füzem yok
 // ========================================================================================================
 
-// Sırayla: tehdit etkisiz → tehdit pitbull ya da kaçış anı geçti → pitbull füzem yetişiyor → şimdi at → yaklaş → crank ile savun → kaç
+// Sırayla: tehdit etkisiz → kaçış zorunlu → pitbull füzem yetişiyor → istediğim menzilde at/dön → crank sönümlüyorsa crank → zaman payı varsa pursuit → son pencerede at/dön → kaç
 // Senaryo: tehdit için "ben crank" (latest_break_time_left_s, crank_defends), füzem için "ikimiz crank".
-// "Atabilirim" şimdilik ATA sınırı içermez; TurnToFire eklenecek. TODO: pursuit ↔ crank gidip gelmesi için histerezis.
 Decision<TradeAction, TradeManeuver> decide::trade_decision(const Aircraft& own)
 {
     const Missile* threat = own.picture.threat;
     const Missile* my_missile = own.weapons.active_missile();
 
-    const std::optional<double> latest_break_time_left_s = (threat != nullptr) ? trade::latest_break_time_left_s(own, *threat, ESCAPE_SAFETY_NM) : std::nullopt;   // t_kritik, mesafe payıyla
+    const std::optional<double> latest_break_time_left_s = (threat != nullptr) ? trade::latest_break_time_left_s(own, *threat, ESCAPE_SAFETY_NM) : std::nullopt;
     const bool crank_defends = (threat != nullptr && trade::crank_defends(own, *threat, ESCAPE_SAFETY_NM));
-    const std::optional<double> my_pitbull_time_left_if_fire_now_s = trade::my_pitbull_time_left_if_fire_now_s(own);   // senaryo: düşman crank
+    const bool can_crank_defend_after_fire = (threat != nullptr && trade::crank_defends_after_turn_to_fire(own, *threat, ESCAPE_SAFETY_NM, FIRING_ATA_LIMIT_DEG));
+    const std::optional<double> fire_slack_s = (threat != nullptr) ? trade::fire_slack_time_s(own, *threat, ESCAPE_SAFETY_NM, FIRING_ATA_LIMIT_DEG) : std::nullopt;
+    const double my_catch_if_fire_now_nm = trade::my_catch_margin_if_fire_now_nm(own);
 
     const bool is_threat_gone = (!condition::has_active_threat_if_i_go_hot(own));   // hot payı: Trade pursuit de uçar, çıkışı Reassess_Mid → Commit'e gidebilir
     const bool is_threat_pitbull = (threat != nullptr && threat->target.is_pitbull);
+    const bool is_escape_required_now = ((is_threat_pitbull || !latest_break_time_left_s) && !crank_defends);
     const bool has_catching_pitbull_missile = (my_missile != nullptr && my_missile->target.is_pitbull
                                                && my_missile->target.catch_margin_nm >= -CATCH_SHORTFALL_TOLERANCE_NM);   // ikinci atış yok
+
     const bool has_missile_to_fire = (own.weapons.missiles_left() > 0);
-    const bool is_enemy_in_wez = (condition::enemy_in_my_wez(own));
-    const bool is_fire_in_time = (my_pitbull_time_left_if_fire_now_s && latest_break_time_left_s
-                                  && *my_pitbull_time_left_if_fire_now_s <= *latest_break_time_left_s);   // şimdi atarsam kaçmam gerekmeden pitbull olur
+    const bool is_enemy_in_wez = condition::enemy_in_my_wez(own);
+    const bool is_at_desired_range = condition::in_desired_fire_range(own, FIRE_OFFSET_NM);
+    const bool is_nose_in_fire_limit = condition::in_fire_ata_limit(own, FIRING_ATA_LIMIT_DEG);
+    const bool can_my_missile_catch = (my_catch_if_fire_now_nm >= MIN_FIRE_CATCH_MARGIN_NM);
+    const bool can_support_if_fire_now = (can_my_missile_catch && (can_crank_defend_after_fire || (fire_slack_s && *fire_slack_s >= 0.0)));
+    const bool has_time_to_close_in = (fire_slack_s && *fire_slack_s > FIRE_SLACK_MIN_S);
+
+    const bool should_fire_at_desired_range = (has_missile_to_fire && is_at_desired_range && can_support_if_fire_now);
+    const bool should_drain_with_crank = (has_missile_to_fire && !is_at_desired_range && crank_defends);
+    const bool should_close_in_with_pursuit = (has_missile_to_fire && is_enemy_in_wez && !is_at_desired_range && has_time_to_close_in);
+    const bool should_fire_at_last_window = (has_missile_to_fire && can_support_if_fire_now);
 
     Decision<TradeAction, TradeManeuver> decision = {TradeAction::ColdDefend, "savunamıyorum: kaç"};
     if (is_threat_gone)
     {
         decision = {TradeAction::ThreatGone, "tehdit etkisiz kaldı"};
     }
-    else if (is_threat_pitbull || !latest_break_time_left_s)
+    else if (is_escape_required_now)
     {
         decision = {TradeAction::ColdDefend, (is_threat_pitbull) ? "tehdit pitbull: kaç" : "kaçış anı geldi: kaç"};
     }
     else if (has_catching_pitbull_missile)
     {
         decision = (crank_defends) ? Decision<TradeAction, TradeManeuver>{TradeAction::KeepTrading, "pitbull füzem yetişiyor, crank savunuyor", TradeManeuver::Crank}
-                                           : Decision<TradeAction, TradeManeuver>{TradeAction::ColdDefend, "pitbull füzem yetişiyor, crank savunmuyor: kaç"};
+                                   : Decision<TradeAction, TradeManeuver>{TradeAction::ColdDefend, "pitbull füzem yetişiyor, crank savunmuyor: kaç"};
     }
-    else if (has_missile_to_fire && is_enemy_in_wez && is_fire_in_time)
+    else if (should_fire_at_desired_range && is_nose_in_fire_limit)
     {
-        decision = {TradeAction::FireAndSupportWithThreat, "şimdi atarsam kaçmadan pitbull olur"};
+        decision = {TradeAction::FireAndSupportWithThreat, "istediğim menzildeyim: ateş"};
     }
-    else if (has_missile_to_fire && !is_enemy_in_wez)
+    else if (should_fire_at_desired_range)
     {
-        decision = {TradeAction::KeepTrading, "WEZ dışındayım, kaçış anına vakit var: yaklaş", TradeManeuver::PurePursuit};
+        decision = {TradeAction::KeepTrading, "istediğim menzildeyim: atış için burun çeviriyorum", TradeManeuver::TurnToFire};
     }
-    else if (has_missile_to_fire && crank_defends)
+    else if (should_drain_with_crank)
     {
-        decision = {TradeAction::KeepTrading, "atmak istiyorum, crank savunuyor", TradeManeuver::Crank};
+        decision = {TradeAction::KeepTrading, "uzaktayım, crank tehdidi sönümlüyor", TradeManeuver::Crank};
+    }
+    else if (should_close_in_with_pursuit)
+    {
+        decision = {TradeAction::KeepTrading, "zaman payım var: atış menziline yaklaşıyorum", TradeManeuver::PurePursuit};
+    }
+    else if (should_fire_at_last_window && is_nose_in_fire_limit)
+    {
+        decision = {TradeAction::FireAndSupportWithThreat, "son güvenli pencere: ateş"};
+    }
+    else if (should_fire_at_last_window)
+    {
+        decision = {TradeAction::KeepTrading, "son güvenli pencere: atış için burun çeviriyorum", TradeManeuver::TurnToFire};
+    }
+    else if (crank_defends)
+    {
+        decision = {TradeAction::KeepTrading, "atış penceresi yok, crank savunuyor", TradeManeuver::Crank};
     }
     return decision;
 }
@@ -276,7 +299,7 @@ Decision<AfterMyMissileAction> decide::next_after_my_missile(const Aircraft& own
     }
     else if (is_enemy_cold)
     {
-        decision = {AfterMyMissileAction::EnemyCold, "düşman cold"};
+        decision = {AfterMyMissileAction::Reengage, "düşman cold: baskı için yaklaşıyorum"};
     }
     else if (!is_in_dor)
     {
@@ -355,7 +378,7 @@ Decision<EnemyColdAction> decide::chase_or_let_go(const Aircraft& own)
 {
     // TODO: BOŞ — kovalamaya değer mi: menzil, düşman hızı, füzem var mı
     // GEÇİCİ — BAKILACAK: PROGRAM ÇÖKMESİN DİYE HEP BIRAKIYOR (ABORT)
-    Decision<EnemyColdAction> decision = {EnemyColdAction::Abort, "GEÇİCİ: kovalama kararı yazılmadı"};
+    Decision<EnemyColdAction> decision = {EnemyColdAction::Chase, "GEÇİCİ: kovalama kararı yazılmadı"};
     return decision;
 }
 

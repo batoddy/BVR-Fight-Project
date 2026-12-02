@@ -1,11 +1,29 @@
 #include "calculations/trade.hpp"
 
 #include <algorithm>
+#include <cmath>
 
 #include "calculations/engagement.hpp"
 #include "calculations/missile_geometry.hpp"
+#include "calculations/turn.hpp"
 #include "common/formulas.hpp"
 #include "common/units.hpp"
+
+namespace
+{
+    constexpr double TURN_TO_FIRE_G = 4.0;   // g, atış açısına dönerken kullanılan yük faktörü (Pursuit::G_LIMIT ile aynı)
+
+    // Burnum atış limitinin dışındaysa, atış limitine dönmek için gereken süreyi hesaplar.
+    double turn_to_fire_time_s(const Aircraft& own, double fire_ata_limit_deg)
+    {
+        const double speed_kt = own.kinematics.tas_kt;
+        const double turn_g = std::min(TURN_TO_FIRE_G, own.profile.max_g);
+        const double radius_m = turn::radius_m(speed_kt, turn_g);
+        const double extra_ata_deg = std::max(0.0, std::abs(own.picture.ata_deg) - fire_ata_limit_deg);
+        const double turn_duration_s = turn::time_s(extra_ata_deg, radius_m, speed_kt);
+        return turn_duration_s;
+    }
+}
 
 // Crank'i en geç ne zaman bırakıp kaçabileceğimi bulur.
 // Bekleme süresini tablonun adımıyla 0'dan başlayarak artırır. Her bekleme süresi için şunu sınar:
@@ -33,7 +51,7 @@ std::optional<double> trade::latest_break_time_left_s(const Aircraft& own, const
     std::optional<double> latest_break_time_left;
     bool can_escape = true;
     double crank_time_s = 0.0;
-    while (can_escape && threat_flight_time_s + crank_time_s + out_turn_time_s < table.flight_end_s)
+    while (can_escape && threat_flight_time_s + crank_time_s < table.flight_end_s)
     {
         const double break_flight_time_s = threat_flight_time_s + crank_time_s;           // crank'i bıraktığım an tehdidin uçuş süresi
         const double turn_end_flight_time_s = break_flight_time_s + out_turn_time_s;      // dönüşü bitirdiğim an tehdidin uçuş süresi
@@ -66,6 +84,30 @@ bool trade::crank_defends(const Aircraft& own, const Missile& threat, double esc
     const double threat_reach_nm = missile_geometry::most_closed_nm(threat.profile.flight_table, threat.flight_time_s, engagement::crank_own_closure_kt(own));
     const bool is_defended = (threat_reach_nm < gap_now_nm - escape_safety_nm);
     return is_defended;
+}
+
+// Burnumu atış açısına çevirip ateş ettikten sonra crank'te kalırsam tehdidin bana yetişip yetişemeyeceğini hesaplar.
+// Dönüş boyunca tehdide kendi hızımla yaklaşırım, tehdit de uçuş tablosuna göre yol alır.
+// Dönüş sonunda kalan mesafe için, crank'te tehdidin kapatabileceği en büyük yol emniyet payından kısaysa güvendeyim.
+//   Parametre: own: Benim uçağım.
+//              threat: Bana gelen füze. Mesafesi ve uçuş süresi bu adımda güncellenmiş olmalıdır.
+//              escape_safety_nm: Emniyet mesafesi (NM). Kararlar verir.
+//              fire_ata_limit_deg: Atış için azami burun açısı (derece). Kararlar verir.
+//   Döndürür:  Atışa dönüp ateş ettikten sonra crank'te kalırsam tehdit en az escape_safety_nm kala bitiyorsa true döndürür.
+bool trade::crank_defends_after_turn_to_fire(const Aircraft& own, const Missile& threat, double escape_safety_nm, double fire_ata_limit_deg)
+{
+    const MissileFlightTable& table = threat.profile.flight_table;
+    const double nose_turn_s = turn_to_fire_time_s(own, fire_ata_limit_deg);
+    const double flight_time_after_turn_s = threat.flight_time_s + nose_turn_s;
+
+    const double gap_now_nm = threat.target.range_nm - feet_to_nmile(threat.profile.blast_radius_ft);
+    const double threat_path_in_turn_nm = missile_geometry::flown_distance_nm(table, flight_time_after_turn_s) - missile_geometry::flown_distance_nm(table, threat.flight_time_s);
+    const double own_approach_in_turn_nm = travel_distance_nm(own.kinematics.tas_kt, nose_turn_s);
+    const double gap_after_turn_nm = gap_now_nm - threat_path_in_turn_nm - own_approach_in_turn_nm;
+
+    const double threat_reach_after_turn_nm = missile_geometry::most_closed_nm(table, flight_time_after_turn_s, engagement::crank_own_closure_kt(own));
+    const bool is_defended_after_fire = (threat_reach_after_turn_nm < gap_after_turn_nm - escape_safety_nm);
+    return is_defended_after_fire;
 }
 
 // Ben crank'teyken tehdidin kaç saniye sonra pitbull olacağını hesaplar.
@@ -110,6 +152,40 @@ std::optional<double> trade::my_pitbull_time_left_if_fire_now_s(const Aircraft& 
     const double gap_nm = own.picture.range_3d_nm - missile.pitbull_range_nm;
     const std::optional<double> pitbull_time_left = missile_geometry::time_to_close_s(missile.flight_table, 0.0, own.picture.enemy_crank_closing_kt, gap_nm);
     return pitbull_time_left;
+}
+
+// Şimdi atarsam, düşman crank'teyken füzemin düşmana ne kadar farkla yetişeceğini hesaplar.
+//   Parametre: own: Benim uçağım. Ana silahımın uçuş tablosu, düşmana mesafem ve düşmanın crank'teki hızı kullanılır.
+//   Döndürür:  Yetişme payı (NM). Artıysa füzem bu kadar farkla yetişir, eksiyse düşman crank'teyken yetişemez.
+double trade::my_catch_margin_if_fire_now_nm(const Aircraft& own)
+{
+    const MissileProfile& missile = own.profile.main_weapon;
+    const double gap_nm = own.picture.range_3d_nm - feet_to_nmile(missile.blast_radius_ft);
+    const double reachable_nm = missile_geometry::most_closed_nm(missile.flight_table, 0.0, own.picture.enemy_crank_closing_kt);
+    const double margin_nm = reachable_nm - gap_nm;
+    return margin_nm;
+}
+
+// Şimdi atışa yönelip ateş edersem, füzem pitbull olduktan sonra son kaçış anına kaç saniye pay kalacağını hesaplar.
+// Burnum atış açısının dışındaysa önce o açıya dönüş süresini ekler.
+//   Parametre: own: Benim uçağım.
+//              threat: Bana gelen füze.
+//              escape_safety_nm: Kaçış emniyet mesafesi (NM). Kararlar verir.
+//              fire_ata_limit_deg: Atış için azami burun açısı (derece). Kararlar verir.
+//   Döndürür:  Zaman payı (s). Sıfır ya da artıysa atıp pitbull'a kadar destekleyip kaçabilirim.
+//              Füzem pitbull'a erişemiyorsa ya da şimdi bile kaçamıyorsam boş döndürür.
+std::optional<double> trade::fire_slack_time_s(const Aircraft& own, const Missile& threat, double escape_safety_nm, double fire_ata_limit_deg)
+{
+    const std::optional<double> latest_break_s = latest_break_time_left_s(own, threat, escape_safety_nm);
+    const std::optional<double> my_pitbull_s = my_pitbull_time_left_if_fire_now_s(own);
+    const double nose_turn_s = turn_to_fire_time_s(own, fire_ata_limit_deg);
+
+    std::optional<double> slack_time_s;
+    if (latest_break_s && my_pitbull_s)
+    {
+        slack_time_s = *latest_break_s - (nose_turn_s + *my_pitbull_s);
+    }
+    return slack_time_s;
 }
 
 // Füzemi crank'le desteklerken çıkış mesafesine kaç saniyede varacağımı hesaplar.

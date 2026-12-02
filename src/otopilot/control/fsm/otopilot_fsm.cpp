@@ -113,11 +113,16 @@ void OtopilotFSM::step_trade(Aircraft& own)
 
     switch (decision.choice)
     {
-    case TradeAction::KeepTrading:   // atış anını bekle: yaklaş ya da crank ile savun
+    case TradeAction::KeepTrading:   // atış anını bekle: yaklaş, crank ile savun ya da atışa burun çevir
         if (decision.method == TradeManeuver::Crank)
         {
             maneuvers_.fly(own, maneuvers_.crank);
             record_keep(own, " TRADE: CRANK", decision.reason);
+        }
+        else if (decision.method == TradeManeuver::TurnToFire)
+        {
+            fly_approach(own, ApproachMethod::PurePursuit);
+            record_keep(own, " TRADE: TURN TO FIRE", decision.reason);
         }
         else
         {
@@ -350,7 +355,7 @@ void OtopilotFSM::check_threat(Aircraft& own)   // tehdit gelince: kaçış anı
         {
             go_to(own, OtopilotState::ColdDefend, " -> COLD_DEFEND", "kaçış anı geldi: kaç");
         }
-        else if (condition::supporting(own))   // atış emrim bekliyor ya da desteklediğim füze henüz pitbull değil
+        else if (condition::supporting(own, decide::CATCH_SHORTFALL_TOLERANCE_NM))   // atış emrim bekliyor ya da yetişebilen aktif füzem henüz pitbull değil
         {
             go_to(own, OtopilotState::Support_w_Threat, " -> SUPPORT_W_THREAT", "desteklerken bana tehlikeli füze geliyor");
         }

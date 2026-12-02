@@ -28,14 +28,17 @@ enum class FireAction { HoldFire, FireAndSupport, ReassessMidEngagement };
 enum class SupportAction { KeepSupporting, Out, ReassessMidEngagement };
 enum class SupportWithThreatAction { KeepSupporting, Support, ReassessMidEngagement, ColdDefend };   // Support: tehdit etkisiz kaldı, tehditsiz desteğe devam
 enum class TradeAction { KeepTrading, FireAndSupportWithThreat, ColdDefend, ThreatGone };   // ThreatGone: tehdit etkisiz kaldı (→ Reassess_Mid)
-enum class TradeManeuver { PurePursuit, Crank };                                            // KeepTrading'de ne uçulacağı: yaklaş ya da crank ile savun
+enum class TradeManeuver { PurePursuit, Crank, TurnToFire };                                // KeepTrading'de ne uçulacağı: yaklaş, crank ile savun ya da atış için burun çevir
 enum class ColdDefenseAction { KeepRunning, Drag, Notch, EndDefense };                       // out ile kaç, drag / notch (şimdilik seçenek), füze etkisiz
 enum class ChaseAction { KeepChasing, FireAndSupport, EnemyTurnedHot, GiveUp };   // kovala, at, düşman bana döndü (→ Commit), pes ettim (→ Abort)
 
 namespace decide
 {
     inline constexpr double CATCH_SHORTFALL_TOLERANCE_NM = 0.5;   // NM, füzem bundan fazla eksik kalıyorsa destek bırakılır; ufak hatada bırakılmaz
-    inline constexpr double FIRE_OFFSET_NM = 1.0;   // NM, TR'nin bu kadar dışında atılır
+    inline constexpr double FIRE_OFFSET_NM = 1.0;                 // NM, TR'nin bu kadar dışında atılır
+    inline constexpr double FIRING_ATA_LIMIT_DEG = 15.0;          // derece, atış için azami |ATA|
+    inline constexpr double MIN_FIRE_CATCH_MARGIN_NM = 1.0;       // NM, Trade'de atacağım füze düşman crank yapsa bile en az bu payla yetişmeli
+    inline constexpr double FIRE_SLACK_MIN_S = 3.0;               // s, Trade'de son güvenli atış penceresi ve pursuit → crank dönüş payı
     inline constexpr double LATE_PITBULL_MARGIN_S = 5.0;   // s, füzem çıkış mesafesine varmamdan bu kadar sonrasına kadar pitbull olacaksa yetişiyor sayılır; 1-2 s'lik farkla bırakılmaz
     inline constexpr double ESCAPE_SAFETY_NM = 1.0;   // NM, politika, kaynaksız: kaçarken füze arkamda en az bu kadar mesafede bitmeli (2026-11-07 "zararsız füze ≥ 1 NM" başlangıcı); simde ölçülüp ayarlanacak; Trade, SWT ve check_threat kullanır
 

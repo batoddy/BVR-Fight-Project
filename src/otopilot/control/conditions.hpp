@@ -22,6 +22,8 @@ namespace condition
     bool enemy_in_my_tr_plus(const Aircraft& own, double extra_nm);   // menzil ≤ TR + extra_nm; TR yoksa false
     bool enemy_in_my_msr(const Aircraft& own);     // menzil ≤ MSR (weapons.enemy_in_msr)
     bool enemy_in_my_r_cold(const Aircraft& own);  // menzil ≤ R_cold'um: kaçan düşmana füzem yetişir
+    bool in_desired_fire_range(const Aircraft& own, double tr_offset_nm);     // istediğim atış menzilindeyim: cold'da R_cold, diğerlerinde WEZ ve TR + tr_offset_nm
+    bool in_fire_ata_limit(const Aircraft& own, double fire_ata_limit_deg);   // burnum atış açısı içinde: |ATA| ≤ fire_ata_limit_deg
     bool beyond_mrr(const Aircraft& own);          // menzil ≥ MRR: recommit yapıp atarsam sonraki out'ta kaçabilirim
     Aspect enemy_aspect(const Aircraft& own);      // düşmanın burnu bana göre (picture.ta_deg)
     Aspect my_aspect(const Aircraft& own);         // benim burnum düşmana göre (picture.ata_deg)
@@ -31,9 +33,9 @@ namespace condition
     bool out_of_missiles(const Aircraft& own);     // atılacak füzem kalmadı ve canlı füzem yok
     bool has_alive_threat(const Aircraft& own);                            // bana gelen havada füze var (kilitli ya da inertial; picture.threats)
     bool is_harmless_threat(const Aircraft& own, const Missile& threat);    // füze benden yavaş
-    bool is_dangerous_threat(const Aircraft& own, const Missile& threat);   // füze güdümlü, benden hızlı ve crank'teyken bana yetişebiliyor
+    bool is_dangerous_threat(const Missile& threat);                        // füze güdümlü ve crank'teyken bana yetişebiliyor
     bool has_active_threat(const Aircraft& own);                            // threats içinde tehlikeli füze var (bütün liste)
     bool is_dangerous_threat_if_i_go_hot(const Missile& threat);            // füze güdümlü ve füzeye doğru dönsem bana yetişebiliyor
     bool has_active_threat_if_i_go_hot(const Aircraft& own);                // threats içinde, füzeye doğru dönsem bana yetişebilecek füze var
-    bool supporting(const Aircraft& own);          // atış emrim bekliyor ya da desteklediğim füze henüz pitbull değil
+    bool supporting(const Aircraft& own, double shortfall_tolerance_nm);    // atış emrim bekliyor ya da yetişebilen aktif füzem henüz pitbull değil
 }
