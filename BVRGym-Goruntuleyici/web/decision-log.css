@@ -20,12 +20,12 @@
 .decision-row.loop small.now{color:var(--text);font-weight:600}
 .decision-row.loop b{color:var(--missile)}
 .decision-log .decision-row{width:100%;min-height:26px;padding:3px 6px;border:1px solid transparent;border-left:4px solid transparent;background:transparent;border-radius:4px}
-.decision-log .decision-row.loop{border-left-color:var(--missile)}
+.decision-log .decision-row.loop{border-left:4px dashed var(--muted)}
 .decision-log .decision-row.member{margin-left:12px;width:calc(100% - 12px)}
 .decision-log .decision-row:hover,.decision-log .decision-row.current{background:var(--tint)}
 
 .decision-toasts{position:absolute;left:14px;top:92px;z-index:3;width:330px;max-width:calc(100% - 28px);display:grid;gap:3px;pointer-events:none}
 .decision-toasts[hidden]{display:none}
 .decision-toasts>strong{font-size:12px;text-shadow:0 1px 4px var(--bg)}
-.decision-toasts .decision-row{padding:4px 8px;background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:4px}
-.decision-toasts .decision-row.keep{border-left-color:var(--line)}.decision-toasts .decision-row.fire{border-left-color:var(--red)}.decision-toasts .decision-row.loop{border-left-color:var(--missile)}
+.decision-toasts .decision-row{padding:4px 8px;background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--line);border-radius:4px}
+.decision-toasts .decision-row.loop{border-left:4px dashed var(--muted)}

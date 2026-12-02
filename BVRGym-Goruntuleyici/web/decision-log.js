@@ -15,7 +15,12 @@ function splitText(text){
   return {title,reason};
 }
 
-// Bir uçağın örneklerinden satırlar: {start,end,title,reason,phase,isTransition,isFire,isManeuver}.
+// Kenar rengi durumdur (otopilot_state.hpp adları; SHOT, DEFEND, COLD eski kayıtlardan).
+const STATE_COLORS={COMMIT:'#2563eb',RECOMMIT:'#2563eb',CHASE:'#2563eb',SUPPORT:'#9333ea',SUPPORT_W_THREAT:'#9333ea',SHOT:'#9333ea',
+  TRADE:'#eab308',OUT:'#ea580c',COLD_DEFEND:'#ea580c',DEFEND:'#ea580c',ABORT:'#dc2626',OPERATOR:'#14b8a6'};
+export const stateColor=state=>STATE_COLORS[state]??'#64748b';   // REASSESS_* ve durumu yazmayan eski kayıtlar gri
+
+// Bir uçağın örneklerinden satırlar: {start,end,title,reason,state,phase,isTransition,isFire,isManeuver}. state: geçişte gidilen durum.
 // phase: kararın uçurduğu manevra. C++ geçiş tick'inde eski manevrayı uçar; bu yüzden kararın ilk SETTLE_SAMPLES örneğindeki
 // son manevra kararınkidir, sonraki değişim ayrı manevra satırı olur.
 export function decisionRows(samples){
@@ -26,17 +31,20 @@ export function decisionRows(samples){
       const text=calc.decision||'',key=(calc.state||'')+'\n'+text,start=sample.sim_time_s,isNew=(key!==previousText);
       for(const row of current)row.end=start;
       if(isNew){
-        current=text.split(SEPARATOR).filter(part=>part.trim()).map(part=>{
+        const parts=text.split(SEPARATOR).filter(part=>part.trim());
+        current=parts.map((part,index)=>{
           const {title,reason}=splitText(part);
           const isTransition=(/->|→/.test(title)||calc.state==='OPERATOR');   // operatörün her yeni emri de geçiştir
           const fullTitle=title.startsWith('->')?(previousState+' '+title).trim():title;   // üst kurallar kaynağı yazmaz: " -> TRADE"
-          return {start,end:start,title:fullTitle,reason,phase:calc.phase,isTransition,isFire:/\bFIRE\b|ateş|atış emri/i.test(title)};
+          const isLast=(index===parts.length-1);   // son parçanın durumu kayıttaki durumdur, öncekilerinki oktan sonra yazar
+          const state=isLast?calc.state:title.split(/->|→/).at(-1).replace(/^.*&/,'').trim();
+          return {start,end:start,title:fullTitle,reason,state,phase:calc.phase,isTransition,isFire:/\bFIRE\b|ateş|atış emri/i.test(title)};
         });
         rows.push(...current);previousText=key;age=0;
       }
       if(current.length&&age<SETTLE_SAMPLES)for(const row of current)row.phase=calc.phase;
       else if(calc.phase!==phase&&calc.phase!=null&&calc.phase!==''){
-        current=[...current.filter(row=>!row.isManeuver),{start,end:start,title:'',reason:'',phase:calc.phase,isTransition:false,isFire:false,isManeuver:true}];
+        current=[...current.filter(row=>!row.isManeuver),{start,end:start,title:'',reason:'',state:calc.state,phase:calc.phase,isTransition:false,isFire:false,isManeuver:true}];
         rows.push(current.at(-1));
       }
       phase=calc.phase;age++;previousState=calc.state||'';
@@ -80,8 +88,8 @@ const rowClass=row=>'decision-row'+(row.isManeuver?' maneuver':row.isTransition?
 export class DecisionLog{
   // pane: sol panelde günlüğün yeri; aircraftPane/splitter: üstündeki uçak listesi ve sınır; surface: sahne;
   // seek(zaman): o ana git; preferences/save: kalıcı seçimler
-  constructor({pane,aircraftPane,splitter,surface,buffer,seek,preferences,save,phaseName,phaseColor}){
-    Object.assign(this,{buffer,seek,preferences,phaseName,phaseColor});
+  constructor({pane,aircraftPane,splitter,surface,buffer,seek,preferences,save,phaseName}){
+    Object.assign(this,{buffer,seek,preferences,phaseName});
     this.cacheKey='';this.rows=[];this.entries=[];this.lines=[];this.lineKeys=[];this.openLoops=new Set();this.currentIndex=-1;this.viewTime=null;
     this.aircraftId=null;this.tabsKey='';
     this.toasts=[];this.toastSource='';this.toastTime=null;this.toastKey='';
@@ -174,8 +182,8 @@ export class DecisionLog{
     const button=make('button',{className:rowClass(row)+(isMember?' member':'')},make('time',{},clock(row.start)),
       make('span',{},...(row.isManeuver?[make('small',{},'Manevra: '+this.phaseName(row.phase))]:titleNodes(row.title)),row.reason?make('small',{},row.reason):''));
     const hasPhase=(row.phase!=null&&row.phase!=='');
-    if(hasPhase)button.style.borderLeftColor=this.phaseColor(row.phase);
-    button.onmouseenter=()=>{button.title=clock(row.start)+(hasPhase?' · '+this.phaseName(row.phase):'')+' · '+duration(row.end-row.start)+' sürdü';};
+    button.style.borderLeftColor=stateColor(row.state);
+    button.onmouseenter=()=>{button.title=clock(row.start)+(row.state?' · '+row.state:'')+(hasPhase?' · '+this.phaseName(row.phase):'')+' · '+duration(row.end-row.start)+' sürdü';};
     button.onclick=()=>this.seek(row.start);
     return make('li',{},button);
   }
@@ -239,7 +247,9 @@ export class DecisionLog{
   }
   toastItem(entry){
     const row=entry.rows[0],title=entry.period?`Döngü ×${entry.repeats}: `+entry.rows.slice(0,entry.period).map(member=>this.rowText(member)).join(' · '):this.rowText(row);
-    return make('div',{className:entry.period?'decision-row loop':rowClass(row)},make('time',{},clock(entry.start)),
+    const item=make('div',{className:entry.period?'decision-row loop':rowClass(row)},make('time',{},clock(entry.start)),
       make('span',{},make('b',{},title),!entry.period&&row.reason?make('small',{},row.reason):''));
+    if(!entry.period)item.style.borderLeftColor=stateColor(row.state);
+    return item;
   }
 }

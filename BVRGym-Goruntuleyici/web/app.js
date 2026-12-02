@@ -29,7 +29,7 @@ let selected=null,viewTime=null,paused=true,scrubbing=false,lastReceive=0,connec
   lastLabels=0,listSignature='',filter='all',query='',scene,webglError=null;
 const operatorPanel=new OperatorPanel({container:document.querySelector('.surface'),toolbar:document.querySelector('.toolbar-actions'),buffer,formatTime});   // operatör kontrolü: canlı kayıtta görünür
 const decisionLog=new DecisionLog({pane:el('decision-pane'),aircraftPane:el('aircraft-pane'),splitter:el('decision-splitter'),surface:document.querySelector('.surface'),
-  buffer,seek,preferences,save,phaseName:phase=>phaseName(phase),phaseColor:phase=>phaseColor(phase)});
+  buffer,seek,preferences,save,phaseName:phase=>phaseName(phase)});
 
 function theme(){el('toggle-theme').setAttribute('aria-checked',String(document.documentElement.dataset.theme==='dark'));}
 theme();el('toggle-theme').onclick=()=>{
