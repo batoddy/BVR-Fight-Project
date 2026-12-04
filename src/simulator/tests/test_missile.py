@@ -15,7 +15,8 @@ from simulator.data import load_missile
 from simulator.physics import atmosphere, earth
 from simulator.scenario import load_scenario
 from simulator.simulation import Simulation
-from simulator.weapons.missile import turn_bleed, zero_lift_drag_coefficient
+from simulator.weapons import fuze
+from simulator.weapons.missile import max_g_at_density, turn_bleed, zero_lift_drag_coefficient
 
 
 class AtmosphereTest(unittest.TestCase):
@@ -61,6 +62,32 @@ class DragTest(unittest.TestCase):
         self.assertEqual(turn_bleed(0.0, 5000.0), 0.0)
         self.assertGreater(turn_bleed(20.0, 0.0), turn_bleed(20.0, 10000.0))   # alçakta daha çok kayıp (OPRF tablosu)
 
+    def test_max_g_at_density(self):
+        rho_0 = atmosphere.state(0.0)[2]
+        rho_10k = atmosphere.state(10000.0)[2]
+        rho_50k = atmosphere.state(50000.0 * 0.3048)[2]
+        self.assertAlmostEqual(max_g_at_density(rho_0, 30.0), 30.0, delta=0.1)
+        self.assertAlmostEqual(max_g_at_density(rho_50k, 30.0), 30.0 * 0.5909, delta=0.2)
+        self.assertGreater(max_g_at_density(rho_10k, 30.0), 19.0)
+        self.assertLess(max_g_at_density(rho_10k, 30.0), 22.0)
+
+    def test_profiles_and_oprf_fuze(self):
+        c5 = load_missile("aim120c5")
+        b = load_missile("aim120b_oprf")
+        self.assertEqual(c5.designation, "AIM-120C")
+        self.assertEqual(b.designation, "AIM-120B")
+        self.assertEqual(c5.fuze_radius_m, 65.0)
+        self.assertEqual(b.fuze_radius_m, 65.0)
+        self.assertEqual(fuze.PASS_GATE_M, 250.0)
+
+        class DummyMissile:
+            time_s = 5.0
+            profile = c5
+
+        # 50 m en yakın geçiş → hit (< 65 m); 100 m geçiş → miss (< 250 m kapı)
+        self.assertEqual(fuze.proximity_result(DummyMissile(), np.array([50.0, 10.0, 0.0]), np.array([50.0, -5.0, 0.0])), "hit")
+        self.assertEqual(fuze.proximity_result(DummyMissile(), np.array([100.0, 10.0, 0.0]), np.array([100.0, -5.0, 0.0])), "miss")
+
 
 class MissileLifecycleTest(unittest.TestCase):
     def setUp(self):
@@ -97,10 +124,36 @@ class MissileLifecycleTest(unittest.TestCase):
             self.simulation.step(self.commands)
         self.assertGreater(np.linalg.norm(missile.velocity), start_speed + 300.0)   # yanmada hızlanır
         self.assertAlmostEqual(missile.mass_kg, profile.mass_launch_kg - profile.propellant_kg, delta=0.5)
+        self.assertGreaterEqual(missile.mass_kg, profile.mass_launch_kg - profile.propellant_kg)
         while missile.state == "in_flight" and not self.simulation.finished():
             self.simulation.step(self.commands)
         self.assertEqual((missile.state, missile.outcome), ("ended", "lost"))     # güdümsüz: isabet yok
         self.assertEqual(self.weapon("blue", 0)["outcome"], "lost")
+
+    def test_dead_aircraft_behavior(self):
+        sim = self.simulation
+        red = sim.aircraft["red"]
+        red.health = 0
+        self.assertTrue(sim.finished())                                          # havada füze yok, tek takım kaldı
+
+        # Ölü uçak ateş edemez, ölü hedefe ateş edilemez
+        self.assertFalse(sim.fire("red", "blue", request_id=1))
+        self.assertFalse(sim.fire("blue", "red", request_id=2))
+        self.assertEqual(sim.events["red"][-1]["reason"], "shooter_dead")
+        self.assertEqual(sim.events["blue"][-1]["reason"], "target_dead")
+
+        # Ölü uçağın havada füzesi varsa sim bitmez, saat ilerler, ölü uçak hareket etmez
+        red.health = 1
+        self.assertTrue(sim.fire("red", "blue"))
+        red.health = 0
+        self.assertFalse(sim.finished())
+        pos_before = red.position_ecef().copy()
+        t_before = sim.time_s
+        sim.step(self.commands)
+        self.assertGreater(sim.time_s, t_before)
+        self.assertTrue(np.allclose(red.position_ecef(), pos_before))
+        self.assertEqual(sim.packet("red")["rwr"], [])
+        self.assertEqual(sim.packet("red")["warnings"], [])
 
 
 if __name__ == "__main__":

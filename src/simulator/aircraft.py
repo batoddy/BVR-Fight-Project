@@ -44,12 +44,19 @@ class Aircraft:
         self.command = FlightCommand(spawn["heading"], spawn["alt"], settings["throttle"])   # ilk hedef: başlangıç durumu
 
     @property
+    def is_alive(self):
+        """Uçak hayatta mı (sağlık > 0)."""
+        return self.health > 0
+
+    @property
     def ammo(self):
         """Atılmamış füze sayısı."""
         return sum(missile.state == "ready" for missile in self.missiles)
 
     def run(self):
-        """Bir fizik adımı: önce kumanda, sonra JSBSim."""
+        """Bir fizik adımı: önce kumanda, sonra JSBSim (ölü uçak ilerlemez)."""
+        if not self.is_alive:
+            return
         self.control.update(self.command, self.model)
         self.model.run()
 

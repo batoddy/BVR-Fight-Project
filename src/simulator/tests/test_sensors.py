@@ -72,6 +72,41 @@ class DirectModeTest(unittest.TestCase):
         self.assertAlmostEqual(model.roll_deg, 60.0, delta=3.0)
         self.assertAlmostEqual(model.load_factor, 2.0, delta=0.3)
         self.assertEqual(sim.packet("blue")["own"]["applied_command"]["mode"], "direct")
+        roundtrip = sim.read_flight_commands()[0]
+        self.assertEqual(roundtrip["mode"], "direct")
+        self.assertAlmostEqual(roundtrip["bank_deg"], 60.0)
+        self.assertAlmostEqual(roundtrip["g"], 2.0)
+
+    def test_gear_stays_retracted_and_negative_alt_rejected(self):
+        sim = Simulation(scenario(70))
+        commands = sim.read_flight_commands()
+        for _ in range(12 * 6):
+            sim.step(commands)
+        fdm = sim.aircraft["blue"].model.fdm
+        self.assertEqual(fdm["gear/gear-cmd-norm"], 0.0)
+        self.assertEqual(fdm["gear/gear-pos-norm"], 0.0)
+        commands[0]["altitude_m"] = -100.0
+        with self.assertRaises(ValueError):
+            sim.step(commands)
+
+    def test_radar_high_pitch_and_no_free_datalink(self):
+        # 80° burun yukarıda, tepedeki hedef azimut=0°, yükseliş=+10° okunmalı
+        class DummyModel:
+            yaw_deg = 90.0
+            pitch_deg = 80.0
+
+        class DummyAircraft:
+            model = DummyModel()
+
+        radar = Simulation(scenario(30)).aircraft["blue"].radar
+        az, el = radar.angles_deg(DummyAircraft(), [0.0, 0.0, -1000.0])
+        self.assertAlmostEqual(az, 0.0, delta=1e-6)
+        self.assertAlmostEqual(el, 10.0, delta=1e-6)
+
+        # Hedef arkadayken (radar görmüyorken) atılan füze ilk adımda ücretsiz datalink almamalı
+        sim = Simulation(scenario(-30, red_heading=0.0))
+        sim.step(sim.read_flight_commands(), [dict(id="blue", target_id="red")])
+        self.assertEqual(sim.aircraft["blue"].missiles[0].seeker.mode, "none")
 
     def test_invalid_direct_rejected(self):
         sim = Simulation(scenario(70))

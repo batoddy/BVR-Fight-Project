@@ -15,8 +15,14 @@ Message CommandWriter::write(std::uint64_t tick, const World& world)
                                     to_json(HOSTILE_ID, world.hostile.command)});
 
     data["launch"] = Json::array();   // 1v1: hedef hep karşı uçak; sim ilk hazır füzeyi atar
-    add_launches(FIGHTER_ID, HOSTILE_ID, world.fighter.weapons, data["launch"]);
-    add_launches(HOSTILE_ID, FIGHTER_ID, world.hostile.weapons, data["launch"]);
+    if (world.fighter.health > 0.0)
+    {
+        add_launches(FIGHTER_ID, HOSTILE_ID, world.fighter.weapons, data["launch"]);
+    }
+    if (world.hostile.health > 0.0)
+    {
+        add_launches(HOSTILE_ID, FIGHTER_ID, world.hostile.weapons, data["launch"]);
+    }
 
     data["calculations"] = CalculationWriter::write(world);   // Python uygulamaz; kayda (calculations.csv) yazar
 

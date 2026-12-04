@@ -23,7 +23,6 @@ class MissileProfile:
     min_guide_mach: float
     self_destruct_s: float
     arming_s: float
-    launcher_field_of_regard_deg: float
     pitbull_nm: float
     seeker_field_deg: float
     seeker_range_nm: float

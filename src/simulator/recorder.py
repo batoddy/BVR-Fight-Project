@@ -81,6 +81,7 @@ class Recorder:
         self.snapshots = 0
         self.event_count = 0
         self.calculation_rows = 0
+        self.finished_aircraft = set()
         self.finished_missiles = set()
         self.last_time = {}                           # uçak → son yazılan satırın time_s'i
         self.events = (self.directory / "events.jsonl").open("x", encoding="utf-8")
@@ -106,8 +107,8 @@ class Recorder:
     def record(self, simulation):
         """Bir snapshot: her uçağın ölçümü ve o an uygulanan komutu, füzeler, son step'in olayları (sim üretir)."""
         self.snapshots += 1
+        time_s = simulation.time_s
         for plane in simulation.aircraft.values():
-            time_s = plane.model.time_s
             self.last_time[plane.key] = time_s
             self._record_aircraft(plane, time_s)
             for missile in plane.missiles:
@@ -155,6 +156,9 @@ class Recorder:
             file=filename, kind="aircraft", key=plane.key, name=plane.name, team=plane.team,
             model=AIRCRAFT_MODEL, ammo=plane.ammo, columns=columns))
 
+        writer = self._writer(filename, columns)
+        if plane.key in self.finished_aircraft:
+            return
         fdm = plane.model.fdm
         row = {TIME_COLUMN[0]: time_s}
         for column, name, _, scale in POSE_COLUMNS + EXTRA_COLUMNS:
@@ -163,8 +167,10 @@ class Recorder:
         row.update(cmd_heading_deg=command.heading_deg, cmd_alt_ft=command.altitude_m / METERS_PER_FOOT,
                    cmd_throttle_norm=command.throttle, cmd_g_limit=command.g_limit,
                    cmd_mode=command.mode, cmd_bank_deg=command.bank_deg, cmd_g=command.g)   # g_limit yoksa hücre boş
-        self._writer(filename, columns).writerow(row)
+        writer.writerow(row)
         self.files[filename].flush()
+        if not plane.is_alive:
+            self.finished_aircraft.add(plane.key)
 
     # =========================================================================
     # OLAYLAR

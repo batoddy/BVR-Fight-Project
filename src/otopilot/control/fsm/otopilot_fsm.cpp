@@ -12,6 +12,12 @@ namespace
 void OtopilotFSM::step(Aircraft& own, double sim_time_s)
 {
     transitioned_this_step_ = false;
+    if (own.health <= 0.0)
+    {
+        record(own, "DEAD", "uçak vuruldu");
+        own.state = "DEAD";
+        return;
+    }
     if (state_ != OtopilotState::Abort)
     {
         check_abort(own);

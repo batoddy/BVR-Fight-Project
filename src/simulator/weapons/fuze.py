@@ -1,7 +1,7 @@
-"""İsabet kararı: yakınlık tapası (OPRF ile aynı akış, değerler kullanıcı kararı).
+"""İsabet kararı: yakınlık tapası (OPRF ile birebir aynı akış ve değerler).
 
-OPRF kaynağı (scratchpad/oprf/missile-code.nas): proximity_detection() (~4220), satır 2027 mesajı.
-Parametreler: profile.fuze_radius_m, profile.arming_s, PASS_GATE_M.
+OPRF kaynağı (missile-code.nas): proximity_detection() (~4220), satır 2027 mesajı.
+Parametreler: profile.fuze_radius_m (OPRF 65 m), profile.arming_s (1.6 s), PASS_GATE_M (OPRF 250 m).
 
 OPRF akışı:
   proximity_detection():
@@ -15,7 +15,7 @@ OPRF akışı:
 """
 import numpy as np
 
-PASS_GATE_M = 60.0    # kullanıcı kararı 2026-11-30, kaynaksız (OPRF 250): mesafe bu kapının içinde artmaya başlarsa füze geçmiştir
+PASS_GATE_M = 250.0   # OPRF missile-code.nas satır 4267: mesafe bu kapının içinde artmaya başlarsa füze geçmiştir
 
 
 def proximity_result(missile, relative_now, relative_previous):

@@ -239,7 +239,9 @@ const eventLabels={target_assigned:'Hedef atandı',target_cleared:'Hedef kaldır
   launch_accepted:'Fırlatma',launch_rejected:'Fırlatma reddedildi',missile_pitbull:'Pitbull',
   missile_lock_lost:'Kilit koptu',missile_lock_regained:'Kilit geri geldi',
   missile_launch_warning:'Füze uyarısı',missile_active_warning:'Arayıcı aktif uyarısı',hit_received:'Vuruldu',
+  ground_impact:'Yere çarptı',
   radar_contact:'Radar teması',radar_contact_lost:'Radar teması koptu'};
+const reasonLabels={shooter_dead:'atan ölü',target_dead:'hedef ölü',no_ready_missile:'hazır füze yok',invalid_target:'geçersiz hedef'};
 function eventText(event){
   const parts=[eventLabels[event.type]||event.type];
   if(event.agent)parts.push(event.agent);
@@ -247,11 +249,12 @@ function eventText(event){
   if(event.target)parts.push('→ '+event.target);
   if(event.target_id)parts.push('→ '+event.target_id);
   if(event.guidance_mode)parts.push(event.guidance_mode);
+  if(event.reason)parts.push(reasonLabels[event.reason]||event.reason);
   if(event.type==='health_changed')parts.push(event.from+' → '+event.to);
   return parts.join(' · ')+' · '+formatTime(event.sim_time_s);
 }
 // Sonuç olayları (isabet, kayıp, sağlık) yalnız "Füze sonuçları" açıkken; fırlatma ve hedef olayları her zaman.
-const OUTCOME_EVENTS=new Set(['missile_hit','missile_lost','health_changed','hit_received']);
+const OUTCOME_EVENTS=new Set(['missile_hit','missile_lost','health_changed','hit_received','ground_impact']);
 function drawEventMarks(bounds){
   const events=(buffer.packet.events||[]).filter(event=>preferences.missileOutcomes||!OUTCOME_EVENTS.has(event.type)),host=el('timeline-events');
   const span=bounds?bounds.last-bounds.first:0;

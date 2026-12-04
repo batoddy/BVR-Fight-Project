@@ -30,8 +30,13 @@ class Radar:
 
     def sees(self, own, target):
         """own, target: aircraft.Aircraft. Gerçek konumlardan karar verir; ölçüm gürültüsü yok."""
-        los_ned = earth.ecef_to_ned(target.position_ecef() - own.position_ecef(), own.model.lat_deg, own.model.lon_deg)
-        distance = float(np.linalg.norm(los_ned))
+        if not own.is_alive or not target.is_alive:
+            return False
+        los_ecef = target.position_ecef() - own.position_ecef()
+        distance = float(np.linalg.norm(los_ecef))
+        if distance < 1e-6:
+            return False
+        los_ned = earth.ecef_to_ned(los_ecef, own.model.lat_deg, own.model.lon_deg)
         azimuth, elevation = self.angles_deg(own, los_ned)
         if abs(azimuth) > self.max_az_deg or abs(elevation) > self.max_el_deg:
             return False
@@ -39,19 +44,26 @@ class Radar:
             return True
         if distance > self.detection_range_m(target.rcs_m2):
             return False
-        return not self.in_notch(own, target, los_ned / distance)
+        return not self.in_notch(own, target, los_ecef / distance)
 
     @staticmethod
     def angles_deg(own, los_ned):
-        """Görüş hattının burna göre azimut (yatay düzlemde, + sağ) ve yükseliş (+ yukarı) açısı, derece."""
+        """Görüş hattının roll-stabilize burun eksenine göre azimut (+ sağ) ve yükseliş (+ yukarı) açısı, derece."""
         north, east, down = los_ned
-        azimuth = (math.degrees(math.atan2(east, north)) - own.model.yaw_deg + 180.0) % 360.0 - 180.0
-        elevation = math.degrees(math.atan2(-down, math.hypot(north, east))) - own.model.pitch_deg
+        yaw, pitch = math.radians(own.model.yaw_deg), math.radians(own.model.pitch_deg)
+        cy, sy, cp, sp = math.cos(yaw), math.sin(yaw), math.cos(pitch), math.sin(pitch)
+        x1 = cy * north + sy * east
+        y1 = -sy * north + cy * east
+        x_ant = cp * x1 - sp * down
+        y_ant = y1
+        z_ant = sp * x1 + cp * down
+        azimuth = math.degrees(math.atan2(y_ant, x_ant))
+        elevation = math.degrees(math.atan2(-z_ant, math.hypot(x_ant, y_ant)))
         return azimuth, elevation
 
-    def in_notch(self, own, target, los_unit_ned):
+    def in_notch(self, own, target, los_unit_ecef):
         """OPRF checkClutter: arkada yer varsa (hedef alçakta) ve hedefin görüş hattı boyunca hızı eşikten küçükse."""
         if target.model.alt_m >= own.model.alt_m:
             return False                                                       # yukarı bakış: arka plan gökyüzü
-        radial = float(np.dot(target.model.velocity_ned_mps, los_unit_ned))    # yere göre (hava/yer durgun)
+        radial = float(np.dot(target.velocity_ecef(), los_unit_ecef))          # yere göre, ECEF (tek çerçeve)
         return abs(radial) < self.notch_speed_mps

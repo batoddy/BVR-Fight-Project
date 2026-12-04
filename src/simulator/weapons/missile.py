@@ -14,7 +14,11 @@ from simulator.weapons.seeker import Seeker
 
 G0 = 9.80665
 METERS_PER_FOOT = 0.3048
-BLEED_ALT_FT = 32800.0                       # OPRF energyBleed tablosunun üst irtifası
+SLUG_FT3_TO_KG_M3 = 515.3788184
+RHO_SEA_LEVEL = 0.0023769 * SLUG_FT3_TO_KG_M3    # kg/m³, OPRF maxG() 0 ft yoğunluğu (1.2250)
+RHO_50KFT = 0.00036159 * SLUG_FT3_TO_KG_M3       # kg/m³, OPRF maxG() 50000 ft yoğunluğu (0.18636)
+MAX_G_50KFT_RATIO = 0.5909                       # OPRF maxG(): 50000 ft'te deniz seviyesi G'nin oranı (13/22)
+BLEED_ALT_FT = 32800.0                           # OPRF energyBleed tablosunun üst irtifası
 BLEED_SEA_LEVEL = 750.0 / 7.0 - 950.0 / 22.0     # m/s², 25 g'de ek hız kaybı, deniz seviyesi (OPRF bleed0at25g − bleed0at0g)
 BLEED_HIGH = 240.0 / 3.5 - 330.0 / 15.0          # m/s², aynı, 32800 ft (OPRF bleed32800at25g − bleed32800at0g)
 BLEED_G = 25.0                               # OPRF tablosunun g noktası
@@ -29,6 +33,13 @@ def zero_lift_drag_coefficient(mach, base):
     else:
         shape = 0.2965 * mach ** -1.1506 + 0.2
     return shape * 5.0 * base
+
+
+def max_g_at_density(density_kg_m3, max_g_sealevel):
+    """OPRF missile-code.nas maxG(rho, max_g_sealevel): hava yoğunluğuna göre azami G sınırı."""
+    ratio = (density_kg_m3 - RHO_SEA_LEVEL) / (RHO_50KFT - RHO_SEA_LEVEL)
+    g_limit = max_g_sealevel + ratio * (max_g_sealevel * MAX_G_50KFT_RATIO - max_g_sealevel)
+    return min(max(g_limit, 0.25), 100.0)
 
 
 def turn_bleed(g_lateral, alt_m):
@@ -51,6 +62,7 @@ class Missile:
         self.position = np.zeros(3)     # ECEF, m
         self.velocity = np.zeros(3)     # ECEF, m/s
         self.mass_kg = profile.mass_launch_kg
+        self.dry_mass_kg = profile.mass_launch_kg - profile.propellant_kg
         self.lateral_g = 0.0            # son adımdaki güdüm yükü (kayıt için)
         self.target_relative = None     # hedef − füze (ECEF, m), son adım; tapa için
         self.area_m2 = math.pi * profile.diameter_m ** 2 / 4.0
@@ -73,17 +85,18 @@ class Missile:
         lat, lon, alt = earth.ecef_to_geodetic(self.position)
         _, _, density, sound_mps = atmosphere.state(alt)
         speed = float(np.linalg.norm(self.velocity))
-        v_hat = self.velocity / speed
+        v_hat = self.velocity / speed if speed > 1e-6 else np.zeros(3)
         mach = speed / sound_mps
 
         command = np.zeros(3)
         estimate = self.seeker.update(self, launcher, target)
-        if estimate is not None and mach >= self.profile.min_guide_mach:
+        if estimate is not None and mach >= self.profile.min_guide_mach and speed > 1e-6:
             command = guidance.acceleration_command(self, estimate)
         command = command - np.dot(command, v_hat) * v_hat                  # yalnız yön değiştiren bileşen
-        limit = self.profile.max_g * G0
-        if np.linalg.norm(command) > limit:
-            command *= limit / np.linalg.norm(command)
+        limit = max_g_at_density(density, self.profile.max_g) * G0
+        cmd_norm = float(np.linalg.norm(command))
+        if cmd_norm > limit:
+            command *= limit / cmd_norm
         self.lateral_g = float(np.linalg.norm(command)) / G0
 
         thrust = self.thrust_n()
@@ -96,9 +109,11 @@ class Missile:
 
         self.velocity = self.velocity + acceleration * dt                    # yarı örtük Euler
         self.position = self.position + self.velocity * dt
-        self.mass_kg -= thrust * dt * self.burn_rate_per_impulse
+        self.mass_kg = max(self.mass_kg - thrust * dt * self.burn_rate_per_impulse, self.dry_mass_kg)
         self.time_s += dt
-        self._check_end(target, mach)
+        _, _, alt_after = earth.ecef_to_geodetic(self.position)
+        mach_after = float(np.linalg.norm(self.velocity)) / atmosphere.state(alt_after)[3]
+        self._check_end(target, mach_after, alt_after)
 
     def thrust_n(self):
         p = self.profile
@@ -108,18 +123,18 @@ class Missile:
             return p.sustain_thrust_n
         return 0.0
 
-    def _check_end(self, target, mach):
+    def _check_end(self, target, mach, alt):
         previous = self.target_relative
         self.target_relative = target.position_ecef() - self.position
-        result = fuze.proximity_result(self, self.target_relative, previous)
-        if result == "hit":
-            self.state, self.outcome = "ended", "hit"
-            target.health -= 1                                                # eski sim davranışı
-            return
-        if result == "miss":
-            self.state, self.outcome = "ended", "lost"                        # yanından geçti, yarıçap dışında (OPRF "missed")
-            return
-        _, _, alt = earth.ecef_to_geodetic(self.position)
+        if target.is_alive:
+            result = fuze.proximity_result(self, self.target_relative, previous)
+            if result == "hit":
+                self.state, self.outcome = "ended", "hit"
+                target.health = max(0, target.health - 1)
+                return
+            if result == "miss":
+                self.state, self.outcome = "ended", "lost"                    # yanından geçti, yarıçap dışında (OPRF "missed")
+                return
         burned_out = self.time_s >= self.profile.burn_s + self.profile.sustain_s
         if (self.time_s >= self.profile.self_destruct_s or alt <= 0.0
                 or (burned_out and mach < self.profile.min_guide_mach)):

@@ -29,7 +29,8 @@ class Simulation:
         self.aircraft = {key: Aircraft(key, settings, controller_factory)
                          for key, settings in scenario["agents"].items()}
         self.events = {key: [] for key in self.aircraft}   # son step'te olanlar; bir sonraki state'te gider
-        self.start_time_s = self.time_s
+        self.start_time_s = next(iter(self.aircraft.values())).model.time_s
+        self._physics_steps = 0
         self.sensors = self.world.get("sensors", False)    # kapalı: düşman hep görünür, RWR boş (scenario.yaml)
         for plane in self.aircraft.values():
             plane.radar.realistic = self.sensors
@@ -37,10 +38,19 @@ class Simulation:
 
     @property
     def time_s(self):
-        return next(iter(self.aircraft.values())).model.time_s   # bütün modeller aynı dt ile birlikte ilerler
+        return self.start_time_s + self._physics_steps * PHYSICS_DT_S
 
     def finished(self):
-        return self.time_s - self.start_time_s >= self.world["duration_s"]
+        if self.time_s - self.start_time_s >= self.world["duration_s"]:
+            return True
+        any_in_flight = any(m.state == "in_flight" for p in self.aircraft.values() for m in p.missiles)
+        if any_in_flight:
+            return False
+        all_teams = {p.team for p in self.aircraft.values()}
+        alive_teams = {p.team for p in self.aircraft.values() if p.is_alive}
+        if not alive_teams:
+            return True
+        return len(all_teams) > 1 and len(alive_teams) <= 1
 
     # =========================================================================
     # MESAJLAR — simülasyonu ilerletmez
@@ -72,13 +82,15 @@ class Simulation:
         weapons = [self._weapon(plane, missile) for missile in plane.missiles]
         others = [other for other in self.aircraft.values() if other is not plane]
         contacts = plane.tracker.contacts(self.aircraft, self.time_s)                # radar iz dosyası (v2.1)
-        rwr = [dict(emitter_id=other.key, bearing_deg=self._bearing_deg(plane, other))
-               for other in others if self.sensors and other.radar.sees(other, plane)]   # beni gören radarlar; sensörler kapalıyken boş
-        warnings = [dict(missile_id=missile_id(other.key, m.slot), owner_id=other.key,
-                         designation=m.profile.designation, source="truth", flight_time_s=m.time_s,
-                         is_active=m.seeker.mode == "seeker", kinematics=m.kinematics())
-                    for other in others for m in other.missiles
-                    if m.state == "in_flight" and m.target_key == key]
+        rwr = ([dict(emitter_id=other.key, bearing_deg=self._bearing_deg(plane, other))
+                for other in others if self.sensors and other.radar.sees(other, plane)]
+               if plane.is_alive else [])   # beni gören radarlar; ölü veya sensörler kapalıyken boş
+        warnings = ([dict(missile_id=missile_id(other.key, m.slot), owner_id=other.key,
+                          designation=m.profile.designation, source="truth", flight_time_s=m.time_s,
+                          is_active=m.seeker.mode == "seeker", kinematics=m.kinematics())
+                     for other in others for m in other.missiles
+                     if m.state == "in_flight" and m.target_key == key]
+                    if plane.is_alive else [])
         return dict(own=own, rwr=rwr, weapons=weapons, contacts=contacts, warnings=warnings,
                     events=list(self.events[key]))
 
@@ -99,10 +111,14 @@ class Simulation:
         """Uygulanan komutlar, command mesajındaki biçimde (testler ve araçlar için)."""
         result = []
         for plane in self.aircraft.values():
-            item = dict(id=plane.key, heading_deg=plane.command.heading_deg,
-                        altitude_m=plane.command.altitude_m, throttle=plane.command.throttle)
-            if plane.command.g_limit is not None:
-                item["g_limit"] = plane.command.g_limit
+            cmd = plane.command
+            if cmd.mode == "direct":
+                item = dict(id=plane.key, mode="direct", bank_deg=cmd.bank_deg, g=cmd.g, throttle=cmd.throttle)
+            else:
+                item = dict(id=plane.key, heading_deg=cmd.heading_deg,
+                            altitude_m=cmd.altitude_m, throttle=cmd.throttle)
+                if cmd.g_limit is not None:
+                    item["g_limit"] = cmd.g_limit
             result.append(item)
         return result
 
@@ -133,11 +149,16 @@ class Simulation:
             self.aircraft[key].command = command
         for _ in range(self.world["physics_steps_per_tick"]):
             for plane in self.aircraft.values():
-                plane.run()
+                if plane.is_alive:
+                    plane.run()
+                    if plane.model.alt_m <= 0.0:
+                        plane.health = 0
+                        self.events[plane.key].append(dict(type="ground_impact", health=plane.health))
             for plane in self.aircraft.values():
                 for missile in plane.missiles:
                     if missile.state == "in_flight":
                         self._step_missile(plane, missile)
+            self._physics_steps += 1
         self._scan_radars()                                # tick başına bir tarama
         self.tick += 1
 
@@ -150,6 +171,13 @@ class Simulation:
                 events.append(dict(type="launch_rejected", request_id=request_id, reason="invalid_target"))
             return False
         shooter = self.aircraft[shooter_id]
+        target = self.aircraft[target_id]
+        if not shooter.is_alive:
+            events.append(dict(type="launch_rejected", request_id=request_id, reason="shooter_dead"))
+            return False
+        if not target.is_alive:
+            events.append(dict(type="launch_rejected", request_id=request_id, reason="target_dead"))
+            return False
         missile = next((m for m in shooter.missiles if m.state == "ready"), None)
         if missile is None:
             events.append(dict(type="launch_rejected", request_id=request_id, reason="no_ready_missile"))
@@ -214,7 +242,7 @@ class Simulation:
 
     def _target_command(self, key, item):
         heading = self._number(key, item, "heading_deg", 0.0, 360.0)
-        altitude = self._number(key, item, "altitude_m", -math.inf, math.inf)
+        altitude = self._number(key, item, "altitude_m", 0.0, math.inf)
         throttle = self._number(key, item, "throttle", 0.0, 1.0)
         g_limit = None
         if item.get("g_limit") is not None:

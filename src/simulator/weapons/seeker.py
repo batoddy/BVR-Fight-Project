@@ -45,13 +45,6 @@ def _ac_velocity(ac) -> np.ndarray:
     return np.asarray(ac.velocity_ecef(), dtype=float)
 
 
-def _ac_forward(ac) -> np.ndarray:
-    """Uçağın burun yönü, ECEF birim vektör. Burun vektörü yoksa hız yönü kullanılır (AoA ihmal)."""
-    fwd = getattr(ac, "forward_ecef", None)
-    v = np.asarray(fwd if fwd is not None else _ac_velocity(ac), dtype=float)
-    return v / np.linalg.norm(v)
-
-
 def _angle_deg(a: np.ndarray, b: np.ndarray) -> float:
     """İki vektör arasındaki açı (derece). OPRF FOV_check()'teki angleBetweenVectors karşılığı."""
     na, nb = np.linalg.norm(a), np.linalg.norm(b)
@@ -62,12 +55,11 @@ def _angle_deg(a: np.ndarray, b: np.ndarray) -> float:
 
 class Seeker:
     def __init__(self, profile):
-        self.profile = profile      # MissileProfile: launcher_field_of_regard_deg, pitbull_nm, seeker_field_deg, seeker_range_nm
+        self.profile = profile      # MissileProfile: pitbull_nm, seeker_field_deg, seeker_range_nm
         self.mode = "none"          # MODES'tan biri; Missile her adımdan sonra okur
 
         self._track = None          # son veri bağı paketi (konum, hız, zaman) — OPRF'teki son blep
         self._pitbull = False       # "sample" → "radar" geçişi yapıldı mı (geri dönüş yok)
-        self._lost = False          # OPRF me.free: güdüm kalıcı olarak bitti
 
     @property
     def is_pitbull(self):
@@ -89,10 +81,6 @@ class Seeker:
           - hedefe kalan mesafe pitbull eşiğinin altına inince kendi arayıcısı (mode "seeker")
           - hiç bilgi yoksa None (mode "none")
         """
-        if self._lost:
-            self.mode = "none"
-            return None
-
         m_pos = np.asarray(missile.position, dtype=float)
 
         if not self._pitbull:
@@ -111,15 +99,17 @@ class Seeker:
     # --- guidance == "sample" (guide() ~3220) ----------------------------------------------
 
     def _sample(self, time_s, launcher, target):
-        tgt_pos = _ac_position(target)
-        tgt_vel = _ac_velocity(target)
-
         # Yeni blep: atan uçağın radarı hedefi görüyor → güncel konum (t_coord_sampled = t_coord).
-        # İlk çağrı: atış anındaki devir (release() içinde t_coord = Tgt.get_Coord(), newTargetAssigned).
-        if self._track is None or self._launcher_tracks(launcher, target):
+        if self._launcher_tracks(launcher, target):
+            tgt_pos = _ac_position(target)
+            tgt_vel = _ac_velocity(target)
             self._track = (tgt_pos.copy(), tgt_vel.copy(), time_s)
             self.mode = "datalink"
             return TargetEstimate(tgt_pos.copy(), tgt_vel.copy())
+
+        if self._track is None:
+            self.mode = "none"
+            return None
 
         # Aynı blep: dead-reckon. blep_coord + ecefVel * (life_time - blepIDtime)
         p0, v0, t0 = self._track
@@ -138,6 +128,9 @@ class Seeker:
     # --- guidance == "radar" (checkForGuidance() ~3440) -----------------------------------
 
     def _active(self, missile, target):
+        if not target.is_alive:
+            self.mode = "none"
+            return None
         tgt_pos = _ac_position(target)
         los = tgt_pos - np.asarray(missile.position, dtype=float)
 

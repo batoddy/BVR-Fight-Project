@@ -38,6 +38,7 @@ class JSBSimModel:
         self.fdm["propulsion/set-running"] = -1   # bütün motorlar çalışır (BVRGym FDMObject.reset)
         if not self.fdm.run_ic():
             raise RuntimeError("JSBSim başlangıç koşulu uygulanamadı.")
+        self.fdm["gear/gear-cmd-norm"] = 0         # iniş takımı komutu yukarı (yoksa aktüatör 5 s'de geri açar)
         self.fdm["gear/gear-pos-norm"] = 0         # iniş takımı yukarı (BVRGym set_retract_gear)
 
     def run(self):
