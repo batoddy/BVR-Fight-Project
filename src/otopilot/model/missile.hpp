@@ -41,8 +41,6 @@ struct MissileTargetInfo
     std::optional<double> catch_time_left_s;   // s, uçuş tablosuyla hedefe yetişmesine kalan süre (missile_geometry::catch_time_left_s); yetişemiyorsa yok
     std::optional<double> pitbull_time_left_s; // s, uçuş tablosuyla pitbull'a kalan süre (missile_geometry::pitbull_time_left_s); pitbull ise 0, erişemiyorsa yok
     double catch_margin_nm = 0.0;              // NM, uçuş tablosuyla yetişme payı (missile_geometry::catch_margin_nm); − ise eksik kalır
-    double catch_margin_if_target_cranks_nm = 0.0;   // NM, hedef crank'teyken yetişme payı (missile_geometry); − ise yetişemez
-    double catch_margin_if_target_hot_nm = 0.0;      // NM, hedef füzeye doğru TAS'ıyla gelse yetişme payı; − ise hiç yetişemez
     bool is_guided = true;                 // füze şu an kilitli mi (datalink ya da seeker) | StateReader (sim is_locked)
 };
 

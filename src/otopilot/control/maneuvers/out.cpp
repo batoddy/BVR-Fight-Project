@@ -14,8 +14,9 @@ FlightCommand Out::update(const Aircraft& own)
 {
     const double away_from_enemy_deg = own.picture.bearing_deg - 180.0;   // düşman tam arkamda
     turn_done_ = turn_done_ || status(own) == ManeuverStatus::Done;   // bir kez bitince kalır: ATA titreşse de gaz değişmez
+    const bool is_enemy_closing = (own.picture.closure_kt > 0.0);   // düşman yakınlaşıyorsa art yakıcıyla kaç
     double throttle = TURN_THROTTLE;
-    if (turn_done_)
+    if (turn_done_ && !is_enemy_closing)
     {
         throttle = RUN_THROTTLE;
     }

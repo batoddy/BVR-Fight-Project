@@ -1,23 +1,47 @@
 #include "calculations/threats.hpp"
 
 #include <algorithm>
+#include <optional>
 
-#include "common/formulas.hpp"
+#include "calculations/engagement.hpp"
+#include "calculations/missile_geometry.hpp"
+#include "common/units.hpp"
 
 namespace
 {
-    int danger_group(const Missile& threat)   // 0: güdümlü ve yaklaşıyor, 1: güdümsüz ve yaklaşıyor, 2: uzaklaşıyor
+    // 0: güdümlü ve crank'te yetişiyor, 1: güdümlü ve yalnız hot'ta yetişiyor,
+    // 2: güdümsüz (inertial) ve hot'ta yetişiyor, 3: hot'ta bile yetişemiyor
+    int danger_group(const Aircraft& own, const Missile& threat)
     {
-        int group = 1;
-        if (threat.target.closure_kt <= 0.0)
-        {
-            group = 2;
-        }
-        else if (threat.target.is_guided)
+        const double crank_margin_nm = missile_geometry::catch_margin_nm(threat, engagement::crank_own_closure_kt(own));
+        const double hot_margin_nm = missile_geometry::catch_margin_nm(threat, own.kinematics.tas_kt);
+
+        int group = 3;
+        if (threat.target.is_guided && crank_margin_nm >= 0.0)
         {
             group = 0;
         }
+        else if (threat.target.is_guided && hot_margin_nm >= 0.0)
+        {
+            group = 1;
+        }
+        else if (hot_margin_nm >= 0.0)
+        {
+            group = 2;
+        }
         return group;
+    }
+
+    std::optional<double> catch_time_in_group_s(const Aircraft& own, const Missile& threat, int group)
+    {
+        std::optional<double> time_left_s;
+        if (group <= 2)
+        {
+            const double closing_kt = (group == 0) ? engagement::crank_own_closure_kt(own) : own.kinematics.tas_kt;
+            const double gap_nm = threat.target.range_nm - feet_to_nmile(threat.profile.blast_radius_ft);
+            time_left_s = missile_geometry::time_to_close_s(threat.profile.flight_table, threat.flight_time_s, closing_kt, gap_nm);
+        }
+        return time_left_s;
     }
 }
 
@@ -33,31 +57,42 @@ std::vector<const Missile*> threats::incoming(const Aircraft& own, const Aircraf
     }
 
     std::sort(incoming_missiles.begin(), incoming_missiles.end(),
-              [](const Missile* first, const Missile* second) { return is_more_dangerous(*first, *second); });
+              [&own](const Missile* first, const Missile* second) { return is_more_dangerous(own, *first, *second); });
     return incoming_missiles;
 }
 
-// Önce gruba, grup içinde bana ulaşma süresine (mesafe / kapanma) göre; uzaklaşanlar mesafeye göre.
-// TODO: füze işlerinde ulaşma süresi catch_time_left_s olacak, yetişemeyenler (catch_margin_nm) sona
-bool threats::is_more_dangerous(const Missile& first, const Missile& second)
+// Önce gruba (crank'te yetişen güdümlü → hot'ta yetişen güdümlü → hot'ta yetişen güdümsüz → yetişemeyen),
+// aynı grup içinde uçuş tablosuna göre daha erken yetişene; yetişemeyenlerde daha yakın olana göre sıralar.
+bool threats::is_more_dangerous(const Aircraft& own, const Missile& first, const Missile& second)
 {
-    const int first_group = danger_group(first);
-    const int second_group = danger_group(second);
+    const int first_group = danger_group(own, first);
+    const int second_group = danger_group(own, second);
 
     bool more_dangerous = false;
     if (first_group != second_group)
     {
         more_dangerous = (first_group < second_group);
     }
-    else if (first_group == 2)
+    else if (first_group <= 2)
     {
-        more_dangerous = (first.target.range_nm < second.target.range_nm);   // uzaklaşıyor: yakın olan önde
+        const std::optional<double> first_time_s = catch_time_in_group_s(own, first, first_group);
+        const std::optional<double> second_time_s = catch_time_in_group_s(own, second, second_group);
+        if (first_time_s && second_time_s)
+        {
+            more_dangerous = (*first_time_s < *second_time_s);
+        }
+        else if (first_time_s.has_value() != second_time_s.has_value())
+        {
+            more_dangerous = first_time_s.has_value();
+        }
+        else
+        {
+            more_dangerous = (first.target.range_nm < second.target.range_nm);
+        }
     }
     else
     {
-        const double first_time_to_me_s = travel_time_s(first.target.range_nm, first.target.closure_kt);
-        const double second_time_to_me_s = travel_time_s(second.target.range_nm, second.target.closure_kt);
-        more_dangerous = (first_time_to_me_s < second_time_to_me_s);
+        more_dangerous = (first.target.range_nm < second.target.range_nm);
     }
     return more_dangerous;
 }

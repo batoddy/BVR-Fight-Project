@@ -43,11 +43,14 @@ struct Picture
     double r_cold_nm = 0;              // NM, kaçarken düşman füzesinin (main_weapon) yetişebileceği mesafe
     double nez_nm = 0;                 // NM, düşmanın füzesinden kaçamayacağım mesafe (onun NEZ'i)
     double mar_nm = 0;                 // NM, Minimum Abort Range
+    double crank_mar_nm = 0;           // NM, crank açısında MAR (Support pitbull izni ve MSR ile aynı)
     double dr_nm = 0;                  // NM, Decision Range: R_cold + notch süresince düşmanın TAS'ıyla yaklaşması + 0,5 NM
     double dor_nm = 0;                 // NM, DOR: MAR + recommit dönüşüm süresince düşmanın TAS'ıyla yaklaşması + 0,5 NM
+    double crank_dor_nm = 0;           // NM, crank açısında DOR (Support pitbull izni ve TR ile aynı)
     bool is_in_mar = false;            // range_3d_nm <= mar_nm
     bool is_in_dor = false;            // range_3d_nm <= dor_nm
     double mrr_nm = 0;                 // NM, MRR: cold ops'ta buradan recommit yapıp atarsam sonraki out'ta kaçabilirim
+    double drr_nm = 0;                 // NM, DRR (Desired Recommit Range): buradan recommit yapınca TR dışında kalıp DOR destekli atabilirim
     double notch_turn_s = 0;           // s, drag'den notch'a 90° dönüş süresi
     double enemy_out_turn_s = 0;       // s, düşman şimdi out yapsa dönüş süresi; kendi gözümden (out_plan(enemy, own))
 

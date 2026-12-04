@@ -1,0 +1,2691 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BVR Hava Muharebesi Otopilot Algoritma Rehberi</title>
+  <style>
+    :root,
+    [data-theme="dark"] {
+      --bg: #0b1120;
+      --bg-alt: #0f172a;
+      --surface: #131c31;
+      --surface-2: #1b2742;
+      --surface-3: #243354;
+      --border: #2a3b5e;
+      --border-strong: #3b5280;
+      --text: #e6edf7;
+      --text-soft: #cbd5e1;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.14);
+      --cyan: #22d3ee;
+      --emerald: #34d399;
+      --emerald-soft: rgba(52, 211, 153, 0.14);
+      --amber: #fbbf24;
+      --amber-soft: rgba(251, 191, 36, 0.14);
+      --rose: #fb7185;
+      --rose-soft: rgba(251, 113, 133, 0.15);
+      --violet: #a78bfa;
+      --violet-soft: rgba(167, 139, 250, 0.15);
+      --orange: #fb923c;
+      --code-bg: #090e1a;
+      --shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+      --grid-line: rgba(148, 163, 184, 0.09);
+    }
+
+    [data-theme="light"] {
+      --bg: #f4f7fb;
+      --bg-alt: #eaf0f8;
+      --surface: #ffffff;
+      --surface-2: #f1f5f9;
+      --surface-3: #e2e8f0;
+      --border: #cbd5e1;
+      --border-strong: #94a3b8;
+      --text: #0f172a;
+      --text-soft: #1e293b;
+      --muted: #475569;
+      --accent: #0284c7;
+      --accent-soft: rgba(2, 132, 199, 0.11);
+      --cyan: #0891b2;
+      --emerald: #059669;
+      --emerald-soft: rgba(5, 150, 105, 0.11);
+      --amber: #d97706;
+      --amber-soft: rgba(217, 119, 6, 0.12);
+      --rose: #e11d48;
+      --rose-soft: rgba(225, 29, 72, 0.11);
+      --violet: #7c3aed;
+      --violet-soft: rgba(124, 58, 237, 0.11);
+      --orange: #ea580c;
+      --code-bg: #f1f5f9;
+      --shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+      --grid-line: rgba(15, 23, 42, 0.07);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.62;
+      font-size: 15px;
+    }
+
+    code, pre, .mono {
+      font-family: "Cascadia Code", "JetBrains Mono", "Fira Code", Consolas, monospace;
+    }
+
+    code {
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      padding: 1px 6px;
+      border-radius: 5px;
+      font-size: 0.88em;
+      color: var(--accent);
+    }
+
+    /* Sticky Navigation Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+
+    .topbar-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 10px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 700;
+      font-size: 15px;
+      letter-spacing: -0.01em;
+    }
+
+    .brand-badge {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid var(--accent);
+      padding: 3px 9px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      max-width: 100%;
+      padding-bottom: 2px;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 6px 10px;
+      border-radius: 6px;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+      background: var(--surface-2);
+    }
+
+    .theme-btn {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.15s ease;
+    }
+
+    .theme-btn:hover {
+      background: var(--surface-3);
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 32px 24px 80px;
+    }
+
+    /* Hero Banner */
+    .hero {
+      background: linear-gradient(135deg, var(--surface) 0%, var(--bg-alt) 100%);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 32px;
+      margin-bottom: 36px;
+      box-shadow: var(--shadow);
+    }
+
+    .hero-eyebrow {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    .hero h1 {
+      margin: 0 0 12px;
+      font-size: clamp(24px, 3vw, 34px);
+      line-height: 1.22;
+      letter-spacing: -0.02em;
+    }
+
+    .hero p {
+      margin: 0 0 20px;
+      color: var(--text-soft);
+      max-width: 920px;
+      font-size: 16px;
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 12px;
+    }
+
+    .stat-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 16px;
+    }
+
+    .stat-label {
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .stat-val {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text);
+      margin-top: 3px;
+    }
+
+    .stat-sub {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    /* Sections */
+    .section {
+      margin-bottom: 52px;
+      scroll-margin-top: 76px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      margin-bottom: 20px;
+      padding-bottom: 12px;
+      border-bottom: 2px solid var(--border);
+    }
+
+    .section-num {
+      flex-shrink: 0;
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent);
+      color: var(--accent);
+      font-weight: 800;
+      font-size: 17px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .section-title-group h2 {
+      margin: 0;
+      font-size: 23px;
+      letter-spacing: -0.01em;
+    }
+
+    .section-title-group p {
+      margin: 4px 0 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    /* Cards & Grids */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
+    }
+
+    .card h3 {
+      margin: 0 0 10px;
+      font-size: 17px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .card h4 {
+      margin: 14px 0 6px;
+      font-size: 15px;
+      color: var(--accent);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+      gap: 20px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 16px;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 14px;
+    }
+
+    @media (max-width: 640px) {
+      .grid-2, .grid-3, .grid-4 {
+        grid-template-columns: 1fr;
+      }
+      .container {
+        padding: 20px 14px 60px;
+      }
+      .hero {
+        padding: 20px;
+      }
+    }
+
+    /* Formula Boxes */
+    .formula-box {
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: 8px;
+      padding: 12px 16px;
+      margin: 10px 0;
+      font-family: "Cascadia Code", "JetBrains Mono", Consolas, monospace;
+      font-size: 13.5px;
+      overflow-x: auto;
+      line-height: 1.7;
+    }
+
+    .formula-box .comment {
+      color: var(--muted);
+      font-size: 12.5px;
+    }
+
+    /* Callouts */
+    .callout {
+      border-radius: 10px;
+      padding: 14px 18px;
+      margin: 14px 0;
+      border: 1px solid var(--border);
+      font-size: 14px;
+    }
+
+    .callout-info {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+    }
+
+    .callout-warn {
+      background: var(--amber-soft);
+      border-color: var(--amber);
+    }
+
+    .callout-danger {
+      background: var(--rose-soft);
+      border-color: var(--rose);
+    }
+
+    .callout-ok {
+      background: var(--emerald-soft);
+      border-color: var(--emerald);
+    }
+
+    .callout-title {
+      font-weight: 700;
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* SVG Wrappers */
+    .svg-wrap {
+      width: 100%;
+      overflow-x: auto;
+      background: var(--bg-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      margin: 12px 0;
+    }
+
+    .svg-wrap svg {
+      display: block;
+      margin: 0 auto;
+      max-width: 100%;
+      height: auto;
+    }
+
+    /* Pills & Badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      border: 1px solid transparent;
+    }
+
+    .badge-blue { background: var(--accent-soft); color: var(--accent); border-color: var(--accent); }
+    .badge-green { background: var(--emerald-soft); color: var(--emerald); border-color: var(--emerald); }
+    .badge-amber { background: var(--amber-soft); color: var(--amber); border-color: var(--amber); }
+    .badge-rose { background: var(--rose-soft); color: var(--rose); border-color: var(--rose); }
+    .badge-violet { background: var(--violet-soft); color: var(--violet); border-color: var(--violet); }
+
+    /* Interactive Buttons / Tabs */
+    .pill-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 12px 0;
+    }
+
+    .pill-btn {
+      background: var(--surface-2);
+      color: var(--text-soft);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 7px 13px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .pill-btn:hover {
+      border-color: var(--accent);
+      color: var(--text);
+    }
+
+    .pill-btn.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+
+    /* Tables */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+    }
+
+    th, td {
+      padding: 10px 13px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--surface-2);
+      color: var(--text);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    tr:hover td {
+      background: rgba(56, 189, 248, 0.04);
+    }
+
+    /* Interactive FSM Node Styling */
+    .fsm-node {
+      cursor: pointer;
+      transition: opacity 0.15s ease, filter 0.15s ease;
+    }
+
+    .fsm-node:hover {
+      filter: brightness(1.15);
+    }
+
+    .fsm-node.selected rect {
+      stroke-width: 3.2px !important;
+    }
+
+    /* Ruler interactive ticks */
+    .ruler-node {
+      cursor: pointer;
+    }
+
+    .ruler-node:hover circle {
+      r: 9;
+    }
+
+    /* Step list */
+    .priority-list {
+      margin: 8px 0 0;
+      padding-left: 20px;
+    }
+
+    .priority-list li {
+      margin-bottom: 6px;
+    }
+
+    /* Scenario Controls */
+    .sim-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 16px;
+      margin-bottom: 14px;
+    }
+
+    .sim-btn-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .sim-btn {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .sim-btn:hover:not(:disabled) {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .sim-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .sim-btn.primary {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .sim-step-dots {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .sim-dot {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .sim-dot.active {
+      background: var(--accent);
+      color: #08101d;
+      border-color: var(--accent);
+    }
+
+    .telemetry-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .tel-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 10px 12px;
+    }
+
+    .tel-k {
+      font-size: 11.5px;
+      color: var(--muted);
+      text-transform: uppercase;
+      font-weight: 600;
+    }
+
+    .tel-v {
+      font-size: 15px;
+      font-weight: 700;
+      margin-top: 2px;
+      font-family: "Cascadia Code", Consolas, monospace;
+    }
+
+    .decision-banner {
+      background: var(--code-bg);
+      border: 1px solid var(--border-strong);
+      border-left: 4px solid var(--emerald);
+      border-radius: 9px;
+      padding: 12px 16px;
+      margin-top: 12px;
+      font-family: "Cascadia Code", Consolas, monospace;
+      font-size: 13.5px;
+    }
+
+    footer {
+      margin-top: 56px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 13px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ÜST GEZİNTİ ÇUBUĞU -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-badge">BVR OTOPİLOT</span>
+        <span>Algoritma, Fizik ve FSM Karar Rehberi</span>
+      </div>
+      <nav class="nav-links" aria-label="Bölümler">
+        <a href="#bolum-1">1. BVR &amp; Geometri</a>
+        <a href="#bolum-2">2. Mesafe Cetveli</a>
+        <a href="#bolum-3">3. Füze &amp; Trade Hesapları</a>
+        <a href="#bolum-4">4. 13 Durumlu FSM</a>
+        <a href="#bolum-5">5. İnteraktif Simülasyon</a>
+      </nav>
+      <button class="theme-btn" id="themeToggle" type="button" title="Açık / Koyu Tema Değiştir">
+        <span id="themeIcon">☀️</span>
+        <span id="themeLabel">Açık Tema</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- HERO -->
+    <section class="hero">
+      <span class="hero-eyebrow">Sıfırdan Başlayanlar İçin Birebir C++ Kaynak Rehberi</span>
+      <h1>Görüş Ötesi (BVR) Hava Muharebesi Otopilotu Nasıl Düşünür?</h1>
+      <p>
+        Bu belge, BVR (<em>Beyond Visual Range</em> — Görüş Ötesi) hava muharebesini veya projeyi daha önce hiç görmemiş teknik bir okuyucuya
+        <code>src/otopilot/</code> altındaki C++ otopilotunun <strong>tüm geometrisini, fiziksel menzil köklerini, canlı füze/salvo zamanlamalarını
+        ve 13 durumlu Sonlu Durum Makinesini (FSM)</strong> kodla %100 birebir tutarlı biçimde anlatır.
+      </p>
+      <div class="hero-stats">
+        <div class="stat-card">
+          <div class="stat-label">Referans Uçak Profili</div>
+          <div class="stat-val mono">F-16 (Block 50/52)</div>
+          <div class="stat-sub">Max 9g · Radar 200 NM / ±60° · Crank 57° · Out 6g</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Referans Ana Silah</div>
+          <div class="stat-val mono">AIM-120C</div>
+          <div class="stat-sub">Min 1 NM · Pitbull 10 NM · Blast 98 ft (~30 m)</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Karar Mimarisi</div>
+          <div class="stat-val mono">2 Kesinti + 13 Durum</div>
+          <div class="stat-sub">Saf sorgular (<code>conditions</code>, <code>decide::*</code>) + Manevralar</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Hesaplama Kökleri</div>
+          <div class="stat-val mono">3 Fiziksel Model</div>
+          <div class="stat-sub"><code>R_MAX</code> · <code>R_COLD + OutPlan</code> · <code>FLIGHT_TABLE</code></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         BÖLÜM 1: BVR KAVRAMLARI VE GEOMETRİ
+    ======================================================================= -->
+    <section class="section" id="bolum-1">
+      <div class="section-header">
+        <div class="section-num">1</div>
+        <div class="section-title-group">
+          <h2>Sıfırdan Başlayanlar İçin BVR Kavramları, Geometri ve Füze Güdümü</h2>
+          <p>Kaynak: <code>calculations/geometry.hpp/.cpp</code>, <code>control/conditions.hpp/.cpp</code>, <code>model/missile.hpp</code>, <code>control/maneuvers/crank.cpp</code></p>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>BVR Hava Muharebesinin Temel İkilemi Nedir?</h3>
+        <p>
+          Görüş içi it dalaşında (WVR) amaç düşmanın kuyruğuna geçmektir; <strong>görüş ötesi (BVR)</strong> muharebede ise uçaklar birbirinden
+          <strong>20–80 deniz mili (NM)</strong> (1 NM = 1.852 m) uzaktadır ve muharebe <strong>radar konisi, füze enerjisi ve zamanlama</strong> üzerinden yürür.
+          Modern aktif radar güdümlü bir füze (ör. <code>AIM-120C</code>) ateşlendiğinde hedefi hemen kendi radarıyla göremez: hedefe <code>10 NM</code>
+          yaklaşana kadar <strong>atan uçağın radarıyla beslenmek (desteklenmek)</strong> zorundadır. Ama siz füzeyi desteklemek için burnunuzu düşmanda
+          tutarken, düşmanın size attığı füze de saniyede ~1 km hızla size yaklaşmaktadır! Otopilotun tüm varlık sebebi bu gerilimi çözmektir:
+          <em>"Ne zaman ateş etmeliyim, füzemi desteklerken düşmana yaklaşma hızımı nasıl düşürürüm ve en geç hangi saniyede arkamı dönüp kaçmalıyım?"</em>
+        </p>
+      </div>
+
+      <div class="grid-2">
+        <!-- SOL KART: ATA, TA, CLOSURE -->
+        <div class="card">
+          <h3>Açısal Geometri: <code>ATA</code>, <code>TA</code> ve Kapanma Hızları</h3>
+          <p>
+            Kodda iki nesne arasındaki görüş hattı vektörü <code>los_nm</code> (Kuzey-Doğu-Aşağı / NED, düz dünya yaklaşımıyla <code>R = 3440.06 NM</code>)
+            üzerinden tüm açılar <code>±180°</code> aralığında hesaplanır:
+          </p>
+          <ul>
+            <li>
+              <strong><code>ATA</code> (Antenna Train Angle — <code>picture.ata_deg</code>):</strong> <em>Benim burnum</em> ile düşman arasındaki açıdır
+              (<code>wrap_180(bearing - own.heading)</code>). <code>0°</code> düşman tam önümde, <code>+</code> sağımda, <code>−</code> solumda,
+              <code>±180°</code> tam kuyruğumda demektir. Atış için <code>|ATA| ≤ 15°</code>, F-16 radar görüşü için <code>|ATA| &lt; 60°</code> gerekir.
+            </li>
+            <li>
+              <strong><code>TA</code> (Target Aspect — <code>picture.ta_deg</code>):</strong> <em>Düşmanın burnu</em> ile bana bakışı arasındaki açıdır
+              (<code>wrap_180(bearing(enemy→own) - enemy.heading)</code>). Yalnız büyüklüğüne (<code>|TA|</code>) göre 4 banda ayrılır:
+              <span class="badge badge-rose">Hot ≤ 30°</span>
+              <span class="badge badge-amber">Flank 30°..70°</span>
+              <span class="badge badge-violet">Beam 70°..110°</span>
+              <span class="badge badge-blue">Cold &gt; 110°</span>.
+              Kodda <code>enemy_hot</code> = <code>Hot</code> veya <code>Flank</code> (<code>≤ 70°</code>), <code>enemy_cold</code> = <code>Cold</code> (<code>&gt; 110°</code>)
+              kabul edilir; aradaki <code>70°..110°</code> <strong>Beam bandı histerezis</strong> görevi görerek kararların sınırda titreşmesini önler.
+            </li>
+            <li>
+              <strong><code>closure_kt</code> vs <code>enemy_closure_kt</code>:</strong>
+              <code>closure_kt = v_own·u_los − v_enemy·u_los</code> ikimizin toplam hareketiyle aradaki mesafenin erime hızıdır.
+              <code>enemy_closure_kt = −v_enemy·u_los</code> ise <strong>yalnız düşmanın bize doğru hız bileşenidir</strong>: biz dönersek
+              <code>closure_kt</code> değişir ama <code>enemy_closure_kt</code> değişmez!
+            </li>
+          </ul>
+        </div>
+
+        <!-- SAĞ KART: FÜZE GÜDÜM EVRELERİ VE CRANK -->
+        <div class="card">
+          <h3>Füze Güdüm Evreleri ve <code>Crank</code> Manevrasının Matematiği</h3>
+          <p>Havadaki her füzenin güdüm kipi (<code>GuidanceMode</code>) simülasyondan okunur ve taktik kararları doğrudan belirler:</p>
+          <ol class="priority-list">
+            <li>
+              <strong><code>Datalink</code> (<code>is_guided = true</code>, <code>is_pitbull = false</code>):</strong> Füze havada ama hedefe <code>10 NM</code>'den uzak.
+              Atan uçak düşmanı radar gimbal konisi (<code>±60°</code>) içinde tutarak güncel hedef izini füzeye yollar.
+              <br /><strong>Crank'in Amacı:</strong> Ateşten sonra düşmana dümdüz (<code>ATA = 0°</code>) uçarsak <code>TAS</code> hızıyla yaklaşırız.
+              Bunun yerine F-16 <code>crank_ata_deg = radar_gimbal_deg (60°) − crank_gimbal_offset_deg (3°) = 57°</code> açısına döner:
+              hem radar kilidi kopmaz (<code>57° &lt; 60°</code>), hem de bizim yaklaşma hızımız <code>TAS · cos(57°) ≈ 0.545 · TAS</code> değerine
+              (<strong>~%45.5 düşüş!</strong>) iner.
+            </li>
+            <li>
+              <strong><code>Inertial</code> (<code>is_guided = false</code>):</strong> Atan uçak <code>Out</code> yapıp radar kilidini koparırsa füze
+              bilinen son hedef izinden tahmini kesişme noktasına uçar. Hedef manevra yaparsa ıskalar; ancak <code>10 NM</code> yakına vardığında hedef
+              arayıcı konisindeyse yeniden kilitlenebilir!
+            </li>
+            <li>
+              <strong><code>Seeker / Pitbull</code> (<code>is_pitbull = true</code>, <code>is_guided = true</code>):</strong> Füze hedefe
+              <code>pitbull_range_nm = 10 NM</code> yaklaştığında kendi aktif radarını açar (<em>"Pitbull oldu"</em>; bir kez <code>true</code> olunca kalır).
+              Artık atan uçak desteğini kesip serbestçe <code>Out</code> yapabilir.
+            </li>
+          </ol>
+        </div>
+      </div>
+
+      <!-- BÖLÜM 1 GÖRSEL ŞEMA: ATA/TA ÇEMBERİ + GÜDÜM EVRELERİ -->
+      <div class="svg-wrap">
+        <svg viewBox="0 0 1160 440" width="1160" height="440" role="img" aria-label="BVR Geometri, Target Aspect Çemberi ve Füze Güdüm Evreleri">
+          <defs>
+            <marker id="arrCyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--accent)" />
+            </marker>
+            <marker id="arrRose" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--rose)" />
+            </marker>
+            <marker id="arrEmerald" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--emerald)" />
+            </marker>
+            <marker id="arrAmber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--amber)" />
+            </marker>
+          </defs>
+
+          <!-- SOL PANEL: ATA & TA Dairesel Diyagram -->
+          <rect x="12" y="12" width="555" height="416" rx="12" fill="var(--surface)" stroke="var(--border)" />
+          <text x="30" y="38" fill="var(--text)" font-size="15" font-weight="700">A. ATA, Radar Gimbal Konisi ve Düşman TA (Aspect) Bölgeleri</text>
+
+          <!-- LOS Hattı -->
+          <line x1="125" y1="225" x2="410" y2="225" stroke="var(--muted)" stroke-width="1.8" stroke-dasharray="6 5" />
+          <text x="248" y="214" text-anchor="middle" fill="var(--muted)" font-size="12" font-weight="600">Görüş Hattı (LOS: range_3d_nm)</text>
+
+          <!-- Kendi Uçağımız (Sol) + ±60° Gimbal Konisi -->
+          <path d="M 125 225 L 245 105 A 170 170 0 0 1 245 345 Z" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1" stroke-dasharray="4 4" />
+          <text x="200" y="352" fill="var(--accent)" font-size="12" font-weight="600">Radar Gimbal ±60°</text>
+
+          <!-- Kendi Uçağımızın Burnu (ATA = 35° yukarı-sağa dönük örnek) -->
+          <line x1="125" y1="225" x2="228" y2="142" stroke="var(--accent)" stroke-width="2.8" marker-end="url(#arrCyan)" />
+          <path d="M 178 182 A 68 68 0 0 1 193 225" fill="none" stroke="var(--amber)" stroke-width="2.2" />
+          <text x="205" y="198" fill="var(--amber)" font-size="12.5" font-weight="700">ATA</text>
+          <text x="125" y="262" text-anchor="middle" fill="var(--accent)" font-size="13" font-weight="700">OWN (F-16)</text>
+          <circle cx="125" cy="225" r="7" fill="var(--accent)" />
+          <!-- V_own cos(ATA) bileşeni -->
+          <line x1="125" y1="238" x2="195" y2="238" stroke="var(--emerald)" stroke-width="2.2" marker-end="url(#arrEmerald)" />
+          <text x="160" y="282" text-anchor="middle" fill="var(--emerald)" font-size="12">TAS·cos(ATA)</text>
+
+          <!-- Düşman TA Çemberi (Merkez: 410, 225; r = 112) -->
+          <!-- Hot: ±30° (sola doğru yani 180° ± 30° -> 150°..210°) -->
+          <!-- Düşmanın burnu sola-yukarı baksın ya da standart çemberde düşman sola (bize) bakıyor: 180° yönü = TA 0° (HOT)! -->
+          <!-- Hot dilimi: merkez 410,225, açı 150°..210° (bize bakan koni) -->
+          <path d="M 410 225 L 313 169 A 112 112 0 0 0 313 281 Z" fill="rgba(251, 113, 133, 0.20)" stroke="var(--rose)" stroke-width="1.4" />
+          <!-- Flank üst (110°..150°) ve alt (210°..250°) -->
+          <path d="M 410 225 L 372 120 A 112 112 0 0 0 313 169 Z" fill="rgba(251, 191, 36, 0.16)" stroke="var(--amber)" stroke-width="1.2" />
+          <path d="M 410 225 L 313 281 A 112 112 0 0 0 372 330 Z" fill="rgba(251, 191, 36, 0.16)" stroke="var(--amber)" stroke-width="1.2" />
+          <!-- Beam üst (70°..110°) ve alt (250°..290°) -->
+          <path d="M 410 225 L 448 120 A 112 112 0 0 0 372 120 Z" fill="rgba(167, 139, 250, 0.16)" stroke="var(--violet)" stroke-width="1.2" />
+          <path d="M 410 225 L 372 330 A 112 112 0 0 0 448 330 Z" fill="rgba(167, 139, 250, 0.16)" stroke="var(--violet)" stroke-width="1.2" />
+          <!-- Cold (>110°: sağ taraf -70°..+70°) -->
+          <path d="M 410 225 L 448 330 A 112 112 0 0 0 448 120 Z" fill="rgba(56, 189, 248, 0.15)" stroke="var(--accent)" stroke-width="1.2" />
+
+          <!-- Düşman Merkez ve Burun Vektörü -->
+          <circle cx="410" cy="225" r="7" fill="var(--rose)" />
+          <line x1="410" y1="225" x2="335" y2="195" stroke="var(--rose)" stroke-width="2.8" marker-end="url(#arrRose)" />
+          <text x="410" y="250" text-anchor="middle" fill="var(--rose)" font-size="12.5" font-weight="700">ENEMY</text>
+
+          <!-- TA Etiketleri (Çember çevresinde net, çakışmasız) -->
+          <text x="342" y="236" text-anchor="middle" fill="var(--rose)" font-size="12" font-weight="700">HOT ≤30°</text>
+          <text x="335" y="140" text-anchor="middle" fill="var(--amber)" font-size="12" font-weight="700">FLANK 30–70°</text>
+          <text x="335" y="320" text-anchor="middle" fill="var(--amber)" font-size="12" font-weight="700">FLANK 30–70°</text>
+          <text x="410" y="106" text-anchor="middle" fill="var(--violet)" font-size="12" font-weight="700">BEAM 70–110°</text>
+          <text x="410" y="352" text-anchor="middle" fill="var(--violet)" font-size="12" font-weight="700">BEAM (Histerezis)</text>
+          <text x="486" y="229" text-anchor="middle" fill="var(--accent)" font-size="12.5" font-weight="700">COLD &gt;110°</text>
+
+          <!-- Alt Bilgi Satırı -->
+          <text x="30" y="395" fill="var(--text-soft)" font-size="12.5">
+            • <tspan font-weight="700" fill="var(--emerald)">closure_kt</tspan> = kendi yaklaşmam + düşman yaklaşması   |   • <tspan font-weight="700" fill="var(--rose)">enemy_closure_kt</tspan> = yalnız düşmanın bana hızı
+          </text>
+          <text x="30" y="415" fill="var(--muted)" font-size="12">
+            • enemy_hot(own): TA ≤ 70° (Hot + Flank)   |   • enemy_cold(own): TA &gt; 110° (Cold)
+          </text>
+
+          <!-- SAĞ PANEL: FÜZE GÜDÜM EVRELERİ VE CRANK 57° -->
+          <rect x="582" y="12" width="566" height="416" rx="12" fill="var(--surface)" stroke="var(--border)" />
+          <text x="600" y="38" fill="var(--text)" font-size="15" font-weight="700">B. AIM-120C Güdüm Evreleri &amp; Crank (57°) Destek Felsefesi</text>
+
+          <!-- Evre 1 Kutusu: Datalink + Crank -->
+          <rect x="600" y="58" width="530" height="112" rx="9" fill="var(--surface-2)" stroke="var(--accent)" stroke-width="1.4" />
+          <text x="616" y="80" fill="var(--accent)" font-size="13.5" font-weight="700">1. DATALINK EVRESİ (Menzil &gt; 10 NM — Füze Kendi Göremez)</text>
+          <text x="616" y="102" fill="var(--text-soft)" font-size="12.5">F-16 ateş ettikten sonra 57° Crank açısına (60° gimbal − 3° pay) döner:</text>
+          <text x="616" y="122" fill="var(--emerald)" font-size="12.5" font-weight="600">✓ Radar kilidi korunur (57° &lt; 60°) → güncel hedef konumu füzeye akar</text>
+          <text x="616" y="142" fill="var(--amber)" font-size="12.5" font-weight="600">✓ Yaklaşma hızımız TAS·cos(57°) = 0.545·TAS olur → zaman kazanılır!</text>
+          <text x="616" y="160" fill="var(--muted)" font-size="12">Gaz: throttle::CRANK (0.40)  |  Yük sınırı: 3.0 g  |  is_guided = true, is_pitbull = false</text>
+
+          <!-- Evre 2 Kutusu: Inertial -->
+          <rect x="600" y="184" width="530" height="94" rx="9" fill="var(--surface-2)" stroke="var(--amber)" stroke-width="1.4" />
+          <text x="616" y="206" fill="var(--amber)" font-size="13.5" font-weight="700">2. INERTIAL EVRESİ (Erken Out Yapılırsa Datalink Kopar)</text>
+          <text x="616" y="227" fill="var(--text-soft)" font-size="12.5">Füze Pitbull olmadan uçak Out yaparsa radar konisi düşmanı kaybeder.</text>
+          <text x="616" y="247" fill="var(--text-soft)" font-size="12.5">Füze son bilinen hedef vektörüne tahmini uçar (is_guided = false).</text>
+          <text x="616" y="266" fill="var(--rose)" font-size="12" font-weight="600">⚠ Dikkat: 10 NM'ye indiğinde hedef arayıcı konisindeyse tekrar yakalayabilir!</text>
+
+          <!-- Evre 3 Kutusu: Seeker / Pitbull -->
+          <rect x="600" y="292" width="530" height="120" rx="9" fill="var(--surface-2)" stroke="var(--emerald)" stroke-width="1.4" />
+          <text x="616" y="314" fill="var(--emerald)" font-size="13.5" font-weight="700">3. SEEKER / PITBULL EVRESİ (Füze–Hedef ≤ 10 NM: Aktif Kilit!)</text>
+          <text x="616" y="335" fill="var(--text-soft)" font-size="12.5">AIM-120C kendi burnundaki aktif radarı açar (is_pitbull = true, kalıcıdır).</text>
+          <text x="616" y="355" fill="var(--emerald)" font-size="12.5" font-weight="600">✓ Atan uçak artık özgürdür: Out yapıp 6g + tam art yakıcıyla uzaklaşabilir!</text>
+          <!-- Mini zaman çizgisi -->
+          <line x1="620" y1="388" x2="1105" y2="388" stroke="var(--border-strong)" stroke-width="3" />
+          <circle cx="635" cy="388" r="6" fill="var(--accent)" />
+          <text x="635" y="406" text-anchor="middle" fill="var(--accent)" font-size="12" font-weight="700">Atış (t=0)</text>
+          <circle cx="910" cy="388" r="6" fill="var(--emerald)" />
+          <text x="910" y="406" text-anchor="middle" fill="var(--emerald)" font-size="12" font-weight="700">Pitbull (10 NM kala)</text>
+          <circle cx="1090" cy="388" r="6" fill="var(--rose)" />
+          <text x="1085" y="406" text-anchor="end" fill="var(--rose)" font-size="12" font-weight="700">Vuruş (98 ft)</text>
+        </svg>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         BÖLÜM 2: TAKTİK MESAFE CETVELİ VE HESAPLARIN KÖKLERİ
+    ======================================================================= -->
+    <section class="section" id="bolum-2">
+      <div class="section-header">
+        <div class="section-num">2</div>
+        <div class="section-title-group">
+          <h2>Taktik Mesafe Cetveli ve Üç Fiziksel Hesap Kökü</h2>
+          <p>Kaynak: <code>calculations/engagement.hpp/.cpp</code>, <code>calculations/turn.hpp/.cpp</code>, <code>model/profiles/missile_profiles.hpp</code>, <code>missile_flight_table.hpp</code></p>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Neden Tek Bir "Menzil" Yok da Sekiz Farklı Mesafe Eşiği Var?</h3>
+        <p>
+          BVR muharebede <em>"füzem düşmana yetişir mi?"</em> (<code>WEZ</code>) sorusu tek başına işe yaramaz. Çünkü düşmanı <code>WEZ</code> sınırında
+          yakalasanız bile düşman arkasını dönüp kaçarsa füzeniz havada enerjisiz kalır; tersine çok yakına girerseniz kendi füzeniz Pitbull olana kadar
+          düşmanın füzesi sizi vurur! Bu yüzden otopilot, her adımda uçakların o anki <strong>irtifası, hızı ve dönüş fiziğinden</strong> dinamik bir
+          <strong>Taktik Mesafe Cetveli</strong> üretir. Cetvel üzerindeki herhangi bir noktaya tıklayarak tam C++ formülünü inceleyebilirsiniz:
+        </p>
+
+        <!-- İNTERAKTİF SVG TAKTİK MESAFE CETVELİ -->
+        <div class="svg-wrap">
+          <svg id="rangeRulerSvg" viewBox="0 0 1180 290" width="1180" height="290" role="img" aria-label="Taktik Mesafe Cetveli">
+            <!-- Arka Plan Bölgeleri (Commit Atış Şeritleri) -->
+            <!-- 0..MAR: ABORT -->
+            <rect x="45" y="122" width="165" height="36" rx="4" fill="rgba(251, 113, 133, 0.22)" stroke="var(--rose)" stroke-width="1" />
+            <!-- MAR..MSR: ÇOK YAKIN (OUT) -->
+            <rect x="210" y="122" width="310" height="36" fill="rgba(251, 191, 36, 0.16)" stroke="var(--amber)" stroke-width="1" />
+            <!-- MSR..TR: YAKIN ATIŞ (MAR+1 DESTEKLİ) -->
+            <rect x="520" y="122" width="220" height="36" fill="rgba(167, 139, 250, 0.20)" stroke="var(--violet)" stroke-width="1" />
+            <!-- TR..TR+1: KONFORLU ATIŞ (DOR DESTEKLİ) -->
+            <rect x="740" y="122" width="145" height="36" fill="rgba(52, 211, 153, 0.24)" stroke="var(--emerald)" stroke-width="1.5" />
+            <!-- TR+1..WEZ: YAKLAŞ (HOLD FIRE) -->
+            <rect x="885" y="122" width="245" height="36" rx="4" fill="rgba(56, 189, 248, 0.14)" stroke="var(--accent)" stroke-width="1" />
+
+            <!-- Şerit İçi Etiketler -->
+            <text x="127" y="145" text-anchor="middle" fill="var(--rose)" font-size="12" font-weight="700">ABORT (≤ MAR)</text>
+            <text x="365" y="145" text-anchor="middle" fill="var(--amber)" font-size="12" font-weight="700">Çok Yakın: OUT (r ≤ MSR)</text>
+            <text x="630" y="145" text-anchor="middle" fill="var(--violet)" font-size="12" font-weight="700">Yakın Atış (MAR+1 Destek)</text>
+            <text x="812" y="145" text-anchor="middle" fill="var(--emerald)" font-size="12" font-weight="700">Konforlu Atış (DOR)</text>
+            <text x="1007" y="145" text-anchor="middle" fill="var(--accent)" font-size="12" font-weight="700">Yaklaş: HoldFire (&gt; TR+1)</text>
+
+            <!-- Ana Eksen Çizgisi -->
+            <line x1="35" y1="140" x2="1150" y2="140" stroke="var(--border-strong)" stroke-width="2" />
+
+            <!-- 0 NM -->
+            <line x1="45" y1="114" x2="45" y2="166" stroke="var(--muted)" stroke-width="2" />
+            <text x="45" y="186" text-anchor="middle" fill="var(--muted)" font-size="12" font-weight="700">0 NM</text>
+
+            <!-- 1. R_cold (x=135, alt) -->
+            <g class="ruler-node" data-key="rcold">
+              <line x1="135" y1="140" x2="135" y2="218" stroke="var(--cyan)" stroke-width="2" stroke-dasharray="3 3" />
+              <circle cx="135" cy="140" r="7" fill="var(--cyan)" />
+              <rect x="78" y="220" width="114" height="44" rx="7" fill="var(--surface)" stroke="var(--cyan)" stroke-width="1.4" />
+              <text x="135" y="239" text-anchor="middle" fill="var(--cyan)" font-size="12.5" font-weight="700">R_cold</text>
+              <text x="135" y="256" text-anchor="middle" fill="var(--muted)" font-size="11.5">Kaçana Erişim</text>
+            </g>
+
+            <!-- 2. MAR (x=210, üst) -->
+            <g class="ruler-node" data-key="mar">
+              <line x1="210" y1="68" x2="210" y2="140" stroke="var(--rose)" stroke-width="2.2" />
+              <circle cx="210" cy="140" r="7.5" fill="var(--rose)" />
+              <rect x="155" y="22" width="110" height="44" rx="7" fill="var(--surface)" stroke="var(--rose)" stroke-width="1.6" />
+              <text x="210" y="41" text-anchor="middle" fill="var(--rose)" font-size="12.5" font-weight="700">MAR</text>
+              <text x="210" y="58" text-anchor="middle" fill="var(--muted)" font-size="11.5">Son Kaçış Sınırı</text>
+            </g>
+
+            <!-- 3. MAR + 1 NM (x=305, alt) -->
+            <g class="ruler-node" data-key="mar1">
+              <line x1="305" y1="140" x2="305" y2="218" stroke="var(--amber)" stroke-width="2" />
+              <circle cx="305" cy="140" r="7" fill="var(--amber)" />
+              <rect x="243" y="220" width="124" height="44" rx="7" fill="var(--surface)" stroke="var(--amber)" stroke-width="1.4" />
+              <text x="305" y="239" text-anchor="middle" fill="var(--amber)" font-size="12.5" font-weight="700">MAR + 1 NM</text>
+              <text x="305" y="256" text-anchor="middle" fill="var(--muted)" font-size="11.5">Yakın Destek Çıkışı</text>
+            </g>
+
+            <!-- 4. DOR (x=415, üst) -->
+            <g class="ruler-node" data-key="dor">
+              <line x1="415" y1="68" x2="415" y2="140" stroke="var(--amber)" stroke-width="2" />
+              <circle cx="415" cy="140" r="7" fill="var(--amber)" />
+              <rect x="355" y="22" width="120" height="44" rx="7" fill="var(--surface)" stroke="var(--amber)" stroke-width="1.4" />
+              <text x="415" y="41" text-anchor="middle" fill="var(--amber)" font-size="12.5" font-weight="700">DOR</text>
+              <text x="415" y="58" text-anchor="middle" fill="var(--muted)" font-size="11.5">Konforlu Çıkış</text>
+            </g>
+
+            <!-- 5. MSR (x=520, alt) -->
+            <g class="ruler-node" data-key="msr">
+              <line x1="520" y1="140" x2="520" y2="218" stroke="var(--violet)" stroke-width="2.2" />
+              <circle cx="520" cy="140" r="7.5" fill="var(--violet)" />
+              <rect x="458" y="220" width="124" height="44" rx="7" fill="var(--surface)" stroke="var(--violet)" stroke-width="1.6" />
+              <text x="520" y="239" text-anchor="middle" fill="var(--violet)" font-size="12.5" font-weight="700">MSR</text>
+              <text x="520" y="256" text-anchor="middle" fill="var(--muted)" font-size="11.5">En Kısa Atış</text>
+            </g>
+
+            <!-- 6. MRR (x=630, üst) -->
+            <g class="ruler-node" data-key="mrr">
+              <line x1="630" y1="68" x2="630" y2="140" stroke="var(--cyan)" stroke-width="2" />
+              <circle cx="630" cy="140" r="7" fill="var(--cyan)" />
+              <rect x="568" y="22" width="124" height="44" rx="7" fill="var(--surface)" stroke="var(--cyan)" stroke-width="1.4" />
+              <text x="630" y="41" text-anchor="middle" fill="var(--cyan)" font-size="12.5" font-weight="700">MRR</text>
+              <text x="630" y="58" text-anchor="middle" fill="var(--muted)" font-size="11.5">Recommit Sınırı</text>
+            </g>
+
+            <!-- 7. TR (x=740, alt) -->
+            <g class="ruler-node" data-key="tr">
+              <line x1="740" y1="140" x2="740" y2="218" stroke="var(--emerald)" stroke-width="2.2" />
+              <circle cx="740" cy="140" r="7.5" fill="var(--emerald)" />
+              <rect x="678" y="220" width="124" height="44" rx="7" fill="var(--surface)" stroke="var(--emerald)" stroke-width="1.6" />
+              <text x="740" y="239" text-anchor="middle" fill="var(--emerald)" font-size="12.5" font-weight="700">TR</text>
+              <text x="740" y="256" text-anchor="middle" fill="var(--muted)" font-size="11.5">DOR Destekli Atış</text>
+            </g>
+
+            <!-- 8. TR + FIRE_OFFSET (x=885, üst) -->
+            <g class="ruler-node" data-key="trplus">
+              <line x1="885" y1="68" x2="885" y2="140" stroke="var(--emerald)" stroke-width="2.2" />
+              <circle cx="885" cy="140" r="7.5" fill="var(--emerald)" />
+              <rect x="815" y="22" width="140" height="44" rx="7" fill="var(--surface)" stroke="var(--emerald)" stroke-width="1.6" />
+              <text x="885" y="41" text-anchor="middle" fill="var(--emerald)" font-size="12.5" font-weight="700">TR + 1 NM</text>
+              <text x="885" y="58" text-anchor="middle" fill="var(--muted)" font-size="11.5">İlk İstenen Atış</text>
+            </g>
+
+            <!-- 9. WEZ_max (x=1130, alt) -->
+            <g class="ruler-node" data-key="wez">
+              <line x1="1130" y1="140" x2="1130" y2="218" stroke="var(--accent)" stroke-width="2.2" />
+              <circle cx="1130" cy="140" r="7.5" fill="var(--accent)" />
+              <rect x="1055" y="220" width="115" height="44" rx="7" fill="var(--surface)" stroke="var(--accent)" stroke-width="1.6" />
+              <text x="1112" y="239" text-anchor="middle" fill="var(--accent)" font-size="12.5" font-weight="700">WEZ_max</text>
+              <text x="1112" y="256" text-anchor="middle" fill="var(--muted)" font-size="11.5">Kinematik Rmax</text>
+            </g>
+          </svg>
+        </div>
+
+        <!-- EŞİK SEÇİCİ BUTONLAR + DETAY KUTUSU -->
+        <div class="pill-bar" id="rulerPills">
+          <button class="pill-btn active" data-key="trplus">TR + 1 NM (İstenen Atış)</button>
+          <button class="pill-btn" data-key="tr">TR (Target Range)</button>
+          <button class="pill-btn" data-key="mrr">MRR (Min Recommit)</button>
+          <button class="pill-btn" data-key="msr">MSR (Min Shot Range)</button>
+          <button class="pill-btn" data-key="dor">DOR (Desired Out)</button>
+          <button class="pill-btn" data-key="mar1">MAR + 1 NM</button>
+          <button class="pill-btn" data-key="mar">MAR (Min Abort)</button>
+          <button class="pill-btn" data-key="rcold">R_cold &amp; NEZ &amp; DR</button>
+          <button class="pill-btn" data-key="wez">WEZ_max (R_max)</button>
+        </div>
+
+        <div id="rulerDetailBox" class="callout callout-info">
+          <!-- JS ile doldurulur -->
+        </div>
+      </div>
+
+      <!-- 3 FİZİKSEL KÖK KARTLARI -->
+      <div class="grid-3">
+        <!-- KÖK 1 -->
+        <div class="card">
+          <h3><span class="badge badge-blue">KÖK 1</span> <code>AIM120C_R_MAX</code> → <code>WEZ</code></h3>
+          <p>
+            Burun buruna kinematik erişim taramasından (4–10 km irtifa, 430–740 kt) elde edilen logaritmik uyumdur. Füzenin enerjisi bitmeden (Mach 0.6 altı)
+            ulaşabileceği dış sınırı (<code>wez.max_nm</code>) verir:
+          </p>
+          <div class="formula-box">
+            R_m = (-2.314 + 14.565·ln(h_km)) · (1 + 0.000380·(TAS_own − 583))<br />
+            t_max = 13.59 + 42.25·ln(h_km)<br />
+            WEZ_max = R_m + enemy_closure_kt · (t_max / 3600)<br />
+            <span class="comment">// wez.min_nm = 1.0 NM (AIM-120C)</span>
+          </div>
+          <p style="font-size:13.5px; color:var(--muted); margin-bottom:0;">
+            İrtifa yükseldikçe hava incelir, <code>ln(h_km)</code> büyür ve menzil uzar. Düşman bize geliyorsa <code>enemy_closure_kt &gt; 0</code> menzili uzatır, kaçıyorsa kısaltır.
+          </p>
+        </div>
+
+        <!-- KÖK 2 -->
+        <div class="card">
+          <h3><span class="badge badge-rose">KÖK 2</span> <code>AIM120C_R_COLD</code> + <code>OutPlan</code></h3>
+          <p>
+            Kaçan hedefe erişim taraması (<code>R_cold</code>) ile <code>turn::to_heading</code> (<code>6.0 g</code> seviye dönüş yarıçapı
+            <code>r = V²/(g√(n²−1))</code>) birleştirilerek tüm savunma eşikleri türetilir:
+          </p>
+          <div class="formula-box">
+            x = h_km − 10,  y = V_kaçış − 700<br />
+            R_cold = 1.1 · exp(2.514 + 0.1109x − 0.00158y + 0.00002xy)<br />
+            NEZ(ATA) = R_cold + out.approach_nm + V_kaçış·t_out/3600<br />
+            MAR(ATA) = max(NEZ, R_cold + approach + V_enemy_clos·t_out/3600)<br />
+            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;+ blast_nm (98 ft) + out_offset (0.5 NM)<br />
+            DOR(ATA) = MAR(ATA) + TAS_enemy·t_recommit/3600 + 0.5 NM<br />
+            DR &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;= R_cold + TAS_enemy·(15 s / 3600) + 0.5 NM
+          </div>
+          <p style="font-size:13.5px; color:var(--muted); margin-bottom:0;">
+            <code>MAR</code> dönüşün <em>başında</em> veya <em>sonunda</em> atılan düşman füzesinden en kötü olanını esas alır; <code>recommit_turn_s</code> ise <code>150°</code> (<code>180° − 30°</code>) <code>6g</code> dönüş süresidir.
+          </p>
+        </div>
+
+        <!-- KÖK 3 -->
+        <div class="card">
+          <h3><span class="badge badge-emerald">KÖK 3</span> <code>AIM120C_FLIGHT_TABLE</code></h3>
+          <p>
+            10 km irtifada boost evresi dahil <code>1.0 s</code> adımlı, <code>109.5 s</code> (<code>32.019 NM</code>) uzunluğundaki gerçek yol tablosu
+            <code>x(t)</code> ile zaman-konum eşleştirmesi yapılır (<code>POLE_MARGIN_NM = 1.0 NM</code>):
+          </p>
+          <div class="formula-box">
+            <span class="comment">// A-pole &amp; F-pole (t_f = 0):</span><br />
+            x(t_p) + enemy_closure·t_p = range − 10 NM → A_pole = range − closure·t_p − 1<br />
+            x(t_i) + enemy_closure·t_i = range &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;→ F_pole = range − closure·t_i − 1<br />
+            <span class="comment">// launch_range_for_exit_nm(exit):</span><br />
+            target_exit = exit + 1.0 NM<br />
+            x(t_p) − V_own_crank·t_p = target_exit − 10 NM → t_p<br />
+            R_launch = target_exit + (V_own_crank + max(V_en_clos, V_en_crank))·t_p<br />
+            <span class="comment">// TR = R_launch(DOR_crank) | MSR = R_launch(MAR_crank)</span><br />
+            MRR = MSR + TAS_enemy·t_recommit/3600 + 0.5 NM
+          </div>
+        </div>
+      </div>
+
+      <div class="callout callout-ok">
+        <div class="callout-title">🎯 Commit Atış Bandının İki Bölgesi Neden Ayrılır? (<code>decide::fire_timing</code>)</div>
+        Karşıdan gelen düşmana (<code>!enemy_cold</code>) ateş etmek için <code>|ATA| ≤ 15°</code> (<code>FIRING_ATA_LIMIT_DEG</code>), <code>enemy_in_wez</code>
+        ve <code>MSR &lt; range ≤ TR + 1.0 NM</code> (<code>FIRE_OFFSET_NM</code>) şarttır:
+        <ul style="margin:6px 0 0;">
+          <li><strong><code>(TR, TR + 1.0 NM]</code> → Konforlu Atış (<code>FireAndSupportDor</code>):</strong> Ateş edip <code>57° Crank</code>'e yattığımızda füzemiz <code>DOR</code> dışındayken Pitbull olur; <code>DOR</code>'da güvenle <code>Out</code> yapıp <code>Recommit</code> payımızı bile koruruz.</li>
+          <li><strong><code>(MSR, TR]</code> → Yakın Atış (<code>FireAndSupportMar</code>):</strong> Örneğin bir <code>Recommit</code> dönüşünden sonra zaten <code>TR</code>'nin içinde doğmuşsak vazgeçmeyiz! Ateş ederiz ve füzemizi <code>MAR + 1.0 NM</code> (<code>SUPPORT_MAR_MARGIN_NM</code>) sınırına kadar destekleriz.</li>
+          <li><strong><code>range ≤ MSR</code> (veya <code>msr_nm</code> çözümsüz) → Çok Yakın (<code>Out</code>):</strong> Buradan atılan bir füze biz <code>MAR</code>'ı delmeden Pitbull olamaz; ateş etmeden doğrudan mesafe açmak için <code>Out</code> yapılır!</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         BÖLÜM 3: CANLI FÜZE VE SALVO HESAPLARI
+    ======================================================================= -->
+    <section class="section" id="bolum-3">
+      <div class="section-header">
+        <div class="section-num">3</div>
+        <div class="section-title-group">
+          <h2>Canlı Füze, Tehdit Sıralaması ve <code>trade</code> Salvo Hesapları</h2>
+          <p>Kaynak: <code>model/world.cpp</code>, <code>calculations/missile_geometry.*</code>, <code>calculations/threats.*</code>, <code>calculations/trade.*</code>, <code>control/conditions.*</code></p>
+        </div>
+      </div>
+
+      <!-- 3.1 WORLD::UPDATE AKIŞ ŞEMASI -->
+      <div class="card">
+        <h3>3.1 Her Simülasyon Adımında (<code>World::update</code>) 4 Aşamalı Veri Akışı</h3>
+        <p>
+          Otopilot karar vermeden hemen önce <code>World::update()</code> çağrılır. Buradaki çağrı sırası rastgele değildir: tehdit sıralaması canlı füze
+          bilgilerine, silah pole/TR hesapları ise <code>picture</code> içindeki geometri ve kaçış eşiklerine bağımlıdır. Simetrik bayraklar en sonda
+          kopyalanır ki bir önceki adımın bayat verisi okunmasın:
+        </p>
+        <div class="svg-wrap">
+          <svg viewBox="0 0 1140 165" width="1140" height="165" role="img" aria-label="World::update 4 Aşamalı Veri Akışı">
+            <!-- Kutu 1 -->
+            <rect x="14" y="20" width="250" height="125" rx="10" fill="var(--surface)" stroke="var(--accent)" stroke-width="1.8" />
+            <text x="30" y="46" fill="var(--accent)" font-size="13.5" font-weight="700">1. compute_missile_info</text>
+            <text x="30" y="68" fill="var(--text-soft)" font-size="12">Havadaki her füze (fighter &amp; hostile):</text>
+            <text x="30" y="88" fill="var(--muted)" font-size="12">• range_nm, closure_kt</text>
+            <text x="30" y="106" fill="var(--muted)" font-size="12">• catch_time_left_s, pitbull_time_left_s</text>
+            <text x="30" y="124" fill="var(--muted)" font-size="12">• catch_margin_nm (uçuş tablosu)</text>
+
+            <line x1="264" y1="82" x2="294" y2="82" stroke="var(--accent)" stroke-width="2.4" marker-end="url(#arrCyan)" />
+
+            <!-- Kutu 2 -->
+            <rect x="298" y="20" width="275" height="125" rx="10" fill="var(--surface)" stroke="var(--amber)" stroke-width="1.8" />
+            <text x="314" y="46" fill="var(--amber)" font-size="13.5" font-weight="700">2. compute_picture + threats</text>
+            <text x="314" y="68" fill="var(--text-soft)" font-size="12">Geometri + Kaçış + Tehdit Sıralaması:</text>
+            <text x="314" y="88" fill="var(--muted)" font-size="12">• ATA, TA, closure, enemy_crank_closing</text>
+            <text x="314" y="106" fill="var(--muted)" font-size="12">• OutPlan, R_cold, NEZ, MAR, DOR, MRR</text>
+            <text x="314" y="124" fill="var(--muted)" font-size="12">• threats::incoming → picture.threat</text>
+
+            <line x1="573" y1="82" x2="603" y2="82" stroke="var(--amber)" stroke-width="2.4" marker-end="url(#arrAmber)" />
+
+            <!-- Kutu 3 -->
+            <rect x="607" y="20" width="248" height="125" rx="10" fill="var(--surface)" stroke="var(--emerald)" stroke-width="1.8" />
+            <text x="623" y="46" fill="var(--emerald)" font-size="13.5" font-weight="700">3. compute_weapons</text>
+            <text x="623" y="68" fill="var(--text-soft)" font-size="12">picture'ı okuyarak saldırı eşikleri:</text>
+            <text x="623" y="88" fill="var(--muted)" font-size="12">• wez, enemy_in_wez, enemy_in_nez</text>
+            <text x="623" y="106" fill="var(--muted)" font-size="12">• a_pole_nm, f_pole_nm</text>
+            <text x="623" y="124" fill="var(--muted)" font-size="12">• tr_nm, msr_nm, in_tr, in_msr</text>
+
+            <line x1="855" y1="82" x2="885" y2="82" stroke="var(--emerald)" stroke-width="2.4" marker-end="url(#arrEmerald)" />
+
+            <!-- Kutu 4 -->
+            <rect x="889" y="20" width="237" height="125" rx="10" fill="var(--surface)" stroke="var(--violet)" stroke-width="1.8" />
+            <text x="905" y="46" fill="var(--violet)" font-size="13.5" font-weight="700">4. Simetrik Kopya</text>
+            <text x="905" y="68" fill="var(--text-soft)" font-size="12">İki uçak da bittikten sonra:</text>
+            <text x="905" y="89" fill="var(--muted)" font-size="12">• me_in_enemy_wez =</text>
+            <text x="915" y="105" fill="var(--muted)" font-size="12">hostile.weapons.enemy_in_wez</text>
+            <text x="905" y="124" fill="var(--muted)" font-size="12">• weapons.r_cold = hostile.r_cold</text>
+          </svg>
+        </div>
+      </div>
+
+      <!-- 3.2 UÇUŞ TABLOSU GENERIC SORGULAR + 3.3 TEHDİT GRUPLARI -->
+      <div class="grid-2">
+        <div class="card">
+          <h3>3.2 Uçuş Tablosuyla Generic Erişim Sorguları (<code>missile_geometry</code>)</h3>
+          <p>
+            Hem <strong>havada uçan bir füze</strong> (atıştan beri geçen süre <code>t_f = missile.flight_time_s</code>) hem de
+            <strong>"şimdi ateş etsem ne olur?"</strong> sorusu (<code>t_f = 0</code>) tek bir matematiksel çekirdekle çözülür.
+            Önümüzdeki <code>τ</code> saniyede kapanacak mesafe:
+          </p>
+          <div class="formula-box">
+            Δx(τ) = [ x(t_f + τ) − x(t_f) ] + V_ek · (τ / 3600)<br />
+            <span class="comment">// Havadaki füze için mevcut hedef yaklaşması:</span><br />
+            V_ek = missile.target.closure_kt − missile.kinematics.tas_kt
+          </div>
+          <ul>
+            <li><strong><code>time_to_close_s(table, t_f, V_ek, d)</code>:</strong> <code>τ</code>'yu <code>1 s</code> adımlarla <code>109.5 − t_f</code>'ye kadar yürütür; <code>Δx(τ) ≥ d</code> olduğu adımda doğrusal enterpolasyonla süreyi döner (kapanmazsa <code>nullopt</code>).</li>
+            <li><strong><code>most_closed_nm(table, t_f, V_ek)</code>:</strong> Hedef kaçarken (<code>V_ek &lt; 0</code>) füze başta hızlı olduğu için <code>Δx(τ)</code> önce artar, motor bittikten sonra füze hedeften yavaşlayınca <code>Δx(τ)</code> düşmeye başlar! Bu yüzden son saniyeye değil, <strong>tüm kalan uçuş boyunca ulaşılan en büyük tepe değere</strong> <code>max_τ Δx(τ)</code> bakılır.</li>
+            <li><strong><code>pitbull_time_left_s</code>:</strong> <code>d = range_nm − 10 NM</code> için <code>time_to_close_s</code> (zaten Pitbull ise <code>0</code>).</li>
+            <li><strong><code>catch_margin_nm</code>:</strong> <code>most_closed_nm − (range_nm − blast_nm)</code>. Artıysa o kadar NM payla yetişir, eksiyse eksik kalır.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>3.3 Çoklu Tehdit Sıralaması &amp; Açılı Tehdit Koşulu</h3>
+          <p>
+            <code>threats::incoming(own, enemy)</code> bize uçan tüm düşman füzelerini (inertial dahil!) <strong>4 tehlike grubuna</strong> ayırıp sıralar;
+            en tehlikelisi <code>own.picture.threat</code> olur:
+          </p>
+          <div class="table-wrap" style="margin-bottom:12px;">
+            <table>
+              <thead>
+                <tr>
+                  <th>Grup</th>
+                  <th>Güdüm &amp; Yetişme Koşulu</th>
+                  <th>Grup İçi Sıralama</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><span class="badge badge-rose">Grup 0</span></td>
+                  <td><code>is_guided</code> <strong>ve</strong> Crank'te yetişir (<code>margin(57°) ≥ 0</code>)</td>
+                  <td>Crank yetişme süresi küçük olan</td>
+                </tr>
+                <tr>
+                  <td><span class="badge badge-amber">Grup 1</span></td>
+                  <td><code>is_guided</code> <strong>ve</strong> yalnız Hot'ta yetişir (<code>margin(0°) ≥ 0</code>)</td>
+                  <td>Hot yetişme süresi küçük olan</td>
+                </tr>
+                <tr>
+                  <td><span class="badge badge-violet">Grup 2</span></td>
+                  <td><code>!is_guided</code> (Inertial) <strong>ve</strong> Hot'ta yetişir</td>
+                  <td>Hot yetişme süresi küçük olan</td>
+                </tr>
+                <tr>
+                  <td><span class="badge badge-blue">Grup 3</span></td>
+                  <td>Hot'ta bile yetişemiyor (<code>margin(0°) &lt; 0</code>)</td>
+                  <td>Mesafesi (<code>range_nm</code>) yakın olan</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <h4><code>condition::is_dangerous_threat(own, threat, ata_deg, safety_nm)</code></h4>
+          <p style="margin-bottom:0; font-size:14px;">
+            <code>closing_kt = TAS · cos(ata_deg)</code> hızıyla <code>threat.is_guided &amp;&amp; catch_margin_nm ≥ −safety_nm</code> kontrolü yapar.
+            <strong>Fiziksel fark:</strong> Düşman füzesi <code>0° (Hot)</code>'ta yetişebiliyor ama <code>57° (Crank)</code> ve <code>safety_nm = 1.0 NM</code>
+            ile yetişemiyorsa (<code>crank_defends == true</code>), otopilot <strong>kaçmak zorunda değildir</strong>; sadece Crank açısında kalarak füzeyi
+            arkasında 1 NM emniyetle havada düşürebilir!
+          </p>
+        </div>
+      </div>
+
+      <!-- 3.4 TRADE SALVO HESAPLARI VE 3 FAZLI ZAMAN EKSENİ ŞEMASI -->
+      <div class="card">
+        <h3>3.4 <code>trade</code> Salvo Hesapları: 3 Fazlı Kaçış Zaman Ekseni</h3>
+        <p>
+          Üzerimize güdümlü bir düşman füzesi gelirken Crank'te sonsuza kadar kalamayız; ama erken kaçarsak kendi füzemizi atamayız veya havadaki füzemizi
+          Pitbull yapamayız. <code>calculations/trade.cpp</code> bu problemi saniye saniye ileri sararak üç kritik soruyla çözer:
+        </p>
+
+        <div class="svg-wrap">
+          <svg viewBox="0 0 1160 320" width="1160" height="320" role="img" aria-label="trade::latest_break_time_left_s ve fire_slack_time_s 3 Fazlı Zaman Ekseni">
+            <rect x="12" y="12" width="1136" height="296" rx="12" fill="var(--surface)" stroke="var(--border)" />
+
+            <!-- ÜST ŞERİT: DÜŞMAN TEHDİDİNE KARŞI 3 FAZLI KAÇIŞ HESABI (latest_break_time_left_s) -->
+            <text x="32" y="40" fill="var(--text)" font-size="14.5" font-weight="700">1) Savunma Zaman Ekseni — trade::latest_break_time_left_s(own, ESCAPE_SAFETY_NM = 1.0 NM)</text>
+            <text x="32" y="60" fill="var(--muted)" font-size="12.5">Her crank-tehlikeli füze için τ = 0, 1, 2... s denenir; tüm tehditler içindeki EN DAR (en küçük) güvenli τ = t_kritik seçilir:</text>
+
+            <!-- Faz 1: Crank -->
+            <rect x="40" y="78" width="340" height="62" rx="8" fill="var(--amber-soft)" stroke="var(--amber)" stroke-width="1.8" />
+            <text x="210" y="102" text-anchor="middle" fill="var(--amber)" font-size="13.5" font-weight="700">FAZ 1: τ saniye Crank'te Kal</text>
+            <text x="210" y="124" text-anchor="middle" fill="var(--text-soft)" font-size="12">Ben: +V_crank·τ  |  Tehdit: x(t_f+τ) − x(t_f)</text>
+
+            <!-- Faz 2: Out Dönüşü -->
+            <rect x="386" y="78" width="230" height="62" rx="8" fill="var(--rose-soft)" stroke="var(--rose)" stroke-width="1.8" />
+            <text x="501" y="102" text-anchor="middle" fill="var(--rose)" font-size="13.5" font-weight="700">FAZ 2: OutPlan Dönüşü (6g)</text>
+            <text x="501" y="124" text-anchor="middle" fill="var(--text-soft)" font-size="12">Süre: t_out  |  Yaklaşma: out.approach_nm</text>
+
+            <!-- Faz 3: Düz Kaçış -->
+            <rect x="622" y="78" width="335" height="62" rx="8" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.8" />
+            <text x="789" y="102" text-anchor="middle" fill="var(--accent)" font-size="13.5" font-weight="700">FAZ 3: Düz Kaçış (−escape_kt)</text>
+            <text x="789" y="124" text-anchor="middle" fill="var(--text-soft)" font-size="12">most_closed_nm(t_f + τ + t_out, −escape_kt)</text>
+
+            <!-- Emniyet Boşluğu -->
+            <rect x="963" y="78" width="160" height="62" rx="8" fill="var(--emerald-soft)" stroke="var(--emerald)" stroke-width="1.8" stroke-dasharray="5 3" />
+            <text x="1043" y="102" text-anchor="middle" fill="var(--emerald)" font-size="13" font-weight="700">≥ 1.0 NM Pay!</text>
+            <text x="1043" y="124" text-anchor="middle" fill="var(--text-soft)" font-size="12">ESCAPE_SAFETY_NM</text>
+
+            <!-- Kritik An İşareti -->
+            <line x1="383" y1="70" x2="383" y2="285" stroke="var(--rose)" stroke-width="2.4" stroke-dasharray="6 4" />
+            <rect x="316" y="148" width="134" height="26" rx="6" fill="var(--rose)" />
+            <text x="383" y="166" text-anchor="middle" fill="#090e1a" font-size="12.5" font-weight="800">t_kritik (Son Kaçış)</text>
+
+            <!-- ALT ŞERİT: SALDIRI & DESTEK ZAMAN PAYI (fire_slack_time_s) -->
+            <text x="32" y="200" fill="var(--text)" font-size="14.5" font-weight="700">2) Atış &amp; Pitbull Zaman Payı — trade::fire_slack_time_s = t_kritik − (t_burun_çevirme + t_pitbull)</text>
+
+            <!-- Burun Çevirme -->
+            <rect x="40" y="216" width="115" height="54" rx="8" fill="var(--violet-soft)" stroke="var(--violet)" stroke-width="1.6" />
+            <text x="97" y="239" text-anchor="middle" fill="var(--violet)" font-size="12.5" font-weight="700">t_burun (4g)</text>
+            <text x="97" y="257" text-anchor="middle" fill="var(--muted)" font-size="11.5">|ATA| → 15°</text>
+
+            <!-- Benim Füzem Pitbull Süresi -->
+            <rect x="161" y="216" width="135" height="54" rx="8" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.6" />
+            <text x="228" y="239" text-anchor="middle" fill="var(--accent)" font-size="12.5" font-weight="700">t_pitbull (t_f=0)</text>
+            <text x="228" y="257" text-anchor="middle" fill="var(--muted)" font-size="11.5">Düşman Crank'te</text>
+
+            <!-- Slack Payı -->
+            <rect x="302" y="216" width="78" height="54" rx="8" fill="var(--emerald-soft)" stroke="var(--emerald)" stroke-width="1.8" />
+            <text x="341" y="239" text-anchor="middle" fill="var(--emerald)" font-size="12.5" font-weight="700">t_slack</text>
+            <text x="341" y="257" text-anchor="middle" fill="var(--emerald)" font-size="11.5">≥ 0 Kurtarır!</text>
+
+            <!-- Sağ Açıklama (crank_defends_after_turn_to_fire) -->
+            <rect x="468" y="194" width="655" height="86" rx="9" fill="var(--surface-2)" stroke="var(--border)" />
+            <text x="484" y="216" fill="var(--cyan)" font-size="13" font-weight="700">Ek Kontrol: trade::crank_defends_after_turn_to_fire(own, 1.0 NM, 15°)</text>
+            <text x="484" y="237" fill="var(--text-soft)" font-size="12.5">4g ile atış açısına (15°) dönerken TAS ile yaklaştığımız mesafe düşülür; dönüş bittiği andan sonra</text>
+            <text x="484" y="256" fill="var(--text-soft)" font-size="12.5">sadece Crank'te kalsak bile tüm güdümlü tehditler 1 NM geride bitiyorsa (true), kaçışa hiç gerek kalmaz!</text>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         BÖLÜM 4: OTOPİLOT FSM — ÜST KESİNTİLER VE 13 DURUM
+    ======================================================================= -->
+    <section class="section" id="bolum-4">
+      <div class="section-header">
+        <div class="section-num">4</div>
+        <div class="section-title-group">
+          <h2>Otopilot FSM: 2 Üst Kesinti ve 13 Durumun Tam Geçiş Haritası</h2>
+          <p>Kaynak: <code>control/fsm/otopilot_state.hpp</code>, <code>otopilot_fsm.hpp/.cpp</code>, <code>decisions_fsm.hpp/.cpp</code>, <code>control/maneuvers/*</code></p>
+        </div>
+      </div>
+
+      <!-- 4.1 ÜST KESİNTİLER -->
+      <div class="card">
+        <h3>4.1 Her <code>OtopilotFSM::step(own)</code> Başında Çalışan 2 Üst Kesinti</h3>
+        <p>
+          Otopilot her adımda aktif durumun <code>step_*</code> fonksiyonunu çalıştırmadan <strong>önce</strong> iki güvenlik kesintisini kontrol eder.
+          Bir kesinti durumu değiştirirse, <strong>aynı adım içinde</strong> yeni durumun <code>step_*</code> fonksiyonu hemen devralır (ve karar metinleri
+          <code>" | "</code> ile birleştirilir):
+        </p>
+
+        <div class="grid-2">
+          <div class="callout callout-danger" style="margin:0;">
+            <div class="callout-title">1. Kesinti: <code>check_abort(own)</code> — MAR İhlali</div>
+            <code>state_ != Abort</code> olduğu sürece her durumda çalışır. <code>condition::in_mar(own)</code> (<code>range_3d_nm ≤ mar_nm</code>)
+            olduğu an hangi durumda olursak olalım anında <strong><code>Abort</code></strong> durumuna geçer (<em>"MAR ihlali"</em>).
+          </div>
+          <div class="callout callout-warn" style="margin:0;">
+            <div class="callout-title">2. Kesinti: <code>check_threat(own)</code> — Gelen Füze Kesintisi</div>
+            <strong>Kesilemeyen (<code>uninterruptible</code>) 5 durum:</strong> <code>Out</code>, <code>Abort</code>, <code>ColdDefend</code>,
+            <code>Trade</code>, <code>Support_w_Threat</code> (bu durumlar zaten kaçışta ya da tehdidi yönetiyor).<br />
+            <strong>Kesilebilen 8 durumda bakılan açı neden farklıdır?</strong>
+            <ul style="margin:6px 0 0;">
+              <li><code>Commit</code>, <code>Chase</code>, <code>Recommit</code>: Füzeye doğru uçtuğumuz için <strong><code>0° (Hot)</code></strong> açısıyla <code>has_active_threat(own, 0.0)</code> bakılır.</li>
+              <li><code>Support</code> ve 4 <code>Reassess*</code> durumu: <strong><code>57° (Crank)</code></strong> açısıyla bakılır! (Böylece <code>ColdDefend</code>'den <code>57°</code> tehdidi bitti diye <code>ReassessAfterDefence</code>'e çıktığımızda sonsuz döngü oluşmaz.)</li>
+            </ul>
+            Tehdit varsa yönlendirme: 1) Kaçış anı geçtiyse (<code>!crank_defends &amp;&amp; !latest_break_time_left_s</code>) → <strong><code>ColdDefend</code></strong>;
+            2) Desteklediğim füzem varsa (<code>supporting(own, 0.5 NM)</code>) → <strong><code>Support_w_Threat</code></strong>;
+            3) Yoksa → <strong><code>Trade</code></strong>.
+          </div>
+        </div>
+      </div>
+
+      <!-- 4.2 TIKLANABİLİR 13 DURUM HARİTASI -->
+      <div class="card">
+        <h3>4.2 13 Durumun Tam Geçiş Haritası (Detay İçin Kutulara Tıklayın)</h3>
+        <p style="margin-bottom:10px;">
+          Şemadaki herhangi bir duruma tıkladığınızda hemen altındaki inceleme kartında o durumun <strong>uçtuğu manevra, gaz, G sınırı, yön, irtifa,
+          çağırdığı <code>decide::*</code> fonksiyonu ve birebir öncelik sırasıyla tüm çıkış kuralları</strong> gösterilir:
+        </p>
+
+        <div class="svg-wrap">
+          <svg id="fsmGraphSvg" viewBox="0 0 1180 540" width="1180" height="540" role="img" aria-label="13 Durumlu Otopilot FSM Geçiş Diyagramı">
+            <defs>
+              <marker id="fsmArr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--border-strong)" />
+              </marker>
+              <marker id="fsmArrRed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--rose)" />
+              </marker>
+              <marker id="fsmArrGreen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--emerald)" />
+              </marker>
+              <marker id="fsmArrAmber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--amber)" />
+              </marker>
+            </defs>
+
+            <!-- Üst Kesinti Bandı -->
+            <rect x="20" y="14" width="1140" height="44" rx="8" fill="var(--surface-2)" stroke="var(--border-strong)" stroke-dasharray="5 3" />
+            <text x="590" y="34" text-anchor="middle" fill="var(--amber)" font-size="12.5" font-weight="700">
+              ÜST KESİNTİLER (Her step başında):  [1] range ≤ MAR → ABORT   |   [2] check_threat → COLD_DEFEND / SUPPORT_W_THREAT / TRADE
+            </text>
+            <text x="590" y="50" text-anchor="middle" fill="var(--muted)" font-size="11.5">
+              (Uninterruptible: OUT, ABORT, COLD_DEFEND, TRADE, SUPPORT_W_THREAT  |  Hot 0° bakılan: COMMIT, CHASE, RECOMMIT  |  Diğerleri: Crank 57°)
+            </text>
+
+            <!-- GEÇİŞ OKLARI (Kutuların arkasında temiz rotalarla) -->
+            <!-- Commit -> Support (Ateş) -->
+            <path d="M 210 120 L 345 120" fill="none" stroke="var(--emerald)" stroke-width="2.2" marker-end="url(#fsmArrGreen)" />
+            <text x="277" y="112" text-anchor="middle" fill="var(--emerald)" font-size="11.5" font-weight="700">fire() (DOR/MAR)</text>
+
+            <!-- Commit -> Out (MSR içi) -->
+            <path d="M 125 152 L 125 320 L 635 320" fill="none" stroke="var(--border-strong)" stroke-width="1.6" marker-end="url(#fsmArr)" />
+            <text x="215" y="313" fill="var(--muted)" font-size="11.5">r ≤ MSR</text>
+
+            <!-- Support -> Out -->
+            <path d="M 515 120 L 710 120 L 710 290" fill="none" stroke="var(--border-strong)" stroke-width="1.8" marker-end="url(#fsmArr)" />
+            <text x="615" y="112" text-anchor="middle" fill="var(--muted)" font-size="11.5">DOR / MAR+1</text>
+
+            <!-- Support -> ReassessMid -->
+            <path d="M 430 152 L 430 198" fill="none" stroke="var(--emerald)" stroke-width="1.8" marker-end="url(#fsmArrGreen)" />
+            <text x="478" y="180" fill="var(--emerald)" font-size="11.5">Pitbull / Bitti</text>
+
+            <!-- Trade -> Support_w_Threat (Ateş) -->
+            <path d="M 210 422 L 345 422" fill="none" stroke="var(--emerald)" stroke-width="2.2" marker-end="url(#fsmArrGreen)" />
+            <text x="277" y="414" text-anchor="middle" fill="var(--emerald)" font-size="11.5" font-weight="700">fire()</text>
+
+            <!-- Support_w_Threat -> Support (Tehdit bitti) -->
+            <path d="M 375 390 L 375 152" fill="none" stroke="var(--accent)" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#fsmArr)" />
+            <text x="340" y="280" fill="var(--accent)" font-size="11.5">Tehdit bitti</text>
+
+            <!-- Support_w_Threat -> ReassessMid -->
+            <path d="M 455 390 L 455 262" fill="none" stroke="var(--border-strong)" stroke-width="1.6" marker-end="url(#fsmArr)" />
+
+            <!-- Trade -> ReassessMid (ThreatGone) -->
+            <path d="M 175 390 L 355 248" fill="none" stroke="var(--border-strong)" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#fsmArr)" />
+
+            <!-- Trade -> ColdDefend -->
+            <path d="M 125 454 L 125 495 L 710 495 L 710 454" fill="none" stroke="var(--rose)" stroke-width="2" marker-end="url(#fsmArrRed)" />
+            <text x="415" y="512" text-anchor="middle" fill="var(--rose)" font-size="11.5" font-weight="600">Kaçış anı geldi / Tehdit Pitbull</text>
+
+            <!-- Support_w_Threat -> ColdDefend -->
+            <path d="M 515 422 L 635 422" fill="none" stroke="var(--rose)" stroke-width="2" marker-end="url(#fsmArrRed)" />
+            <text x="575" y="414" text-anchor="middle" fill="var(--rose)" font-size="11.5" font-weight="600">Kaç</text>
+
+            <!-- ReassessMid -> Commit (Reengage / Çift Atış) -->
+            <path d="M 345 222 L 165 152" fill="none" stroke="var(--emerald)" stroke-width="1.8" marker-end="url(#fsmArrGreen)" />
+            <text x="242" y="176" fill="var(--emerald)" font-size="11.5" font-weight="600">Reengage</text>
+
+            <!-- ReassessMid -> Out -->
+            <path d="M 535 230 L 670 290" fill="none" stroke="var(--border-strong)" stroke-width="1.8" marker-end="url(#fsmArr)" />
+            <text x="615" y="252" fill="var(--muted)" font-size="11.5">DOR / MSR içi</text>
+
+            <!-- ReassessMid -> ReassessEnemyCold -->
+            <path d="M 535 212 L 635 190" fill="none" stroke="var(--border-strong)" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#fsmArr)" />
+
+            <!-- ReassessEnemyCold -> Chase -->
+            <path d="M 805 182 L 865 182" fill="none" stroke="var(--border-strong)" stroke-width="1.6" marker-end="url(#fsmArr)" />
+
+            <!-- Chase -> Abort -->
+            <path d="M 1015 182 L 1085 182 L 1085 290" fill="none" stroke="var(--rose)" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#fsmArrRed)" />
+
+            <!-- Out -> ColdDefend (Tehdit sürüyorsa) -->
+            <path d="M 710 354 L 710 390" fill="none" stroke="var(--rose)" stroke-width="1.8" marker-end="url(#fsmArrRed)" />
+            <text x="752" y="376" fill="var(--rose)" font-size="11">Tehdit var</text>
+
+            <!-- Out -> ReassessAfterOut -->
+            <path d="M 795 322 L 865 322" fill="none" stroke="var(--amber)" stroke-width="2" marker-end="url(#fsmArrAmber)" />
+            <text x="830" y="314" text-anchor="middle" fill="var(--amber)" font-size="11.5">|ATA|&gt;177°</text>
+
+            <!-- ColdDefend -> ReassessAfterDefence -->
+            <path d="M 795 422 L 865 422" fill="none" stroke="var(--emerald)" stroke-width="2" marker-end="url(#fsmArrGreen)" />
+            <text x="830" y="414" text-anchor="middle" fill="var(--emerald)" font-size="11.5">Tehdit bitti</text>
+
+            <!-- ReassessAfterOut -> Recommit -->
+            <path d="M 950 290 L 950 112 L 805 112" fill="none" stroke="var(--emerald)" stroke-width="2" marker-end="url(#fsmArrGreen)" />
+            <text x="905" y="103" fill="var(--emerald)" font-size="11.5" font-weight="700">r ≥ MRR &amp; Tehditsiz</text>
+
+            <!-- ReassessAfterDefence -> Recommit -->
+            <path d="M 1035 422 L 1052 422 L 1052 95 L 805 95" fill="none" stroke="var(--emerald)" stroke-width="1.8" stroke-dasharray="5 3" marker-end="url(#fsmArrGreen)" />
+
+            <!-- Recommit -> Commit -->
+            <path d="M 635 96 L 210 96" fill="none" stroke="var(--accent)" stroke-width="2.2" marker-end="url(#fsmArr)" />
+            <text x="425" y="88" text-anchor="middle" fill="var(--accent)" font-size="12" font-weight="700">|ATA| ≤ 31° (Dönüş Bitti → COMMIT)</text>
+
+            <!-- ReassessAfterOut & AfterDefence -> Abort -->
+            <path d="M 1035 322 L 1070 322" fill="none" stroke="var(--rose)" stroke-width="1.8" marker-end="url(#fsmArrRed)" />
+            <path d="M 1015 400 L 1085 354" fill="none" stroke="var(--rose)" stroke-width="1.6" marker-end="url(#fsmArrRed)" />
+
+            <!-- ==================== 13 DURUM KUTULARI ==================== -->
+            <!-- 1. COMMIT -->
+            <g class="fsm-node selected" data-state="Commit">
+              <rect x="40" y="88" width="170" height="64" rx="10" fill="var(--surface)" stroke="var(--accent)" stroke-width="2" />
+              <text x="125" y="115" text-anchor="middle" fill="var(--accent)" font-size="14" font-weight="800">COMMIT</text>
+              <text x="125" y="135" text-anchor="middle" fill="var(--muted)" font-size="11.5">Yaklaş &amp; Atış Kararı</text>
+            </g>
+
+            <!-- 2. SUPPORT -->
+            <g class="fsm-node" data-state="Support">
+              <rect x="345" y="88" width="170" height="64" rx="10" fill="var(--surface)" stroke="var(--emerald)" stroke-width="2" />
+              <text x="430" y="115" text-anchor="middle" fill="var(--emerald)" font-size="14" font-weight="800">SUPPORT</text>
+              <text x="430" y="135" text-anchor="middle" fill="var(--muted)" font-size="11.5">Crank (57°) ile Destek</text>
+            </g>
+
+            <!-- 3. RECOMMIT -->
+            <g class="fsm-node" data-state="Recommit">
+              <rect x="635" y="76" width="170" height="58" rx="10" fill="var(--surface)" stroke="var(--cyan)" stroke-width="2" />
+              <text x="720" y="102" text-anchor="middle" fill="var(--cyan)" font-size="14" font-weight="800">RECOMMIT</text>
+              <text x="720" y="121" text-anchor="middle" fill="var(--muted)" font-size="11.5">6g Dönüş (ATA → 30°)</text>
+            </g>
+
+            <!-- 4. REASSESS_MID_ENGAGEMENT -->
+            <g class="fsm-node" data-state="ReassessMidEngagement">
+              <rect x="345" y="198" width="190" height="64" rx="10" fill="var(--surface)" stroke="var(--violet)" stroke-width="2" />
+              <text x="440" y="223" text-anchor="middle" fill="var(--violet)" font-size="12.5" font-weight="800">REASSESS_MID</text>
+              <text x="440" y="244" text-anchor="middle" fill="var(--muted)" font-size="11.5">Pitbull / Bitti / Çift Atış</text>
+            </g>
+
+            <!-- 5. REASSESS_ENEMY_COLD -->
+            <g class="fsm-node" data-state="ReassessEnemyCold">
+              <rect x="635" y="154" width="170" height="58" rx="10" fill="var(--surface)" stroke="var(--violet)" stroke-width="1.8" stroke-dasharray="5 3" />
+              <text x="720" y="179" text-anchor="middle" fill="var(--violet)" font-size="12" font-weight="800">REASSESS_EN_COLD</text>
+              <text x="720" y="198" text-anchor="middle" fill="var(--muted)" font-size="11">Taslak (TODO)</text>
+            </g>
+
+            <!-- 6. CHASE -->
+            <g class="fsm-node" data-state="Chase">
+              <rect x="865" y="154" width="150" height="58" rx="10" fill="var(--surface)" stroke="var(--amber)" stroke-width="1.8" stroke-dasharray="5 3" />
+              <text x="940" y="179" text-anchor="middle" fill="var(--amber)" font-size="13.5" font-weight="800">CHASE</text>
+              <text x="940" y="198" text-anchor="middle" fill="var(--muted)" font-size="11">Taslak → GiveUp</text>
+            </g>
+
+            <!-- 7. OUT -->
+            <g class="fsm-node" data-state="Out">
+              <rect x="635" y="290" width="160" height="64" rx="10" fill="var(--surface)" stroke="var(--amber)" stroke-width="2" />
+              <text x="715" y="317" text-anchor="middle" fill="var(--amber)" font-size="14" font-weight="800">OUT</text>
+              <text x="715" y="337" text-anchor="middle" fill="var(--muted)" font-size="11.5">6g Çıkış + Alçalma</text>
+            </g>
+
+            <!-- 8. REASSESS_AFTER_OUT -->
+            <g class="fsm-node" data-state="ReassessAfterOut">
+              <rect x="865" y="290" width="170" height="64" rx="10" fill="var(--surface)" stroke="var(--violet)" stroke-width="2" />
+              <text x="950" y="316" text-anchor="middle" fill="var(--violet)" font-size="12.5" font-weight="800">REASSESS_OUT</text>
+              <text x="950" y="337" text-anchor="middle" fill="var(--muted)" font-size="11.5">MRR &amp; Tehdit Bekle</text>
+            </g>
+
+            <!-- 9. TRADE -->
+            <g class="fsm-node" data-state="Trade">
+              <rect x="40" y="390" width="170" height="64" rx="10" fill="var(--surface)" stroke="var(--amber)" stroke-width="2" />
+              <text x="125" y="417" text-anchor="middle" fill="var(--amber)" font-size="14" font-weight="800">TRADE</text>
+              <text x="125" y="437" text-anchor="middle" fill="var(--muted)" font-size="11.5">Tehdit Altında Salvo</text>
+            </g>
+
+            <!-- 10. SUPPORT_W_THREAT -->
+            <g class="fsm-node" data-state="Support_w_Threat">
+              <rect x="345" y="390" width="170" height="64" rx="10" fill="var(--surface)" stroke="var(--emerald)" stroke-width="2" />
+              <text x="430" y="416" text-anchor="middle" fill="var(--emerald)" font-size="12.5" font-weight="800">SUPPORT_W_THREAT</text>
+              <text x="430" y="437" text-anchor="middle" fill="var(--muted)" font-size="11.5">Tehdit Altında Destek</text>
+            </g>
+
+            <!-- 11. COLD_DEFEND -->
+            <g class="fsm-node" data-state="ColdDefend">
+              <rect x="635" y="390" width="160" height="64" rx="10" fill="var(--surface)" stroke="var(--rose)" stroke-width="2" />
+              <text x="715" y="417" text-anchor="middle" fill="var(--rose)" font-size="13.5" font-weight="800">COLD_DEFEND</text>
+              <text x="715" y="437" text-anchor="middle" fill="var(--muted)" font-size="11.5">Kuyruk Dön &amp; Kaç</text>
+            </g>
+
+            <!-- 12. REASSESS_AFTER_DEFENCE -->
+            <g class="fsm-node" data-state="ReassessAfterDefence">
+              <rect x="865" y="390" width="170" height="64" rx="10" fill="var(--surface)" stroke="var(--violet)" stroke-width="2" />
+              <text x="950" y="416" text-anchor="middle" fill="var(--violet)" font-size="12" font-weight="800">REASSESS_DEFENCE</text>
+              <text x="950" y="437" text-anchor="middle" fill="var(--muted)" font-size="11.5">Savunma Sonrası</text>
+            </g>
+
+            <!-- 13. ABORT -->
+            <g class="fsm-node" data-state="Abort">
+              <rect x="1070" y="290" width="94" height="64" rx="10" fill="var(--rose-soft)" stroke="var(--rose)" stroke-width="2.2" />
+              <text x="1117" y="317" text-anchor="middle" fill="var(--rose)" font-size="14" font-weight="800">ABORT</text>
+              <text x="1117" y="337" text-anchor="middle" fill="var(--rose)" font-size="11">Son Durum</text>
+            </g>
+          </svg>
+        </div>
+
+        <!-- DURUM SEÇİCİ PILL BAR -->
+        <div class="pill-bar" id="statePills">
+          <button class="pill-btn active" data-state="Commit">Commit</button>
+          <button class="pill-btn" data-state="Support">Support</button>
+          <button class="pill-btn" data-state="Support_w_Threat">Support_w_Threat</button>
+          <button class="pill-btn" data-state="Trade">Trade</button>
+          <button class="pill-btn" data-state="ColdDefend">ColdDefend</button>
+          <button class="pill-btn" data-state="Out">Out</button>
+          <button class="pill-btn" data-state="Recommit">Recommit</button>
+          <button class="pill-btn" data-state="Chase">Chase (TODO)</button>
+          <button class="pill-btn" data-state="ReassessMidEngagement">ReassessMidEngagement</button>
+          <button class="pill-btn" data-state="ReassessAfterOut">ReassessAfterOut</button>
+          <button class="pill-btn" data-state="ReassessAfterDefence">ReassessAfterDefence</button>
+          <button class="pill-btn" data-state="ReassessEnemyCold">ReassessEnemyCold (TODO)</button>
+          <button class="pill-btn" data-state="Abort">Abort</button>
+        </div>
+
+        <!-- SEÇİLİ DURUM DETAY KARTI -->
+        <div id="stateDetailCard" class="callout callout-info">
+          <!-- JS ile doldurulur -->
+        </div>
+      </div>
+
+      <!-- 4.3 TRADE VE SUPPORT_W_THREAT KARAR MERDİVENLERİ (GÖRSEL AKIŞ ŞEMASI) -->
+      <div class="grid-2">
+        <!-- TRADE KARAR MERDİVENİ -->
+        <div class="card">
+          <h3>4.3 <code>Trade</code> Karar Merdiveni (<code>decide::trade_decision</code>)</h3>
+          <p style="font-size:13.5px; color:var(--muted);">
+            Desteklediğim aktif füzem yokken üstüme tehlikeli füze geldiğinde çalışan 9 basamaklı öncelik merdiveni (yukarıdan aşağı ilk eşleşen çalışır):
+          </p>
+          <div class="svg-wrap" style="padding:10px;">
+            <svg viewBox="0 0 540 615" width="540" height="615" role="img" aria-label="Trade Karar Merdiveni">
+              <!-- Basamak 1 -->
+              <rect x="15" y="10" width="315" height="48" rx="7" fill="var(--surface)" stroke="var(--border-strong)" />
+              <text x="27" y="31" fill="var(--text)" font-size="12" font-weight="700">1. !has_active_threat(own) [Hot 0°]</text>
+              <text x="27" y="48" fill="var(--muted)" font-size="11">Hot'ta bile yetişebilen tehdit kalmadı mı?</text>
+              <line x1="330" y1="34" x2="365" y2="34" stroke="var(--violet)" stroke-width="2" marker-end="url(#fsmArr)" />
+              <rect x="368" y="14" width="157" height="40" rx="7" fill="var(--violet-soft)" stroke="var(--violet)" />
+              <text x="446" y="38" text-anchor="middle" fill="var(--violet)" font-size="12" font-weight="700">→ REASSESS_MID</text>
+
+              <line x1="172" y1="58" x2="172" y2="76" stroke="var(--muted)" stroke-width="1.6" />
+
+              <!-- Basamak 2 -->
+              <rect x="15" y="76" width="315" height="48" rx="7" fill="var(--surface)" stroke="var(--border-strong)" />
+              <text x="27" y="97" fill="var(--text)" font-size="12" font-weight="700">2. !crank_defends &amp;&amp; (pitbull || !t_kritik)</text>
+              <text x="27" y="114" fill="var(--muted)" font-size="11">Crank kurtarmıyor ve kaçış anı geldi mi?</text>
+              <line x1="330" y1="100" x2="365" y2="100" stroke="var(--rose)" stroke-width="2" marker-end="url(#fsmArrRed)" />
+              <rect x="368" y="80" width="157" height="40" rx="7" fill="var(--rose-soft)" stroke="var(--rose)" />
+              <text x="446" y="104" text-anchor="middle" fill="var(--rose)" font-size="12" font-weight="700">→ COLD_DEFEND</text>
+
+              <line x1="172" y1="124" x2="172" y2="142" stroke="var(--muted)" stroke-width="1.6" />
+
+              <!-- Basamak 3 -->
+              <rect x="15" y="142" width="315" height="48" rx="7" fill="var(--surface)" stroke="var(--border-strong)" />
+              <text x="27" y="163" fill="var(--text)" font-size="12" font-weight="700">3. has_catching_pitbull_missile</text>
+              <text x="27" y="180" fill="var(--muted)" font-size="11">Havadaki Pitbull füzem yetişiyor (2. atış yok)</text>
+              <line x1="330" y1="166" x2="365" y2="166" stroke="var(--amber)" stroke-width="2" marker-end="url(#fsmArrAmber)" />
+              <rect x="368" y="146" width="157" height="40" rx="7" fill="var(--amber-soft)" stroke="var(--amber)" />
+              <text x="446" y="164" text-anchor="middle" fill="var(--amber)" font-size="11.5" font-weight="700">crank ? Crank</text>
+              <text x="446" y="179" text-anchor="middle" fill="var(--rose)" font-size="11" font-weight="700">: → COLD_DEFEND</text>
+
+              <line x1="172" y1="190" x2="172" y2="208" stroke="var(--muted)" stroke-width="1.6" />
+
+              <!-- Basamak 4 -->
+              <rect x="15" y="208" width="315" height="54" rx="7" fill="var(--surface)" stroke="var(--emerald)" />
+              <text x="27" y="228" fill="var(--emerald)" font-size="12" font-weight="700">4. İstenen Menzil (≤ TR+1) &amp; Desteklenebilir</text>
+              <text x="27" y="245" fill="var(--muted)" font-size="11">margin_fire ≥ 1 NM &amp;&amp; (crank_after || slack ≥ 0)</text>
+              <line x1="330" y1="235" x2="365" y2="235" stroke="var(--emerald)" stroke-width="2" marker-end="url(#fsmArrGreen)" />
+              <rect x="368" y="210" width="157" height="50" rx="7" fill="var(--emerald-soft)" stroke="var(--emerald)" />
+              <text x="446" y="231" text-anchor="middle" fill="var(--emerald)" font-size="11.5" font-weight="700">|ATA|≤15°: ATEŞ (SWT)</text>
+              <text x="446" y="249" text-anchor="middle" fill="var(--accent)" font-size="11">&gt;15°: TurnToFire</text>
+
+              <line x1="172" y1="262" x2="172" y2="280" stroke="var(--muted)" stroke-width="1.6" />
+
+              <!-- Basamak 5 -->
+              <rect x="15" y="280" width="315" height="48" rx="7" fill="var(--surface)" stroke="var(--border-strong)" />
+              <text x="27" y="301" fill="var(--text)" font-size="12" font-weight="700">5. Uzaktayım (&gt; TR+1) &amp;&amp; crank_defends</text>
+              <text x="27" y="318" fill="var(--muted)" font-size="11">Crank (57°) tehdidi 1 NM geride sönümlüyor</text>
+              <line x1="330" y1="304" x2="365" y2="304" stroke="var(--amber)" stroke-width="2" marker-end="url(#fsmArrAmber)" />
+              <rect x="368" y="284" width="157" height="40" rx="7" fill="var(--amber-soft)" stroke="var(--amber)" />
+              <text x="446" y="308" text-anchor="middle" fill="var(--amber)" font-size="12" font-weight="700">TRADE: Crank</text>
+
+              <line x1="172" y1="328" x2="172" y2="346" stroke="var(--muted)" stroke-width="1.6" />
+
+              <!-- Basamak 6 -->
+              <rect x="15" y="346" width="315" height="48" rx="7" fill="var(--surface)" stroke="var(--border-strong)" />
+              <text x="27" y="367" fill="var(--text)" font-size="12" font-weight="700">6. in_wez &amp;&amp; Uzaktayım &amp;&amp; slack &gt; 3.0 s</text>
+              <text x="27" y="384" fill="var(--muted)" font-size="11">İyi menzile yaklaşacak zaman payım var</text>
+              <line x1="330" y1="370" x2="365" y2="370" stroke="var(--accent)" stroke-width="2" marker-end="url(#fsmArr)" />
+              <rect x="368" y="350" width="157" height="40" rx="7" fill="var(--accent-soft)" stroke="var(--accent)" />
+              <text x="446" y="374" text-anchor="middle" fill="var(--accent)" font-size="12" font-weight="700">TRADE: PurePursuit</text>
+
+              <line x1="172" y1="394" x2="172" y2="412" stroke="var(--muted)" stroke-width="1.6" />
+
+              <!-- Basamak 7 -->
+              <rect x="15" y="412" width="315" height="54" rx="7" fill="var(--surface)" stroke="var(--emerald)" />
+              <text x="27" y="432" fill="var(--emerald)" font-size="12" font-weight="700">7. Son Güvenli Pencere (can_support_now)</text>
+              <text x="27" y="449" fill="var(--muted)" font-size="11">TR+1'e giremedim ama şimdi atarsam desteklenir</text>
+              <line x1="330" y1="439" x2="365" y2="439" stroke="var(--emerald)" stroke-width="2" marker-end="url(#fsmArrGreen)" />
+              <rect x="368" y="414" width="157" height="50" rx="7" fill="var(--emerald-soft)" stroke="var(--emerald)" />
+              <text x="446" y="435" text-anchor="middle" fill="var(--emerald)" font-size="11.5" font-weight="700">|ATA|≤15°: ATEŞ (SWT)</text>
+              <text x="446" y="453" text-anchor="middle" fill="var(--accent)" font-size="11">&gt;15°: TurnToFire</text>
+
+              <line x1="172" y1="466" x2="172" y2="484" stroke="var(--muted)" stroke-width="1.6" />
+
+              <!-- Basamak 8 -->
+              <rect x="15" y="484" width="315" height="46" rx="7" fill="var(--surface)" stroke="var(--border-strong)" />
+              <text x="27" y="505" fill="var(--text)" font-size="12" font-weight="700">8. crank_defends (Atış penceresi yok)</text>
+              <text x="27" y="521" fill="var(--muted)" font-size="11">Füzem yetişmez ama Crank beni koruyor</text>
+              <line x1="330" y1="507" x2="365" y2="507" stroke="var(--amber)" stroke-width="2" marker-end="url(#fsmArrAmber)" />
+              <rect x="368" y="487" width="157" height="40" rx="7" fill="var(--amber-soft)" stroke="var(--amber)" />
+              <text x="446" y="511" text-anchor="middle" fill="var(--amber)" font-size="12" font-weight="700">TRADE: Crank</text>
+
+              <line x1="172" y1="530" x2="172" y2="548" stroke="var(--muted)" stroke-width="1.6" />
+
+              <!-- Basamak 9 -->
+              <rect x="15" y="548" width="510" height="50" rx="7" fill="var(--rose-soft)" stroke="var(--rose)" stroke-width="1.8" />
+              <text x="270" y="571" text-anchor="middle" fill="var(--rose)" font-size="12.5" font-weight="800">9. Varsayılan: → COLD_DEFEND ("savunamıyorum: kaç")</text>
+              <text x="270" y="589" text-anchor="middle" fill="var(--text-soft)" font-size="11.5">Ne güvenli atış pencerem var ne de Crank tehdidi durdurabiliyor</text>
+            </svg>
+          </div>
+        </div>
+
+        <!-- SUPPORT_W_THREAT KARAR MERDİVENİ -->
+        <div class="card">
+          <h3>4.4 <code>Support_w_Threat</code> Merdiveni (<code>when_to_stop_support_with_threat</code>)</h3>
+          <p style="font-size:13.5px; color:var(--muted);">
+            Kendi füzemi <code>57° Crank</code> ile desteklerken aynı anda üzerime düşman füzesi geldiğinde çalışan yarış merdiveni:
+          </p>
+          <div class="svg-wrap" style="padding:10px;">
+            <svg viewBox="0 0 540 615" width="540" height="615" role="img" aria-label="Support_w_Threat Karar Merdiveni">
+              <!-- Basamak 1 -->
+              <rect x="15" y="10" width="315" height="48" rx="7" fill="var(--surface)" stroke="var(--border-strong)" />
+              <text x="27" y="31" fill="var(--text)" font-size="12" font-weight="700">1. own.weapons.launch_pending()</text>
+              <text x="27" y="48" fill="var(--muted)" font-size="11">Atış emri bu adımda verildi, sim henüz uçurmadı</text>
+              <line x1="330" y1="34" x2="365" y2="34" stroke="var(--emerald)" stroke-width="2" marker-end="url(#fsmArrGreen)" />
+              <rect x="368" y="14" width="157" height="40" rx="7" fill="var(--emerald-soft)" stroke="var(--emerald)" />
+              <text x="446" y="38" text-anchor="middle" fill="var(--emerald)" font-size="12" font-weight="700">SWT: Crank Sürdür</text>
+
+              <line x1="172" y1="58" x2="172" y2="80" stroke="var(--muted)" stroke-width="1.6" />
+
+              <!-- Basamak 2-4 (Birleşik grup: Füzemin durumu) -->
+              <rect x="15" y="80" width="315" height="64" rx="7" fill="var(--surface)" stroke="var(--violet)" />
+              <text x="27" y="101" fill="var(--violet)" font-size="12" font-weight="700">2–4. Füzem Bitti / Pitbull / Yetişemiyor</text>
+              <text x="27" y="119" fill="var(--muted)" font-size="11">my_missile == nullptr  ||  is_pitbull</text>
+              <text x="27" y="135" fill="var(--muted)" font-size="11">||  catch_margin_nm &lt; −0.5 NM</text>
+              <line x1="330" y1="112" x2="365" y2="112" stroke="var(--violet)" stroke-width="2" marker-end="url(#fsmArr)" />
+              <rect x="368" y="92" width="157" height="40" rx="7" fill="var(--violet-soft)" stroke="var(--violet)" />
+              <text x="446" y="116" text-anchor="middle" fill="var(--violet)" font-size="12" font-weight="700">→ REASSESS_MID</text>
+
+              <line x1="172" y1="144" x2="172" y2="168" stroke="var(--muted)" stroke-width="1.6" />
+
+              <!-- Basamak 5 -->
+              <rect x="15" y="168" width="315" height="50" rx="7" fill="var(--surface)" stroke="var(--accent)" />
+              <text x="27" y="189" fill="var(--accent)" font-size="12" font-weight="700">5. !has_active_threat(own, 57°)</text>
+              <text x="27" y="206" fill="var(--muted)" font-size="11">Crank'te bana yetişebilen tehdit kalmadı</text>
+              <line x1="330" y1="193" x2="365" y2="193" stroke="var(--accent)" stroke-width="2" marker-end="url(#fsmArr)" />
+              <rect x="368" y="173" width="157" height="40" rx="7" fill="var(--accent-soft)" stroke="var(--accent)" />
+              <text x="446" y="197" text-anchor="middle" fill="var(--accent)" font-size="12" font-weight="700">→ SUPPORT</text>
+
+              <line x1="172" y1="218" x2="172" y2="242" stroke="var(--muted)" stroke-width="1.6" />
+
+              <!-- Basamak 6 -->
+              <rect x="15" y="242" width="315" height="50" rx="7" fill="var(--surface)" stroke="var(--border-strong)" />
+              <text x="27" y="263" fill="var(--text)" font-size="12" font-weight="700">6. crank_defends (1.0 NM emniyet payıyla)</text>
+              <text x="27" y="280" fill="var(--muted)" font-size="11">Crank'te kalmak tehdidi 1 NM geride bitiriyor</text>
+              <line x1="330" y1="267" x2="365" y2="267" stroke="var(--emerald)" stroke-width="2" marker-end="url(#fsmArrGreen)" />
+              <rect x="368" y="247" width="157" height="40" rx="7" fill="var(--emerald-soft)" stroke="var(--emerald)" />
+              <text x="446" y="271" text-anchor="middle" fill="var(--emerald)" font-size="12" font-weight="700">SWT: Crank Sürdür</text>
+
+              <line x1="172" y1="292" x2="172" y2="316" stroke="var(--muted)" stroke-width="1.6" />
+
+              <!-- Basamak 7 -->
+              <rect x="15" y="316" width="315" height="52" rx="7" fill="var(--surface)" stroke="var(--rose)" />
+              <text x="27" y="337" fill="var(--rose)" font-size="12" font-weight="700">7. !latest_break_time_left_s(1.0 NM)</text>
+              <text x="27" y="355" fill="var(--muted)" font-size="11">Son kaçış saniyesi (t_kritik) doldu / geçti!</text>
+              <line x1="330" y1="342" x2="365" y2="342" stroke="var(--rose)" stroke-width="2" marker-end="url(#fsmArrRed)" />
+              <rect x="368" y="322" width="157" height="40" rx="7" fill="var(--rose-soft)" stroke="var(--rose)" />
+              <text x="446" y="346" text-anchor="middle" fill="var(--rose)" font-size="12" font-weight="700">→ COLD_DEFEND</text>
+
+              <line x1="172" y1="368" x2="172" y2="394" stroke="var(--muted)" stroke-width="1.6" />
+
+              <!-- Basamak 8 -->
+              <rect x="15" y="394" width="315" height="66" rx="7" fill="var(--surface)" stroke="var(--emerald)" />
+              <text x="27" y="415" fill="var(--emerald)" font-size="12" font-weight="700">8. Pitbull Yarışını Ben Kazanıyorum!</text>
+              <text x="27" y="433" fill="var(--muted)" font-size="11">my_pitbull_s ≤ threat_pitbull_s  VEYA</text>
+              <text x="27" y="449" fill="var(--muted)" font-size="11">my_pitbull_s ≤ latest_break_time_left_s</text>
+              <line x1="330" y1="427" x2="365" y2="427" stroke="var(--emerald)" stroke-width="2" marker-end="url(#fsmArrGreen)" />
+              <rect x="368" y="407" width="157" height="40" rx="7" fill="var(--emerald-soft)" stroke="var(--emerald)" />
+              <text x="446" y="431" text-anchor="middle" fill="var(--emerald)" font-size="12" font-weight="700">SWT: Crank Sürdür</text>
+
+              <line x1="172" y1="460" x2="172" y2="548" stroke="var(--muted)" stroke-width="1.6" />
+
+              <!-- Basamak 9 -->
+              <rect x="15" y="548" width="510" height="50" rx="7" fill="var(--rose-soft)" stroke="var(--rose)" stroke-width="1.8" />
+              <text x="270" y="571" text-anchor="middle" fill="var(--rose)" font-size="12.5" font-weight="800">9. Varsayılan: → COLD_DEFEND ("füzem vaktinde pitbull olmuyor: kaç")</text>
+              <text x="270" y="589" text-anchor="middle" fill="var(--text-soft)" font-size="11.5">Füzemi Pitbull yapmaya beklersem kaçış penceresini kaçıracağım; desteği bırakıp kaçılır</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- ÖZEL NOT KUTULARI: has_recommit_threat VE CHASE PLACEHOLDER -->
+      <div class="grid-2">
+        <div class="callout callout-info" style="margin:0;">
+          <div class="callout-title">💡 Geliştirme Notu: Recommit Öncesi <code>has_recommit_threat</code> Koruması</div>
+          Mevcut <code>ReassessAfterOut</code> ve <code>ReassessAfterDefence</code> kararlarında (<code>recommit_or_leave</code>, <code>next_after_defence</code>),
+          uçağın geri dönmesini (<code>Recommit</code>) bekleten son koşul <code>condition::has_active_threat(own)</code> (<code>0° Hot</code> açısında
+          <strong>kilitli / <code>is_guided</code></strong> tehdit kontrolü) olarak çalışır. Şu an üzerinde çalışılan <strong><code>has_recommit_threat</code></strong>
+          iyileştirmesiyle; yalnızca kilitli füzelere değil, biz geri döndüğümüzde Pitbull mesafesine girip yeniden kilitlenme riski taşıyan
+          <strong><code>Inertial</code> füzelere</strong> ve <strong><code>10 NM</code> içindeki yakın canlı füzelere</strong> karşı da güvenli açılma/bekleme
+          yapılması hedeflenmektedir.
+        </div>
+
+        <div class="callout callout-warn" style="margin:0;">
+          <div class="callout-title">🚧 Mevcut Kodda Taslak (Placeholder) Olan Durumlar: <code>Chase</code> &amp; <code>ReassessEnemyCold</code></div>
+          <code>OtopilotFSM</code> içinde <code>Chase</code> ve <code>ReassessEnemyCold</code> durumlarının geçiş iskeleti hazırdır; ancak
+          <code>decisions_fsm.cpp</code> içindeki karar gövdeleri henüz yazılmamıştır (<code>TODO: BOŞ</code>):
+          <ul style="margin:6px 0 0;">
+            <li><code>decide::chase_or_let_go</code> geçici olarak doğrudan <code>Chase</code> döndürür;</li>
+            <li><code>decide::keep_chasing</code> ise program çökmesin diye geçici olarak doğrudan <code>GiveUp → Abort</code> döndürür (ayrıca <code>next_after_my_missile</code> içinde <code>is_enemy_cold</code> dalı şu an <code>Reengage → Commit</code> seçmektedir).</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 13 DURUMUN ÖZET REFERANS TABLOSU -->
+      <div class="card" style="margin-top:20px;">
+        <h3>4.5 13 Durumun Hızlı Manevra ve Komut Referans Tablosu</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Durum (<code>OtopilotState</code>)</th>
+                <th>Uçulan Manevra</th>
+                <th>Gaz (<code>0..1</code>)</th>
+                <th>G Sınırı</th>
+                <th>Yön &amp; İrtifa Komutu</th>
+                <th>Karar Fonksiyonu</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>Commit</code></td>
+                <td><code>Pursuit(Pure)</code></td>
+                <td><code>0.45</code> (Default)</td>
+                <td><code>4.0 g</code></td>
+                <td><code>bearing_deg</code> · İrtifa korunur</td>
+                <td><code>decide::fire_timing</code></td>
+              </tr>
+              <tr>
+                <td><code>Support</code></td>
+                <td><code>Crank</code></td>
+                <td><code>0.40</code> (Crank)</td>
+                <td><code>3.0 g</code></td>
+                <td><code>bearing ± 57°</code> · İrtifa korunur</td>
+                <td><code>decide::when_to_stop_support</code></td>
+              </tr>
+              <tr>
+                <td><code>Support_w_Threat</code></td>
+                <td><code>Crank</code></td>
+                <td><code>0.40</code> (Crank)</td>
+                <td><code>3.0 g</code></td>
+                <td><code>bearing ± 57°</code> · İrtifa korunur</td>
+                <td><code>decide::when_to_stop_support_with_threat</code></td>
+              </tr>
+              <tr>
+                <td><code>Trade</code></td>
+                <td><code>Crank</code> / <code>Pursuit(Pure)</code></td>
+                <td><code>0.40</code> / <code>0.45</code></td>
+                <td><code>3.0 g</code> / <code>4.0 g</code></td>
+                <td>Kararın seçtiği <code>TradeManeuver</code></td>
+                <td><code>decide::trade_decision</code></td>
+              </tr>
+              <tr>
+                <td><code>ColdDefend</code></td>
+                <td><code>Out</code> (Drag/Notch hazır)</td>
+                <td><code>1.00</code> (Max AB)</td>
+                <td><code>6.0 g</code></td>
+                <td><code>bearing − 180°</code> · Kilitli alçak irtifa</td>
+                <td><code>decide::keep_cold_defending</code></td>
+              </tr>
+              <tr>
+                <td><code>Out</code></td>
+                <td><code>Out</code></td>
+                <td><code>1.00</code> (Max AB)</td>
+                <td><code>6.0 g</code></td>
+                <td><code>bearing − 180°</code> · <code>−3300 ft</code> (taban <code>10.000 ft</code>)</td>
+                <td><code>out.status == Done</code> (<code>|ATA| &gt; 177°</code>)</td>
+              </tr>
+              <tr>
+                <td><code>Recommit</code></td>
+                <td><code>Recommit</code></td>
+                <td><code>1.00</code> (Max AB)</td>
+                <td><code>6.0 g</code></td>
+                <td>Kısa taraftan <code>bearing ∓ 20° → 30°</code> · İrtifa aynı</td>
+                <td><code>recommit.status == Done</code> (<code>|ATA| ≤ 31°</code>)</td>
+              </tr>
+              <tr>
+                <td><code>Chase</code> <span class="badge badge-amber">TODO</span></td>
+                <td><code>fly_approach</code></td>
+                <td><code>0.45</code></td>
+                <td><code>4.0 g</code></td>
+                <td>Geçici olarak ilk adımda <code>GiveUp → Abort</code></td>
+                <td><code>decide::keep_chasing</code></td>
+              </tr>
+              <tr>
+                <td><code>ReassessMidEngagement</code></td>
+                <td><code>Crank</code> (Watch) / <code>Hold</code></td>
+                <td><code>0.40</code> / <code>0.45</code></td>
+                <td><code>3.0 g</code> / <code>4.0 g</code></td>
+                <td>Pitbull izleniyorsa Crank, geçişte yön koru</td>
+                <td><code>decide::next_after_my_missile</code></td>
+              </tr>
+              <tr>
+                <td><code>ReassessAfterOut</code></td>
+                <td><code>Out</code> (düz açılma)</td>
+                <td><code>1.00</code> (Max AB)</td>
+                <td><code>6.0 g</code></td>
+                <td><code>bearing − 180°</code> · Tekrar alçalmaz</td>
+                <td><code>decide::recommit_or_leave</code></td>
+              </tr>
+              <tr>
+                <td><code>ReassessAfterDefence</code></td>
+                <td><code>Out</code> (düz açılma)</td>
+                <td><code>1.00</code> (Max AB)</td>
+                <td><code>6.0 g</code></td>
+                <td><code>bearing − 180°</code> · Tekrar alçalmaz</td>
+                <td><code>decide::next_after_defence</code></td>
+              </tr>
+              <tr>
+                <td><code>ReassessEnemyCold</code> <span class="badge badge-amber">TODO</span></td>
+                <td><code>Hold</code></td>
+                <td><code>0.45</code></td>
+                <td><code>4.0 g</code></td>
+                <td>Giriş yön ve irtifasını korur</td>
+                <td><code>decide::chase_or_let_go</code></td>
+              </tr>
+              <tr>
+                <td><code>Abort</code></td>
+                <td><code>Out</code></td>
+                <td><code>1.00</code> (Max AB)</td>
+                <td><code>6.0 g</code></td>
+                <td><code>bearing − 180°</code> · Çıkışı olmayan son durum</td>
+                <td>Yok (kalıcı kaçış)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         BÖLÜM 5: ADIM ADIM ÖRNEK SENARYO SİMÜLASYONU
+    ======================================================================= -->
+    <section class="section" id="bolum-5">
+      <div class="section-header">
+        <div class="section-num">5</div>
+        <div class="section-title-group">
+          <h2>Adım Adım Örnek Senaryo Simülasyonu (İnteraktif Taktik Ekran)</h2>
+          <p>Uçakların konumunu, radar konilerini, füze güdüm evresini ve <code>own.decision</code> kaydını "İleri / Geri" adımlarla izleyin</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <!-- SENARYO SEKMELERİ -->
+        <div class="pill-bar" style="margin-top:0;">
+          <button class="pill-btn active" id="tabScen1" type="button">Senaryo 1: Standart Angajman (Commit → Support → Out → Recommit)</button>
+          <button class="pill-btn" id="tabScen2" type="button">Senaryo 2: Erken Düşman Atışı &amp; Trade Yönetimi (Trade → SWT → ColdDefend)</button>
+        </div>
+
+        <!-- KONTROL ÇUBUĞU -->
+        <div class="sim-controls">
+          <div class="sim-btn-group">
+            <button class="sim-btn" id="btnPrev" type="button">◀ Geri</button>
+            <button class="sim-btn primary" id="btnNext" type="button">İleri ▶</button>
+            <button class="sim-btn" id="btnPlay" type="button">▶ Otomatik Oynat</button>
+          </div>
+          <div class="sim-step-dots" id="simDots"></div>
+        </div>
+
+        <!-- KUŞBAKIŞI TAKTİK RADAR EKRANI (SVG) -->
+        <div class="svg-wrap" style="margin-top:0;">
+          <svg id="simCanvasSvg" viewBox="0 0 1140 350" width="1140" height="350" role="img" aria-label="Taktik Senaryo Simülasyonu">
+            <!-- Arka plan ızgarası -->
+            <g stroke="var(--grid-line)" stroke-width="1">
+              <line x1="190" y1="20" x2="190" y2="275" />
+              <line x1="380" y1="20" x2="380" y2="275" />
+              <line x1="570" y1="20" x2="570" y2="275" />
+              <line x1="760" y1="20" x2="760" y2="275" />
+              <line x1="950" y1="20" x2="950" y2="275" />
+              <line x1="30" y1="85" x2="1110" y2="85" />
+              <line x1="30" y1="150" x2="1110" y2="150" />
+              <line x1="30" y1="215" x2="1110" y2="215" />
+            </g>
+
+            <!-- Üst Bilgi Şeridi -->
+            <text id="simStepTitle" x="35" y="36" fill="var(--text)" font-size="15.5" font-weight="800"></text>
+            <text id="simTimeBadge" x="1105" y="36" text-anchor="end" fill="var(--accent)" font-size="13.5" font-weight="700"></text>
+
+            <!-- Dinamik Çizim Grubu (Uçaklar, Füzeler, LOS, Koniler) -->
+            <g id="simDynamicLayer"></g>
+
+            <!-- Alt Canlı Menzil Çubuğu -->
+            <rect x="40" y="295" width="1060" height="36" rx="7" fill="var(--surface)" stroke="var(--border)" />
+            <line x1="80" y1="313" x2="1060" y2="313" stroke="var(--border-strong)" stroke-width="3" />
+            <g id="simRulerLayer"></g>
+          </svg>
+        </div>
+
+        <!-- AÇIKLAMA VE TELEMETRİ -->
+        <p id="simNarrative" style="margin:12px 0 8px; font-size:15px;"></p>
+
+        <div class="decision-banner" id="simDecisionLog"></div>
+
+        <div class="telemetry-grid" id="simTelemetry"></div>
+      </div>
+    </section>
+
+    <footer>
+      <div><strong>OTOPILOT_ALGORITMA_REHBERI.html</strong> — Yalnızca <code>src/otopilot/</code> güncel C++ kaynak kodu temel alınarak üretilmiştir.</div>
+      <div>Çevrimdışı (Self-Contained) · Sıfır Harici Bağımlılık · Açık/Koyu Tema Destekli</div>
+    </footer>
+
+  </main>
+
+  <!-- ======================================================================
+       VANILLA JAVASCRIPT: TEMA, CETVEL, FSM REHBERİ VE SİMÜLASYON
+  ======================================================================= -->
+  <script>
+    (function () {
+      // 1. TEMA GEÇİŞİ
+      const htmlEl = document.documentElement;
+      const themeBtn = document.getElementById('themeToggle');
+      const themeIcon = document.getElementById('themeIcon');
+      const themeLabel = document.getElementById('themeLabel');
+
+      function syncThemeUI() {
+        const isLight = htmlEl.getAttribute('data-theme') === 'light';
+        themeIcon.textContent = isLight ? '🌙' : '☀️';
+        themeLabel.textContent = isLight ? 'Koyu Tema' : 'Açık Tema';
+      }
+
+      themeBtn.addEventListener('click', function () {
+        const next = htmlEl.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+        htmlEl.setAttribute('data-theme', next);
+        syncThemeUI();
+      });
+      syncThemeUI();
+
+      // 2. TAKTİK MESAFE CETVELİ VERİLERİ
+      const rulerData = {
+        trplus: {
+          title: 'TR + FIRE_OFFSET_NM (TR + 1.0 NM) — İlk İstenen Atış Noktası',
+          src: 'decisions_fsm.hpp (FIRE_OFFSET_NM = 1.0) & condition::in_desired_fire_range',
+          root: 'Kök 3 (AIM120C_FLIGHT_TABLE) + Politika Ofseti',
+          formula: 'in_desired_fire_range = !enemy_cold && enemy_in_wez && (range > MSR) && (range <= TR + 1.0 NM)',
+          desc: 'Commit durumunda yaklaşan uçağın ilk ateş ettiği noktadır. TR tam sınırda DOR+1 NM verdiği için, 1.0 NM dışından ateş edilerek dönüş ve manevra gecikmelerine karşı konforlu DOR desteği garanti altına alınır.'
+        },
+        tr: {
+          title: 'TR (Target Range) — En Kısa Konforlu Atış Menzili',
+          src: 'engagement::tr_nm(own, enemy) → launch_range_for_exit_nm(own, crank_dor_nm)',
+          root: 'Kök 3 (AIM120C_FLIGHT_TABLE) + Kök 2 (DOR_crank)',
+          formula: 'crank_dor = dor_nm(own, enemy, 57°);  target_exit = crank_dor + 1.0 NM;\nx(t_p) − V_own_crank·t_p = target_exit − 10 NM  →  TR = target_exit + V_total_closure·t_p',
+          desc: 'Buradan ateş edip hemen 57° Crank manevrasına yatarsak, füzemiz Pitbull (10 NM) olduğu saniyede düşmanla aramızda tam DOR_crank + 1 NM mesafe kalır. TR dışındaki atışlar DOR desteklidir (SupportExit::Dor); TR–MSR arasındaki atışlar MAR desteklidir (SupportExit::Mar).'
+        },
+        mrr: {
+          title: 'MRR (Minimum Recommit Range) — Yeniden Angajmana Dönüş Menzili',
+          src: 'engagement::mrr_nm(own, enemy)  |  picture.mrr_nm',
+          root: 'Kök 3 (MSR) + Kök 2 (recommit_turn_s)',
+          formula: 'MRR = msr_nm.value_or(MAR(30°)) + TAS_enemy · (recommit_turn_s / 3600) + 0.5 NM',
+          desc: 'Out veya ColdDefend sonrasında düşman arkamızdayken (ReassessAfterOut / ReassessAfterDefence) bakılır. Menzil MRR değerine açılmadan geri dönersek (150° dönüş boyunca düşman TAS ile yaklaşacağı için) dönüş bittiğinde kendimizi MSR içinde bulur ve ateş edemeyiz!'
+        },
+        msr: {
+          title: 'MSR (Minimum Shot Range) — Son Desteklenebilir Atış Menzili',
+          src: 'engagement::msr_nm(own, enemy) → launch_range_for_exit_nm(own, crank_mar_nm)',
+          root: 'Kök 3 (AIM120C_FLIGHT_TABLE) + Kök 2 (MAR_crank)',
+          formula: 'crank_mar = mar_nm(own, enemy, 57°);  target_exit = crank_mar + 1.0 NM;\nx(t_p) − V_own_crank·t_p = target_exit − 10 NM  →  MSR = target_exit + V_total_closure·t_p',
+          desc: 'Ateş edip Crank ile desteklediğimizde füzemizin MAR_crank + 1 NM sınırına girmeden Pitbull olabileceği son menzildir. Menzil MSR veya altındaysa Commit durumu ateş etmez, mesafe açmak için doğrudan Out durumuna geçer.'
+        },
+        dor: {
+          title: 'DOR (Desired Out Range) — Konforlu Çıkış ve Recommit Paylı Sınır',
+          src: 'engagement::dor_nm(own, enemy[, ata_deg])  |  picture.dor_nm',
+          root: 'Kök 2 (AIM120C_R_COLD + OutPlan + recommit_turn_s)',
+          formula: 'DOR(ATA) = MAR(ATA) + TAS_enemy · (recommit_turn_s / 3600) + 0.5 NM',
+          desc: 'Konforlu destek çıkış mesafesidir (SupportExit::Dor). MAR sınırına ek olarak ileride tekrar dönüp angajmana girebilmek (recommit_turn_s: 150°, 6g) için gereken mesafe payını da içerir.'
+        },
+        mar1: {
+          title: 'MAR + SUPPORT_MAR_MARGIN_NM (MAR + 1.0 NM) — Yakın Atış Çıkış Sınırı',
+          src: 'decisions_fsm.hpp (SUPPORT_MAR_MARGIN_NM = 1.0) & decide::when_to_stop_support',
+          root: 'Kök 2 (MAR) + Politika Emniyet Payı',
+          formula: 'exit_range_nm = own.picture.mar_nm + 1.0 NM   (exit_mode == SupportExit::Mar iken)',
+          desc: '(MSR, TR] yakın atış bandında ateş edildiğinde DOR zaten geride kalmış olabileceği için, füzeyi MAR sınırının 1.0 NM dışına kadar destekleyip tam MAR ihlali yaşanmadan Out manevrasına çıkılır.'
+        },
+        mar: {
+          title: 'MAR (Minimum Abort Range) — Son Kaçış / Kesinti Sınırı',
+          src: 'engagement::mar_nm(own, enemy[, ata_deg]) & OtopilotFSM::check_abort',
+          root: 'Kök 2 (AIM120C_R_COLD + OutPlan 6g)',
+          formula: 'fire_start = NEZ(ATA);\nfire_end   = R_cold + out.approach_nm + enemy_closure_kt · (t_out / 3600);\nMAR(ATA)   = max(fire_start, fire_end) + blast_nm (98 ft) + out_offset_nm (0.5 NM)',
+          desc: 'Düşman bizim Out dönüşümüzün başında da sonunda da ateş etse kaçabileceğimiz en kısa mesafedir. Menzil MAR içine girdiği an (range_3d_nm <= mar_nm) üst kesinti check_abort devreye girer ve otopilot kalıcı ABORT durumuna geçer!'
+        },
+        rcold: {
+          title: 'R_cold, NEZ ve DR — Kaçan Hedefe Erişim ve Karar Eşikleri',
+          src: 'engagement::r_cold_nm, nez_nm, dr_nm  |  AIM120C_R_COLD',
+          root: 'Kök 2 (4–10 km irtifa ve kaçış hızı üstel uyumu)',
+          formula: 'R_cold = 1.1 · exp(2.514 + 0.1109(h_km−10) − 0.00158(V_esc−700) + 0.00002(h_km−10)(V_esc−700))\nNEZ    = R_cold + out.approach_nm + V_esc · (t_out / 3600)\nDR     = R_cold + TAS_enemy · (15 s / 3600) + 0.5 NM',
+          desc: 'R_cold, hedef baştan arkası dönük kaçarken füzenin yetişebileceği azami mesafedir (aynı zamanda kaçan düşmana bizim kuyruk WEZ sınırımızdır: weapons.r_cold_nm). NEZ buna Out dönüşünde kaybedilen yolu ekler.'
+        },
+        wez: {
+          title: 'WEZ_max (R_max) — Azami Kinematik Füze Menzili',
+          src: 'engagement::wez_nm(own, enemy)  |  AIM120C_R_MAX',
+          root: 'Kök 1 (Logaritmik İrtifa + Atış Hızı Uyumu)',
+          formula: 'R_m = (-2.314 + 14.565·ln(h_km)) · (1 + 0.000380·(TAS_own − 583))\nt   = 13.59 + 42.25·ln(h_km)\nWEZ_max = R_m + enemy_closure_kt · (t / 3600)   (min_nm = 1.0 NM)',
+          desc: 'Düşman mevcut hız vektörünü korursa füzenin enerjisi tükenmeden ulaşabileceği en dış kinematik sınırdır. Düşman manevra yaparsa kaçabileceği için otopilot WEZ sınırında körü körüne ateş etmez; TR+1 (veya Trade penceresi) şartını arar.'
+        }
+      };
+
+      const rulerDetailBox = document.getElementById('rulerDetailBox');
+      const rulerPillBtns = document.querySelectorAll('#rulerPills .pill-btn');
+      const rulerNodes = document.querySelectorAll('#rangeRulerSvg .ruler-node');
+
+      function selectRulerKey(key) {
+        const d = rulerData[key];
+        if (!d) return;
+        rulerPillBtns.forEach(b => b.classList.toggle('active', b.dataset.key === key));
+        rulerDetailBox.innerHTML =
+          '<div class="callout-title">📏 ' + d.title + '</div>' +
+          '<div style="font-size:12.5px; color:var(--muted); margin-bottom:6px;"><strong>Kaynak:</strong> <code>' + d.src + '</code> &nbsp;|&nbsp; <strong>Fiziksel Kök:</strong> ' + d.root + '</div>' +
+          '<div class="formula-box" style="margin:8px 0; white-space:pre-wrap;">' + d.formula + '</div>' +
+          '<div>' + d.desc + '</div>';
+      }
+
+      rulerPillBtns.forEach(btn => btn.addEventListener('click', () => selectRulerKey(btn.dataset.key)));
+      rulerNodes.forEach(node => node.addEventListener('click', () => selectRulerKey(node.dataset.key)));
+      selectRulerKey('trplus');
+
+      // 3. 13 DURUMLU FSM İNTERAKTİF REHBERİ
+      const fsmStates = {
+        Commit: {
+          badge: 'SALDIRI / YAKLAŞMA',
+          interrupt: 'Kesilebilir — check_abort (MAR) ve check_threat (0° Hot açısıyla!)',
+          maneuver: 'Pursuit(Pure) — Yön: bearing_deg | Gaz: 0.45 (DEFAULT) | G Sınırı: 4.0 g | İrtifa: Korunur',
+          decideFn: 'decide::fire_timing(own)',
+          rules: [
+            '<code>missiles_left() == 0</code> → <strong>ReassessMidEngagement</strong> ("atacak füzem kalmadı")',
+            '<code>!enemy_cold &amp;&amp; (!msr_nm || enemy_in_my_msr)</code> → <strong>Out</strong> ("MSR içindeyim: mesafe açmak için out")',
+            '<code>in_desired_fire_range(1.0) &amp;&amp; |ATA| ≤ 15° &amp;&amp; !enemy_cold &amp;&amp; enemy_in_tr</code> → <code>weapons.fire()</code>, <code>support_exit_ = Mar</code>, <strong>Support</strong> ("TR-MSR bandındayım: MAR destekli atış")',
+            '<code>in_desired_fire_range(1.0) &amp;&amp; |ATA| ≤ 15°</code> → <code>weapons.fire()</code>, <code>support_exit_ = Dor</code>, <strong>Support</strong> ("TR + ofsete girdim" / cold ise "tail WEZ\'de")',
+            'Varsayılan → <strong>Commit</strong> içinde kal, <code>PurePursuit</code> ile yaklaş ("atış noktasına yaklaşıyorum")'
+          ]
+        },
+        Support: {
+          badge: 'TEHDİTSİZ FÜZE DESTEĞİ',
+          interrupt: 'Kesilebilir — check_abort (MAR) ve check_threat (57° Crank açısıyla!)',
+          maneuver: 'Crank — Yön: bearing ± 57° (TA ≥ 0 ise sol, < 0 ise sağ; 10° histerezis) | Gaz: 0.40 (CRANK) | G Sınırı: 3.0 g | İrtifa: Korunur',
+          decideFn: 'decide::when_to_stop_support(own, support_exit_)',
+          rules: [
+            '<code>range_3d_nm ≤ exit_range_nm</code> (<code>DOR</code> veya <code>MAR + 1.0 NM</code>) → <strong>Out</strong> ("DOR\'a / MAR + emniyete ulaşıldı")',
+            '<code>weapons.launch_pending()</code> → <strong>Support</strong> içinde kal ("füzem henüz uçmadı")',
+            '<code>active_missile() == nullptr</code> → <strong>ReassessMidEngagement</strong> ("füzem bitti")',
+            '<code>my_missile->target.is_pitbull</code> → <strong>ReassessMidEngagement</strong> ("füzem pitbull")',
+            '<code>my_missile->target.catch_margin_nm &lt; −0.5 NM</code> → <strong>ReassessMidEngagement</strong> ("füzem düşmana yetişemiyor")',
+            '<code>time_to_exit_s</code> var ve Pitbull süresi <code>time_to_exit_s + 5.0 s</code> (<code>LATE_PITBULL_MARGIN_S</code>) sonrasına kalıyorsa → <strong>Out</strong> ("füzem DOR/MAR\'dan önce pitbull olamıyor")',
+            'Varsayılan → <strong>Support</strong> içinde Crank sürdür ("destek sürüyor")'
+          ]
+        },
+        Support_w_Threat: {
+          badge: 'TEHDİT ALTINDA DESTEK YARIŞI',
+          interrupt: 'check_abort (MAR) keser; check_threat için UNINTERRUPTIBLE (tehdit zaten burada yönetiliyor)',
+          maneuver: 'Crank — Yön: bearing ± 57° | Gaz: 0.40 (CRANK) | G Sınırı: 3.0 g | İrtifa: Korunur',
+          decideFn: 'decide::when_to_stop_support_with_threat(own)',
+          rules: [
+            '<code>launch_pending()</code> → <strong>Support_w_Threat</strong> içinde kal ("füzem henüz uçmadı")',
+            '<code>my_missile == nullptr</code> / <code>is_pitbull</code> / <code>catch_margin &lt; −0.5 NM</code> → <strong>ReassessMidEngagement</strong>',
+            '<code>!has_active_threat(own, 57°)</code> → <strong>Support</strong> ("tehdit etkisiz kaldı: desteğe devam")',
+            '<code>crank_defends</code> (<code>!has_active_threat(own, 57°, 1.0 NM)</code>) → <strong>Support_w_Threat</strong> içinde kal ("crank tehdidi sönümlüyor")',
+            '<code>!latest_break_time_left_s(1.0 NM)</code> → <strong>ColdDefend</strong> ("tehdit pitbull: kaç" / "kaçış anı geldi: kaç")',
+            '<code>my_pitbull_s ≤ threat_pitbull_s</code> VEYA <code>my_pitbull_s ≤ latest_break_time_left_s</code> → <strong>Support_w_Threat</strong> içinde kal ("füzem tehditten önce / kaçmam gerekmeden pitbull olur")',
+            'Varsayılan → <strong>ColdDefend</strong> ("füzem vaktinde pitbull olmuyor: kaç")'
+          ]
+        },
+        Trade: {
+          badge: 'TEHDİT ALTINDA SALVO VE POZİSYON YÖNETİMİ',
+          interrupt: 'check_abort (MAR) keser; check_threat için UNINTERRUPTIBLE',
+          maneuver: 'Kararın seçtiği TradeManeuver: Crank (0.40 gaz, 3g) veya PurePursuit / TurnToFire (0.45 gaz, 4g)',
+          decideFn: 'decide::trade_decision(own)',
+          rules: [
+            '<code>!has_active_threat(own)</code> (0° Hot payıyla tehdit kalmadı) → <strong>ReassessMidEngagement</strong> ("tehdit etkisiz kaldı")',
+            '<code>!crank_defends &amp;&amp; (is_threat_pitbull || !latest_break_time_left_s)</code> → <strong>ColdDefend</strong>',
+            '<code>has_catching_pitbull_missile</code> → <code>crank_defends</code> ise <code>Crank</code> ile izle, değilse <strong>ColdDefend</strong> (ikinci füze atılmaz)',
+            'İstenen menzilde (<code>≤ TR+1</code>) ve desteklenebilir (<code>margin_if_fire ≥ 1.0 NM</code> ve <code>crank_after || slack ≥ 0</code>) → <code>|ATA| ≤ 15°</code> ise <code>fire()</code> + <strong>Support_w_Threat</strong>; değilse <code>TurnToFire</code>',
+            'Uzaktayım ve <code>crank_defends</code> → <code>Crank</code> ("uzaktayım, crank tehdidi sönümlüyor")',
+            '<code>in_wez</code>, uzaktayım ve <code>fire_slack_s &gt; 3.0 s</code> → <code>PurePursuit</code> ("zaman payım var: atış menziline yaklaşıyorum")',
+            'Son güvenli pencere (<code>can_support_if_fire_now</code>) → <code>|ATA| ≤ 15°</code> ise <code>fire()</code> + <strong>Support_w_Threat</strong>; değilse <code>TurnToFire</code>',
+            'Atış penceresi yok ama <code>crank_defends</code> → <code>Crank</code>; aksi halde → <strong>ColdDefend</strong> ("savunamıyorum: kaç")'
+          ]
+        },
+        ColdDefend: {
+          badge: 'KUYRUK DÖNEREK AKTİF KAÇIŞ',
+          interrupt: 'check_abort (MAR) keser; check_threat için UNINTERRUPTIBLE (Trade\'e geri dönüş yoktur)',
+          maneuver: 'Out — Yön: bearing − 180° | Gaz: 1.0 (MAX_THRUST) | G Sınırı: 6.0 g | İrtifa: giriş − 3300 ft (min 10.000 ft)',
+          decideFn: 'decide::keep_cold_defending(own)',
+          rules: [
+            '<code>!has_active_threat(own, 57°)</code> (Crank payıyla yetişebilen tehdit kalmadı) → <strong>ReassessAfterDefence</strong> ("tehdit kalmadı")',
+            'Varsayılan → <strong>ColdDefend</strong> içinde <code>Out</code> ile kaçmaya devam ("tehdit sürüyor: kaçmaya devam")',
+            '<em>Not: Drag ve Notch kolları FSM switch içinde hazır olsa da karar fonksiyonu şu an yalnız KeepRunning ve EndDefense üretir.</em>'
+          ]
+        },
+        Out: {
+          badge: '180° ÇIKIŞ DÖNÜŞÜ',
+          interrupt: 'check_abort (MAR) keser; check_threat için UNINTERRUPTIBLE (dönüş bitene kadar bölünmez)',
+          maneuver: 'Out — enter()\'da irtifayı max(giriş − 3300 ft, 10.000 ft) kilitler | Yön: bearing − 180° | Gaz: 1.0 | G: 6.0 g',
+          decideFn: 'OtopilotFSM::step_out (maneuvers_.out.status(own) == ManeuverStatus::Done)',
+          rules: [
+            '<code>|ATA| &gt; 177°</code> (<code>turn_done == true</code>) VE <code>has_active_threat(own, 57°)</code> → <strong>ColdDefend</strong> ("out bitti, tehdit sürüyor")',
+            '<code>|ATA| &gt; 177°</code> (<code>turn_done == true</code>) VE tehdit yok → <strong>ReassessAfterOut</strong> ("out bitti")',
+            '<code>|ATA| ≤ 177°</code> → Dönüş tamamlanana kadar <strong>Out</strong> içinde kalır'
+          ]
+        },
+        Recommit: {
+          badge: 'YENİDEN ANGAJMAN DÖNÜŞÜ',
+          interrupt: 'Kesilebilir — check_abort (MAR) ve check_threat (0° Hot açısıyla!)',
+          maneuver: 'Recommit — Kısa taraftan döner; dönüş yumuşamasın diye ilk varışa kadar hedefi 20° içeride tutar | Gaz: 1.0 | G: 6.0 g',
+          decideFn: 'OtopilotFSM::step_recommit (recommit.status(own) == ManeuverStatus::Done)',
+          rules: [
+            '<code>|ATA| ≤ 31.0°</code> (<code>recommit_fire_ata_deg 30° + 1°</code> tolerans) → <strong>Commit</strong> ("recommit dönüşü bitti")',
+            'Aksi halde dönüş tamamlanana kadar <strong>Recommit</strong> içinde kalır'
+          ]
+        },
+        Chase: {
+          badge: 'TASLAK / PLACEHOLDER DURUM (KOVALAMA)',
+          interrupt: 'Kesilebilir — check_abort (MAR) ve check_threat (0° Hot açısıyla)',
+          maneuver: 'fly_approach (ancak mevcut kodda ilk adımda GiveUp döner)',
+          decideFn: 'decide::keep_chasing(own) [TODO: BOŞ]',
+          rules: [
+            '<strong>Dürüst Kod Notu:</strong> <code>step_chase</code> içinde <code>KeepChasing</code>, <code>FireAndSupport → Support</code>, <code>EnemyTurnedHot → Commit</code> ve <code>GiveUp → Abort</code> dalları kodlanmıştır; ancak <code>decide::keep_chasing</code> şu an geçici olarak doğrudan <code>GiveUp</code> → <strong>Abort</strong> döndürmektedir.'
+          ]
+        },
+        ReassessMidEngagement: {
+          badge: 'ANGAJMAN ORTASI DEĞERLENDİRME',
+          interrupt: 'Kesilebilir — check_abort (MAR) ve check_threat (57° Crank açısıyla)',
+          maneuver: 'Watch kararında Crank (0.40 gaz, 3g); diğer geçiş adımlarında Hold (0.45 gaz, 4g)',
+          decideFn: 'decide::next_after_my_missile(own) [double_shooting = true]',
+          rules: [
+            '<code>enemy_health ≤ 0.0</code> → <strong>Abort</strong> ("düşman vuruldu")',
+            '<code>has_catching_pitbull_missile &amp;&amp; double_shooting &amp;&amp; missiles_left &gt; 0 &amp;&amp; !enemy_cold &amp;&amp; (msr_nm &amp;&amp; !in_msr)</code> → <strong>Commit</strong> ("çift atış: pitbull füzem yetişiyor, ikinciyi atıyorum")',
+            '<code>has_catching_pitbull_missile &amp;&amp; !in_dor</code> → <strong>ReassessMidEngagement</strong> içinde <code>Crank</code> ile izle ("pitbull füzem yetişiyor: crank\'le izliyorum")',
+            '<code>has_catching_pitbull_missile</code> (ve <code>in_dor</code> içindeyim) → <strong>Out</strong> ("pitbull füzem yetişiyor, DOR içindeyim: out")',
+            '<code>missiles_left == 0</code> → <strong>Abort</strong> ("atacak füzem kalmadı")',
+            '<code>enemy_cold</code> → <strong>Commit</strong> ("düşman cold: baskı için yaklaşıyorum")',
+            '<code>msr_nm &amp;&amp; !in_msr</code> → <strong>Commit</strong> ("düşman hot, MSR dışındayım: tekrar angajman")',
+            'Varsayılan (<code>in_msr</code> içindeyim) → <strong>Out</strong> ("düşman hot, MSR içindeyim: out")'
+          ]
+        },
+        ReassessAfterOut: {
+          badge: 'OUT SONRASI MESAFE AÇMA &amp; RECOMMIT BEKLEME',
+          interrupt: 'Kesilebilir — check_abort (MAR) ve check_threat (57° Crank açısıyla)',
+          maneuver: 'Out — Düşmanı tam kuyrukta tutup tam art yakıcıyla (1.0) düz uzaklaşır (enter() tekrar çağrılmadığı için bir daha alçalmaz)',
+          decideFn: 'decide::recommit_or_leave(own)',
+          rules: [
+            '<code>missiles_left() == 0</code> → <strong>Abort</strong> ("atacak füzem kalmadı")',
+            '<code>range_3d_nm &gt; radar_range_nm (200 NM)</code> → <strong>Abort</strong> ("düşman radar menzilimin dışında: temas kayboldu")',
+            '<code>!beyond_mrr</code> (<code>range &lt; mrr_nm</code>) → <strong>ReassessAfterOut</strong> içinde bekle ("MRR içindeyim: açılmaya devam")',
+            '<code>has_active_threat(own)</code> (0° Hot açısıyla tehdit yetişebilir) → <strong>ReassessAfterOut</strong> içinde bekle ("tehdit hot\'ta yetişebilir: açılmaya devam")',
+            'Varsayılan → <strong>Recommit</strong> ("MRR dışındayım: recommit")'
+          ]
+        },
+        ReassessAfterDefence: {
+          badge: 'SAVUNMA (COLD_DEFEND) SONRASI DEĞERLENDİRME',
+          interrupt: 'Kesilebilir — check_abort (MAR) ve check_threat (57° Crank açısıyla)',
+          maneuver: 'Out — Tam art yakıcıyla (1.0) kaçış yönünde açılmayı sürdürür (tekrar alçalmaz)',
+          decideFn: 'decide::next_after_defence(own)',
+          rules: [
+            '<code>enemy_health ≤ 0.0</code> → <strong>Abort</strong> ("düşman vuruldu")',
+            '<code>missiles_left() == 0</code> → <strong>Abort</strong> ("atacak füzem kalmadı")',
+            '<code>has_catching_pitbull_missile</code> → <strong>ReassessAfterDefence</strong> içinde bekle ("pitbull füzem yetişiyor: sonucu bekliyorum")',
+            '<code>!beyond_mrr</code> (<code>range &lt; mrr_nm</code>) → <strong>ReassessAfterDefence</strong> içinde bekle ("MRR içindeyim: açılmaya devam")',
+            '<code>has_active_threat(own)</code> (0° Hot açısıyla tehdit yetişebilir) → <strong>ReassessAfterDefence</strong> içinde bekle ("tehdit hot\'ta yetişebilir: açılmaya devam")',
+            'Varsayılan → <strong>Recommit</strong> ("MRR dışındayım: recommit")'
+          ]
+        },
+        ReassessEnemyCold: {
+          badge: 'TASLAK / PLACEHOLDER DURUM',
+          interrupt: 'Kesilebilir — check_abort (MAR) ve check_threat (57° Crank açısıyla)',
+          maneuver: 'Hold — Girişteki yön ve irtifayı korur (0.45 gaz, 4.0 g)',
+          decideFn: 'decide::chase_or_let_go(own) [TODO: BOŞ]',
+          rules: [
+            '<strong>Dürüst Kod Notu:</strong> Geçici olarak <code>EnemyColdAction::Chase</code> → <strong>Chase</strong> döndürür; <code>Chase</code> ise bir sonraki adımda <code>Abort</code>\'a çıkar.'
+          ]
+        },
+        Abort: {
+          badge: 'ANGAJMANDAN KALICI ÇIKIŞ (SON DURUM)',
+          interrupt: 'Kesilemez — ne check_abort ne de check_threat çalışır, çıkışı yoktur',
+          maneuver: 'Out — Yön: bearing − 180° | Gaz: 1.0 (MAX_THRUST) | G Sınırı: 6.0 g',
+          decideFn: 'Yok (step_abort yalnızca maneuvers_.fly(own, maneuvers_.out) çalıştırır)',
+          rules: [
+            'MAR ihlal edildiğinde, mühimmat bittiğinde, düşman vurulduğunda veya radar teması koptuğunda ulaşılan son durumdur.'
+          ]
+        }
+      };
+
+      const stateDetailCard = document.getElementById('stateDetailCard');
+      const statePills = document.querySelectorAll('#statePills .pill-btn');
+      const fsmNodes = document.querySelectorAll('#fsmGraphSvg .fsm-node');
+
+      function selectFsmState(st) {
+        const info = fsmStates[st];
+        if (!info) return;
+        statePills.forEach(b => b.classList.toggle('active', b.dataset.state === st));
+        fsmNodes.forEach(n => n.classList.toggle('selected', n.dataset.state === st));
+        const rulesHtml = info.rules.map(r => '<li>' + r + '</li>').join('');
+        stateDetailCard.innerHTML =
+          '<div class="callout-title" style="justify-content:space-between; flex-wrap:wrap;">' +
+            '<span>🧭 Durum: <code>OtopilotState::' + st + '</code></span>' +
+            '<span class="badge badge-blue">' + info.badge + '</span>' +
+          '</div>' +
+          '<div style="font-size:13px; margin:6px 0;"><strong>Üst Kesinti Davranışı:</strong> ' + info.interrupt + '</div>' +
+          '<div style="font-size:13px; margin:6px 0;"><strong>Uçulan Manevra &amp; Komut:</strong> <code>' + info.maneuver + '</code></div>' +
+          '<div style="font-size:13px; margin:6px 0;"><strong>Karar Fonksiyonu:</strong> <code>' + info.decideFn + '</code></div>' +
+          '<div style="font-size:13.5px; margin-top:8px;"><strong>Öncelik Sırasıyla Geçiş Kuralları:</strong><ol class="priority-list">' + rulesHtml + '</ol></div>';
+      }
+
+      statePills.forEach(b => b.addEventListener('click', () => selectFsmState(b.dataset.state)));
+      fsmNodes.forEach(n => n.addEventListener('click', () => selectFsmState(n.dataset.state)));
+      selectFsmState('Commit');
+
+      // 4. ADIM ADIM İNTERAKTİF SENARYO SİMÜLASYONU
+      const scenarios = [
+        // SENARYO 1: STANDART ANGAJMAN
+        [
+          {
+            time: 't = 0 s',
+            title: 'Adım 1/8 — COMMIT: Uzaktan Yaklaşma (HoldFire)',
+            range: 40.0, mar: 15.5, dor: 21.5, msr: 24.0, mrr: 29.5, tr: 30.0, wez: 46.0,
+            ownX: 160, ownY: 155, ownHdg: 0,
+            enX: 980, enY: 155, enHdg: 180,
+            myMis: null, enMis: null,
+            state: 'COMMIT', maneuver: 'Pursuit(Pure)', throttle: '0.45', g: '4.0 g', alt: '30.000 ft',
+            decision: ' COMMIT: YAKLAŞ — (atış noktasına yaklaşıyorum)',
+            narrative: 'İki F-16 30.000 ft (~9.1 km) irtifada kafa kafaya (ATA = 0°, TA = 0° Hot) yaklaşıyor. Menzil 40.0 NM; WEZ (46 NM) içindeyiz ancak TR + 1 NM (31.0 NM) istenen atış noktasına henüz girmedik. Otopilot PurePursuit ile yaklaşıyor.'
+          },
+          {
+            time: 't = 28 s',
+            title: 'Adım 2/8 — COMMIT → SUPPORT: TR + 1 NM Noktasında Konforlu Atış!',
+            range: 30.8, mar: 15.5, dor: 21.5, msr: 24.0, mrr: 29.5, tr: 30.0, wez: 46.0,
+            ownX: 265, ownY: 155, ownHdg: 0,
+            enX: 875, enY: 155, enHdg: 180,
+            myMis: { x: 295, y: 155, mode: 'Datalink' }, enMis: null,
+            state: 'SUPPORT', maneuver: 'Pursuit → Crank', throttle: '0.45', g: '4.0 g', alt: '30.000 ft',
+            decision: ' COMMIT -> FIRE & SUPPORT (DOR) — (TR + ofsete girdim)',
+            narrative: 'Menzil 30.8 NM (≤ TR + 1.0 NM = 31.0 NM) oldu ve |ATA| = 0° ≤ 15°! Otopilot TR dışında olduğumuz için çıkış modunu SupportExit::Dor olarak kaydeder, ilk AIM-120C füzesini ateşler ve Support durumuna geçer.'
+          },
+          {
+            time: 't = 40 s',
+            title: 'Adım 3/8 — SUPPORT: 57° Crank ile Datalink Desteği',
+            range: 25.5, mar: 14.2, dor: 20.2, msr: 23.5, mrr: 29.0, tr: 29.2, wez: 45.0,
+            ownX: 345, ownY: 118, ownHdg: -57,
+            enX: 805, enY: 155, enHdg: 180,
+            myMis: { x: 615, y: 142, mode: 'Datalink' }, enMis: null,
+            state: 'SUPPORT', maneuver: 'Crank (57°)', throttle: '0.40', g: '3.0 g', alt: '30.000 ft',
+            decision: ' SUPPORT: DESTEĞE DEVAM — (destek sürüyor)',
+            narrative: 'Uçağımız 57° Crank açısına yerleşti: düşman hâlâ ±60° radar konimizin tam içinde (Datalink kesintisiz sürüyor), kendi yaklaşma hızımız ise TAS·cos(57°) ile yarıya yakın düştü!'
+          },
+          {
+            time: 't = 47 s',
+            title: 'Adım 4/8 — SUPPORT → REASSESS_MID: Füzemiz Pitbull Oldu (10 NM)!',
+            range: 22.4, mar: 14.2, dor: 20.2, msr: 23.5, mrr: 29.0, tr: 29.2, wez: 45.0,
+            ownX: 395, ownY: 96, ownHdg: -57,
+            enX: 760, enY: 155, enHdg: 180,
+            myMis: { x: 660, y: 148, mode: 'Pitbull' }, enMis: null,
+            state: 'REASSESS_MID_ENGAGEMENT', maneuver: 'Crank (Watch)', throttle: '0.40', g: '3.0 g', alt: '30.000 ft',
+            decision: ' SUPPORT -> REASSESS_MID_ENGAGEMENT — (füzem pitbull)',
+            narrative: 'AIM-120C düşmana 10 NM yaklaştı ve kendi aktif radarını açtı (is_pitbull = true)! Menzil 22.4 NM: MSR (23.5 NM) içinde olduğumuz için 2. atış yapılmaz, henüz DOR (20.2 NM) dışında olduğumuz için Crank ile kısa süre izlenir.'
+          },
+          {
+            time: 't = 53 s',
+            title: 'Adım 5/8 — REASSESS_MID → OUT: DOR Sınırına Varıldı, Çıkış!',
+            range: 20.1, mar: 14.2, dor: 20.2, msr: 23.5, mrr: 29.0, tr: 29.2, wez: 45.0,
+            ownX: 430, ownY: 92, ownHdg: -125,
+            enX: 725, enY: 155, enHdg: 180,
+            myMis: { x: 705, y: 153, mode: 'Pitbull' }, enMis: null,
+            state: 'OUT', maneuver: 'Out (6g Dönüş)', throttle: '1.00 (AB)', g: '6.0 g', alt: '26.700 ft hedef',
+            decision: ' REASSESS_MID_ENGAGEMENT -> OUT — (pitbull füzem yetişiyor, DOR içindeyim: out)',
+            narrative: 'Menzil 20.1 NM ile DOR (20.2 NM) içine girdi! Pitbull füzemiz kendi başına hedefe giderken uçağımız Out durumuna geçer: 6g sert dönüş, tam art yakıcı (1.0) ve 3.300 ft alçalma hedefi kilitlenir.'
+          },
+          {
+            time: 't = 65 s',
+            title: 'Adım 6/8 — OUT → REASSESS_AFTER_OUT: Dönüş Tamamlandı, MRR Bekleniyor',
+            range: 24.5, mar: 13.5, dor: 19.5, msr: 23.0, mrr: 28.5, tr: 28.8, wez: 44.0,
+            ownX: 360, ownY: 130, ownHdg: 180,
+            enX: 690, enY: 175, enHdg: -140,
+            myMis: null, enMis: null,
+            state: 'REASSESS_AFTER_OUT', maneuver: 'Out (Düz Açılma)', throttle: '1.00 (AB)', g: '6.0 g', alt: '26.700 ft',
+            decision: ' OUT -> REASSESS_AFTER_OUT — (out bitti) |  REASSESS_AFTER_OUT: BEKLE — (MRR içindeyim: açılmaya devam)',
+            narrative: 'Düşman ilk füzemizden son anda kurtuldu ama biz |ATA| > 177° ile arkamızı döndük. Menzil 24.5 NM < MRR (28.5 NM) olduğu için hemen dönmeyiz; tam art yakıcıyla mesafeyi MRR dışına açıyoruz.'
+          },
+          {
+            time: 't = 79 s',
+            title: 'Adım 7/8 — REASSESS_AFTER_OUT → RECOMMIT: MRR Aşıldı, Geri Dön!',
+            range: 29.2, mar: 13.5, dor: 19.5, msr: 23.0, mrr: 28.5, tr: 28.8, wez: 44.0,
+            ownX: 270, ownY: 145, ownHdg: 75,
+            enX: 660, enY: 160, enHdg: 180,
+            myMis: null, enMis: null,
+            state: 'RECOMMIT', maneuver: 'Recommit (6g)', throttle: '1.00 (AB)', g: '6.0 g', alt: '26.700 ft',
+            decision: ' REASSESS_AFTER_OUT -> RECOMMIT — (MRR dışındayım: recommit)',
+            narrative: 'Menzil 29.2 NM ≥ MRR (28.5 NM) oldu ve havada tehdit yok! Otopilot Recommit durumuna geçer: 6g ve tam art yakıcıyla kısa taraftan 20° iç hedefle sertçe düşmana döner.'
+          },
+          {
+            time: 't = 90 s',
+            title: 'Adım 8/8 — RECOMMIT → COMMIT: Atış Açısına Varıldı, Yeni Salvo!',
+            range: 25.8, mar: 14.5, dor: 20.5, msr: 23.2, mrr: 28.5, tr: 29.0, wez: 44.5,
+            ownX: 315, ownY: 155, ownHdg: -12,
+            enX: 630, enY: 155, enHdg: 180,
+            myMis: null, enMis: null,
+            state: 'COMMIT', maneuver: 'Pursuit(Pure)', throttle: '0.45', g: '4.0 g', alt: '26.700 ft',
+            decision: ' RECOMMIT -> COMMIT — (recommit dönüşü bitti)',
+            narrative: '|ATA| ≤ 31° koşulu sağlandı ve otopilot Commit durumuna döndü! Menzil 25.8 NM (MSR 23.2 ile TR 29.0 arasında) olduğu için bir sonraki adımda MAR+1 destekli 2. füzeyi ateşlemeye hazır!'
+          }
+        ],
+
+        // SENARYO 2: DÜŞMAN ERKEN ATEŞ ETTİĞİNDE TRADE YÖNETİMİ
+        [
+          {
+            time: 't = 0 s',
+            title: 'Adım 1/8 — COMMIT → TRADE: Düşman 38 NM\'den Erken Ateş Etti!',
+            range: 38.0, mar: 15.5, dor: 21.5, msr: 24.0, mrr: 29.5, tr: 30.0, wez: 46.0,
+            ownX: 180, ownY: 155, ownHdg: 0,
+            enX: 950, enY: 155, enHdg: 180,
+            myMis: null, enMis: { x: 910, y: 155, mode: 'Datalink' },
+            state: 'TRADE', maneuver: 'Crank (57°)', throttle: '0.40', g: '3.0 g', alt: '30.000 ft',
+            decision: ' -> TRADE — (bana tehlikeli füze geliyor) |  TRADE: CRANK — (uzaktayım, crank tehdidi sönümlüyor)',
+            narrative: 'Düşman TR+1\'i beklemeden 38 NM\'den erken ateş etti! check_threat Commit\'te olduğumuz için 0° (Hot) açısıyla baktı ve tehdidin Hot\'ta yetişeceğini görüp anında TRADE durumuna geçti. 57° Crank tehdidi 1 NM geride sönümlediği için kaçmak yerine Crank ile enerji eritiyoruz!'
+          },
+          {
+            time: 't = 12 s',
+            title: 'Adım 2/8 — TRADE: Zaman Payımız Var (slack > 3 s), PurePursuit ile Yaklaş!',
+            range: 33.4, mar: 15.0, dor: 21.0, msr: 23.8, mrr: 29.2, tr: 29.8, wez: 45.5,
+            ownX: 250, ownY: 122, ownHdg: 6,
+            enX: 880, enY: 185, enHdg: 123,
+            myMis: null, enMis: { x: 690, y: 150, mode: 'Datalink' },
+            state: 'TRADE', maneuver: 'Pursuit(Pure)', throttle: '0.45', g: '4.0 g', alt: '30.000 ft',
+            decision: ' TRADE: PURE PURSUIT — (zaman payım var: atış menziline yaklaşıyorum)',
+            narrative: 'Düşman da Crank yapıyor; düşman füzesi yaklaştığı için artık yalnız Crank sönümlemiyor (crank_defends = false), ancak fire_slack_time_s = 7.2 s > 3.0 s! Otopilot erken zayıf bir atış yapmak yerine PurePursuit ile TR+1 (30.8 NM) bandına sokuluyor.'
+          },
+          {
+            time: 't = 19 s',
+            title: 'Adım 3/8 — TRADE: Burun Hizalama (TurnToFire)',
+            range: 30.6, mar: 15.0, dor: 21.0, msr: 23.8, mrr: 29.2, tr: 29.8, wez: 45.5,
+            ownX: 305, ownY: 132, ownHdg: -18,
+            enX: 845, enY: 192, enHdg: 123,
+            myMis: null, enMis: { x: 585, y: 145, mode: 'Datalink' },
+            state: 'TRADE', maneuver: 'TurnToFire (4g)', throttle: '0.45', g: '4.0 g', alt: '30.000 ft',
+            decision: ' TRADE: TURN TO FIRE — (istediğim menzildeyim: atış için burun çeviriyorum)',
+            narrative: 'İstenen atış menziline (30.6 NM ≤ TR+1) girdik ve can_support_if_fire_now == true! Ancak |ATA| = 24° > 15° olduğu için otopilot ateş etmeden önce 4g ile burnunu ±15° atış penceresine çeviriyor.'
+          },
+          {
+            time: 't = 22 s',
+            title: 'Adım 4/8 — TRADE → SUPPORT_W_THREAT: Karşı Ateş!',
+            range: 29.9, mar: 15.0, dor: 21.0, msr: 23.8, mrr: 29.2, tr: 29.8, wez: 45.5,
+            ownX: 330, ownY: 138, ownHdg: -8,
+            enX: 830, enY: 195, enHdg: 123,
+            myMis: { x: 365, y: 145, mode: 'Datalink' }, enMis: { x: 535, y: 143, mode: 'Datalink' },
+            state: 'SUPPORT_W_THREAT', maneuver: 'Crank (57°)', throttle: '0.40', g: '3.0 g', alt: '30.000 ft',
+            decision: ' TRADE -> FIRE & SUPPORT_W_THREAT — (istediğim menzildeyim: ateş)',
+            narrative: '|ATA| ≤ 15° oldu! Otopilot kendi AIM-120C füzesini ateşler ve havada hem kendi füzemiz hem düşman füzesi varken yarış durumu olan SUPPORT_W_THREAT\'e geçer.'
+          },
+          {
+            time: 't = 31 s',
+            title: 'Adım 5/8 — SUPPORT_W_THREAT: Pitbull Yarışı (Crank ile Destek)',
+            range: 26.2, mar: 14.2, dor: 20.2, msr: 23.5, mrr: 29.0, tr: 29.2, wez: 45.0,
+            ownX: 385, ownY: 112, ownHdg: -57,
+            enX: 790, enY: 202, enHdg: 123,
+            myMis: { x: 615, y: 175, mode: 'Datalink' }, enMis: { x: 470, y: 130, mode: 'Datalink' },
+            state: 'SUPPORT_W_THREAT', maneuver: 'Crank (57°)', throttle: '0.40', g: '3.0 g', alt: '30.000 ft',
+            decision: ' SUPPORT_W_THREAT: DESTEĞE DEVAM — (füzem kaçmam gerekmeden pitbull olur)',
+            narrative: 'Füzemizin Pitbull olmasına 4 s kaldı, son kaçış anımız t_kritik ise 6 s! my_pitbull_time_left_s ≤ latest_break_time_left_s olduğu için paniğe kapılıp erken kaçmıyoruz; 57° Crank ile füzemizi beslemeye devam ediyoruz.'
+          },
+          {
+            time: 't = 36 s',
+            title: 'Adım 6/8 — COLD_DEFEND: Füzemiz Pitbull Oldu / Kaçış Anı Geldi!',
+            range: 24.4, mar: 14.2, dor: 20.2, msr: 23.5, mrr: 29.0, tr: 29.2, wez: 45.0,
+            ownX: 410, ownY: 102, ownHdg: -155,
+            enX: 770, enY: 205, enHdg: 180,
+            myMis: { x: 695, y: 192, mode: 'Pitbull' }, enMis: { x: 442, y: 112, mode: 'Pitbull' },
+            state: 'COLD_DEFEND', maneuver: 'Out (6g + AB)', throttle: '1.00 (AB)', g: '6.0 g', alt: '26.700 ft hedef',
+            decision: ' SUPPORT_W_THREAT -> COLD_DEFEND — (tehdit pitbull: kaç)',
+            narrative: 'Tam hesaplandığı gibi kendi füzemiz Pitbull olup düşmanı kaçmaya zorlarken, düşman füzesi için son kaçış anına gelindi! Otopilot ColdDefend durumuna geçer: 6g dönüş, -3.300 ft alçalma ve tam art yakıcıyla düşman füzesini peşine takıp sürükler.'
+          },
+          {
+            time: 't = 52 s',
+            title: 'Adım 7/8 — COLD_DEFEND → REASSESS_AFTER_DEFENCE: Tehdit Havada Bitti!',
+            range: 26.8, mar: 13.8, dor: 19.8, msr: 23.2, mrr: 28.8, tr: 29.0, wez: 44.5,
+            ownX: 295, ownY: 135, ownHdg: 180,
+            enX: 745, enY: 195, enHdg: 0,
+            myMis: null, enMis: null,
+            state: 'REASSESS_AFTER_DEFENCE', maneuver: 'Out (Düz Açılma)', throttle: '1.00 (AB)', g: '6.0 g', alt: '26.700 ft',
+            decision: ' COLD_DEFEND -> REASSESS_AFTER_DEFENCE — (tehdit kalmadı) |  REASSESS_AFTER_DEFENCE: AÇILMAYA DEVAM — (MRR içindeyim: açılmaya devam)',
+            narrative: '3 fazlı kaçış hesabı sayesinde düşman füzesi arkamızda >1 NM emniyet boşluğuyla Mach 0.6 altına düşüp bitti! Menzil 26.8 NM < MRR (28.8 NM) olduğu için MRR dışına çıkana kadar düz açılma sürer.'
+          },
+          {
+            time: 't = 64 s',
+            title: 'Adım 8/8 — REASSESS_AFTER_DEFENCE → RECOMMIT: MRR Dışında Yeniden Hücum!',
+            range: 30.1, mar: 13.8, dor: 19.8, msr: 23.2, mrr: 28.8, tr: 29.0, wez: 44.5,
+            ownX: 235, ownY: 148, ownHdg: 45,
+            enX: 720, enY: 175, enHdg: 180,
+            myMis: null, enMis: null,
+            state: 'RECOMMIT', maneuver: 'Recommit (6g)', throttle: '1.00 (AB)', g: '6.0 g', alt: '26.700 ft',
+            decision: ' REASSESS_AFTER_DEFENCE -> RECOMMIT — (MRR dışındayım: recommit)',
+            narrative: 'Düşmanın erken füzesini boşa çıkardık, kendi füzemizle onu savunmaya zorladık ve MRR (28.8 NM) dışına çıkıp sağlam mühimmatla Recommit dönüşüne başladık!'
+          }
+        ]
+      ];
+
+      let activeScen = 0;
+      let activeStep = 0;
+      let playTimer = null;
+
+      const tabScen1 = document.getElementById('tabScen1');
+      const tabScen2 = document.getElementById('tabScen2');
+      const btnPrev = document.getElementById('btnPrev');
+      const btnNext = document.getElementById('btnNext');
+      const btnPlay = document.getElementById('btnPlay');
+      const simDots = document.getElementById('simDots');
+      const simStepTitle = document.getElementById('simStepTitle');
+      const simTimeBadge = document.getElementById('simTimeBadge');
+      const simDynamicLayer = document.getElementById('simDynamicLayer');
+      const simRulerLayer = document.getElementById('simRulerLayer');
+      const simNarrative = document.getElementById('simNarrative');
+      const simDecisionLog = document.getElementById('simDecisionLog');
+      const simTelemetry = document.getElementById('simTelemetry');
+
+      function stopAutoPlay() {
+        if (playTimer) {
+          clearInterval(playTimer);
+          playTimer = null;
+          btnPlay.textContent = '▶ Otomatik Oynat';
+        }
+      }
+
+      function renderJetGroup(x, y, deg, color, label) {
+        // deg: 0 sağa (+X), negatif yukarı, pozitif aşağı, 180 sola
+        return (
+          '<g transform="translate(' + x + ',' + y + ') rotate(' + deg + ')">' +
+            '<path d="M -22 -55 L 75 0 L -22 55 Z" fill="' + color + '" fill-opacity="0.10" stroke="' + color + '" stroke-opacity="0.35" stroke-dasharray="3 3" />' +
+            '<polygon points="16,0 -10,-10 -5,0 -10,10" fill="' + color + '" />' +
+          '</g>' +
+          '<text x="' + x + '" y="' + (y + 28) + '" text-anchor="middle" fill="' + color + '" font-size="12" font-weight="700">' + label + '</text>'
+        );
+      }
+
+      function renderSim() {
+        const steps = scenarios[activeScen];
+        const s = steps[activeStep];
+
+        simStepTitle.textContent = s.title;
+        simTimeBadge.textContent = s.time + '  |  Menzil: ' + s.range.toFixed(1) + ' NM';
+        simNarrative.textContent = s.narrative;
+        simDecisionLog.innerHTML = '<span style="color:var(--muted);">own.decision =</span> "<span style="color:var(--emerald);">' + s.decision + '</span>"';
+
+        // Dots
+        simDots.innerHTML = steps.map((_, idx) =>
+          '<button type="button" class="sim-dot' + (idx === activeStep ? ' active' : '') + '" data-idx="' + idx + '">' + (idx + 1) + '</button>'
+        ).join('');
+        simDots.querySelectorAll('.sim-dot').forEach(d => {
+          d.addEventListener('click', function () {
+            stopAutoPlay();
+            activeStep = parseInt(this.dataset.idx, 10);
+            renderSim();
+          });
+        });
+
+        btnPrev.disabled = (activeStep === 0);
+        btnNext.disabled = (activeStep === steps.length - 1);
+
+        // Dinamik SVG Katmanı
+        let dyn = '';
+        // LOS çizgisi
+        dyn += '<line x1="' + s.ownX + '" y1="' + s.ownY + '" x2="' + s.enX + '" y2="' + s.enY + '" stroke="var(--muted)" stroke-width="1.5" stroke-dasharray="6 5" />';
+        const midX = (s.ownX + s.enX) / 2;
+        const midY = (s.ownY + s.enY) / 2 - 10;
+        dyn += '<text x="' + midX + '" y="' + midY + '" text-anchor="middle" fill="var(--muted)" font-size="12" font-weight="700">' + s.range.toFixed(1) + ' NM</text>';
+
+        // Uçaklar
+        dyn += renderJetGroup(s.ownX, s.ownY, s.ownHdg, 'var(--accent)', 'OWN (' + s.state + ')');
+        dyn += renderJetGroup(s.enX, s.enY, s.enHdg, 'var(--rose)', 'ENEMY');
+
+        // Kendi Füzem
+        if (s.myMis) {
+          const mc = s.myMis.mode === 'Pitbull' ? 'var(--emerald)' : 'var(--accent)';
+          dyn += '<line x1="' + s.ownX + '" y1="' + s.ownY + '" x2="' + s.myMis.x + '" y2="' + s.myMis.y + '" stroke="' + mc + '" stroke-width="1.4" stroke-dasharray="3 3" />';
+          dyn += '<circle cx="' + s.myMis.x + '" cy="' + s.myMis.y + '" r="6" fill="' + mc + '" />';
+          dyn += '<text x="' + s.myMis.x + '" y="' + (s.myMis.y - 12) + '" text-anchor="middle" fill="' + mc + '" font-size="11.5" font-weight="700">AIM-120C [' + s.myMis.mode + ']</text>';
+        }
+
+        // Düşman Füzesi
+        if (s.enMis) {
+          const ec = s.enMis.mode === 'Pitbull' ? 'var(--rose)' : 'var(--amber)';
+          dyn += '<circle cx="' + s.enMis.x + '" cy="' + s.enMis.y + '" r="6" fill="' + ec + '" />';
+          dyn += '<text x="' + s.enMis.x + '" y="' + (s.enMis.y - 12) + '" text-anchor="middle" fill="' + ec + '" font-size="11.5" font-weight="700">TEHDİT [' + s.enMis.mode + ']</text>';
+        }
+        simDynamicLayer.innerHTML = dyn;
+
+        // Alt Canlı Menzil Çubuğu (0..50 NM ölçek: x = 80 + (nm / 50) * 980)
+        function nmX(v) { return Math.round(80 + Math.min(50, Math.max(0, v)) / 50 * 980); }
+        const markers = [
+          { nm: s.mar, lbl: 'MAR', col: 'var(--rose)', dy: -8 },
+          { nm: s.dor, lbl: 'DOR', col: 'var(--amber)', dy: 16 },
+          { nm: s.msr, lbl: 'MSR', col: 'var(--violet)', dy: -8 },
+          { nm: s.mrr, lbl: 'MRR', col: 'var(--cyan)', dy: 16 },
+          { nm: s.tr + 1, lbl: 'TR+1', col: 'var(--emerald)', dy: -8 },
+          { nm: s.wez, lbl: 'WEZ', col: 'var(--accent)', dy: 16 }
+        ];
+        let rul = '';
+        markers.forEach(m => {
+          const mx = nmX(m.nm);
+          rul += '<line x1="' + mx + '" y1="303" x2="' + mx + '" y2="323" stroke="' + m.col + '" stroke-width="2" />';
+          rul += '<text x="' + mx + '" y="' + (313 + m.dy) + '" text-anchor="middle" fill="' + m.col + '" font-size="11" font-weight="700">' + m.lbl + '</text>';
+        });
+        const curX = nmX(s.range);
+        rul += '<circle cx="' + curX + '" cy="313" r="7" fill="var(--text)" stroke="var(--accent)" stroke-width="2.5" />';
+        simRulerLayer.innerHTML = rul;
+
+        // Telemetri Kutuları
+        simTelemetry.innerHTML =
+          '<div class="tel-box"><div class="tel-k">Aktif Durum</div><div class="tel-v" style="color:var(--accent);">' + s.state + '</div></div>' +
+          '<div class="tel-box"><div class="tel-k">Manevra</div><div class="tel-v">' + s.maneuver + '</div></div>' +
+          '<div class="tel-box"><div class="tel-k">Gaz / G Sınırı</div><div class="tel-v">' + s.throttle + ' / ' + s.g + '</div></div>' +
+          '<div class="tel-box"><div class="tel-k">İrtifa</div><div class="tel-v">' + s.alt + '</div></div>' +
+          '<div class="tel-box"><div class="tel-k">MAR / DOR</div><div class="tel-v">' + s.mar.toFixed(1) + ' / ' + s.dor.toFixed(1) + ' NM</div></div>' +
+          '<div class="tel-box"><div class="tel-k">MSR / TR+1</div><div class="tel-v">' + s.msr.toFixed(1) + ' / ' + (s.tr + 1).toFixed(1) + ' NM</div></div>';
+      }
+
+      tabScen1.addEventListener('click', function () {
+        stopAutoPlay();
+        activeScen = 0; activeStep = 0;
+        tabScen1.classList.add('active');
+        tabScen2.classList.remove('active');
+        renderSim();
+      });
+
+      tabScen2.addEventListener('click', function () {
+        stopAutoPlay();
+        activeScen = 1; activeStep = 0;
+        tabScen2.classList.add('active');
+        tabScen1.classList.remove('active');
+        renderSim();
+      });
+
+      btnPrev.addEventListener('click', function () {
+        stopAutoPlay();
+        if (activeStep > 0) { activeStep--; renderSim(); }
+      });
+
+      btnNext.addEventListener('click', function () {
+        stopAutoPlay();
+        if (activeStep < scenarios[activeScen].length - 1) { activeStep++; renderSim(); }
+      });
+
+      btnPlay.addEventListener('click', function () {
+        if (playTimer) {
+          stopAutoPlay();
+          return;
+        }
+        if (activeStep >= scenarios[activeScen].length - 1) {
+          activeStep = 0;
+          renderSim();
+        }
+        btnPlay.textContent = '⏸ Duraklat';
+        playTimer = setInterval(function () {
+          if (activeStep < scenarios[activeScen].length - 1) {
+            activeStep++;
+            renderSim();
+          } else {
+            stopAutoPlay();
+          }
+        }, 2400);
+      });
+
+      renderSim();
+    })();
+  </script>
+</body>
+</html>

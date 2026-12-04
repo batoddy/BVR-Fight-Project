@@ -18,10 +18,10 @@ Message Sim::step(const Message& state)
 
     world_.fighter.weapons.has_launch_order = false;          // önceki step'in emri gitti; bu step'in emri yoksa gönderilmez
     world_.hostile.weapons.has_launch_order = false;
-    otopilot_fighter_.step(world_.fighter);                   // 3. her otopilot komutunu, fazını ve atış emrini yazar
-    if (!is_hostile_by_operator_)                             // operatör kontrolü: red operatördeyse FSM'i çalışmaz
+    otopilot_fighter_.step(world_.fighter, world_.sim_time_s);   // 3. her otopilot komutunu, fazını ve atış emrini yazar
+    if (!is_hostile_by_operator_)                                 // operatör kontrolü: red operatördeyse FSM'i çalışmaz
     {
-        otopilot_hostile_.step(world_.hostile);
+        otopilot_hostile_.step(world_.hostile, world_.sim_time_s);
     }
     step_operator(state);                                     // operatör kontrolü: --operator red değilse etkisiz
     if (PRINT_LOG)

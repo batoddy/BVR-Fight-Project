@@ -38,7 +38,7 @@ struct RmaxFit
 };
 
 // AIM-120C, yeni sim füzesi (aim120c5, loftsuz), burun buruna erişim taraması (4-10 km, düşman bana doğru 430-740 kt, atan 430-740 kt): olcumler/faz4_olcum/uyum_sonuc.txt. Eski BVRGym: olcumler/wez/wez_sonuc.txt
-inline constexpr RmaxFit AIM120C_R_MAX = {-2.314, 14.565, 13.59, 42.25, 0.000380, 583.0};
+inline constexpr RmaxFit AIM120C_R_MAX = {-3.856, 15.443, -10.21, 57.09, 0.000380, 583.0};
 
 // Füze tipinin sabit özellikleri. Simülasyondan gelmez; burada elle doldurulur.
 // Not: BVRGym her füzeyi AIM-120 fiziğiyle uçurur; tip yalnız C++ hesaplarında kullanılır.

@@ -1,0 +1,337 @@
+﻿<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Otopilot Algoritma Rehberi</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --page: #eef2f7;
+      --paper: #fff;
+      --ink: #142439;
+      --muted: #475a70;
+      --line: #5b728b;
+      --edge: #cad6e3;
+      --accent: #174c7c;
+      --blue: #edf5ff;
+      --teal: #e9f6f3;
+      --amber: #fff5dc;
+      --amber-line: #927337;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--page);
+      color: var(--ink);
+      font: 1rem/1.5 system-ui, sans-serif;
+    }
+
+    main {
+      width: min(100% - 1.5rem, 50rem);
+      margin-inline: auto;
+      padding-block: clamp(1.35rem, 4vw, 2.75rem);
+    }
+
+    h1, h2, p, figure { margin: 0; }
+
+    h1 {
+      font-size: clamp(1.75rem, 4vw, 2.65rem);
+      line-height: 1.1;
+      letter-spacing: -0.035em;
+    }
+
+    header p { margin-top: 0.4rem; color: var(--muted); }
+    h2 { font-size: 1.125rem; }
+
+    .sheet {
+      margin-top: 1.15rem;
+      padding: clamp(0.8rem, 3vw, 1.5rem);
+      border: 1px solid var(--edge);
+      border-radius: 1rem;
+      background: var(--paper);
+    }
+
+    .diagram {
+      --loop-width: 3.5rem;
+      --branch-gap: 3.15rem;
+      --branch-width: 10.5rem;
+      --diamond-width: 11.75rem;
+      --diamond-height: 5.5rem;
+      --branch-height: 3.5rem;
+      --step-height: 3.15rem;
+      --connector: 1rem;
+      --stroke: 2px;
+      position: relative;
+      display: grid;
+      grid-template-columns: var(--loop-width) minmax(0, 1fr) var(--branch-gap) var(--branch-width);
+      grid-template-rows:
+        2.5rem var(--connector)
+        var(--step-height) var(--connector)
+        var(--step-height) var(--connector)
+        var(--diamond-height) 1.85rem
+        var(--step-height) var(--connector)
+        var(--step-height) var(--connector)
+        var(--step-height) var(--connector)
+        var(--step-height);
+      max-width: 41rem;
+      margin: 1rem auto;
+      font-size: 0.9rem;
+      line-height: 1.14;
+    }
+
+    .node {
+      grid-column: 2;
+      grid-row: var(--row);
+      z-index: 1;
+      display: grid;
+      align-content: center;
+      justify-items: center;
+      gap: 0.18rem;
+      min-width: 0;
+      padding-inline: 0.35rem;
+      border: 1px solid var(--edge);
+      border-radius: 0.55rem;
+      background: var(--paper);
+      text-align: center;
+    }
+
+    .node strong { font-weight: 650; }
+
+    .node code {
+      color: var(--muted);
+      font-size: 0.75rem;
+      overflow-wrap: anywhere;
+    }
+
+    .terminal { border-radius: 2rem; background: var(--teal); }
+    .fsm { border-color: #a4bcd8; background: var(--blue); }
+
+    .diamond {
+      position: relative;
+      isolation: isolate;
+      justify-self: center;
+      width: var(--diamond-width);
+      padding-inline: 1.85rem;
+      border: 0;
+      background: transparent;
+    }
+
+    .diamond::before,
+    .diamond::after {
+      position: absolute;
+      z-index: -1;
+      inset: 0;
+      clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+      background: var(--amber-line);
+      content: "";
+    }
+
+    .diamond::after {
+      inset: 2px 4px;
+      background: var(--amber);
+    }
+
+    .check-abort {
+      grid-column: 4;
+      align-self: center;
+      height: var(--branch-height);
+    }
+
+    .down {
+      position: relative;
+      grid-column: 2;
+      grid-row: var(--row);
+      justify-self: center;
+      width: var(--stroke);
+      background: var(--line);
+    }
+
+    .down::after,
+    .no::after,
+    .loop::after {
+      position: absolute;
+      inset: auto auto 0 50%;
+      width: 0.43rem;
+      height: 0.43rem;
+      border: solid var(--line);
+      border-width: 0 var(--stroke) var(--stroke) 0;
+      transform: translateX(-50%) rotate(45deg);
+      content: "";
+    }
+
+    .no {
+      position: relative;
+      grid-column: 2 / 4;
+      grid-row: 7;
+      align-self: center;
+      justify-self: end;
+      width: calc((100% + var(--branch-gap) - var(--diamond-width)) / 2);
+      height: var(--stroke);
+      background: var(--line);
+    }
+
+    .no::after, .loop::after {
+      inset: 50% 0 auto auto;
+      transform: translateY(-50%) rotate(-45deg);
+    }
+
+    .branch-label {
+      position: absolute;
+      color: var(--ink);
+      font-size: 0.75rem;
+      font-weight: 650;
+      white-space: nowrap;
+    }
+
+    .no .branch-label { left: 50%; bottom: 0.3rem; transform: translateX(-50%); }
+    .down .branch-label { top: 0.3rem; right: 0.42rem; }
+
+    .join {
+      position: relative;
+      grid-column: 2 / 5;
+      grid-row: 8;
+      align-self: start;
+      justify-self: end;
+      right: calc((var(--branch-width) - var(--stroke)) / 2);
+      top: calc((var(--branch-height) - var(--diamond-height)) / 2);
+      width: calc((100% + var(--branch-gap) + var(--stroke)) / 2);
+      height: calc((var(--diamond-height) - var(--branch-height)) / 2 + 1.15rem);
+      border: solid var(--line);
+      border-width: 0 var(--stroke) var(--stroke) 0;
+      border-bottom-right-radius: 0.4rem;
+    }
+
+    .loop {
+      position: absolute;
+      top: calc(1.25rem - var(--stroke) / 2);
+      bottom: calc((var(--step-height) - var(--stroke)) / 2);
+      left: 0.95rem;
+      right: calc(100% - var(--loop-width) - 0.05rem);
+      border: solid var(--line);
+      border-width: var(--stroke) 0 var(--stroke) var(--stroke);
+      border-radius: 0.55rem 0 0 0.55rem;
+    }
+
+    .loop::after { top: calc(-1 * var(--stroke) / 2); }
+
+    .loop .branch-label {
+      top: 50%;
+      left: 0;
+      padding: 0.4rem 0;
+      background: var(--paper);
+      writing-mode: vertical-rl;
+      transform: translate(-50%, -50%) rotate(180deg);
+    }
+
+    .note {
+      margin-top: 1.15rem;
+      padding-top: 0.8rem;
+      border-top: 1px solid var(--edge);
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .note strong { color: var(--ink); }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+
+    @media (max-width: 38rem) {
+      .diagram {
+        --loop-width: 1.65rem;
+        --branch-gap: 1.85rem;
+        --branch-width: 5.5rem;
+        --diamond-width: min(9rem, 100%);
+        --diamond-height: 5.5rem;
+        --branch-height: 3.6rem;
+        --step-height: 3.5rem;
+        font-size: 0.82rem;
+      }
+
+      .node code { font-size: 0.65rem; }
+      .diamond { padding-inline: 1.2rem; }
+      .no { width: max(var(--branch-gap), calc((100% + var(--branch-gap) - 9rem) / 2)); }
+      .loop { left: 0.6rem; }
+    }
+
+    @media print {
+      body { background: var(--paper); }
+      main { width: 100%; padding: 0; }
+      .sheet { break-inside: avoid; }
+      .diagram { print-color-adjust: exact; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Otopilot Algoritma Rehberi</h1>
+      <p>Sonlu durum makinesinin (FSM) bir simülasyon adımındaki akışı.</p>
+    </header>
+    <section class="sheet" aria-labelledby="akis-baslik">
+      <h2 id="akis-baslik">Otopilot akış diyagramı</h2>
+      <figure>
+        <div class="diagram" aria-hidden="true">
+          <div class="node terminal" style="--row: 1"><strong>Yeni simülasyon adımı</strong></div>
+          <span class="down" style="--row: 2"></span>
+          <div class="node" style="--row: 3">
+            <strong>Ölçümleri oku</strong>
+            <code>StateReader::<wbr>read_world</code>
+          </div>
+          <span class="down" style="--row: 4"></span>
+          <div class="node" style="--row: 5">
+            <strong>Modeli güncelle</strong>
+            <code>World::update</code>
+          </div>
+          <span class="down" style="--row: 6"></span>
+          <div class="node diamond" style="--row: 7"><strong>FSM iptal durumunda mı?</strong></div>
+          <span class="no"><span class="branch-label">Hayır</span></span>
+          <div class="node fsm check-abort" style="--row: 7">
+            <strong>İptali kontrol et</strong>
+            <code>check_abort</code>
+          </div>
+          <span class="join"></span>
+          <span class="down" style="--row: 8"><span class="branch-label">Evet</span></span>
+          <div class="node fsm" style="--row: 9">
+            <strong>Tehdit kontrolü yap</strong>
+            <code>check_threat</code>
+          </div>
+          <span class="down" style="--row: 10"></span>
+          <div class="node fsm" style="--row: 11">
+            <strong>Duruma ait işlemi çalıştır</strong>
+            <code>switch (state_)</code>
+          </div>
+          <span class="down" style="--row: 12"></span>
+          <div class="node fsm" style="--row: 13">
+            <strong>Adım sonundaki durumu kaydet</strong>
+            <code>own.state</code>
+          </div>
+          <span class="down" style="--row: 14"></span>
+          <div class="node terminal" style="--row: 15">
+            <strong>Komut mesajını döndür</strong>
+            <code>CommandWriter::<wbr>write</code>
+          </div>
+          <div class="loop"><span class="branch-label">Sonraki simülasyon adımı</span></div>
+        </div>
+        <figcaption class="sr-only">
+          Yeni simülasyon adımında ölçümler okunur ve model güncellenir. FSM iptal durumunda mı?
+          Hayırsa iptal kontrolü yapılır. Evetse doğrudan tehdit kontrolüne geçilir.
+          İki kol tehdit kontrolünde birleşir. Sonra geçerli duruma ait işlem çalışır,
+          adım sonunda ulaşılan durum kaydedilir ve komut mesajı döndürülür.
+          Yeni ölçümler gelince döngü yeniden başlar.
+        </figcaption>
+      </figure>
+      <p class="note"><strong>Durum geçişi.</strong> Öncelikli kontroller durumu değiştirirse aynı adımda yeni duruma ait işlem seçilir. İşlem sırasında oluşan geçiş, sonraki adımın başlangıç durumunu belirler.</p>
+    </section>
+  </main>
+</body>
+</html>

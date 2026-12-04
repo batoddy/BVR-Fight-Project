@@ -17,7 +17,39 @@ namespace
         return own.kinematics.tas_kt;
     }
 
-    constexpr double POLE_MARGIN_NM = 1.0;   // NM, A-pole, F-pole ve TR'nin güvenlik payı
+    constexpr double POLE_MARGIN_NM = 1.0;      // NM, A-pole, F-pole, TR ve MSR'nin güvenlik payı
+    constexpr double RECOMMIT_MARGIN_NM = 0.5;  // NM, MRR ve DRR'ye eklenen güvenlik payı
+
+    // Verilen hedef atış menziline (MSR ya da TR) recommit dönüşü sonunda ulaşmak için gereken mesafe.
+    double recommit_range_for_nm(const Aircraft& own, const Aircraft& enemy, double target_fire_range_nm)
+    {
+        const double enemy_approach_nm = travel_distance_nm(enemy.kinematics.tas_kt, engagement::recommit_turn_s(own));
+        const double recommit_range_nm = target_fire_range_nm + enemy_approach_nm + RECOMMIT_MARGIN_NM;
+        return recommit_range_nm;
+    }
+
+    // Crank'te exit_range_nm + POLE_MARGIN_NM sınırına varmadan pitbull veren en kısa atış menzili.
+    // Düşman dönerken menzil yapay olarak çökmesin diye düşman kapanması en az enemy_crank_closing_kt alınır.
+    std::optional<double> launch_range_for_exit_nm(const Aircraft& own, double exit_range_nm)
+    {
+        const MissileProfile& missile = own.profile.main_weapon;
+        const double my_closure_kt = engagement::crank_own_closure_kt(own);
+        const double enemy_closing_kt = std::max(own.picture.enemy_closure_kt, own.picture.enemy_crank_closing_kt);
+        const double total_closure_kt = my_closure_kt + enemy_closing_kt;
+        const double target_exit_nm = exit_range_nm + POLE_MARGIN_NM;
+        const double missile_gap_from_me_nm = target_exit_nm - missile.pitbull_range_nm;
+
+        std::optional<double> min_launch_range_nm;
+        if (missile_gap_from_me_nm >= 0.0)
+        {
+            const std::optional<double> pitbull_time_s = missile_geometry::time_to_close_s(missile.flight_table, 0.0, -my_closure_kt, missile_gap_from_me_nm);
+            if (pitbull_time_s)
+            {
+                min_launch_range_nm = target_exit_nm + travel_distance_nm(total_closure_kt, *pitbull_time_s);
+            }
+        }
+        return min_launch_range_nm;
+    }
 }
 
 // WEZ: füzenin etkin menzil aralığı.
@@ -98,29 +130,11 @@ std::optional<double> engagement::f_pole_nm(const Aircraft& own, const Aircraft&
     return range_at_impact_nm;
 }
 
-// TR: en kısa atış menzili; buradan atarsam füze pitbull olduğunda aramızda DOR + pay kalır.
-//   (1) füze–düşman: TR − x(t) − düşmanın_kapanması·t = pitbull
-//   (2) ben–düşman:  TR − (benim_kapanmam + düşmanın_kapanması)·t = DOR + pay
-//   (1) − (2):       x(t) − benim_kapanmam·t = DOR + pay − pitbull   → t (füzenin benden açılması)
-//   TR = DOR + pay + (benim_kapanmam + düşmanın_kapanması)·t + 0,5
+// TR: en kısa konforlu atış menzili; buradan atarsam füze pitbull olduğunda aramızda crank DOR + pay kalır.
 std::optional<double> engagement::tr_nm(const Aircraft& own, const Aircraft& enemy)
 {
-    const MissileProfile& missile = own.profile.main_weapon;
-    const double crank_ata_deg = engagement::crank_ata_deg(own);        // pitbull anında crank'teyim: ATA'dan bağımsız
-    const double my_closure_kt = engagement::crank_own_closure_kt(own);
-    const double closure_kt = engagement::crank_closure_kt(own);
-    const double dor_nm = engagement::dor_nm(own, enemy, crank_ata_deg);
-    const double missile_gap_from_me_nm = dor_nm + POLE_MARGIN_NM - missile.pitbull_range_nm;   // füzenin pitbull'a kadar benden açılacağı yol
-
-    std::optional<double> shortest_launch_range_nm;   // DOR pitbull mesafesinden kısaysa ya da füze erişemezse yok
-    if (missile_gap_from_me_nm >= 0.0)
-    {
-        const std::optional<double> pitbull_time_s = missile_geometry::time_to_close_s(missile.flight_table, 0.0, -my_closure_kt, missile_gap_from_me_nm);
-        if (pitbull_time_s)
-        {
-            shortest_launch_range_nm = dor_nm + POLE_MARGIN_NM + travel_distance_nm(closure_kt, *pitbull_time_s) + 0.5;
-        }
-    }
+    const double crank_dor_nm = engagement::dor_nm(own, enemy, engagement::crank_ata_deg(own));
+    const std::optional<double> shortest_launch_range_nm = launch_range_for_exit_nm(own, crank_dor_nm);
     return shortest_launch_range_nm;
 }
 
@@ -150,25 +164,11 @@ double engagement::crank_closure_kt(const Aircraft& own)
     return closure_kt;
 }
 
-// MSR: TR ile aynı hesap, DOR yerine MAR: füze pitbull olduğunda aramızda MAR + pay kalır.
+// MSR: son desteklenebilir atış menzili; buradan atarsam füze pitbull olduğunda aramızda crank MAR + pay kalır.
 std::optional<double> engagement::msr_nm(const Aircraft& own, const Aircraft& enemy)
 {
-    const MissileProfile& missile = own.profile.main_weapon;
-    const double crank_ata_deg = engagement::crank_ata_deg(own);        // pitbull anında crank'teyim: ATA'dan bağımsız
-    const double my_closure_kt = engagement::crank_own_closure_kt(own);
-    const double closure_kt = engagement::crank_closure_kt(own);
-    const double mar_nm = engagement::mar_nm(own, enemy, crank_ata_deg);
-    const double missile_gap_from_me_nm = mar_nm + POLE_MARGIN_NM - missile.pitbull_range_nm;   // füzenin pitbull'a kadar benden açılacağı yol
-
-    std::optional<double> min_shot_range_nm;   // MAR pitbull mesafesinden kısaysa ya da füze erişemezse yok
-    if (missile_gap_from_me_nm >= 0.0)
-    {
-        const std::optional<double> pitbull_time_s = missile_geometry::time_to_close_s(missile.flight_table, 0.0, -my_closure_kt, missile_gap_from_me_nm);
-        if (pitbull_time_s)
-        {
-            min_shot_range_nm = mar_nm + POLE_MARGIN_NM + travel_distance_nm(closure_kt, *pitbull_time_s) + 0.5;
-        }
-    }
+    const double crank_mar_nm = engagement::mar_nm(own, enemy, engagement::crank_ata_deg(own));
+    const std::optional<double> min_shot_range_nm = launch_range_for_exit_nm(own, crank_mar_nm);
     return min_shot_range_nm;
 }
 
@@ -330,17 +330,23 @@ bool engagement::in_mar(const Aircraft& own, const Aircraft& enemy)
 }
 
 // MRR (Minimum Recommit Range): Cold Ops'ta (out sonrası düşmanı arkada tutup uzaklaşırken) bakılır:
-// buradan dönüp recommit yapar ve atarsam, atıştan sonraki out'ta hâlâ kaçabilir miyim.
-// Şu anki burun yönüyle hesaplanan MAR kullanılmaz: cold uçarken dönüş payı ~0 çıkar.
-//   Recommit sonrası MAR = recommit atış açısından (recommit_fire_ata_deg) out yapılırsa MAR
-//   MRR = recommit sonrası MAR + (180 − atış açısı)° recommit dönüşümde düşmanın TAS'ıyla yaklaşması + 0,5 NM
+// buradan dönüp recommit yaptığımda MSR dışında kalıp ateş edip destekleyebileceğim en kısa mesafe.
 double engagement::mrr_nm(const Aircraft& own, const Aircraft& enemy)
 {
-    const double planned_mar_nm = mar_nm(own, enemy, own.profile.recommit_fire_ata_deg);
-    const double enemy_approach_nm = travel_distance_nm(enemy.kinematics.tas_kt, recommit_turn_s(own));
-
-    const double minimum_recommit_range_nm = planned_mar_nm + enemy_approach_nm + 0.5;
+    const double fallback_mar_nm = mar_nm(own, enemy, own.profile.recommit_fire_ata_deg);
+    const double min_fire_range_nm = msr_nm(own, enemy).value_or(fallback_mar_nm);
+    const double minimum_recommit_range_nm = recommit_range_for_nm(own, enemy, min_fire_range_nm);
     return minimum_recommit_range_nm;
+}
+
+// DRR (Desired Recommit Range): Cold Ops'ta düşman hot iken hedeflenen konforlu dönüş mesafesi:
+// buradan dönüp recommit yaptığımda TR dışında kalıp DOR destekli ateş edebileceğim mesafe.
+double engagement::drr_nm(const Aircraft& own, const Aircraft& enemy)
+{
+    const double fallback_dor_nm = dor_nm(own, enemy, own.profile.recommit_fire_ata_deg);
+    const double desired_fire_range_nm = tr_nm(own, enemy).value_or(fallback_dor_nm);
+    const double desired_recommit_range_nm = recommit_range_for_nm(own, enemy, desired_fire_range_nm);
+    return desired_recommit_range_nm;
 }
 
 // DR (Decision Range): STERN WEZ + düşmanın notch beklemesi boyunca yaklaştığı yol + mesafe payı.

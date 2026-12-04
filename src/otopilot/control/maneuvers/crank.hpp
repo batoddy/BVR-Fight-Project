@@ -19,7 +19,7 @@ public:
 private:
     static constexpr double ANGLE_TOLERANCE_DEG = 2.0;        // derece, hedef ATA'dan izin verilen sapma
     static constexpr double SIDE_SWITCH_TA_DEG = 10.0;        // derece, TA karşı tarafa bu kadar geçince taraf değişir; tam önü/arkası (±180) için de aynı pay
-    static constexpr double THROTTLE = throttle::CRANK;
+    static constexpr double THROTTLE = throttle::DEFAULT;
     static constexpr double G_LIMIT = 3.0;                    // g, yumuşak dönüş (flight_control: 3 g crank 50° ≈ 14.5 s)
 
     ManeuverSide side_ = ManeuverSide::Left;                  // enter()'da seçilir

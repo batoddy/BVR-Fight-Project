@@ -10,5 +10,5 @@
 namespace threats
 {
     std::vector<const Missile*> incoming(const Aircraft& own, const Aircraft& enemy);   // enemy'nin bana uçan füzeleri, en tehlikeliden en az tehlikeliye sıralı
-    bool is_more_dangerous(const Missile& first, const Missile& second);               // önce grup (güdümlü/güdümsüz yaklaşan, uzaklaşan), sonra bana ulaşma süresi
+    bool is_more_dangerous(const Aircraft& own, const Missile& first, const Missile& second);   // önce grup (crank/hot yetişme ve güdüm), sonra uçuş tablosuna göre yetişme süresi
 }

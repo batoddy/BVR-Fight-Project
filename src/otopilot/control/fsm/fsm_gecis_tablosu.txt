@@ -1,0 +1,319 @@
+================================================================================
+OTOPILOT FSM — STATE'LER, KARARLAR VE GEÇİŞ TABLOSU
+Kaynak: otopilot_fsm.cpp, decisions_fsm.cpp, decisions_fsm.hpp
+================================================================================
+
+HER ADIMDA ÖNCE ÇALIŞAN ÜST KURALLAR (KESİNTİLER)
+--------------------------------------------------------------------------------
+1) check_abort (state != ABORT iken)  ->  decide::is_abort_needed
+   - MAR içindeyim (range <= mar_nm)
+       => ABORT ("MAR ihlali")
+   - Aksi halde
+       => Mevcut state devam eder ("MAR dışındayım")
+
+2) check_threat (OUT, ABORT, COLD_DEFEND, TRADE, SUPPORT_W_THREAT HARİÇ)
+   Tehdit kontrol açısı:
+     - COMMIT / CHASE / RECOMMIT -> hot (0°)
+     - Diğer state'ler           -> crank açısı (crank_ata_deg)
+   Eğer bu açıda aktif tehdit varsa (has_active_threat):
+   - !crank_defends && !latest_break_time_left_s (kaçış anı geçti)
+       => COLD_DEFEND ("kaçış anı geldi: kaç")
+   - supporting (atış emri bekliyor ya da yetişebilen aktif füze henüz pitbull değil)
+       => SUPPORT_W_THREAT ("desteklerken bana tehlikeli füze geliyor")
+   - Aksi halde
+       => TRADE ("bana tehlikeli füze geliyor")
+
+--------------------------------------------------------------------------------
+STATE'LER VE KARAR -> GEÇİŞ EŞLEŞMELERİ (Öncelik sırasıyla)
+--------------------------------------------------------------------------------
+
+[1] COMMIT  |  Karar: decide::fire_timing
+--------------------------------------------------------------------------------
+  1. missiles_left == 0
+       -> FireAction::ReassessMidEngagement  =>  REASSESS_MID_ENGAGEMENT
+       Neden: "atacak füzem kalmadı"
+
+  2. !enemy_cold && (!msr_nm || enemy_in_my_msr)
+       -> FireAction::Out                    =>  OUT
+       Neden: "MSR içindeyim: mesafe açmak için out"
+
+  3. in_desired_fire_range(TR + 1 NM) && in_fire_ata_limit(25°) && !enemy_cold && enemy_in_tr
+       -> FireAction::FireAndSupportMar      =>  SUPPORT (support_exit_ = Mar) + ATEŞ
+       Neden: "TR-MSR bandındayım: MAR destekli atış"
+
+  4. in_desired_fire_range(TR + 1 NM) && in_fire_ata_limit(25°)
+       -> FireAction::FireAndSupportDor      =>  SUPPORT (support_exit_ = Dor) + ATEŞ
+       Neden: "düşman cold, tail WEZ'de" / "TR + ofsete girdim"
+
+  5. Varsayılan
+       -> FireAction::HoldFire               =>  COMMIT'te kal (PurePursuit)
+       Neden: "atış noktasına yaklaşıyorum"
+
+
+[2] SUPPORT  |  Manevra: Crank  |  Karar: decide::when_to_stop_support(support_exit_)
+--------------------------------------------------------------------------------
+  Çıkış sınırı:
+    - support_exit_ == Dor -> anlık: dor_nm,                  crank izin: crank_dor_nm
+    - support_exit_ == Mar -> anlık: mar_nm + 1.0 NM,         crank izin: crank_mar_nm + 1.0 NM
+
+  1. range <= current_exit_nm
+       -> SupportAction::Out                    =>  OUT
+       Neden: "MAR + emniyete ulaşıldı" / "DOR'a ulaşıldı"
+
+  2. launch_pending (füze henüz uçmadı)
+       -> SupportAction::KeepSupporting         =>  SUPPORT'ta kal (Crank)
+       Neden: "füzem henüz uçmadı"
+
+  3. active_missile == nullptr (füze bitti)
+       -> SupportAction::ReassessMidEngagement  =>  REASSESS_MID_ENGAGEMENT
+       Neden: "füzem bitti"
+
+  4. my_missile->is_pitbull
+       -> SupportAction::ReassessMidEngagement  =>  REASSESS_MID_ENGAGEMENT
+       Neden: "füzem pitbull"
+
+  5. my_missile->catch_margin_nm < -0.5 NM
+       -> SupportAction::ReassessMidEngagement  =>  REASSESS_MID_ENGAGEMENT
+       Neden: "füzem düşmana yetişemiyor"
+
+  6. pitbull zamanı > crank'te çıkış sınırına varış + 5.0 s (ya da hiç pitbull olamıyor)
+       -> SupportAction::Out                    =>  OUT
+       Neden: "füzem MAR'dan önce pitbull olamıyor" / "füzem DOR'dan önce pitbull olamıyor"
+
+  7. Varsayılan
+       -> SupportAction::KeepSupporting         =>  SUPPORT'ta kal (Crank)
+       Neden: "destek sürüyor"
+
+
+[3] SUPPORT_W_THREAT  |  Manevra: Crank  |  Karar: decide::when_to_stop_support_with_threat
+--------------------------------------------------------------------------------
+  1. launch_pending
+       -> SupportWithThreatAction::KeepSupporting         =>  SUPPORT_W_THREAT'te kal (Crank)
+       Neden: "füzem henüz uçmadı"
+
+  2. active_missile == nullptr
+       -> SupportWithThreatAction::ReassessMidEngagement  =>  REASSESS_MID_ENGAGEMENT
+       Neden: "füzem bitti"
+
+  3. my_missile->is_pitbull
+       -> SupportWithThreatAction::ReassessMidEngagement  =>  REASSESS_MID_ENGAGEMENT
+       Neden: "füzem pitbull"
+
+  4. my_missile->catch_margin_nm < -0.5 NM
+       -> SupportWithThreatAction::ReassessMidEngagement  =>  REASSESS_MID_ENGAGEMENT
+       Neden: "füzem düşmana yetişemiyor"
+
+  5. !has_active_threat(crank_ata)  [tehdit etkisiz]
+       -> SupportWithThreatAction::Support                =>  SUPPORT
+       Neden: "tehdit etkisiz kaldı: desteğe devam"
+
+  6. crank_defends (!has_active_threat(crank_ata, 1.0 NM))
+       -> SupportWithThreatAction::KeepSupporting         =>  SUPPORT_W_THREAT'te kal (Crank)
+       Neden: "crank tehdidi sönümlüyor: desteğe devam"
+
+  7. !latest_break_time_left_s (kaçış anı geçti)
+       -> SupportWithThreatAction::ColdDefend             =>  COLD_DEFEND
+       Neden: "tehdit pitbull: kaç" / "kaçış anı geldi: kaç"
+
+  8. füzem tehditten önce pitbull olur VEYA kaçış anından önce pitbull olur
+       -> SupportWithThreatAction::KeepSupporting         =>  SUPPORT_W_THREAT'te kal (Crank)
+       Neden: "füzem tehditten önce pitbull olur" / "füzem kaçmam gerekmeden pitbull olur"
+
+  9. Varsayılan
+       -> SupportWithThreatAction::ColdDefend             =>  COLD_DEFEND
+       Neden: "füzem vaktinde pitbull olmuyor: kaç"
+
+
+[4] TRADE  |  Karar: decide::trade_decision
+--------------------------------------------------------------------------------
+  1. !has_active_threat(hot 0°)
+       -> TradeAction::ThreatGone                         =>  REASSESS_MID_ENGAGEMENT
+       Neden: "tehdit etkisiz kaldı"
+
+  2. !crank_defends && (is_threat_pitbull || !latest_break_time_left_s)
+       -> TradeAction::ColdDefend                         =>  COLD_DEFEND
+       Neden: "tehdit pitbull: kaç" / "kaçış anı geldi: kaç"
+
+  3. has_catching_pitbull_missile (pitbull füzem yetişiyor)
+       - crank_defends == true:
+           -> TradeAction::KeepTrading (Crank)            =>  TRADE'de kal (Crank)
+           Neden: "pitbull füzem yetişiyor, crank savunuyor"
+       - crank_defends == false:
+           -> TradeAction::ColdDefend                     =>  COLD_DEFEND
+           Neden: "pitbull füzem yetişiyor, crank savunmuyor: kaç"
+
+  4. should_fire_at_desired_range && is_nose_in_fire_limit(25°)
+       -> TradeAction::FireAndSupportWithThreat           =>  SUPPORT_W_THREAT + ATEŞ
+       (support_exit_ = !enemy_cold && enemy_in_tr ? Mar : Dor)
+       Neden: "istediğim menzildeyim: ateş"
+
+  5. should_fire_at_desired_range (burun limit dışında)
+       -> TradeAction::KeepTrading (TurnToFire)           =>  TRADE'de kal (PurePursuit)
+       Neden: "istediğim menzildeyim: atış için burun çeviriyorum"
+
+  6. should_close_in_with_pursuit (füze var, WEZ'de, TR+offset dışında, fire_slack > 3 s)
+       -> TradeAction::KeepTrading (PurePursuit)          =>  TRADE'de kal (PurePursuit)
+       Neden: "zaman payım var: atış menziline yaklaşıyorum"
+
+  7. should_drain_with_crank (füze var, TR+offset dışında, crank_defends)
+       -> TradeAction::KeepTrading (Crank)                =>  TRADE'de kal (Crank)
+       Neden: "uzaktayım, crank tehdidi sönümlüyor"
+
+  8. should_fire_at_last_window (füze var, WEZ'de, desteklenebilir) && is_nose_in_fire_limit(25°)
+       -> TradeAction::FireAndSupportWithThreat           =>  SUPPORT_W_THREAT + ATEŞ
+       Neden: "son güvenli pencere: ateş"
+
+  9. should_fire_at_last_window (burun limit dışında)
+       -> TradeAction::KeepTrading (TurnToFire)           =>  TRADE'de kal (PurePursuit)
+       Neden: "son güvenli pencere: atış için burun çeviriyorum"
+
+ 10. crank_defends
+       -> TradeAction::KeepTrading (Crank)                =>  TRADE'de kal (Crank)
+       Neden: "atış penceresi yok, crank savunuyor"
+
+ 11. Varsayılan
+       -> TradeAction::ColdDefend                         =>  COLD_DEFEND
+       Neden: "savunamıyorum: kaç"
+
+
+[5] COLD_DEFEND  |  Karar: decide::keep_cold_defending
+--------------------------------------------------------------------------------
+  1. !has_active_threat(crank_ata)
+       -> ColdDefenseAction::EndDefense      =>  REASSESS_AFTER_DEFENCE
+       Neden: "tehdit kalmadı"
+
+  2. Varsayılan
+       -> ColdDefenseAction::Drag            =>  COLD_DEFEND'de kal (Drag)
+       Neden: "tehdit sürüyor: kaçmaya devam"
+       (Not: KeepRunning -> Out ve Notch seçenekleri FSM'de tanımlı ama karar şimdilik Drag dönüyor.)
+
+
+[6] OUT  |  Manevra: Out  |  Karar yok (manevra durumu + tehdit kontrolü)
+--------------------------------------------------------------------------------
+  1. out.status == Done (|ATA| > 177°) && has_active_threat(crank_ata)
+       =>  COLD_DEFEND ("out bitti, tehdit sürüyor")
+
+  2. out.status == Done (|ATA| > 177°)
+       =>  REASSESS_AFTER_OUT ("out bitti")
+
+  3. Aksi halde
+       =>  OUT'ta kal (Out)
+
+
+[7] RECOMMIT  |  Manevra: Recommit  |  Karar yok (manevra durumu)
+--------------------------------------------------------------------------------
+  1. recommit.status == Done (|ATA| <= 30° + tolerans)
+       =>  COMMIT ("recommit dönüşü bitti")
+
+  2. Aksi halde
+       =>  RECOMMIT'te kal (Recommit)
+
+
+[8] REASSESS_MID_ENGAGEMENT  |  Karar: decide::next_after_my_missile
+--------------------------------------------------------------------------------
+  (Watch seçilirse Crank, diğerlerinde Hold uçulur)
+
+  1. enemy_health <= 0
+       -> AfterMyMissileAction::Abort        =>  ABORT
+       Neden: "düşman vuruldu"
+
+  2. has_catching_pitbull_missile && double_shooting && missiles_left > 0 && !enemy_cold && !enemy_in_msr
+       -> AfterMyMissileAction::Reengage     =>  COMMIT
+       Neden: "çift atış: pitbull füzem yetişiyor, ikinciyi atıyorum"
+
+  3. has_catching_pitbull_missile && !in_dor
+       -> AfterMyMissileAction::Watch        =>  REASSESS_MID_ENGAGEMENT'ta kal (Crank)
+       Neden: "pitbull füzem yetişiyor: crank'le izliyorum"
+
+  4. has_catching_pitbull_missile (DOR içindeyim)
+       -> AfterMyMissileAction::Out          =>  OUT
+       Neden: "pitbull füzem yetişiyor, DOR içindeyim: out"
+
+  5. missiles_left == 0
+       -> AfterMyMissileAction::Abort        =>  ABORT
+       Neden: "atacak füzem kalmadı"
+
+  6. enemy_cold
+       -> AfterMyMissileAction::Reengage     =>  COMMIT
+       Neden: "düşman cold: baskı için yaklaşıyorum"
+
+  7. msr_nm var && !enemy_in_msr
+       -> AfterMyMissileAction::Reengage     =>  COMMIT
+       Neden: "düşman hot, MSR dışındayım: tekrar angajman"
+
+  8. Varsayılan
+       -> AfterMyMissileAction::Out          =>  OUT
+       Neden: "düşman hot, MSR içindeyim: out"
+
+
+[9] REASSESS_AFTER_OUT  |  Manevra: Out  |  Karar: decide::recommit_or_leave(wait_elapsed_s)
+--------------------------------------------------------------------------------
+  Recommit mesafe koşulu (is_ready_to_recommit_range):
+    - Düşman Cold -> range >= MRR
+    - Düşman Hot  -> range >= DRR (45 s içinde ulaşılamazsa range >= MRR)
+
+  1. missiles_left == 0
+       -> AfterOutAction::Abort              =>  ABORT
+       Neden: "atacak füzem kalmadı"
+
+  2. has_active_threat(hot 0°, 1.0 NM)
+       -> AfterOutAction::Wait               =>  REASSESS_AFTER_OUT'ta kal (Out)
+       Neden: "tehdit hot'ta yetişebilir: açılmaya devam"
+
+  3. range > radar_range_nm
+       -> AfterOutAction::Abort              =>  ABORT
+       Neden: "düşman radar menzilimin dışında: temas kayboldu"
+
+  4. !is_ready_to_recommit_range
+       -> AfterOutAction::Wait               =>  REASSESS_AFTER_OUT'ta kal (Out)
+       Neden: "DRR içindeyim: açılmaya devam" / "MRR içindeyim: açılmaya devam"
+
+  5. Varsayılan
+       -> AfterOutAction::Recommit           =>  RECOMMIT
+       Neden: "DRR dışındayım: recommit" / "MRR dışındayım: recommit"
+
+
+[10] REASSESS_AFTER_DEFENCE  |  Manevra: Out  |  Karar: decide::next_after_defence(wait_elapsed_s)
+--------------------------------------------------------------------------------
+  1. enemy_health <= 0
+       -> AfterDefenseAction::Abort          =>  ABORT
+       Neden: "düşman vuruldu"
+
+  2. missiles_left == 0
+       -> AfterDefenseAction::Abort          =>  ABORT
+       Neden: "atacak füzem kalmadı"
+
+  3. has_catching_pitbull_missile
+       -> AfterDefenseAction::KeepRunning    =>  REASSESS_AFTER_DEFENCE'te kal (Out)
+       Neden: "pitbull füzem yetişiyor: sonucu bekliyorum"
+
+  4. !is_ready_to_recommit_range (DRR / 45 s sonrası MRR; Cold'da MRR)
+       -> AfterDefenseAction::KeepRunning    =>  REASSESS_AFTER_DEFENCE'te kal (Out)
+       Neden: "DRR içindeyim: açılmaya devam" / "MRR içindeyim: açılmaya devam"
+
+  5. has_active_threat(hot 0°, 1.0 NM)
+       -> AfterDefenseAction::KeepRunning    =>  REASSESS_AFTER_DEFENCE'te kal (Out)
+       Neden: "tehdit hot'ta yetişebilir: açılmaya devam"
+
+  6. Varsayılan
+       -> AfterDefenseAction::Recommit       =>  RECOMMIT
+       Neden: "DRR dışındayım: recommit" / "MRR dışındayım: recommit"
+
+
+[11] REASSESS_ENEMY_COLD  |  Manevra: Hold  |  Karar: decide::chase_or_let_go (TODO / GEÇİCİ)
+--------------------------------------------------------------------------------
+  - EnemyColdAction::Chase                   =>  CHASE (şu an hep bunu döner)
+  - EnemyColdAction::Abort                   =>  ABORT
+
+
+[12] CHASE  |  Karar: decide::keep_chasing (TODO / GEÇİCİ)
+--------------------------------------------------------------------------------
+  - ChaseAction::KeepChasing                 =>  CHASE'te kal (fly_approach)
+  - ChaseAction::FireAndSupport              =>  SUPPORT (Dor) + ATEŞ
+  - ChaseAction::EnemyTurnedHot              =>  COMMIT
+  - ChaseAction::GiveUp                      =>  ABORT (şu an hep bunu döner)
+
+
+[13] ABORT  |  Manevra: Out  |  Son state (çıkışı yok)
+--------------------------------------------------------------------------------
+  - Sürekli Out manevrası uçar, başka state'e geçmez.

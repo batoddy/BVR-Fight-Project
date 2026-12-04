@@ -112,3 +112,38 @@ Aynı 10 deneme, aynı botlar, yeni kod. Kayıtlar: `sinama2_01_…` – `sinama
 
 ## Değişmeyenler (bu turda dokunulmamış)
 Çift atışta MAR ihlali (bulgu 3), kalıcı `ABORT` (4), ölü düşmana atış (5), ataletli füzeyi yok sayma (6).
+
+---
+
+# 3. tur — 19:07 derlemesi (2 Aralık 19:40)
+
+Aynı 10 deneme, aynı botlar. Kayıtlar: `sinama3_01_…` – `sinama3_10_…`. `main.exe` kopyası, `seeker_field_deg: 135`. Beşer beşer paralel uçtu. Her deneme bir kez uçtu.
+
+Toplam: blue 31 atış, 7 isabet (hepsi hiç atmayan ya da ilk isabetten önce atmamış rakiplere: `02`, `05`, `06`, `07`). Red 23 atış, 0 isabet.
+
+## Bulgular
+1. **`COLD_DEFEND` artık `OUT` değil `DRAG` uçuyor (gaz 1,0 → 0,5).** `04`, ilk kaçış: 30. saniyede M0,64 (2. tur M0,97). Füze 0 en yakın: 1,92 → 1,21 NM. `04`'ün diğer ikisi: 4,29 → 1,64 ve 4,45 → 2,50 NM. Füzeler M0,7–0,8'e düştüğü için yetişemedi.
+2. **Bağı kopan füze hâlâ erken bırakılıyor.** "tehdit kalmadı / etkisiz" dedikten sonra aynı füzeden yeniden kaçış:
+
+   | Kayıt | Bırakma | Yeniden kaçış |
+   |---|---|---|
+   | `01` | 453 s, 22,8 NM, M2,8 | 475 s, 9,4 NM |
+   | `03` | 222 s, 10,4 NM, M1,7 | 224 s, 10,0 NM |
+   | `04` | 161 / 345 / 528 s, 21–24 NM, M3,0–3,8 | 186 / 366 / 547 s, 9,2–9,5 NM |
+   | `09` | 176 s, 14,6 NM, M2,8 | 185 s, 10,8 NM |
+   | `10` | 278 s, 21,8 NM, M1,3 (motor yanıyor) | 310 s, 7,9 NM |
+
+   Yedisinde de füze `inertial` kipteydi.
+3. **`RECOMMIT` → `COMMIT` → hemen `OUT` döngüsü** (`02`, `05`: dörder kez). `02`, 212,7 s: R 21,9, MSR 19,1 iken dönüyor; 18,7 s'lik dönüş sonunda R 20,1, MSR 21,0. Menzil her turda kapanıyor (21,9 → 14,5 NM), sonunda `ABORT (MAR ihlali)`. Red bu sırada vurulmuştu ama bot üstüne gelmeyi sürdürüyordu.
+4. **Vurulmuş düşmanla angajman sürüyor.** `06` 217 s ve `07` 364 s: ölü düşmana birer atış. `02` ve `05`: 250 s daha manevra.
+5. **Atıştan hemen sonra vazgeçme.** `01`: 447,8 s ateş, 450,1 s "füzem vaktinde pitbull olmuyor: kaç". `10`: 488,5 s çift atış kararı, 491,3 s atmadan `OUT (MSR içindeyim)`.
+6. **"Füzem düşmana yetişemiyor" yanlış çıktı** (`07`, 284,2 s): füze 1 M3,4 ile 22,7 NM'deydi; 343. saniyede vurdu. Bu karar ikinci bir füzeye (284 s) yol açtı.
+7. **Füze israfı** (`08`): 4 füze ~30 NM'den, red her seferinde kaçtı; en yakın geçişler 12,2 / 12,0 / 12,2 / 9,1 NM. Atıştan 10–14 s sonra "yetişemiyor".
+
+## Düzelenler
+- 177. saniyedeki kalıcı MAR `ABORT`'u (`02`, `05`, `06`) yok: pitbull sonrası `OUT` yapıp dönüyor.
+- `03`, 180 s: ateş edip bir tick sonra kaçma yok, 30 s destekliyor.
+- `09`'da MAR `ABORT`'u yok. `07`'de 6 yerine 4 füze attı, ölü düşmana atış 3 → 1.
+
+## Arayıcı (135°)
+Pitbull sonrası kilit kaybı dokuz kayıtta 0. `07`'de 49 kez, yalnız 246,5–247,7 s arasında ve 0,2 NM'nin içinde (füze M0,8, hedefi 0,05 NM'den geçti).

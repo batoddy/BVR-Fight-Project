@@ -1,4 +1,6 @@
 #include "control/fsm/otopilot_fsm.hpp"
+
+#include "calculations/engagement.hpp"
 #include "calculations/trade.hpp"
 #include "control/conditions.hpp"
 
@@ -7,7 +9,7 @@ namespace
     constexpr double FLANK_TA_DEG = 40.0;   // derece, düşmanın burnunun sağı; KULLANIM.md örneği. TODO: açı kararla gelecek
 }
 
-void OtopilotFSM::step(Aircraft& own)
+void OtopilotFSM::step(Aircraft& own, double sim_time_s)
 {
     transitioned_this_step_ = false;
     if (state_ != OtopilotState::Abort)
@@ -15,6 +17,16 @@ void OtopilotFSM::step(Aircraft& own)
         check_abort(own);
     }
     check_threat(own);
+
+    const bool is_waiting_recommit = (state_ == OtopilotState::ReassessAfterOut || state_ == OtopilotState::ReassessAfterDefence);
+    if (!is_waiting_recommit)
+    {
+        recommit_wait_start_s_.reset();
+    }
+    if (state_ != OtopilotState::ColdDefend)
+    {
+        cold_defend_out_done_ = false;
+    }
 
     switch (state_)
     {
@@ -27,8 +39,8 @@ void OtopilotFSM::step(Aircraft& own)
     case OtopilotState::Chase: step_chase(own); break;
     case OtopilotState::Recommit: step_recommit(own); break;
     case OtopilotState::ReassessMidEngagement: step_reassess_mid_engagement(own); break;
-    case OtopilotState::ReassessAfterOut: step_reassess_after_out(own); break;
-    case OtopilotState::ReassessAfterDefence: step_reassess_after_defence(own); break;
+    case OtopilotState::ReassessAfterOut: step_reassess_after_out(own, sim_time_s); break;
+    case OtopilotState::ReassessAfterDefence: step_reassess_after_defence(own, sim_time_s); break;
     case OtopilotState::ReassessEnemyCold: step_reassess_enemy_cold(own); break;
     case OtopilotState::Abort: step_abort(own); break;
     }
@@ -48,9 +60,20 @@ void OtopilotFSM::step_commit(Aircraft& own)
         record_keep(own, " COMMIT: YAKLAŞ", decision.reason);
         break;
 
-    case FireAction::FireAndSupport:
-        go_to(own, OtopilotState::Support, " COMMIT -> FIRE & SUPPORT", decision.reason);
+    case FireAction::FireAndSupportDor:
+        support_exit_ = SupportExit::Dor;
+        go_to(own, OtopilotState::Support, " COMMIT -> FIRE & SUPPORT (DOR)", decision.reason);
         own.weapons.fire();
+        break;
+
+    case FireAction::FireAndSupportMar:
+        support_exit_ = SupportExit::Mar;
+        go_to(own, OtopilotState::Support, " COMMIT -> FIRE & SUPPORT (MAR)", decision.reason);
+        own.weapons.fire();
+        break;
+
+    case FireAction::Out:
+        go_to(own, OtopilotState::Out, " COMMIT -> OUT", decision.reason);
         break;
 
     case FireAction::ReassessMidEngagement:
@@ -60,11 +83,11 @@ void OtopilotFSM::step_commit(Aircraft& own)
 
 }
 
-void OtopilotFSM::step_support(Aircraft& own) // TODO: supportta çıkış mesafe sınırı ayarlanabilir yapılacak - şuan DOR isterse MAR da olabilir
+void OtopilotFSM::step_support(Aircraft& own)
 {
     maneuvers_.fly(own, maneuvers_.crank);
     
-    const Decision<SupportAction> decision = decide::when_to_stop_support(own);
+    const Decision<SupportAction> decision = decide::when_to_stop_support(own, support_exit_);
 
     switch (decision.choice)
     {
@@ -132,6 +155,7 @@ void OtopilotFSM::step_trade(Aircraft& own)
         break;
 
     case TradeAction::FireAndSupportWithThreat:
+        support_exit_ = (!condition::enemy_cold(own) && own.weapons.enemy_in_tr) ? SupportExit::Mar : SupportExit::Dor;
         go_to(own, OtopilotState::Support_w_Threat, " TRADE -> FIRE & SUPPORT_W_THREAT", decision.reason);
         own.weapons.fire();
         break;
@@ -149,7 +173,11 @@ void OtopilotFSM::step_trade(Aircraft& own)
 void OtopilotFSM::step_cold_defend(Aircraft& own)   // Trade'e geri dönüş yok
 {
     // DİKKAT döngü: her "tehdit bitti" çıkışı, gidilen state'in check_threat payıyla tutarlı olmalı (crank / hot)
-    const Decision<ColdDefenseAction> decision = decide::keep_cold_defending(own);
+    if (maneuvers_.out.status(own) == ManeuverStatus::Done)
+    {
+        cold_defend_out_done_ = true;
+    }
+    const Decision<ColdDefenseAction> decision = decide::keep_cold_defending(own, cold_defend_out_done_);
 
     switch (decision.choice)
     {
@@ -179,7 +207,7 @@ void OtopilotFSM::step_out(Aircraft& own)
     maneuvers_.fly(own, maneuvers_.out);
     const bool turn_done = (maneuvers_.out.status(own) == ManeuverStatus::Done);   // düşman arkamda
 
-    if (turn_done && condition::has_active_threat(own))   // crank'teyken yetişebilen tehdit
+    if (turn_done && condition::has_active_threat(own, engagement::crank_ata_deg(own)))   // crank'teyken yetişebilen tehdit
     {
         go_to(own, OtopilotState::ColdDefend, " OUT -> COLD_DEFEND", "out bitti, tehdit sürüyor");
     }
@@ -202,6 +230,7 @@ void OtopilotFSM::step_chase(Aircraft& own) // bakılacak
         break;
 
     case ChaseAction::FireAndSupport:
+        support_exit_ = SupportExit::Dor;
         go_to(own, OtopilotState::Support, " CHASE -> FIRE & SUPPORT", decision.reason);
         own.weapons.fire();
         break;
@@ -265,14 +294,19 @@ void OtopilotFSM::step_reassess_mid_engagement(Aircraft& own)
     }
 }
 
-void OtopilotFSM::step_reassess_after_out(Aircraft& own)
+void OtopilotFSM::step_reassess_after_out(Aircraft& own, double sim_time_s)
 {
-    maneuvers_.fly(own, maneuvers_.hold);
-    // menzil > radar menzili → Abort; füzem kalmadı → Abort; MRR içinde → bekle; yoksa Recommit
-    const Decision<AfterOutAction> decision = decide::recommit_or_leave(own);
+    maneuvers_.fly(own, maneuvers_.out);   // düşmanı kuyrukta tutup açılmaya devam (tekrar alçalmaz)
+    if (!recommit_wait_start_s_)
+    {
+        recommit_wait_start_s_ = sim_time_s;
+    }
+    const double wait_elapsed_s = sim_time_s - *recommit_wait_start_s_;
+    // menzil > radar menzili → Abort; füzem kalmadı → Abort; DRR/MRR içinde → bekle; yoksa Recommit
+    const Decision<AfterOutAction> decision = decide::recommit_or_leave(own, wait_elapsed_s);
     switch (decision.choice)
     {
-    case AfterOutAction::Wait:   // hold: out yönünde açılmaya devam
+    case AfterOutAction::Wait:
         record_keep(own, " REASSESS_AFTER_OUT: BEKLE", decision.reason);
         break;
 
@@ -286,10 +320,15 @@ void OtopilotFSM::step_reassess_after_out(Aircraft& own)
     }
 }
 
-void OtopilotFSM::step_reassess_after_defence(Aircraft& own)   // kaçarak savunma bitti (ColdDefend'den)
+void OtopilotFSM::step_reassess_after_defence(Aircraft& own, double sim_time_s)   // kaçarak savunma bitti (ColdDefend'den)
 {
-    maneuvers_.fly(own, maneuvers_.hold);   // kaçış yönünde açılmaya devam
-    const Decision<AfterDefenseAction> decision = decide::next_after_defence(own);
+    maneuvers_.fly(own, maneuvers_.out);   // kaçış yönünde açılmaya devam (tekrar alçalmaz)
+    if (!recommit_wait_start_s_)
+    {
+        recommit_wait_start_s_ = sim_time_s;
+    }
+    const double wait_elapsed_s = sim_time_s - *recommit_wait_start_s_;
+    const Decision<AfterDefenseAction> decision = decide::next_after_defence(own, wait_elapsed_s);
 
     switch (decision.choice)
     {
@@ -346,11 +385,13 @@ void OtopilotFSM::check_threat(Aircraft& own)   // tehdit gelince: kaçış anı
                                || state_ == OtopilotState::Support_w_Threat);   // tehdit zaten biliniyor
     const bool is_flying_hot = (state_ == OtopilotState::Commit || state_ == OtopilotState::Chase
                              || state_ == OtopilotState::Recommit);   // füzeye doğru uçuyorum: hot payı
-    const bool has_threat = (is_flying_hot) ? condition::has_active_threat_if_i_go_hot(own) : condition::has_active_threat(own);
+    const double threat_check_ata_deg = (is_flying_hot) ? 0.0 : engagement::crank_ata_deg(own);   // füzeye doğru uçuyorsam 0° (hot), değilsem crank açısı
+    const bool has_threat = condition::has_active_threat(own, threat_check_ata_deg);
 
     if (!uninterruptible && has_threat)
     {
-        const bool is_break_time_passed = (!trade::latest_break_time_left_s(own, *own.picture.threat, decide::ESCAPE_SAFETY_NM));   // kritik mesafe: şimdi kaçmazsam füze payın içinde biter
+        const bool crank_defends = (!condition::has_active_threat(own, engagement::crank_ata_deg(own), decide::ESCAPE_SAFETY_NM));
+        const bool is_break_time_passed = (!crank_defends && !trade::latest_break_time_left_s(own, decide::ESCAPE_SAFETY_NM));   // kritik mesafe: şimdi kaçmazsam füze payın içinde biter
         if (is_break_time_passed)
         {
             go_to(own, OtopilotState::ColdDefend, " -> COLD_DEFEND", "kaçış anı geldi: kaç");

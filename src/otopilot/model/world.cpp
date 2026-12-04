@@ -19,8 +19,6 @@ namespace
                 info.catch_time_left_s = missile_geometry::catch_time_left_s(missile);                      // range ve closure'dan sonra
                 info.pitbull_time_left_s = missile_geometry::pitbull_time_left_s(missile);                  // is_pitbull sim'den (StateReader)
                 info.catch_margin_nm = missile_geometry::catch_margin_nm(missile);                          // range ve closure'dan sonra
-                info.catch_margin_if_target_cranks_nm = missile_geometry::catch_margin_if_target_closes_nm(missile, engagement::crank_own_closure_kt(target));
-                info.catch_margin_if_target_hot_nm = missile_geometry::catch_margin_if_target_closes_nm(missile, target.kinematics.tas_kt);
             }
         }
     }
@@ -45,15 +43,19 @@ namespace
         picture.enemy_health = enemy.health;
         picture.enemy_crank_closing_kt = engagement::crank_own_closure_kt(enemy);
 
+        const double crank_ata_deg = engagement::crank_ata_deg(own);
         picture.out = engagement::out_plan(own, enemy);           // kaçış: düşmanın ana silahından
         picture.r_cold_nm = engagement::r_cold_nm(own, enemy);
         picture.nez_nm = engagement::nez_nm(own, enemy);
         picture.mar_nm = engagement::mar_nm(own, enemy);
+        picture.crank_mar_nm = engagement::mar_nm(own, enemy, crank_ata_deg);
         picture.is_in_mar = engagement::in_mar(own, enemy);
         picture.dr_nm = engagement::dr_nm(own, enemy);
         picture.dor_nm = engagement::dor_nm(own, enemy);
+        picture.crank_dor_nm = engagement::dor_nm(own, enemy, crank_ata_deg);
         picture.is_in_dor = engagement::in_dor(own, enemy);
         picture.mrr_nm = engagement::mrr_nm(own, enemy);
+        picture.drr_nm = engagement::drr_nm(own, enemy);
         picture.notch_turn_s = engagement::notch_turn_s(own);
         picture.enemy_out_turn_s = engagement::out_plan(enemy, own).turn.time_s;
     }

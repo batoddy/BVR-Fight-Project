@@ -3,6 +3,8 @@
 #include <algorithm>
 #include <cmath>
 
+#include "calculations/missile_geometry.hpp"
+#include "common/units.hpp"
 #include "model/missile.hpp"
 
 namespace
@@ -48,11 +50,6 @@ bool condition::enemy_in_my_wez(const Aircraft& own)
     return own.weapons.enemy_in_wez;
 }
 
-bool condition::enemy_in_my_tr(const Aircraft& own)
-{
-    return own.weapons.enemy_in_tr;
-}
-
 bool condition::enemy_in_my_tr_plus(const Aircraft& own, double extra_nm)
 {
     const bool is_enemy_within_tr_plus = (own.weapons.tr_nm && own.picture.range_3d_nm <= *own.weapons.tr_nm + extra_nm);
@@ -73,7 +70,8 @@ bool condition::enemy_in_my_r_cold(const Aircraft& own)
 bool condition::in_desired_fire_range(const Aircraft& own, double tr_offset_nm)
 {
     const bool is_cold_fire_range = (enemy_cold(own) && enemy_in_my_r_cold(own));
-    const bool is_front_fire_range = (!enemy_cold(own) && enemy_in_my_wez(own) && enemy_in_my_tr_plus(own, tr_offset_nm));
+    const bool is_beyond_msr = (own.weapons.msr_nm.has_value() && !enemy_in_my_msr(own));
+    const bool is_front_fire_range = (!enemy_cold(own) && enemy_in_my_wez(own) && is_beyond_msr && enemy_in_my_tr_plus(own, tr_offset_nm));
     const bool is_in_desired_range = (is_cold_fire_range || is_front_fire_range);
     return is_in_desired_range;
 }
@@ -88,6 +86,12 @@ bool condition::beyond_mrr(const Aircraft& own)
 {
     const bool is_beyond_mrr = (own.picture.range_3d_nm >= own.picture.mrr_nm);
     return is_beyond_mrr;
+}
+
+bool condition::beyond_drr(const Aircraft& own)
+{
+    const bool is_beyond_drr = (own.picture.range_3d_nm >= own.picture.drr_nm);
+    return is_beyond_drr;
 }
 
 Aspect condition::enemy_aspect(const Aircraft& own)
@@ -131,39 +135,34 @@ bool condition::has_alive_threat(const Aircraft& own)
     return is_any_threat_in_air;
 }
 
-bool condition::is_harmless_threat(const Aircraft& own, const Missile& threat)
+bool condition::is_dangerous_threat(const Aircraft& own, const Missile& threat)
 {
-    const bool is_threat_slower_than_me = ((threat.kinematics.tas_kt < own.kinematics.tas_kt));
-    return is_threat_slower_than_me;
+    const bool is_threat_dangerous = is_dangerous_threat(own, threat, 0.0);
+    return is_threat_dangerous;
 }
 
-bool condition::is_dangerous_threat(const Missile& threat)   // crank'teyken bana yetişebiliyor
+bool condition::is_dangerous_threat(const Aircraft& own, const Missile& threat, double ata_deg, double safety_nm)
 {
-    const bool can_reach_me_in_crank = (threat.target.catch_margin_if_target_cranks_nm >= 0.0);
-    const bool is_threat_dangerous = (threat.target.is_guided && can_reach_me_in_crank);
+    const double closing_kt = own.kinematics.tas_kt * std::cos(ata_deg * DEG_TO_RAD);
+    const double margin_nm = missile_geometry::catch_margin_nm(threat, closing_kt);
+    const bool is_threat_dangerous = (threat.target.is_guided && margin_nm >= -safety_nm);
     return is_threat_dangerous;
 }
 
 bool condition::has_active_threat(const Aircraft& own)
 {
-    const std::vector<const Missile*>& threats = own.picture.threats;
-    const bool is_any_threat_dangerous = std::any_of(threats.begin(), threats.end(),
-                                                     [](const Missile* threat) { return is_dangerous_threat(*threat); });
+    const bool is_any_threat_dangerous = has_active_threat(own, 0.0);
     return is_any_threat_dangerous;
 }
 
-bool condition::is_dangerous_threat_if_i_go_hot(const Missile& threat)   // füzeye doğru dönsem bana yetişebiliyor; yavaş füze de çarpabilir
-{
-    const bool can_reach_me_hot = (threat.target.catch_margin_if_target_hot_nm >= 0.0);
-    const bool is_threat_dangerous = (threat.target.is_guided && can_reach_me_hot);
-    return is_threat_dangerous;
-}
-
-bool condition::has_active_threat_if_i_go_hot(const Aircraft& own)
+bool condition::has_active_threat(const Aircraft& own, double ata_deg, double safety_nm)
 {
     const std::vector<const Missile*>& threats = own.picture.threats;
     const bool is_any_threat_dangerous = std::any_of(threats.begin(), threats.end(),
-                                                     [](const Missile* threat) { return is_dangerous_threat_if_i_go_hot(*threat); });
+                                                     [&own, ata_deg, safety_nm](const Missile* threat)
+                                                     {
+                                                         return is_dangerous_threat(own, *threat, ata_deg, safety_nm);
+                                                     });
     return is_any_threat_dangerous;
 }
 

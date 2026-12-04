@@ -9,6 +9,8 @@
 
 namespace
 {
+    constexpr double UNGUIDED_THREAT_CONE_DEG = 40.0;   // derece, seeker yarı açısı (30°) + pay; kilitsiz füze bu konideyse hâlâ hedefe geliyor
+
     // Hedefin füzeye doğru ne kadar hızla geldiğini hesaplar.
     // Füzenin burnunun hedefe dönük olduğunu kabul eder.
     //   Parametre: missile: Havadaki füze.
@@ -142,41 +144,67 @@ std::optional<double> missile_geometry::catch_time_left_s(const Missile& missile
 
 // Füzenin kaç saniye sonra pitbull olacağını hesaplar.
 // Kapatılacak mesafe, füze ile hedef arasındaki mesafeden pitbull mesafesi (10 NM) çıkarılarak bulunur.
-//   Parametre: missile: Havadaki füze. Füzenin hedefe olan mesafesi, kapanma hızı, pitbull durumu ve uçuş süresi bu adımda güncellenmiş olmalıdır.
-//   Döndürür:  Füzenin pitbull olmasına kalan süre (s).
-//              Füze zaten pitbull olduysa ya da pitbull mesafesinin içindeyse 0 döndürür.
-//              Füze bitene kadar pitbull mesafesine gelemezse boş döndürür.
-std::optional<double> missile_geometry::pitbull_time_left_s(const Missile& missile)
+//   Parametre: profile: Füze profili (uçuş tablosu ve pitbull mesafesi).
+//              flight_time_s: Füzenin atıldığından beri geçen süre (s). Henüz atılmadıysa 0 verilir.
+//              range_nm: Füze ile hedef arasındaki mesafe (NM).
+//              target_closing_kt: Hedefin füzeye doğru hızı (kt). Artıysa yaklaşır, eksiyse uzaklaşır.
+//   Döndürür:  Füzenin pitbull olmasına kalan süre (s). Pitbull mesafesinin içindeyse 0, erişemezse boş döndürür.
+std::optional<double> missile_geometry::pitbull_time_left_s(const MissileProfile& profile, double flight_time_s, double range_nm, double target_closing_kt)
 {
-    const double gap_nm = missile.target.range_nm - missile.profile.pitbull_range_nm;
+    const double gap_nm = range_nm - profile.pitbull_range_nm;
+    const std::optional<double> pitbull_time_left = time_to_close_s(profile.flight_table, flight_time_s, target_closing_kt, gap_nm);
+    return pitbull_time_left;
+}
+
+std::optional<double> missile_geometry::pitbull_time_left_s(const Missile& missile, double target_closing_kt)
+{
     std::optional<double> pitbull_time_left = 0.0;   // zaten pitbull
     if (!missile.target.is_pitbull)
     {
-        pitbull_time_left = time_to_close_s(missile.profile.flight_table, missile.flight_time_s, target_closing_to_missile_kt(missile), gap_nm);
+        pitbull_time_left = pitbull_time_left_s(missile.profile, missile.flight_time_s, missile.target.range_nm, target_closing_kt);
     }
     return pitbull_time_left;
 }
 
-// Füzenin hedefe ne kadar farkla yetiştiğini ya da yetişemediğini hesaplar.
-// Füzenin bitene kadar kapatabileceği en büyük mesafeden kapatması gereken mesafeyi çıkarır.
-// Kapatılacak mesafe, füze ile hedef arasındaki mesafeden patlama yarıçapı çıkarılarak bulunur.
-//   Parametre: missile: Havadaki füze. Füzenin hedefe olan mesafesi, kapanma hızı ve uçuş süresi bu adımda güncellenmiş olmalıdır.
-//   Döndürür:  Yetişme payı (NM). Artıysa füze hedefe bu kadar farkla yetişir. Eksiyse füze hedefe bu kadar eksik kalır.
-double missile_geometry::catch_margin_nm(const Missile& missile)
+std::optional<double> missile_geometry::pitbull_time_left_s(const Missile& missile)
 {
-    const double gap_nm = missile.target.range_nm - feet_to_nmile(missile.profile.blast_radius_ft);
-    const double margin_nm = most_closed_nm(missile.profile.flight_table, missile.flight_time_s, target_closing_to_missile_kt(missile)) - gap_nm;
+    const std::optional<double> pitbull_time_left = pitbull_time_left_s(missile, target_closing_to_missile_kt(missile));
+    return pitbull_time_left;
+}
+
+// Füzenin hedefe ne kadar farkla yetiştiğini ya da yetişemediğini hesaplar.
+// Füzenin bitene kadar kapatabileceği en büyük mesafeden (mesafe − patlama yarıçapı) çıkarılır.
+//   Parametre: profile: Füze profili (uçuş tablosu ve patlama yarıçapı).
+//              flight_time_s: Füzenin atıldığından beri geçen süre (s). Henüz atılmadıysa 0 verilir.
+//              range_nm: Füze ile hedef arasındaki mesafe (NM).
+//              target_closing_kt: Hedefin füzeye doğru hızı (kt). Senaryoyu bu seçer: crank'te TAS·cos(crank ATA), hot'ta TAS.
+//   Döndürür:  Yetişme payı (NM). Artıysa füze bu kadar farkla yetişir, eksiyse bu kadar eksik kalır.
+double missile_geometry::catch_margin_nm(const MissileProfile& profile, double flight_time_s, double range_nm, double target_closing_kt)
+{
+    const double gap_nm = range_nm - feet_to_nmile(profile.blast_radius_ft);
+    const double margin_nm = most_closed_nm(profile.flight_table, flight_time_s, target_closing_kt) - gap_nm;
     return margin_nm;
 }
 
-// Hedef füzeye doğru belli bir hızla gelirse füzenin hedefe ne kadar farkla yetişeceğini hesaplar.
-// Kapatılacak mesafe, füze ile hedef arasındaki mesafeden patlama yarıçapı çıkarılarak bulunur.
-//   Parametre: missile: Havadaki füze. Füzenin hedefe olan mesafesi ve uçuş süresi bu adımda güncellenmiş olmalıdır.
-//              target_closing_kt: Hedefin füzeye doğru hızı (kt). Senaryoyu bu seçer: crank'te TAS·cos(crank ATA), hot'ta TAS.
-//   Döndürür:  Yetişme payı (NM). Artıysa füze hedefe bu kadar farkla yetişir. Eksiyse bu senaryoda yetişemez.
-double missile_geometry::catch_margin_if_target_closes_nm(const Missile& missile, double target_closing_kt)
+double missile_geometry::catch_margin_nm(const Missile& missile, double target_closing_kt)
 {
-    const double gap_nm = missile.target.range_nm - feet_to_nmile(missile.profile.blast_radius_ft);
-    const double margin_nm = most_closed_nm(missile.profile.flight_table, missile.flight_time_s, target_closing_kt) - gap_nm;
+    const double margin_nm = catch_margin_nm(missile.profile, missile.flight_time_s, missile.target.range_nm, target_closing_kt);
     return margin_nm;
+}
+
+double missile_geometry::catch_margin_nm(const Missile& missile)
+{
+    const double margin_nm = catch_margin_nm(missile, target_closing_to_missile_kt(missile));
+    return margin_nm;
+}
+
+// Füzenin hedefe kilitli ya da kilitsizken burnunun hedefe dönük olup olmadığını kontrol eder.
+//   Parametre: threat: Havadaki düşman füzesi.
+//              target: Füzenin hedefi olan uçak.
+//   Döndürür:  Füze kilitliyse ya da kilitsizken (inertial/none) burnu hedefe UNGUIDED_THREAT_CONE_DEG içinde dönükse true döndürür.
+bool missile_geometry::is_threat_tracking_or_aimed(const Missile& threat, const Aircraft& target)
+{
+    const double missile_ata_deg = std::abs(geometry::ata_deg(threat.kinematics, target.kinematics));
+    const bool is_aimed_at_target = (threat.target.is_guided || missile_ata_deg <= UNGUIDED_THREAT_CONE_DEG);
+    return is_aimed_at_target;
 }

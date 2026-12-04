@@ -18,7 +18,7 @@ max_g: 30.0                    # OPRF max-g; analiz s.30 (30 g tutma) ile uyumlu
 
 # --- Uçuş sınırları ---
 min_guide_mach: 0.6            # OPRF min-speed-for-guiding-mach: altında güdüm yok, yanma sonrası kayıp sayılır
-self_destruct_s: 110.0         # OPRF self-destruct-time-sec (OPRF notu: "guess")
+self_destruct_s: 150.0         # OPRF self-destruct-time-sec (10 km'de Mach 0.6 sınırına kadar uçabilmesi için 150 s)
 arming_s: 1.6                  # OPRF arming-time-sec
 
 # --- Güdüm / arayıcı / tapa parametreleri (fonksiyonları kullanıcı yazacak) ---

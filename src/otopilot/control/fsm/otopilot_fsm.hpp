@@ -1,5 +1,7 @@
 #pragma once
 
+#include <optional>
+
 #include "control/fsm/decisions_fsm.hpp"
 #include "control/maneuvers/maneuvers.hpp"
 #include "model/aircraft.hpp"
@@ -10,7 +12,7 @@
 class OtopilotFSM
 {
 public:
-    void step(Aircraft& own);   // yazdıkları: own.command, own.state, atış emri
+    void step(Aircraft& own, double sim_time_s);   // yazdıkları: own.command, own.state, atış emri
 
 private:
     void step_commit(Aircraft& own);
@@ -22,8 +24,8 @@ private:
     void step_chase(Aircraft& own);
     void step_recommit(Aircraft& own);
     void step_reassess_mid_engagement(Aircraft& own);
-    void step_reassess_after_out(Aircraft& own);
-    void step_reassess_after_defence(Aircraft& own);
+    void step_reassess_after_out(Aircraft& own, double sim_time_s);
+    void step_reassess_after_defence(Aircraft& own, double sim_time_s);
     void step_reassess_enemy_cold(Aircraft& own);
     void step_abort(Aircraft& own);
 
@@ -39,5 +41,8 @@ private:
 
     Maneuvers maneuvers_;
     OtopilotState state_ = OtopilotState::Commit;
+    SupportExit support_exit_ = SupportExit::Dor;   // son atışın tehditsiz destek çıkış sınırı
+    std::optional<double> recommit_wait_start_s_;   // s, ReassessAfterOut/Defence beklemesinin başladığı sim saati
+    bool cold_defend_out_done_ = false;             // ColdDefend'de ilk out dönüşü tamamlandı mı; tamamlanınca Drag'a geçilir
     bool transitioned_this_step_ = false;   // bu adımda geçiş yazıldı; devam kaydı onu ezmesin
 };

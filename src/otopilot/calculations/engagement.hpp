@@ -43,6 +43,7 @@ namespace engagement
     double mar_nm(const Aircraft& own, const Aircraft& enemy, double ata_deg);       // aynısı, ata_deg'den out
     bool in_mar(const Aircraft& own, const Aircraft& enemy);                         // menzil ≤ MAR
     double mrr_nm(const Aircraft& own, const Aircraft& enemy);                       // NM, Cold Ops'ta: buradan recommit yapıp atarsam sonraki out'ta kaçabilirim
+    double drr_nm(const Aircraft& own, const Aircraft& enemy);                       // NM, Desired Recommit Range: buradan recommit yapınca TR dışında kalıp DOR destekli atabilirim
     double dr_nm(const Aircraft& own, const Aircraft& enemy);                        // NM, R_cold + notch süresince düşmanın TAS'ıyla yaklaşması + 0,5 NM
     double dor_nm(const Aircraft& own, const Aircraft& enemy);                       // NM, MAR + recommit dönüşüm süresince düşmanın TAS'ıyla yaklaşması + 0,5 NM
     double dor_nm(const Aircraft& own, const Aircraft& enemy, double ata_deg);       // aynısı, MAR ata_deg'den out
