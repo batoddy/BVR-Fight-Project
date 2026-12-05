@@ -31,19 +31,29 @@ class EnemyMissile:
     is_active: bool = False          # pitbull: kendi arayıcısıyla güdülüyor
     flight_time_s: float = 0.0
     kinematics: Kinematics | None = None
+    acceleration_kt_s: float = 0.0   # hız değişimi (iki tick arası hız farkı / süre); + hızlanıyor (motor yanıyor)
+    previous_speed_kt: float = 0.0   # bir önceki tick'teki hız: ivme için hafıza
+    outcome: str | None = None       # hit / lost (ended olunca): bana isabet etti mi
 
 
 class Picture:
-    def __init__(self, max_missile_slots):
+    # aircraft_types: {uçak id: tip}, senaryodan. Düşmanın profili (radar gimbal'i) buradan bulunur.
+    def __init__(self, max_missile_slots, aircraft_types):
         self.max_missile_slots = max_missile_slots
+        self.aircraft_types = aircraft_types
         self.own_id = None
         self.profile = None                # AircraftProfile: paketteki uçak tipinden (C++'ta hello'daki tip)
         self.own = None                    # Kinematics
         self.health = 1
+        self.load_factor_g = 1.0           # paketten: yediğim g (JSBSim gövde normal yükü)
+        self.turn_rate_dps = 0.0           # paketten: heading değişim hızı, + sağa
+        self.longitudinal_accel_g = 0.0    # paketten: gövde ekseni boyunca ivme, g
+        self.time_s = None                 # son paketin zamanı: füze ivmesinin süre farkı için
         self.applied_command = None        # sim'in son uyguladığı komut (paket biçimi, SI); manevralar buradan başlar
         self.events = []                   # son step'in olayları
         self.enemy_id = None
         self.enemy = None                  # Kinematics; görülmüyorsa None
+        self.enemy_profile = None          # AircraftProfile: düşmanın tipinden
         self.range_2d_nm = 0.0             # aşağıdaki alanlar world.cpp compute_picture ile aynı
         self.range_3d_nm = 0.0
         self.bearing_deg = 0.0
@@ -69,17 +79,23 @@ class Picture:
         threat = in_flight[0] if in_flight else None
         return threat
 
-    def update(self, packet):
+    # Her tick koşucu çağırır. time_s: bu paketin zamanı (füze ivmesi iki tick arasındaki farktan hesaplanır).
+    def update(self, packet, time_s):
+        previous_time_s = self.time_s
+        self.time_s = time_s
         own = packet["own"]
         self.own_id = own["id"]
         self.profile = aircraft_profile(own["type"])
         self.own = Kinematics.from_packet(own["kinematics"])
         self.health = own["health"]
+        self.load_factor_g = own["load_factor_g"]
+        self.turn_rate_dps = own["turn_rate_dps"]
+        self.longitudinal_accel_g = own["longitudinal_accel_g"]
         self.applied_command = own["applied_command"]
         self.events = packet["events"]
         self._update_enemy(packet["contacts"])
         self._update_own_missiles(packet["weapons"])
-        self._update_enemy_missiles(packet["warnings"])
+        self._update_enemy_missiles(packet["warnings"], previous_time_s)
 
     def _update_enemy(self, contacts):
         """1v1: ilk iz düşmandır. Sensörsüz kipte iz gerçek konumdur."""
@@ -87,6 +103,7 @@ class Picture:
         if (contacts):
             contact = contacts[0]
             self.enemy_id = contact["id"]
+            self.enemy_profile = aircraft_profile(self.aircraft_types[self.enemy_id])
             self.enemy = Kinematics.from_packet(contact["kinematics"])
             self.range_2d_nm = geometry.range_2d_nm(self.own, self.enemy)
             self.range_3d_nm = geometry.range_3d_nm(self.own, self.enemy)
@@ -112,18 +129,28 @@ class Picture:
             missile.outcome = weapon["outcome"]
             missile.kinematics = Kinematics.from_packet(weapon["kinematics"]) if weapon["kinematics"] else None
 
-    def _update_enemy_missiles(self, warnings):
-        """Uyarıdaki füzeyi kendi yuvasına yaz; ilk kez görülen ilk boş yuvaya girer. Listeden düşen uçuştaki füze biter."""
+    # Uyarıdaki füzeyi kendi yuvasına yaz; ilk kez görülen ilk boş yuvaya girer. Listeden düşen uçuştaki füze biter.
+    # Füze ivmesi: füze bir önceki tick'te de uçuştaysa hız farkı / süre; ilk görüldüğü tick'te 0.
+    # Biten füzenin sonucu: aynı pakette onun hit_received olayı varsa hit, yoksa lost (ıskaladı).
+    def _update_enemy_missiles(self, warnings, previous_time_s):
         warned_ids = {warning["missile_id"] for warning in warnings}
         for warning in warnings:
             missile = self._enemy_slot_for(warning["missile_id"])
+            was_in_flight = (missile.state == "in_flight")
             missile.state = "in_flight"
             missile.is_active = warning["is_active"]
             missile.flight_time_s = warning["flight_time_s"]
             missile.kinematics = Kinematics.from_packet(warning["kinematics"])
+            speed_kt = geometry.speed_kt(missile.kinematics)
+            missile.acceleration_kt_s = 0.0
+            if (was_in_flight and previous_time_s is not None and self.time_s > previous_time_s):
+                missile.acceleration_kt_s = (speed_kt - missile.previous_speed_kt) / (self.time_s - previous_time_s)
+            missile.previous_speed_kt = speed_kt
+        hit_missile_ids = {event["missile_id"] for event in self.events if event["type"] == "hit_received"}
         for missile in self.enemy_missiles:
             if (missile.state == "in_flight" and missile.missile_id not in warned_ids):
-                missile.state = "ended"                                  # isabet ettiyse hit_received olayı ayrıca gelir
+                missile.state = "ended"
+                missile.outcome = "hit" if (missile.missile_id in hit_missile_ids) else "lost"
 
     def _enemy_slot_for(self, missile_id):
         known = [missile for missile in self.enemy_missiles if missile.missile_id == missile_id]

@@ -1,13 +1,20 @@
-"""Ödül. Şimdilik yalnız bölüm sonunda: vuruldu / kaçırdı. Ara ödüller sonra burada denenecek."""
-SURVIVED_REWARD = 1.0    # füze bitti, ajan sağ
-HIT_REWARD = -1.0        # vuruldu (ya da yere çarptı)
+"""Ödül: ajanın neyi iyi, neyi kötü saydığını öğrendiği tek sinyal.
+Şimdilik yalnız bölüm sonunda. Ara ödüller sonra burada denenecek; gereken koşul env/conditions.py'ye eklenir.
+Değerler config/agent.yaml → reward."""
+from otopilot_agent.env.conditions import episode_outcome
 
 
-def step_reward(is_terminated, is_agent_down):
-    """Ara adımlar ve kesilen bölüm (atış olmadı) 0."""
+# Ortam her step()'in sonunda çağırır. Bölüm sonunda sonuca göre ödül; ara adımda ya da kesilen bölümde 0.
+#   vuruldu → hit (mavi düştü; kırmızı da düşmüş olabilir)
+#   düşürdü → enemy_down
+#   kaçtı   → survived
+def step_reward(runner, episode_settings, reward_settings):
+    outcome = episode_outcome(runner, episode_settings)
     reward = 0.0
-    if (is_terminated and is_agent_down):
-        reward = HIT_REWARD
-    elif (is_terminated):
-        reward = SURVIVED_REWARD
+    if (outcome == "vuruldu"):
+        reward = reward_settings.hit
+    elif (outcome == "düşürdü"):
+        reward = reward_settings.enemy_down
+    elif (outcome == "kaçtı"):
+        reward = reward_settings.survived
     return reward

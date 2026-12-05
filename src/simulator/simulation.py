@@ -75,6 +75,8 @@ class Simulation:
         command = plane.command
         own = dict(id=plane.key, name=plane.name, type=plane.type, team=plane.team, health=plane.health,
                    kinematics=plane.model.kinematics(), load_factor_g=plane.model.load_factor,
+                   turn_rate_dps=plane.model.turn_rate_dps,                 # RL ajanı gözlemi: dönüş hızı
+                   longitudinal_accel_g=plane.model.longitudinal_accel_g,   # RL ajanı gözlemi: ileri ivme
                    fuel_kg=plane.model.fuel_kg,
                    applied_command=dict(mode=command.mode, heading_deg=command.heading_deg,
                                         altitude_m=command.altitude_m, throttle=command.throttle,

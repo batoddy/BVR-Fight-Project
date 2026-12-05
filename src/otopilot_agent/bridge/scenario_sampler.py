@@ -1,29 +1,30 @@
 """Bölüm başlangıcı örnekleyici: config/scenario.yaml'ı temel alır, her bölümde rastgele seçilen değerleri üstüne yazar.
-L0: yalnız kırmızının atış menzili değişir. Açı, irtifa ve hız scenario.yaml'daki gibi kalır.
-Bölüm START_RANGE_NM'den başlar: kırmızı maviden o kadar uzağa, tam kuzeyine konur; atıştan önceki uçuş da bölümün parçası."""
+L0: yalnız rakibin atış menzili değişir. Açı, irtifa ve hız scenario.yaml'daki gibi kalır.
+Bölüm start_range_nm'den başlar: rakip ajandan o kadar uzağa, tam kuzeyine konur; atıştan önceki uçuş da bölümün parçası.
+Ayarlar config/agent.yaml → episode."""
 import copy
 import math
 from dataclasses import dataclass
 
 from otopilot_agent.bridge.geometry import EARTH_RADIUS_NM
 
-FIRE_RANGE_BAND_NM = (10.0, 30.0)   # kırmızının atış menzili bu aralıkta düzgün dağılır
-START_RANGE_NM = 35.0               # bölüm başı mesafe (~1170 kt yaklaşmayla atışa ~15-77 s); sim ayarı, veri değil
-
 
 @dataclass
 class EpisodeSetup:
     scenario: dict          # sim biçiminde senaryo: EpisodeRunner'a gider
-    fire_range_nm: float    # bu bölümde kırmızının atış menzili: ShooterPilot'a gider
+    fire_range_nm: float    # bu bölümde rakibin atış menzili: ShooterPilot'a gider
 
 
-def sample_episode(base_scenario, rng):
-    """rng: numpy Generator; ortam reset(seed) ile tohumlar, aynı tohum aynı bölümü verir."""
-    fire_range_nm = float(rng.uniform(*FIRE_RANGE_BAND_NM))
-    scenario = copy.deepcopy(base_scenario)                                  # temel senaryo bölümler arasında değişmez
-    blue_spawn = scenario["agents"]["blue"]["spawn"]
-    red_spawn = scenario["agents"]["red"]["spawn"]
-    red_spawn["lat"] = blue_spawn["lat"] + math.degrees(START_RANGE_NM / EARTH_RADIUS_NM)   # aynı meridyende kuzeye: 1 NM ≈ 1/60°
-    red_spawn["long"] = blue_spawn["long"]
+# Bir bölüm örnekler. rng: numpy Generator; ortam reset(seed) ile tohumlar, aynı tohum aynı bölümü verir.
+# fire_range_nm verilirse (sınav uçuşu) rastgele seçilmez. Temel senaryo kopyalanır, kendisi bölümler arasında değişmez.
+def sample_episode(base_scenario, episode_settings, rng, fire_range_nm=None):
+    if (fire_range_nm is None):
+        fire_range_nm = float(rng.uniform(*episode_settings.fire_range_band_nm))
+    scenario = copy.deepcopy(base_scenario)
+    agent_spawn = scenario["agents"][episode_settings.agent_id]["spawn"]
+    enemy_spawn = scenario["agents"][episode_settings.enemy_id]["spawn"]
+    start_range_deg = math.degrees(episode_settings.start_range_nm / EARTH_RADIUS_NM)   # aynı meridyende: 1 NM ≈ 1/60°
+    enemy_spawn["lat"] = agent_spawn["lat"] + start_range_deg
+    enemy_spawn["long"] = agent_spawn["long"]
     setup = EpisodeSetup(scenario, fire_range_nm)
     return setup

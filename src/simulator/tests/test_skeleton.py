@@ -16,7 +16,8 @@ from simulator.simulation import Simulation
 KIN_KEYS = {"lat_deg", "lon_deg", "alt_m", "yaw_deg", "pitch_deg", "roll_deg", "tas_mps", "mach",
             "velocity_ned_mps"}                                     # docs/mimari/MESAJ_PROTOKOLU_V2.md KIN
 PACKET_KEYS = {"own", "rwr", "weapons", "contacts", "warnings", "events"}
-OWN_KEYS = {"id", "name", "type", "team", "health", "kinematics", "load_factor_g", "fuel_kg", "applied_command"}
+OWN_KEYS = {"id", "name", "type", "team", "health", "kinematics", "load_factor_g", "turn_rate_dps", "longitudinal_accel_g",
+            "fuel_kg", "applied_command"}
 WEAPON_KEYS = {"slot", "id", "designation", "state", "request_id", "target_id", "flight_time_s", "kinematics",
                "guidance_mode", "is_locked", "is_pitbull", "outcome"}
 

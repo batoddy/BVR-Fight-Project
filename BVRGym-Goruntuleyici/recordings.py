@@ -8,6 +8,7 @@ import csv
 import hashlib
 import json
 import math
+import os   # alt klasör: os.path.commonpath
 from pathlib import Path
 import re
 import threading
@@ -634,10 +635,18 @@ class RecordingStore:
                 continue
         # En yeni kayıt en üstte; aynı anda yazılanlar ada göre sabit sırada kalır.
         entries.sort(key=lambda entry: (-entry['modified'], entry['name']))
+        entries = folder_entries(root, directories[1:]) + entries   # alt klasör: uçuş içeren klasörler listenin başında
         return entries
 
+    def change_directory_up(self):
+        """Katalog kökünü bir üst klasöre taşır (menüdeki "↑ üst klasör")."""
+        with self.lock:
+            parent = self.catalog_root.parent
+        self.change_directory(str(parent))
+        return str(parent)
+
     def delete_catalog(self, identity):
-        entry = next((entry for entry in self.catalog() if entry['id'] == identity), None)
+        entry = next((entry for entry in self.catalog() if entry['id'] == identity and entry.get('kind') != 'folder'), None)   # alt klasör: klasör satırı silinemez
         if entry is None:
             raise ValueError('Kayıt bulunamadı; dizini ve listeyi kontrol et')
         directory = Path(entry['path'])
@@ -650,7 +659,7 @@ class RecordingStore:
             directory.rmdir()
 
     def open_catalog(self, identity):
-        entry = next((entry for entry in self.catalog() if entry['id'] == identity), None)
+        entry = next((entry for entry in self.catalog() if entry['id'] == identity and entry.get('kind') != 'folder'), None)   # alt klasör: klasör satırı açılmaz, içine girilir
         if entry is None:
             raise ValueError('Kayıt bulunamadı; dizini ve listeyi kontrol et')
         directory = Path(entry['path'])
@@ -805,3 +814,51 @@ class RecordingStore:
             if self.live_status is not None:
                 self.live_status = dict(self.live_status, **reply['status'])
         return reply
+
+
+# ---------------------------------------------------------------------------
+# ALT KLASÖR: kökün altındaki uçuşlar (ör. recordings/agent/<koşu>/ucuslar/<uçuş>) menüde klasör satırı olarak görünür
+# ---------------------------------------------------------------------------
+FOLDER_SCAN_DEPTH = 5   # kökün çocuğundan en fazla bu kadar seviye aşağı bakılır
+
+
+def flight_directories(directory, depth=FOLDER_SCAN_DEPTH):
+    """directory altındaki uçuş klasörleri (nesne CSV'si olan); uçuş klasörünün içine inilmez."""
+    flights = []
+    try:
+        children = sorted(p for p in directory.iterdir() if p.is_dir())
+    except OSError:
+        children = []
+    for child in children:
+        if object_files(child):
+            flights.append(child)
+        elif depth > 1:
+            flights += flight_directories(child, depth - 1)
+    return flights
+
+
+def folder_entry(root, child):
+    """Uçuş içeren alt klasörün menü satırı; tek yola inen ara klasörler birleşir (agent / koşu / ucuslar)."""
+    flights = flight_directories(child)
+    entry = None
+    if flights:
+        target = Path(os.path.commonpath(flights))
+        target = target.parent if target in flights else target   # tek uçuş: içine değil bulunduğu klasöre girilir
+        modified = max((p.stat().st_mtime for flight in flights for p in recording_files(flight)), default=0)
+        entry = dict(id='folder:' + hashlib.sha256(str(target).encode()).hexdigest()[:24], kind='folder',
+                     name=' / '.join(target.relative_to(root).parts), path=str(target), flights=len(flights),
+                     modified=modified)
+    return entry
+
+
+def folder_entries(root, children):
+    """Kendisi uçuş olmayan çocuk klasörlerden klasör satırları; en yeni uçuşu olan en üstte."""
+    entries = []
+    for child in sorted(children):
+        try:
+            entry = None if object_files(child) else folder_entry(root, child)
+        except OSError:
+            entry = None
+        entries += [entry] if entry else []
+    entries.sort(key=lambda entry: (-entry['modified'], entry['name']))
+    return entries

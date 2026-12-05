@@ -1,0 +1,35 @@
+# RL ajanının deney ayarları (L0: füzeden kaçış). config/settings.py okur.
+# Hepsi sim / deney ayarı, veri değil. Gözlem ölçekleri ve eylem listesi burada değil:
+# onlar eğitilmiş modelin parçası (env/observation.py, env/actions.py), değişirse eski model çalışmaz.
+
+episode:
+  scenario: scenario.yaml          # config/ altındaki sim senaryosu; örnekleyici her bölüm bunun kopyasını değiştirir
+  agent_id: blue                   # ajanın uçurduğu uçak
+  enemy_id: red                    # rakip (kovalar, atar, crank'le güdümü sürer)
+  max_missile_slots: 6             # gözlemdeki düşman füze yuvası sayısı
+  decision_ticks: 24               # karar aralığı: 24 × 1/12 s = 2 s
+  start_range_nm: 35               # bölüm başı mesafe (kırmızı mavinin tam kuzeyinde)
+  fire_range_band_nm: [10, 30]     # kırmızının atış menzili her bölüm bu aralıkta düzgün dağılır
+  fire_time_limit_s: 180           # bu sürede atış olmazsa bölüm kesilir (sonuçsuz)
+
+reward:
+  survived: 1.0                    # kırmızının füzesi bitti, ajan sağ
+  hit: -1.0                        # vuruldu (ya da yere çarptı); ikisi birden düşerse de bu
+  enemy_down: 2.0                  # kırmızıyı düşürdü, ajan sağ
+
+training:
+  total_timesteps: 500000          # toplam ajan kararı (her biri 2 s uçuş)
+  n_envs: 14                       # paralel ortam sayısı = kullanılan çekirdek
+  seed: 0                          # aynı tohum aynı eğitim
+  # PPO ayarları; n_steps ve batch_size dışındakiler SB3 varsayılanı
+  learning_rate: 0.0003
+  n_steps: 512                     # her ortamın güncelleme öncesi topladığı karar; güncelleme başına 14 × 512 = 7168 karar
+  batch_size: 256
+  n_epochs: 10
+  gamma: 0.99                      # gelecekteki ödülün indirimi
+  ent_coef: 0.0                    # keşif teşviki (0 = yok)
+  # izleme
+  eval_interval_steps: 50000       # bu kadar kararda bir sınav: ajan rastgelelik kapalı uçar
+  eval_episodes: 56                # sınav uçuşu sayısı; atış menzilleri 10-30 NM arasına eşit dağılır (14 ortama eşit bölünür)
+  checkpoint_interval_steps: 25000 # bu kadar kararda bir model modeller/ara/ altına saklanır
+  exam_recorded_ranges_nm: [12, 18, 24, 29]   # sınavda bu menzillere en yakın uçuşlar ucuslar/ altına kaydedilir

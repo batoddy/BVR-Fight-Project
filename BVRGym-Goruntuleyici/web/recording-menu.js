@@ -15,7 +15,9 @@ export function setupRecordingMenu({open,current}){
     try{
       const entries=await api('/api/recordings');
       const library=el('recording-library');library.replaceChildren();
-      for(const entry of entries){
+      library.append(folderRow({name:'↑ üst klasör',up:true}));   // alt klasör: kökten bir üste
+      for(const entry of entries.filter(entry=>entry.kind==='folder'))library.append(folderRow(entry));
+      for(const entry of entries.filter(entry=>entry.kind!=='folder')){
         const row=document.createElement('div');row.className='library-row';
         const button=document.createElement('button');button.className='library-item';
         const content=document.createElement('div'),title=document.createElement('strong'),subtitle=document.createElement('span');
@@ -42,9 +44,32 @@ export function setupRecordingMenu({open,current}){
         };
         row.append(button,remove);library.append(row);
       }
-      if(!entries.length)library.textContent='Bu dizinde CSV kaydı bulunamadı. Kayıtlar alt klasörlere kaydedildiğinde Yenile ile listeleyebilirsin.';
+      if(!entries.length)library.append('Bu dizinde CSV kaydı bulunamadı. Kayıtlar alt klasörlere kaydedildiğinde Yenile ile listeleyebilirsin.');
       filter();
     }catch(exc){error(exc.message);}
+  }
+  // ALT KLASÖR: klasör satırına tıklamak kayıt dizinini o klasöre taşır (açık uçuş değişmez); "↑ üst klasör" bir üste çıkar.
+  function folderRow(entry){
+    const row=document.createElement('div');row.className='library-row';
+    const button=document.createElement('button');button.className='library-item library-folder'+(entry.up?' library-up':'');
+    const content=document.createElement('div'),title=document.createElement('strong');
+    title.textContent=entry.name;content.append(title);
+    if(!entry.up){const subtitle=document.createElement('span');subtitle.textContent=entry.flights+' uçuş · Klasör';content.append(subtitle);}
+    button.title=entry.path||'Bir üst klasör';button.append(content);
+    button.onclick=()=>enterDirectory(entry.up?{up:true}:{path:entry.path},button);
+    row.append(button);
+    return row;
+  }
+  async function enterDirectory(payload,button){
+    if(!busy){
+      busy=true;button.disabled=true;error('');
+      try{
+        const result=await api('/api/directory',payload);const path=result.path||payload.path;
+        try{localStorage.setItem(storageKey,path);}catch{}
+        el('record-source').textContent=path;el('record-search').value='';
+        busy=false;await refresh();
+      }catch(exc){error(exc.message);}finally{busy=false;button.disabled=false;}
+    }
   }
   function filter(){const query=el('record-search').value.toLocaleLowerCase('tr').trim();for(const item of el('recording-library').querySelectorAll('.library-row'))item.hidden=Boolean(query&&!item.textContent.toLocaleLowerCase('tr').includes(query));}
   el('change-directory').onclick=async()=>{

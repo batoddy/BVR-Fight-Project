@@ -12,10 +12,12 @@ CALCULATIONS_SOURCE = "RL ajanı (otopilot_agent: state, phase = manevra, decisi
 
 
 class EpisodeRecorder:
-    def __init__(self, session, scenario, name):
+    # recording_path: kaydın klasörü, örn. recordings/agent_trial_<tarih> ya da recordings/agent/<deney>/ucuslar/<ad>.
+    # Klasör zaten varsa hata: kayıt üzerine yazılmaz.
+    def __init__(self, session, scenario, recording_path):
         self.session = session
-        self.recorder = Recorder(RECORDINGS_DIRECTORY, scenario=scenario, name=name,
-                                 calculations_source=CALCULATIONS_SOURCE)   # recordings/<name>/; aynı ad varsa hata
+        self.recorder = Recorder(recording_path.parent, scenario=scenario, name=recording_path.name,
+                                 calculations_source=CALCULATIONS_SOURCE)
         self.recorder.record(session.simulation)                         # ilk snapshot: bölümün başı
 
     @property

@@ -40,6 +40,7 @@ class Kinematics:
     altitude_ft: float
     heading_deg: float                # ±180, 0 kuzey, + doğu
     pitch_deg: float
+    roll_deg: float                   # yatış: + sağa; füzede 0
     tas_kt: float
     mach: float
     velocity_ned_kt: tuple            # (kuzey, doğu, aşağı)
@@ -53,6 +54,7 @@ class Kinematics:
                          altitude_ft=packet_kinematics["alt_m"] / METERS_PER_FOOT,
                          heading_deg=wrap_180(packet_kinematics["yaw_deg"]),      # 0..360 → ±180
                          pitch_deg=packet_kinematics["pitch_deg"],
+                         roll_deg=packet_kinematics["roll_deg"],
                          tas_kt=packet_kinematics["tas_mps"] * meters_per_second_to_kt,
                          mach=packet_kinematics["mach"],
                          velocity_ned_kt=(north_mps * meters_per_second_to_kt, east_mps * meters_per_second_to_kt,
@@ -148,6 +150,13 @@ def flank_heading_deg(own, picture, target_ta_deg, range_nm, response_s):
     if (abs(desired_north_kt) >= MIN_GUIDANCE_SPEED_KT or abs(desired_east_kt) >= MIN_GUIDANCE_SPEED_KT):
         heading_deg = math.degrees(math.atan2(desired_east_kt, desired_north_kt))
     return heading_deg
+
+
+def speed_kt(kinematics):
+    """Hız vektörünün büyüklüğü (3B), kt."""
+    north_kt, east_kt, down_kt = kinematics.velocity_ned_kt
+    speed = math.sqrt(north_kt ** 2 + east_kt ** 2 + down_kt ** 2)
+    return speed
 
 
 def dot(first, second):

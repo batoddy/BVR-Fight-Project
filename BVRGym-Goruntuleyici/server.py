@@ -91,6 +91,10 @@ def make_server(store, port=8765, directory_picker=choose_directory):
                         store.change_directory(selected)
                     self.send_data(200, json.dumps({'cancelled': not bool(selected), 'path': str(store.catalog_root)}, ensure_ascii=False).encode('utf-8'), 'application/json; charset=utf-8')
                     return
+                elif request.path == '/api/directory' and payload.get('up'):   # alt klasör: "↑ üst klasör"
+                    path = store.change_directory_up()
+                    self.send_data(200, json.dumps({'ok': True, 'path': path}, ensure_ascii=False).encode('utf-8'), 'application/json; charset=utf-8')
+                    return
                 elif request.path == '/api/directory':
                     store.change_directory(payload.get('path'))
                 elif request.path == '/api/delete':

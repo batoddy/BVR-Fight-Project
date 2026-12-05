@@ -16,13 +16,15 @@ class EpisodeResult:
 
 
 class EpisodeRunner:
-    def __init__(self, scenario, pilots, max_missile_slots, recording_name=None):
+    # recording_path: kaydın klasörü (Path); None ise kayıt yok (eğitim: hız).
+    def __init__(self, scenario, pilots, max_missile_slots, recording_path=None):
         self.session = Session(scenario)
         self.pilots = pilots                                                     # {uçak id: Pilot}; id'ler senaryodaki uçaklar
-        self.pictures = {aircraft_id: Picture(max_missile_slots) for aircraft_id in pilots}
-        self.recorder = None                                                     # eğitimde kayıt yok: hız
-        if (recording_name is not None):
-            self.recorder = EpisodeRecorder(self.session, scenario, recording_name)   # recordings/<recording_name>/
+        aircraft_types = {aircraft_id: agent["type"] for aircraft_id, agent in scenario["agents"].items()}
+        self.pictures = {aircraft_id: Picture(max_missile_slots, aircraft_types) for aircraft_id in pilots}
+        self.recorder = None
+        if (recording_path is not None):
+            self.recorder = EpisodeRecorder(self.session, scenario, recording_path)
         self.events = []
         self._update_pictures()                                                  # ilk paket: spawn durumu
 
@@ -56,7 +58,7 @@ class EpisodeRunner:
 
     def _update_pictures(self):
         for aircraft_id, picture in self.pictures.items():
-            picture.update(self.session.packet(aircraft_id))
+            picture.update(self.session.packet(aircraft_id), self.session.time_s)
             self.events += [(self.session.time_s, aircraft_id, event) for event in picture.events]
 
     def close(self):
@@ -71,14 +73,18 @@ class EpisodeRunner:
         self.close()
 
 
-FIRE_TIME_LIMIT_S = 180.0   # bu sürede atış olmazsa bölüm kesilir: atışsız bölüm kaçış eğitiminde boşa koşar; sim ayarı, veri değil
-
-
 def fired_missile_states(runner):
     """Atılmış (uçuşta ya da bitmiş) tüm füzelerin durumları, iki uçağınki birlikte."""
     own_missiles = [missile for picture in runner.pictures.values() for missile in picture.own_missiles]
     fired_states = [missile.state for missile in own_missiles if missile.state in ("in_flight", "ended")]
     return fired_states
+
+
+def has_fired(runner, aircraft_id):
+    """Bu uçak en az bir füze attı mı (füze uçuşta ya da bitmiş)."""
+    own_missiles = runner.pictures[aircraft_id].own_missiles
+    is_fired = any(missile.state in ("in_flight", "ended") for missile in own_missiles)
+    return is_fired
 
 
 def fired_missiles_are_over(runner):
@@ -88,13 +94,13 @@ def fired_missiles_are_over(runner):
     return is_over
 
 
-def fire_time_limit_passed(runner):
-    """FIRE_TIME_LIMIT_S doldu ve hiç atış olmadı."""
-    is_passed = (not fired_missile_states(runner) and runner.session.time_s >= FIRE_TIME_LIMIT_S)
+def fire_time_limit_passed(runner, fire_time_limit_s):
+    """fire_time_limit_s doldu ve hiç atış olmadı (config/agent.yaml → episode)."""
+    is_passed = (not fired_missile_states(runner) and runner.session.time_s >= fire_time_limit_s)
     return is_passed
 
 
-def evasion_episode_is_over(runner):
+def evasion_episode_is_over(runner, fire_time_limit_s):
     """L0 bitişi: atılan füze bitti ya da süre içinde atış olmadı."""
-    is_over = (fired_missiles_are_over(runner) or fire_time_limit_passed(runner))
+    is_over = (fired_missiles_are_over(runner) or fire_time_limit_passed(runner, fire_time_limit_s))
     return is_over

@@ -108,6 +108,14 @@ class JSBSimModel:
         return self.fdm["forces/load-factor"]        # g, gövde normal yükü
 
     @property
+    def turn_rate_dps(self):
+        return math.degrees(self.fdm["velocities/psidot-rad_sec"])   # heading'in değişim hızı, °/s; + sağa (saat yönü)
+
+    @property
+    def longitudinal_accel_g(self):
+        return self.fdm["accelerations/n-pilot-x-norm"]              # gövde ekseni boyunca yük, g; + hızlanıyor (itki > sürükleme)
+
+    @property
     def qbar_pa(self):
         return self.fdm["aero/qbar-psf"] * 47.880259   # dinamik basınç; 1 lbf/ft² = 47.880259 Pa
 

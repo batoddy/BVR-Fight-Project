@@ -12,7 +12,7 @@ agents:
     type: F16
     team: Blue
     ammo:
-      aim120c5: 0              # kaçış görevi: mavi atmaz
+      aim120c5: 1              # kırmızıyla eşit: tek atış
     throttle: 0.45             # 0..0.5 normal güç, 0.5..1 art yakıcı
     spawn:                     # lat/long/heading: derece; alt: MSL metre; vel: m/s
       lat: 59.0
