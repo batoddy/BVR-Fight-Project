@@ -3,7 +3,7 @@
 
   <nesne>.csv       konum/yönelim + ham BVR alanları
   events.jsonl      fırlatma, isabet, kayıp, sağlık değişimi
-  calculations.csv  C++ otopilot hesapları (geldiği gibi, ait olduğu ölçümün zamanıyla)
+  calculations.csv  otopilot hesapları (geldiği gibi, ait olduğu ölçümün zamanıyla; kaynağı manifest'te)
   manifest.json     senaryo, birimler, koordinat referansı, sütunlar
 
 Yalnız birim dönüşümü yapılır; türetilmiş ölçüm hesaplanmaz.
@@ -66,16 +66,19 @@ COMMAND_COLUMNS = (
 CALCULATIONS_FILE = "calculations.csv"
 CALCULATION_KEYS = ("time_s", "id", "target_id")
 AIRCRAFT_MODEL = "F-16"       # görüntüleyici dosya adındaki modelden 3B görünümü seçer
+CPP_CALCULATIONS_SOURCE = "C++ otopilot (command mesajının calculations alanı)"   # varsayılan hesap kaynağı
 
 
 class Recorder:
-    def __init__(self, directory, scenario=None, name=None, live=None):   # operatör kontrolü: live
+    def __init__(self, directory, scenario=None, name=None, live=None,
+                 calculations_source=CPP_CALCULATIONS_SOURCE):   # operatör kontrolü: live
         if name is None:
             name = datetime.now().strftime("%Y%m%d_%H%M%S_%f")
         self.directory = Path(directory) / name
         self.directory.mkdir(parents=True)            # aynı adlı kayıt varsa hata: üzerine yazılmaz
         self.scenario = scenario
         self.live = live                              # operatör kontrolü: {"operator", "control_port"}; normal koşuda None
+        self.calculations_source = calculations_source   # manifest'te hesapların kimden geldiği (C++ ya da RL ajanı)
         self.created_at = datetime.now().isoformat(timespec="seconds")
         self.files, self.writers, self.objects = {}, {}, {}
         self.snapshots = 0
@@ -254,7 +257,7 @@ class Recorder:
             objects=list(self.objects.values()),
             files=dict(events="events.jsonl", calculations=CALCULATIONS_FILE),
             calculations=dict(rows=self.calculation_rows,
-                              source="C++ otopilot (command mesajının calculations alanı)",
+                              source=self.calculations_source,
                               units=dict(distance="NM", speed="kt", angle="deg", time="s")),
         )
         (self.directory / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2),

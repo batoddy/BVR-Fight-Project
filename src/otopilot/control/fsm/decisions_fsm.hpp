@@ -1,7 +1,6 @@
 #pragma once
 
 #include "model/aircraft.hpp"
-#include "control/legacy/mission_legacy.hpp"
 
 // Karar noktaları: otopilot hangi fazda olduğunu bilir, bu fonksiyonlar o fazda ne yapılacağını seçer.
 // Her fonksiyon saf sorgudur: own ve mission'ı okur, seçimi ve nedenini döndürür; akışı otopilot değiştirir.
