@@ -9,7 +9,7 @@ enemy_altitude_ft: [15000, 40000]
 agent_speed_kt: [470, 700]       # 583 kt (sim varsayılanı 300 m/s) ±%20
 enemy_speed_kt: [470, 700]
 fire_time_limit_s: 600
-exam_flights: 3                  # DUMAN TESTİ (gerçekte 6)
+exam_flights: 6
 mix:                             # eğitim bölümlerinin %20'si önceki aşamalardan (unutmaya karşı)
   1_atis: 0.033
   2_atis_menzili: 0.033

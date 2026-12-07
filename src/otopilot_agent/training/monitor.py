@@ -84,7 +84,7 @@ class ExamCallback(BaseCallback):
         target_results, _ = run_exam(self.exam_envs, target_flights, self.common, self.model)
         stage_summary = exam_summary(stage_results)
         target_summary = exam_summary(target_results)
-        if (stage_summary["mean_reward"] > self.best_mean_reward):
+        if (stage_summary["mean_reward"] >= self.best_mean_reward):
             self.best_mean_reward = stage_summary["mean_reward"]
             self.best_model_timestep = self.num_timesteps
             self.model.save(self.stage_directory / "modeller" / "best_model")

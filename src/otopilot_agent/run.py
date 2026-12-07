@@ -11,7 +11,7 @@ from otopilot_agent.training.train import run_curriculum
 
 MODEL = None                        # None: sıfırdan. Ya da başlangıç modeli (Workspace'e göre yol), ör.:
                                     # "recordings/agent/deneme/3_savunma/modeller/final_model.zip"
-NEXT_STAGE_MODEL = "final_model"    # bir aşamadan sonrakine geçen model: "final_model" (son) ya da "best_model" (sınavda en iyi)
+NEXT_STAGE_MODEL = "best_model"     # bir aşamadan sonrakine geçen model: "best_model" (sınavda en iyi) ya da "final_model" (son)
 
 STAGES = [
     "1_atis",                       # kırmızı kovalar, füzesi yok, savunmaz: WEZ'de at, crank'le güdümle

@@ -152,7 +152,7 @@ class CombatEnv(gym.Env):
         self.last_action = None
         self.last_fire = False
         self.maneuver_counts = collections.Counter()
-        self.event_counts = rewards.event_counts(self.runner, self.common)
+        self.event_counts = rewards.event_counts(self.runner, self.common, self.episode_stage.episode)
         self.rewarded_launch_count = 0
         self.last_reward_parts = {}
         self.reward_totals = collections.Counter()
@@ -197,11 +197,12 @@ class CombatEnv(gym.Env):
     # Adımın ödülü = olaylar + bu adımın atışları + adım başı (env/reward.py). Döküm saklanır, bölüm toplamına eklenir.
     def step_reward(self):
         reward_settings = self.common.reward
-        counts_after = rewards.event_counts(self.runner, self.common)
+        episode = self.episode_stage.episode
+        counts_after = rewards.event_counts(self.runner, self.common, episode)
         new_launches = self.blue_pilot.launches[self.rewarded_launch_count:]
         parts = {**rewards.event_reward(self.event_counts, counts_after, reward_settings),
                  **rewards.launch_reward(new_launches, reward_settings),
-                 **rewards.step_reward(self.runner, self.common, self.episode_stage.episode, reward_settings)}
+                 **rewards.step_reward(self.runner, self.common, episode, reward_settings)}
         self.event_counts = counts_after
         self.rewarded_launch_count = len(self.blue_pilot.launches)
         self.last_reward_parts = parts

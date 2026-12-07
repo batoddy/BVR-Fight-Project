@@ -24,6 +24,7 @@ class RewardSettings:
     hit: float
     enemy_down: float
     enemy_missile_missed: float
+    no_engagement: float
     launch: float
     aligned_launch: float
     misaligned_launch: float
