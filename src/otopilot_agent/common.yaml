@@ -5,6 +5,7 @@ agent_id: blue                       # ajan (mavi)
 enemy_id: red                        # rakip (kırmızı); pilotu aşamanın pilot.py'sinden gelir
 missile_slots: 4                     # gözlemde her tarafın füze yuvası sayısı
 decision_ticks: 24                   # karar aralığı: 24 × 1/12 s = 2 s
+fire_cooldown_s: 10.0                # iki atış arası en az bekleme süresi, s (salvo kilidi)
 gamma: 0.995                         # gelecekteki ödülün indirimi
 target_stage: 7_normal_dusman_genel  # hedef sınavı bu aşamanın düşmanına karşı uçulur (her sınavda)
 target_exam_flights: 3               # hedef sınavının uçuş sayısı (DUMAN TESTİ; gerçekte 6)

@@ -104,6 +104,22 @@
       <div class="surface">
         <canvas id="scene" role="img" aria-label="Uçuş kaydının konumları, yönelimleri ve izleri"></canvas>
         <div class="scene-hud"><span id="view-title">3D uçuş görünümü</span><span id="camera-help">Sol tuş: döndür · Sağ tuş: taşı</span></div>
+        <!-- RL ajanının kararı: sahnenin sol üstünde yüzen kart (operatör paneli gibi); kayıtta agent_* sütunu yoksa gizli -->
+        <section id="agent-insight" class="agent-insight" hidden aria-label="Ajanın kararı">
+          <header><div class="agent-heading"><h2>Ajanın kararı</h2><small id="agent-aircraft">RL ajanı: bu anki karar</small></div><button id="agent-collapse" class="agent-collapse" title="Küçült" aria-label="Ajan panelini küçült" aria-expanded="true">−</button></header>
+          <div class="agent-body">
+          <p class="agent-caption" title="Ağın her manevraya verdiği olasılık; sınavda en olası olan uçulur">Manevra olasılıkları</p>
+          <div id="agent-maneuvers" class="agent-bars"></div>
+          <p class="agent-caption" title="Ağın ateş etme olasılığı; sınavda %50'yi geçerse ve atış mümkünse atar">Ateş</p>
+          <div id="agent-fire" class="agent-bars"></div>
+          <p class="agent-caption" title="Değer ağının tahmini: bu durumdan sonra toplam ne kadar ödül bekliyor">Beklenti V(s) <strong id="agent-value">—</strong></p>
+          <svg id="agent-value-chart" class="agent-chart" viewBox="0 0 240 64" preserveAspectRatio="none" role="img" aria-label="Uçuş boyunca beklenti"><polyline id="agent-value-line" fill="none"/><line id="agent-value-zero" x1="0" x2="240"/><line id="agent-value-cursor" y1="0" y2="64"/></svg>
+          <p class="agent-caption" title="Son adımın ödülü ve kalemleri; toplam: bölüm başından beri">Ödül <strong id="agent-reward">—</strong></p>
+          <ul id="agent-reward-parts" class="agent-list"></ul>
+          <p class="agent-caption" title="Gradyan × girdi: kararı en çok etkileyen gözlem sayıları">Kararın en çok baktığı girdiler</p>
+          <dl class="agent-inputs"><dt>Manevra</dt><dd id="agent-maneuver-inputs">—</dd><dt>Ateş</dt><dd id="agent-fire-inputs">—</dd></dl>
+          </div>
+        </section>
         <div id="empty-scene" class="empty-scene"><strong>Uçuş kaydını aç</strong><p>BVRGym'in Tacview CSV dosyalarını birlikte seç.</p><button id="empty-open">Kayıt aç</button></div>
         <div id="scene-message" class="scene-message" role="status" hidden></div>
         <div id="compass" class="compass" title="Gerçek kuzey"><span id="north-arrow">↑</span> K</div>
@@ -181,19 +197,6 @@
               <div class="wide"><dt title="Bana gelen en yakın düşman füzesi: mesafe · Mach · arayıcı">Tehdit füzesi</dt><dd id="calc-threat">—</dd></div>
             </dl>
           </section>
-        </section>
-        <section id="agent-insight" class="agent-insight" hidden>
-          <h3>Ajanın kararı <span class="relative-target">RL ajanı: bu anki karar</span></h3>
-          <p class="agent-caption" title="Ağın her manevraya verdiği olasılık; sınavda en olası olan uçulur">Manevra olasılıkları</p>
-          <div id="agent-maneuvers" class="agent-bars"></div>
-          <p class="agent-caption" title="Ağın ateş etme olasılığı; sınavda %50'yi geçerse ve atış mümkünse atar">Ateş</p>
-          <div id="agent-fire" class="agent-bars"></div>
-          <p class="agent-caption" title="Değer ağının tahmini: bu durumdan sonra toplam ne kadar ödül bekliyor">Beklenti V(s) <strong id="agent-value">—</strong></p>
-          <svg id="agent-value-chart" class="agent-chart" viewBox="0 0 240 64" preserveAspectRatio="none" role="img" aria-label="Uçuş boyunca beklenti"><polyline id="agent-value-line" fill="none"/><line id="agent-value-zero" x1="0" x2="240"/><line id="agent-value-cursor" y1="0" y2="64"/></svg>
-          <p class="agent-caption" title="Son adımın ödülü ve kalemleri; toplam: bölüm başından beri">Ödül <strong id="agent-reward">—</strong></p>
-          <ul id="agent-reward-parts" class="agent-list"></ul>
-          <p class="agent-caption" title="Gradyan × girdi: kararı en çok etkileyen gözlem sayıları">Kararın en çok baktığı girdiler</p>
-          <dl class="agent-inputs"><dt>Manevra</dt><dd id="agent-maneuver-inputs">—</dd><dt>Ateş</dt><dd id="agent-fire-inputs">—</dd></dl>
         </section>
       </div>
       <div id="detail-resizer" class="panel-resizer" role="separator" tabindex="0" aria-label="Bilgi paneli genişliği" aria-orientation="vertical"></div>

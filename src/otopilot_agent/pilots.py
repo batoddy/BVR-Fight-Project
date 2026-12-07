@@ -52,30 +52,41 @@ class ManeuverPilot(Pilot):
 
 
 class AgentPilot(Pilot):
-    """Ortamın seçtiği eylemi uçar: bir manevra ve bir ateş kararı. Ortam her karar adımında select() çağırır;
-    aynı manevra yeniden seçilirse manevra sürer. Ateş emri adımın ilk tick'inde bir kez denenir."""
+    """Ortamın seçtiği eylemi uçar: bir manevra ve bir ateş kararı (bekle / şimdi at). Ortam her karar adımında
+    select() çağırır; aynı manevra yeniden seçilirse manevra sürer. Ateş emri adımın ilk tick'inde bir kez denenir."""
 
-    def __init__(self, actions):
+    def __init__(self, actions, fire_cooldown_s=0.0):
         self.actions = actions                     # [(eylem adı, manevra)]: env/actions.py build_actions()
+        self.fire_cooldown_s = fire_cooldown_s     # iki atış arası en az bekleme süresi, s (common.yaml)
         self.action = 0
-        self.is_fire_requested = False
+        self.is_fire_requested = False             # adımın ilk tick'inde ateş emri
+        self.last_launch_time_s = None             # son atışın sim zamanı, s; hiç atmadıysa None
         self.launches = []                         # bu bölümdeki atışlar (Launch): ödül ve rapor buradan okur
         self.insight = None                        # bu adımın kararına ait iç bilgiler (sınav kaydı); ortam verir
         self.runner = ManeuverRunner()             # manevra değişince enter() çağrılır
 
     def select(self, action, is_fire_requested):
         self.action = action
-        self.is_fire_requested = is_fire_requested
+        self.is_fire_requested = bool(is_fire_requested)
 
-    # Manevrayı uçar. Ateş emri varsa ve atış mümkünse (can_fire) bu tick'te atar; değilse emir yok sayılır.
+    # Salvo bekleme süresinden kalan süre, s (0 ise atışa hazır).
+    def cooldown_remaining_s(self, time_s):
+        return cooldown_remaining_s(time_s, self.last_launch_time_s, self.fire_cooldown_s)
+
+    # Tetik açık mı: fiziksel/aviyonik atış koşulu (can_fire) ve salvo bekleme süresi dolmuş.
+    def can_fire_now(self, picture):
+        return (can_fire(picture) and self.cooldown_remaining_s(picture.time_s) <= 0.0)
+
+    # Manevrayı uçar. Ateş emri varsa ve tetik açıksa bu tick'te atar; değilse emir yok sayılır.
     # Emir her durumda tek tick yaşar, tekrar denenmez.
     def decide(self, picture):
         action_name, maneuver = self.actions[self.action]
         command = self.runner.fly(maneuver, picture)
         pilot_decision = PilotDecision(command, state="AGENT", phase=maneuver.phase, decision=action_name,
                                        insight=self.insight)
-        if (self.is_fire_requested and can_fire(picture)):
+        if (self.is_fire_requested and self.can_fire_now(picture)):
             self.launches.append(launch_record(picture))
+            self.last_launch_time_s = picture.time_s
             pilot_decision.fire_target_id = picture.enemy_id
             pilot_decision.decision = f"{action_name} + FIRE ({picture.range_3d_nm:.1f} NM)"
         self.is_fire_requested = False
@@ -147,7 +158,7 @@ class NormalPilot(Pilot):
             pilot_decision.decision = f"{maneuver.phase} + FIRE ({picture.range_3d_nm:.1f} NM)"
         return pilot_decision
 
-    # Atış koşulu: atış mümkün, havada füzem yok ve düşman Rmax'ımın fire_fraction oranının içinde.
+    # Atış koşulu: atış mümkün (WEZ ve gimbal içi), havada füzem yok, düşman Rmax'ımın fire_fraction oranının içinde.
     def wants_to_fire(self, picture):
         is_wanted = (can_fire(picture) and not has_missile_in_flight(picture)
                      and picture.range_3d_nm <= self.fire_fraction * engagement.wez_max_nm(picture.own, picture.enemy))
@@ -181,14 +192,32 @@ def threat_time_s(picture):
     return remaining_s
 
 
+COOLDOWN_TOLERANCE_S = 1e-6
+
+
+# Son atıştan sonra kalan bekleme süresi, s (0 ise yeni atış serbest). Kayan nokta payı ile 5 × 2 s = 10 s tam tutar.
+def cooldown_remaining_s(time_s, last_launch_time_s, fire_cooldown_s):
+    if (last_launch_time_s is None or fire_cooldown_s <= 0.0 or time_s is None):
+        return 0.0
+    remaining_s = fire_cooldown_s - (time_s - last_launch_time_s)
+    if (remaining_s <= COOLDOWN_TOLERANCE_S):
+        remaining_s = 0.0
+    return remaining_s
+
+
 # Atış mümkün mü: hazır füze var, düşman görünüyor, WEZ'imde (en kısa menzil < menzil ≤ Rmax) ve radar gimbal'imde.
-# WEZ dışındaki ateş isteği yok sayılır: menzil dışı atış imkânsız, ajan yalnız "WEZ içinde ne zaman" sorusunu öğrenir
-# (BVR-Gym 2024 aynı gerekçeyle atışı koşula bağlamış: tek seferlik, sonucu dakikalar sonra gelen bir eylem).
+# Tetik maskesi bunu ve salvo bekleme süresini denetler; sağlanmıyorsa ağın "şimdi at" çıkışı maskelenir.
 def can_fire(picture):
     is_possible = (picture.has_enemy and has_ready_missile(picture)
                    and engagement.in_wez(picture.own, picture.enemy)
-                   and abs(picture.ata_deg) <= picture.profile.radar_gimbal_deg)
+                   and is_in_gimbal(picture))
     return is_possible
+
+
+# Düşman radar gimbal'imde mi (F-16: ±60°, profiles.py). Dışındaysa atılan füze datalink alamaz.
+def is_in_gimbal(picture):
+    is_inside = (abs(picture.ata_deg) <= picture.profile.radar_gimbal_deg)
+    return is_inside
 
 
 # Atış anının kaydı: menzil, Rmax, ATA.

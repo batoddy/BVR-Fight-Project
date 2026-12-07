@@ -51,13 +51,15 @@ def importance_shares(gradient, observation_tensor):
 
 
 # Kayda gidecek sütunlar ({sütun: değer}), bir gözlem için (row: insights'taki sıra). Adlar combat_env.INSIGHT_COLUMNS.
-def insight_columns(insights, row, feature_names):
+# is_fire_unlocked False ise tetik kilitlidir: ateş girdisi yerine "tetik kilitli" yazılır.
+def insight_columns(insights, row, feature_names, is_fire_unlocked=True):
     columns = {f"agent_prob_{action_name}": round(float(insights["maneuver_probabilities"][row][index]), 4)
                for index, action_name in enumerate(ACTION_NAMES)}
     columns["agent_fire_prob"] = round(float(insights["fire_probability"][row]), 4)
     columns["agent_value"] = round(float(insights["value"][row]), 4)
     columns["agent_maneuver_inputs_text"] = top_inputs_text(insights["importance"]["manevra"][row], feature_names)
-    columns["agent_fire_inputs_text"] = top_inputs_text(insights["importance"]["ateş"][row], feature_names)
+    columns["agent_fire_inputs_text"] = (top_inputs_text(insights["importance"]["ateş"][row], feature_names)
+                                         if (is_fire_unlocked) else "tetik kilitli")
     return columns
 
 
@@ -70,7 +72,7 @@ def top_inputs_text(shares, feature_names):
 
 class ImportanceCollector:
     """Bir sınavın kararlarından önem toplar: her çıktı için karar başına payların ortalaması.
-    Ateş çıktısı yalnız atış mümkünken (WEZ'de, rafta füze varken) toplanır; başka anda ateş kararının etkisi yok."""
+    Ateş çıktısı yalnız atış mümkünken (rafta füze var, düşman görünüyor) toplanır; başka anda ateş kararının etkisi yok."""
 
     def __init__(self, missile_slots):
         self.feature_names = observation_feature_names(missile_slots, ACTION_NAMES)

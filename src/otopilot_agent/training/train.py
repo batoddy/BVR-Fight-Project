@@ -30,9 +30,11 @@ from otopilot_agent.recording.episode_recorder import RECORDINGS_DIRECTORY
 from otopilot_agent.settings import COMMON_PATH, STAGE_FILES, load_common, load_stage
 from otopilot_agent.training.monitor import (ExamCallback, TrainingStatsCallback, exam_flights, exam_summary, percent_text,
                                              run_exam)
+from otopilot_agent.training.policy import MaskedActorCriticPolicy
 
 EXPERIMENTS_DIRECTORY = RECORDINGS_DIRECTORY / "agent"
-FIRE_START_PROBABILITY = 0.10   # sıfırdan kurulan modelde her adım ateş olasılığı; ateş yalnız WEZ içinde olur (pilots.can_fire)
+FIRE_START_PROBABILITY = 0.35   # tetik açıkken başlangıç ateş olasılığı: 0. karar sınavında kör ateş etmez, eğitimde WEZ'i keşfeder
+POLICY_NET_ARCH = dict(pi=[128, 128], vf=[128, 128])
 EXAM_SEED = 0
 
 
@@ -111,7 +113,8 @@ def create_model(envs, common, training, stage_directory, start_model_path):
                         n_epochs=training.n_epochs, gamma=common.gamma, ent_coef=training.ent_coef)
     tensorboard_directory = str(stage_directory / "tensorboard")
     if (start_model_path is None):
-        model = PPO("MlpPolicy", envs, seed=training.seed, device="cpu", tensorboard_log=tensorboard_directory, verbose=1,
+        model = PPO(MaskedActorCriticPolicy, envs, seed=training.seed, device="cpu",
+                    policy_kwargs=dict(net_arch=POLICY_NET_ARCH), tensorboard_log=tensorboard_directory, verbose=1,
                     **ppo_settings)
         lower_fire_start_probability(model)
     else:

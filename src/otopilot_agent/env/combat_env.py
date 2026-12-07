@@ -9,7 +9,7 @@ Ajan ile ortam nasıl konuşur:
 
     gözlem = env.reset()
     döngü:
-        eylem = ağ(gözlem)                                   # ağ iki sayı seçer: [manevra 0..9, ateş 0/1]
+        eylem = ağ(gözlem)                                   # ağ iki sayı seçer: [manevra 0..9, ateş 0 bekle / 1 şimdi at]
         gözlem, ödül, bitti, kesildi, _ = env.step(eylem)    # ortam o manevrayı 2 s uçar, ateş emri varsa atar
         kütüphane bunları biriktirir, belli aralıklarla ağı günceller (öğrenme)
         bitti ya da kesildiyse: gözlem = env.reset()
@@ -33,7 +33,7 @@ from otopilot_agent.env import reward as rewards
 from otopilot_agent.env.actions import ACTION_COUNT, ACTION_NAMES, FIRE_CHOICE_COUNT, build_actions
 from otopilot_agent.env.observation import build_observation, observation_size
 from otopilot_agent.maneuvers import Notch
-from otopilot_agent.pilots import AgentPilot, NormalPilot, can_fire
+from otopilot_agent.pilots import AgentPilot, NormalPilot
 from otopilot_agent.settings import load_stage
 
 # Karşılaştırma pilotu (mavi, kurallı): Rmax'ın %70'inde atar, crank'le destekler, füze 30 s'ye gelince notch, sonra recommit.
@@ -42,7 +42,7 @@ BASELINE_DEFENSE_TIME_S = 30.0
 
 # Kayda yazılan ajan sütunları (görüntüleyici "Ajan" paneli bunları okur). _text ile bitenler metin, kalanı sayı.
 INSIGHT_COLUMNS = ([f"agent_prob_{action_name}" for action_name in ACTION_NAMES]
-                   + ["agent_fire_prob", "agent_value"]
+                   + ["agent_fire_prob", "agent_fire_request", "agent_value"]
                    + [f"agent_reward_{part}" for part in rewards.REWARD_PARTS]
                    + ["agent_step_reward", "agent_return", "agent_maneuver_inputs_text", "agent_fire_inputs_text"])
 
@@ -61,8 +61,8 @@ class CombatEnv(gym.Env):
 
     # common: common.yaml (settings.load_common). stage_name: eğitim bölümlerinin aşaması.
     # Ağın giriş ve çıkış boyu burada tanımlanır:
-    #   action_space      → [manevra 0..9 (env/actions.py), ateş 0 atma / 1 at]
-    #   observation_space → 145 sayılık vektör (env/observation.py)
+    #   action_space      → [manevra 0..9, ateş 0 bekle / 1 şimdi at (tetik kilitliyken maskelenir)]
+    #   observation_space → 147 sayılık vektör (env/observation.py)
     def __init__(self, common, stage_name):
         self.common = common
         self.stage = load_stage(stage_name)
@@ -82,8 +82,8 @@ class CombatEnv(gym.Env):
         self.rewarded_launch_count = 0                 # ödülü verilmiş atış sayısı
         self.last_reward_parts = {}                    # son adımın ödül dökümü
         self.reward_totals = collections.Counter()     # bu bölümün ödül dökümü (kalem başına toplam)
-        self.wez_ready_steps = 0                       # bu bölümde atış mümkünken geçen adım (WEZ, hazır füze, gimbal)
-        self.wez_fire_requests = 0                     # bunların kaçında ajan "at" dedi
+        self.wez_ready_steps = 0                       # bu bölümde tetik açıkken geçen adım (hazır füze, WEZ, gimbal, cooldown)
+        self.wez_fire_requests = 0                     # bunların kaçında ajan "şimdi at" dedi
         self.decision_insight = None                   # monitor'ün verdiği, sıradaki kararın iç bilgileri
         self.is_recording_insight = False
 
@@ -143,7 +143,7 @@ class CombatEnv(gym.Env):
 
     # Pilotları ve koşucuyu kurar, bölümün sayaçlarını sıfırlar.
     def start_episode(self, recording_path):
-        self.blue_pilot = AgentPilot(build_actions())
+        self.blue_pilot = AgentPilot(build_actions(), self.common.fire_cooldown_s)
         if (self.is_baseline):
             self.blue_pilot = NormalPilot(BASELINE_FIRE_FRACTION, Notch(), BASELINE_DEFENSE_TIME_S, crank_side=None)
         pilots = {self.common.agent_id: self.blue_pilot, self.common.enemy_id: self.setup.enemy_pilot}
@@ -161,13 +161,14 @@ class CombatEnv(gym.Env):
         self.decision_insight = None
 
     # Ağın eylemi [manevra, ateş] mavinin pilotuna verilir; ateş adımın ilk tick'inde bir kez denenir.
-    # Atış mümkünken (WEZ, hazır füze, gimbal) ajanın "at" deyip demediği sayılır (eğitimde WEZ ateş oranı).
+    # Tetik açıkken (hazır füze, WEZ, gimbal, cooldown dolmuş) ajanın "at" deyip demediği sayılır (eğitimde WEZ ateş oranı).
     # Karşılaştırma pilotu eylemi kullanmaz.
     def apply_action(self, action):
         self.last_action = int(action[0])
-        self.last_fire = (int(action[1]) == 1)
+        self.last_fire = bool(action[1])
         if (not self.is_baseline):
-            is_fire_possible = can_fire(self.agent_picture())
+            picture = self.agent_picture()
+            is_fire_possible = self.blue_pilot.can_fire_now(picture)
             self.wez_ready_steps += is_fire_possible
             self.wez_fire_requests += (is_fire_possible and self.last_fire)
             self.blue_pilot.select(self.last_action, self.last_fire)
@@ -219,11 +220,17 @@ class CombatEnv(gym.Env):
     def observation(self):
         picture = self.agent_picture()
         is_maneuver_satisfied = False
-        if (self.last_action is not None and not self.is_baseline):
-            is_maneuver_satisfied = self.blue_pilot.is_maneuver_satisfied(picture)
+        cooldown_fraction = 0.0
+        can_fire_now = False
+        if (not self.is_baseline):
+            if (self.last_action is not None):
+                is_maneuver_satisfied = self.blue_pilot.is_maneuver_satisfied(picture)
+            if (self.common.fire_cooldown_s > 0.0):
+                cooldown_fraction = self.blue_pilot.cooldown_remaining_s(picture.time_s) / self.common.fire_cooldown_s
+            can_fire_now = self.blue_pilot.can_fire_now(picture)
         time_fraction = self.runner.session.time_s / self.episode_stage.episode.fire_time_limit_s
         observation = build_observation(picture, self.last_action, self.last_fire, ACTION_COUNT,
-                                        is_maneuver_satisfied, time_fraction)
+                                        is_maneuver_satisfied, time_fraction, cooldown_fraction, can_fire_now)
         return observation
 
     # Adımın bilgisi (ağa gitmez). Bölüm bittiyse raporun alanları da yazılır (training/monitor.py).

@@ -41,6 +41,7 @@ class CommonSettings:
     enemy_id: str
     missile_slots: int
     decision_ticks: int
+    fire_cooldown_s: float
     gamma: float
     target_stage: str
     target_exam_flights: int

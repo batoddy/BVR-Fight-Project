@@ -33,5 +33,7 @@ def build_actions():
 ACTION_NAMES = [action_name for action_name, _ in build_actions()]
 ACTION_COUNT = len(ACTION_NAMES)
 
-# Ateş kararı: eylemin ikinci parçası. 0 = atma, 1 = at (atış mümkünse: pilots.can_fire).
+# Ateş kararı: eylemin ikinci parçası. 0 = bekle, 1 = şimdi at.
+# Tetik maskesi (training/policy.py): hazır füze + WEZ + radar gimbal + 10 s bekleme koşulu sağlanmıyorsa
+# "şimdi at" maskelenir (P(at) = 0). Sınavda deterministik: P(at) > %50 ise atar.
 FIRE_CHOICE_COUNT = 2

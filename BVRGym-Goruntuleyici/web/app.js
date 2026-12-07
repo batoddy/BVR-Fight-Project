@@ -461,6 +461,7 @@ function agentPanel(){
       name.textContent=key.slice(AGENT_REWARD.length);value.textContent=signedNumber(calc[key]);item.append(name,value);return item;}));
     el('agent-maneuver-inputs').textContent=calc.agent_maneuver_inputs_text||'—';
     el('agent-fire-inputs').textContent=calc.agent_fire_inputs_text||'—';
+    el('agent-aircraft').textContent=first.name+' · RL ajanı';
     renderAgentValueChart(id,track.samples,entity.sim_time_s);
   }
   agentSignature=signature;
@@ -495,6 +496,12 @@ function renderAgentValueChart(id,samples,time){
   el('agent-value-cursor').setAttribute('x1',x.toFixed(1));el('agent-value-cursor').setAttribute('x2',x.toFixed(1));
 }
 const signedNumber=value=>Number.isFinite(value)?(value>=0?'+':'')+number(value,3):'—';
+// Ajan kartını küçült/aç (yalnız başlık kalır); sahnenin sol üstünde yüzer.
+el('agent-collapse').onclick=()=>{
+  const isCollapsed=el('agent-insight').classList.toggle('collapsed');
+  el('agent-collapse').textContent=isCollapsed?'+':'−';el('agent-collapse').title=isCollapsed?'Aç':'Küçült';
+  el('agent-collapse').setAttribute('aria-expanded',String(!isCollapsed));
+};
 function renderList(){
   if(!buffer.complete)return;
   for(const button of el('entity-list').querySelectorAll('.entity')){const active=button.closest('.aircraft-card').dataset.id===selected;button.classList.toggle('selected',active);button.setAttribute('aria-pressed',String(active));}

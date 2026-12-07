@@ -4,6 +4,7 @@
               füzem pitbull'a girdi +, füzemin datalink'i pitbull'dan önce koptu −
   atışlar : bu adımda atılan her füze: atış cezası + açı (ATA) ödülü ya da cezası + yakınlık ödülü.
             Füze atmak cezalı başlar; doğru açıyla ve yakından atınca ceza neredeyse sıfırlanır, asıl kazanç vuruştan gelir.
+            WEZ, radar gimbal ve salvo bekleme süresi tetik maskesiyle korunur (training/policy.py).
   adım    : datalink'teki her füzem için + (pitbull'a kadar füzeyi desteklemek);
             havada hiç füze yokken kırmızı radarımın dışındaysa − (kaçıp oyalanmak). Kırmızının füzesi havadayken
             radar cezası yok: notch ve drag radarı kırmızıdan çevirir, savunma cezalanmaz.
