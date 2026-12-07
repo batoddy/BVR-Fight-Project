@@ -1,139 +1,260 @@
-"""Eğitim sırasındaki sınavlar: SB3 EvalCallback'in türevi.
+"""Eğitim sırasındaki sınavlar, izleme ve rapor.
 
-Her eval_interval_steps kararda bir:
-  1. Sınav kurulur: eval_episodes uçuş, atış menzilleri fire_range_band_nm arasına eşit dağılır.
-     Her sınav birebir aynıdır: 50 bindeki 18 NM uçuşu ile 300 bindeki 18 NM uçuşu aynı başlangıçtan yapılır.
-     exam_recorded_ranges_nm'ye en yakın uçuşlar ucuslar/<karar>k_<menzil>NM/ altına kaydedilir (görüntüleyici).
-  2. SB3 uçuşları yaptırır (rastgelelik kapalı: ajan en olası eylemi seçer), en iyi modeli modeller/ altına saklar.
-  3. Her uçuşun sonucu toplanır: rapor.txt baştan yazılır, degerlendirme.csv'ye bu sınavın satırları eklenir.
+Aşama başında, her eval_interval_steps kararda bir ve aşama sonunda (ExamCallback):
+  1. Aşama sınavı: aşamanın kendi düşmanına karşı exam_flights uçuş. Başlangıç menzilleri banda eşit dağılı, sabit tohumlu:
+     her sınav birebir aynı uçuşlardır. record_exam_flights açıksa ucuslar/<karar>_<sıra>/ altına kaydedilir; kayıtta
+     ajanın her kararının olasılıkları, beklentisi, ödül dökümü ve en etkili girdileri de vardır (görüntüleyici "Ajan").
+  2. Hedef sınavı: son hedefin (common.yaml → target_stage) düşmanına karşı target_exam_flights uçuş.
+  Sınavda rastgelelik kapalı: ajan en olası eylemi seçer. Aşama sınavının ortalama ödülü öncekilerden iyiyse
+  model modeller/best_model.zip olarak saklanır. Aşama sınavında kararların girdilere duyarlılığı toplanır (insight.py).
+  3. rapor.txt, rapor.html (grafikli, report_html.py) ve deneyin rapor.html'i baştan yazılır; degerlendirme.csv'ye
+     bu sınavın uçuşları eklenir; TensorBoard'a sinav/ ve onem/ eğrileri gider.
+Eğitim bölümlerinden (TrainingStatsCallback), her güncellemede TensorBoard'a: odul/ (ödül kalemlerinin bölüm başına
+ortalaması), secim/ (manevraların seçilme payı), ates/wez_at_orani (atış mümkünken "at" deme oranı).
 
-Görüntüleyicide bir deneyin uçuşları: klasör seç → recordings/agent/<deney>/ucuslar"""
+Karşılaştırma pilotu (kurallı mavi, env/combat_env.py) hedef sınavını koşunun başında bir kez uçar; rapor başında yazılır.
+Görüntüleyicide bir aşamanın uçuşları: klasör seç → recordings/agent/<deney>/<aşama>/ucuslar"""
 import collections
 import csv
+import math
 
 import numpy as np
-from stable_baselines3.common.callbacks import EvalCallback
+from stable_baselines3.common.callbacks import BaseCallback
 
-RANGE_BAND_COUNT = 4                 # raporda menzil bandı sayısı (10-30 NM → 10-15, 15-20, 20-25, 25-30)
+from otopilot_agent.env.actions import ACTION_NAMES
+from otopilot_agent.env.combat_env import ExamFlight
+from otopilot_agent.env.observation import WEZ_FLAG_INDEX, ready_missile_indexes
+from otopilot_agent.env.reward import REWARD_PARTS
+from otopilot_agent.training.insight import HEADS, ImportanceCollector, decision_insights, insight_columns
+from otopilot_agent.training.report_html import MANEUVER_GROUPS, write_experiment_html, write_stage_html
+
+RANGE_BAND_COUNT = 4                 # raporda başlangıç menzili bandı sayısı
 TOP_MANEUVER_COUNT = 3               # raporda gösterilen en çok seçilen manevra sayısı
-SUCCESS_OUTCOMES = ("kaçtı", "düşürdü")
-CSV_COLUMNS = ["karar", "atış menzili NM", "sonuç", "süre s", "mavi atış NM", "mavinin füzesi", "en çok seçilen manevralar"]
+CSV_COLUMNS = (["karar", "sınav", "aşama", "başlangıç NM", "kırmızı", "sonuç", "süre s", "ödül", "atış sayısı",
+                "atış menzili / Rmax", "pitbull", "vuruş", "en çok seçilen manevralar"]
+               + [f"ödül: {part}" for part in REWARD_PARTS])
 
 
-class ExamCallback(EvalCallback):
-    # Sınav ortamları, ayarlar ve deney klasörü. SB3 aralığı ortam başına saydığı için toplam aralık n_envs'e bölünür.
-    def __init__(self, exam_envs, settings, experiment_directory):
-        training = settings.training
-        super().__init__(exam_envs,
-                         n_eval_episodes=training.eval_episodes,
-                         eval_freq=max(training.eval_interval_steps // training.n_envs, 1),
-                         best_model_save_path=str(experiment_directory / "modeller"),
-                         log_path=str(experiment_directory / "modeller"),
-                         deterministic=True)
-        self.settings = settings
-        self.experiment_directory = experiment_directory
-        self.exam_ranges_nm = exam_fire_ranges_nm(settings)
-        self.recorded_flight_indexes = nearest_flight_indexes(self.exam_ranges_nm, training.exam_recorded_ranges_nm)
-        self.exam_results = []            # bu sınavın uçuşları
-        self.exam_summaries = []          # bütün sınavların özeti: rapor.txt bundan yazılır
+class ExamCallback(BaseCallback):
+    # exam_envs: sınav ortamları (en az sınav uçuşu sayısı kadar). baseline_summary: karşılaştırma pilotunun hedef sınavı.
+    def __init__(self, exam_envs, common, stage, stage_directory, baseline_summary):
+        super().__init__(verbose=0)
+        self.exam_envs = exam_envs
+        self.common = common
+        self.stage = stage
+        self.stage_directory = stage_directory
+        self.baseline_summary = baseline_summary
+        self.exam_rows = []                    # her sınavın özeti: raporlar bundan yazılır
+        self.next_exam_timestep = 0
+        self.last_exam_timestep = None
+        self.best_mean_reward = -math.inf
         self.best_model_timestep = None
 
-    # SB3 her eğitim adımında çağırır. Sınav zamanıysa: önce sınavı kur, SB3 uçursun, sonra raporu yaz.
+    # Aşama başı sınavı: eğitimden önceki durum (yeni aşamanın düşmanı kayıttan hemen görülür).
+    def _on_training_start(self):
+        self.run_exams()
+        self.next_exam_timestep = self.stage.training.eval_interval_steps
+
     def _on_step(self):
-        is_exam_time = (self.eval_freq > 0 and self.n_calls % self.eval_freq == 0)
-        if (is_exam_time):
-            self.prepare_exam()
-        best_reward_before = self.best_mean_reward
-        continue_training = super()._on_step()
-        if (is_exam_time):
-            if (self.best_mean_reward > best_reward_before):
-                self.best_model_timestep = self.num_timesteps
-            self.write_reports()
-        return continue_training
+        if (self.num_timesteps >= self.next_exam_timestep):
+            self.run_exams()
+            self.next_exam_timestep += self.stage.training.eval_interval_steps
+        return True
 
-    # Sınav uçuşlarını ortamlara dağıtır: ortam i, i., i + n_envs., i + 2·n_envs. ... uçuşları yapar.
-    # SB3 her ortamdan eşit sayıda uçuş ister (eval_episodes / n_envs); dağıtım buna uyar.
-    def prepare_exam(self):
-        self.exam_results = []
-        env_count = self.eval_env.num_envs
-        for env_index in range(env_count):
-            flights = [self.exam_flight(flight_index)
-                       for flight_index in range(env_index, len(self.exam_ranges_nm), env_count)]
-            self.eval_env.env_method("set_exam_flights", flights, indices=[env_index])
+    # Aşama sonu sınavı: son model (son sınav tam sonda yapılmadıysa).
+    def _on_training_end(self):
+        if (self.last_exam_timestep != self.num_timesteps):
+            self.run_exams()
 
-    # Bir sınav uçuşu: (atış menzili, kayıt klasörü ya da None). Kayıt adı karar sayısı ve menzilden: 0050k_18NM.
-    def exam_flight(self, flight_index):
-        fire_range_nm = self.exam_ranges_nm[flight_index]
-        recording_path = None
-        if (flight_index in self.recorded_flight_indexes):
-            recording_name = f"{self.num_timesteps // 1000:04d}k_{fire_range_nm:.0f}NM"
-            recording_path = self.experiment_directory / "ucuslar" / recording_name
-        return (fire_range_nm, recording_path)
+    # Aşama sınavı + hedef sınavı → en iyi model, TensorBoard, raporlar.
+    def run_exams(self):
+        recording_directory = None
+        if (self.stage.training.record_exam_flights):
+            recording_directory = self.stage_directory / "ucuslar"
+        stage_flights = exam_flights(self.stage.name, self.stage.episode.exam_flights, recording_directory,
+                                     f"{self.num_timesteps:07d}")   # tam karar sayısı: aşama sonu sınavı da ayrı klasör alır
+        target_flights = exam_flights(self.common.target_stage, self.common.target_exam_flights)
+        importance = ImportanceCollector(self.common.missile_slots)
+        stage_results, wez_fire_probabilities = run_exam(self.exam_envs, stage_flights, self.common, self.model, importance)
+        target_results, _ = run_exam(self.exam_envs, target_flights, self.common, self.model)
+        stage_summary = exam_summary(stage_results)
+        target_summary = exam_summary(target_results)
+        if (stage_summary["mean_reward"] > self.best_mean_reward):
+            self.best_mean_reward = stage_summary["mean_reward"]
+            self.best_model_timestep = self.num_timesteps
+            self.model.save(self.stage_directory / "modeller" / "best_model")
+        importance_summary = importance.summary()
+        self.exam_rows.append(dict(timestep=self.num_timesteps, stage=stage_summary, target=target_summary,
+                                   band_success_rates=band_success_rates(stage_results, self.stage.episode.start_range_nm),
+                                   wez_fire_probability=mean_or_none(wez_fire_probabilities),
+                                   importance=importance_summary))
+        self.log_exam(stage_summary, target_summary, importance_summary)
+        write_report_text(self.stage_directory / "rapor.txt", self.stage, self.common, self.exam_rows,
+                          self.baseline_summary, self.best_model_timestep)
+        append_exam_csv(self.stage_directory / "degerlendirme.csv", self.num_timesteps, "aşama", stage_results)
+        append_exam_csv(self.stage_directory / "degerlendirme.csv", self.num_timesteps, "hedef", target_results)
+        latest_flights = ([("aşama", result) for result in stage_results] + [("hedef", result) for result in target_results])
+        write_stage_html(self.stage_directory / "rapor.html", self.stage, self.common, self.exam_rows,
+                         self.baseline_summary, self.best_model_timestep, latest_flights)
+        write_experiment_html(self.stage_directory.parent)
+        self.last_exam_timestep = self.num_timesteps
+        print(f"Sınav {self.stage.name} {self.num_timesteps}. karar: başarı {percent_text(stage_summary['success_rate'])},"
+              f" hedef {percent_text(target_summary['success_rate'])}")
 
-    # SB3 sınav sırasında her adımda çağırır; biten uçuşun sonucunu toplar (bilgiyi ortam bölüm sonunda yazar).
-    def _log_success_callback(self, locals_, globals_):
-        super()._log_success_callback(locals_, globals_)
-        if (locals_["done"]):
-            info = locals_["info"]
-            self.exam_results.append(dict(fire_range_nm=info["fire_range_nm"],
-                                          outcome=info["outcome"],
-                                          duration_s=info["time_s"],
-                                          agent_fire_range_nm=info["agent_fire_range_nm"],
-                                          agent_missile=info["agent_missile"],
-                                          maneuver_counts=info["maneuver_counts"]))
-
-    # Bu sınavın özetini listeye ekler; rapor.txt'yi baştan yazar, degerlendirme.csv'ye uçuşları ekler.
-    def write_reports(self):
-        self.exam_summaries.append(exam_summary(self.num_timesteps, self.exam_results, self.settings))
-        write_report_text(self.experiment_directory / "rapor.txt", self.experiment_directory.name, self.settings,
-                          self.exam_summaries, self.best_model_timestep)
-        append_exam_csv(self.experiment_directory / "degerlendirme.csv", self.num_timesteps, self.exam_results)
-
-
-# Sınavın atış menzilleri: bandın iki ucu dahil, eşit aralıklı eval_episodes değer (10.0, 10.4, ..., 30.0).
-def exam_fire_ranges_nm(settings):
-    low_nm, high_nm = settings.episode.fire_range_band_nm
-    ranges_nm = [float(value) for value in np.linspace(low_nm, high_nm, settings.training.eval_episodes)]
-    return ranges_nm
-
-
-# Kaydedilecek uçuşlar: istenen her menzile en yakın sınav uçuşunun sırası.
-def nearest_flight_indexes(exam_ranges_nm, wanted_ranges_nm):
-    indexes = {int(np.argmin([abs(exam_range - wanted) for exam_range in exam_ranges_nm])) for wanted in wanted_ranges_nm}
-    return indexes
+    # TensorBoard: sınav sonuçları ve girdi gruplarının payı (onem/<çıktı>/<grup>).
+    def log_exam(self, stage_summary, target_summary, importance_summary):
+        self.logger.record("sinav/basari", stage_summary["success_rate"])
+        self.logger.record("sinav/odul", stage_summary["mean_reward"])
+        self.logger.record("sinav/hedef_basari", target_summary["success_rate"])
+        for head in HEADS:
+            head_summary = importance_summary[head]
+            if (head_summary is not None):
+                for group, share in head_summary["groups"].items():
+                    self.logger.record(f"onem/{tag(head)}/{tag(group)}", share)
 
 
-# Bir sınavın özeti: sonuç sayıları, başarı oranı, menzil bantlarına göre başarı, en çok seçilen manevralar.
-def exam_summary(timestep, exam_results, settings):
-    outcomes = collections.Counter(result["outcome"] for result in exam_results)
-    flight_count = max(len(exam_results), 1)
+class TrainingStatsCallback(BaseCallback):
+    """Eğitim bölümlerinden (sınavdan değil), her güncellemede TensorBoard'a:
+      odul/<kalem>        : ödül kaleminin bölüm başına ortalaması (ajan ödülü nereden topluyor)
+      secim/<manevra>     : manevraların seçilme payı
+      ates/wez_at_orani   : atış mümkünken (WEZ, hazır füze, gimbal) "at" deme oranı"""
+
+    def __init__(self):
+        super().__init__(verbose=0)
+        self.reset_counts()
+
+    def reset_counts(self):
+        self.episode_count = 0
+        self.reward_totals = collections.Counter()
+        self.maneuver_counts = collections.Counter()
+        self.wez_ready_steps = 0
+        self.wez_fire_requests = 0
+
+    def _on_rollout_start(self):
+        self.reset_counts()
+
+    # Biten bölümlerin bilgisi (ortam bölüm sonunda yazar) toplanır.
+    def _on_step(self):
+        for is_done, info in zip(self.locals["dones"], self.locals["infos"]):
+            if (is_done and "reward_parts" in info):
+                self.episode_count += 1
+                self.reward_totals.update(info["reward_parts"])
+                self.maneuver_counts.update(info["maneuver_counts"])
+                self.wez_ready_steps += info["wez_ready_steps"]
+                self.wez_fire_requests += info["wez_fire_requests"]
+        return True
+
+    def _on_rollout_end(self):
+        if (self.episode_count > 0):
+            for part in REWARD_PARTS:
+                self.logger.record(f"odul/{tag(part)}", self.reward_totals[part] / self.episode_count)
+            maneuver_total = max(sum(self.maneuver_counts.values()), 1)
+            for action_name in ACTION_NAMES:
+                self.logger.record(f"secim/{tag(action_name)}", self.maneuver_counts[action_name] / maneuver_total)
+        if (self.wez_ready_steps > 0):
+            self.logger.record("ates/wez_at_orani", self.wez_fire_requests / self.wez_ready_steps)
+
+
+# Bir sınavın uçuşları. recording_directory verilirse her uçuş <klasör>/<önek>_<sıra>/ altına kaydedilir.
+def exam_flights(stage_name, flight_count, recording_directory=None, recording_prefix="", is_baseline=False):
+    flights = [ExamFlight(stage_name, flight_index, flight_count,
+                          (recording_directory / f"{recording_prefix}_{flight_index + 1}") if (recording_directory is not None)
+                          else None,
+                          is_baseline)
+               for flight_index in range(flight_count)]
+    return flights
+
+
+# Uçuşları sınav ortamlarına dağıtır (ortam i → uçuş i), hepsi bitene kadar uçurur. model None: karşılaştırma pilotu
+# (eylem kullanılmaz). Her adımda ajanın iç bilgileri hesaplanır: eylem en olası seçenek (rastgelelik kapalı);
+# kayıtlı uçuşa kararın bilgileri gönderilir; importance verilirse önem toplanır.
+# Dönüş: uçuşların bölüm sonu bilgisi (+ toplam ödül) ve atış mümkünken ajanın her adımdaki ateş olasılığı.
+# Fazla ortamlar eğitim bölümü uçar, sonuçları alınmaz.
+def run_exam(exam_envs, flights, common, model=None, importance=None):
+    env_count = exam_envs.num_envs
+    for env_index in range(env_count):
+        flight = flights[env_index] if (env_index < len(flights)) else None
+        exam_envs.env_method("set_exam_flight", flight, indices=[env_index])
+    observations = exam_envs.reset()
+    is_flying = np.array([env_index < len(flights) for env_index in range(env_count)])
+    is_recorded = np.array([env_index < len(flights) and flights[env_index].recording_path is not None
+                            for env_index in range(env_count)])
+    feature_names = ImportanceCollector(common.missile_slots).feature_names
+    total_rewards = np.zeros(env_count)
+    results = [None] * len(flights)
+    wez_fire_probabilities = []
+    while is_flying.any():
+        actions = np.zeros((env_count, 2), dtype=np.int64)
+        if (model is not None):
+            insights = decision_insights(model, observations)
+            actions = np.stack([insights["maneuver_probabilities"].argmax(axis=1),
+                                (insights["fire_probability"] > 0.5).astype(np.int64)], axis=1)
+            can_fire_mask = can_fire_rows(observations, common.missile_slots)
+            wez_fire_probabilities += insights["fire_probability"][is_flying & can_fire_mask].tolist()
+            if (importance is not None):
+                importance.add(insights, is_flying, can_fire_mask)
+            for env_index in np.flatnonzero(is_flying & is_recorded):
+                exam_envs.env_method("set_decision_insight", insight_columns(insights, env_index, feature_names),
+                                     indices=[int(env_index)])
+        observations, step_rewards, dones, infos = exam_envs.step(actions)
+        total_rewards += step_rewards * is_flying
+        for env_index in np.flatnonzero(is_flying & dones):
+            results[env_index] = dict(infos[env_index], reward=float(total_rewards[env_index]))
+            is_flying[env_index] = False
+    return results, wez_fire_probabilities
+
+
+# Atış mümkün olan satırlar: kırmızı WEZ'imde ve rafta en az bir füzem var (gözlemden).
+def can_fire_rows(observations, missile_slots):
+    has_ready = (observations[:, ready_missile_indexes(missile_slots)].max(axis=1) == 1.0)
+    is_in_wez = (observations[:, WEZ_FLAG_INDEX] == 1.0)
+    mask = (has_ready & is_in_wez)
+    return mask
+
+
+# Bir sınavın özeti: sonuç sayıları, başarı, ortalama ödül ve süre, atış istatistikleri, manevra payları,
+# ödül kalemlerinin uçuş başına ortalaması.
+def exam_summary(results):
+    outcomes = collections.Counter(result["outcome"] for result in results)
+    flight_count = max(len(results), 1)
+    launch_ratios = [ratio for result in results for ratio in result["launch_range_ratios"]]
+    launch_count = len(launch_ratios)
     all_maneuvers = collections.Counter()
-    for result in exam_results:
+    for result in results:
         all_maneuvers.update(result["maneuver_counts"])
-    summary = dict(timestep=timestep,
-                   escaped=outcomes["kaçtı"], shot_down=outcomes["düşürdü"], hit=outcomes["vuruldu"],
+    maneuver_total = max(sum(all_maneuvers.values()), 1)
+    summary = dict(escaped=outcomes["kaçtı"], shot_down=outcomes["düşürdü"], hit=outcomes["vuruldu"],
                    no_fire=outcomes["atış yok"],
                    success_rate=(outcomes["kaçtı"] + outcomes["düşürdü"]) / flight_count,
-                   band_success_rates=band_success_rates(exam_results, settings),
-                   mean_duration_s=sum(result["duration_s"] for result in exam_results) / flight_count,
-                   top_maneuvers=maneuver_share_text(all_maneuvers))
+                   mean_reward=sum(result["reward"] for result in results) / flight_count,
+                   mean_duration_s=sum(result["time_s"] for result in results) / flight_count,
+                   launch_count=launch_count,
+                   mean_launch_ratio=mean_or_none(launch_ratios),
+                   pitbull_rate=(sum(result["pitbull_count"] for result in results) / launch_count) if (launch_count > 0) else None,
+                   hit_rate=(sum(result["hit_count"] for result in results) / launch_count) if (launch_count > 0) else None,
+                   top_maneuvers=maneuver_share_text(all_maneuvers),
+                   maneuver_shares={group: sum(all_maneuvers[name] for name in names) / maneuver_total
+                                    for group, names in MANEUVER_GROUPS.items()},
+                   reward_parts={part: sum(result["reward_parts"][part] for result in results) / flight_count
+                                 for part in REWARD_PARTS})
     return summary
 
 
-# Menzil bantlarına göre başarı oranı: bandı RANGE_BAND_COUNT eşit parçaya böler; bandında uçuş yoksa None.
-def band_success_rates(exam_results, settings):
-    low_nm, high_nm = settings.episode.fire_range_band_nm
+# Başlangıç menzili bantlarına göre başarı: bandı RANGE_BAND_COUNT eşit parçaya böler. Bant sabitse (ör. [80, 80]) boş liste.
+def band_success_rates(results, start_range_band_nm):
+    low_nm, high_nm = start_range_band_nm
     edges_nm = np.linspace(low_nm, high_nm, RANGE_BAND_COUNT + 1)
     rates = []
-    for band_index in range(RANGE_BAND_COUNT):
-        is_last_band = (band_index == RANGE_BAND_COUNT - 1)
-        band_results = [result for result in exam_results
-                        if edges_nm[band_index] <= result["fire_range_nm"] < edges_nm[band_index + 1]
-                        or (is_last_band and result["fire_range_nm"] == edges_nm[-1])]
-        rate = None
-        if (band_results):
-            rate = sum(result["outcome"] in SUCCESS_OUTCOMES for result in band_results) / len(band_results)
-        rates.append(rate)
+    if (high_nm > low_nm):
+        for band_index in range(RANGE_BAND_COUNT):
+            is_last_band = (band_index == RANGE_BAND_COUNT - 1)
+            band_results = [result for result in results
+                            if (edges_nm[band_index] <= result["start_range_nm"] < edges_nm[band_index + 1])
+                            or (is_last_band and result["start_range_nm"] == edges_nm[-1])]
+            rate = None
+            if (band_results):
+                rate = sum(result["outcome"] in ("kaçtı", "düşürdü") for result in band_results) / len(band_results)
+            rates.append(rate)
     return rates
 
 
@@ -145,54 +266,103 @@ def maneuver_share_text(maneuver_counts):
     return text
 
 
-# rapor.txt: her sınav bir satır. Not Defteri'nde düz okunur; her sınavdan sonra baştan yazılır.
-def write_report_text(path, experiment_name, settings, exam_summaries, best_model_timestep):
-    training = settings.training
-    low_nm, high_nm = settings.episode.fire_range_band_nm
+# rapor.txt: her sınav bir satır, altında son sınavın ödül kalemleri ve en etkili girdileri.
+# Not Defteri'nde düz okunur; her sınavdan sonra baştan yazılır. Grafikli hâli: rapor.html.
+def write_report_text(path, stage, common, exam_rows, baseline_summary, best_model_timestep):
+    training = stage.training
+    episode = stage.episode
+    low_nm, high_nm = episode.start_range_nm
     band_edges = np.linspace(low_nm, high_nm, RANGE_BAND_COUNT + 1)
-    band_titles = " ".join(f"{band_edges[index]:.0f}-{band_edges[index + 1]:.0f}".rjust(6) for index in range(RANGE_BAND_COUNT))
-    lines = [f"Deney: {experiment_name}    {training.total_timesteps} karar, {training.n_envs} paralel ortam",
-             f"Sınav: {training.eval_episodes} uçuş, atış menzili {low_nm:.0f}-{high_nm:.0f} NM'ye eşit dağılı, rastgelelik kapalı",
+    band_titles = "bant yok"
+    if (high_nm > low_nm):
+        band_titles = " ".join(f"{band_edges[index]:.0f}-{band_edges[index + 1]:.0f}".rjust(6)
+                               for index in range(RANGE_BAND_COUNT)) + " NM"
+    lines = [f"Aşama: {stage.name}    {training.total_timesteps} karar, {training.n_envs} paralel ortam",
+             f"Aşama sınavı: {episode.exam_flights} uçuş, başlangıç {low_nm:.0f}-{high_nm:.0f} NM'ye eşit dağılı, rastgelelik kapalı",
+             f"Hedef sınavı: {common.target_exam_flights} uçuş, {common.target_stage} düşmanına karşı",
+             f"Karşılaştırma pilotu hedef sınavında: başarı {percent_text(baseline_summary['success_rate'])}"
+             f" (kaçtı {baseline_summary['escaped']}, düşürdü {baseline_summary['shot_down']},"
+             f" vuruldu {baseline_summary['hit']}, atış yok {baseline_summary['no_fire']})",
+             "Grafikli hâli: rapor.html",
              "",
-             f"   karar  kaçtı düşürdü vuruldu atış_yok  başarı | {band_titles} NM | ort. süre | en çok seçilen",
-             "-" * 118]
-    for summary in exam_summaries:
-        band_texts = " ".join(percent_text(rate).rjust(6) for rate in summary["band_success_rates"])
-        lines.append(f"{summary['timestep']:8d}  {summary['escaped']:5d} {summary['shot_down']:7d} {summary['hit']:7d}"
-                     f" {summary['no_fire']:8d}"
-                     f"  {percent_text(summary['success_rate']):>6} | {band_texts}    | {summary['mean_duration_s']:7.0f} s"
-                     f" | {summary['top_maneuvers']}")
+             f"   karar  kaçtı düşürdü vuruldu atış_yok  başarı   ödül | {band_titles} |"
+             f" atış Rmax_oranı pitbull vuruş | WEZ P(at) | ort. süre | hedef | en çok seçilen",
+             "-" * 160]
+    for row in exam_rows:
+        summary = row["stage"]
+        band_texts = " ".join(percent_text(rate).rjust(6) for rate in row["band_success_rates"]) or "-".rjust(8)
+        lines.append(f"{row['timestep']:8d}  {summary['escaped']:5d} {summary['shot_down']:7d} {summary['hit']:7d}"
+                     f" {summary['no_fire']:8d}  {percent_text(summary['success_rate']):>6} {summary['mean_reward']:6.2f}"
+                     f" | {band_texts}    | {summary['launch_count']:4d} {ratio_text(summary['mean_launch_ratio']):>10}"
+                     f" {percent_text(summary['pitbull_rate']):>7} {percent_text(summary['hit_rate']):>5}"
+                     f" | {probability_text(row['wez_fire_probability']):>9} | {summary['mean_duration_s']:7.0f} s"
+                     f" | {percent_text(row['target']['success_rate']):>5} | {summary['top_maneuvers']}")
+    last_row = exam_rows[-1]
     best_text = "henüz yok" if (best_model_timestep is None) else f"{best_model_timestep}. karar (modeller/best_model.zip)"
     lines += ["",
-              f"En iyi model: {best_text}",
+              f"En iyi model (aşama sınavının ortalama ödülüne göre): {best_text}",
               "",
-              "Sütunlar:",
-              "  kaçtı       = kırmızının füzesi boşa gitti, ikisi de sağ",
-              "  düşürdü     = mavinin füzesi kırmızıyı vurdu, mavi sağ",
-              "  başarı      = (kaçtı + düşürdü) / tüm sınav uçuşları",
-              "  menzil bantları = kırmızının o aralıkta attığı uçuşlarda başarı (yakından atış zor, uzaktan kolay)",
-              "  atış_yok    = kırmızı süre içinde atmadı (ajan baştan kaçtı); bölüm süre sınırında kesildi",
-              "  mavinin atışları: degerlendirme.csv → mavi atış NM, mavinin füzesi",
+              f"Son sınavın ödül kalemleri (uçuş başına ortalama, {last_row['timestep']}. karar):",
+              "  " + ", ".join(f"{part} {last_row['stage']['reward_parts'][part]:+.3f}" for part in REWARD_PARTS),
+              "",
+              f"Son sınavda kararın en çok baktığı girdiler (gradyan × girdi, {last_row['timestep']}. karar):"]
+    for head in HEADS:
+        head_summary = last_row["importance"][head]
+        text = "karar yok"
+        if (head_summary is not None):
+            groups = ", ".join(f"{group} %{share * 100:.0f}" for group, share in head_summary["groups"].items())
+            top = ", ".join(f"{name} %{share * 100:.0f}" for name, share in head_summary["top"][:5])
+            text = f"gruplar: {groups} | en etkili: {top}"
+        lines.append(f"  {head:9s}: {text}")
+    lines += ["",
+              "Sütunlar (aşama sınavı):",
+              "  kaçtı      = kırmızının füzesi boşa gitti, ikisi de sağ",
+              "  düşürdü    = kırmızı düştü, mavi sağ",
+              "  vuruldu    = mavi düştü (kırmızı da düşmüş olabilir)",
+              "  atış_yok   = kırmızı atmadı (füzesi yok ya da süre doldu)",
+              "  başarı     = (kaçtı + düşürdü) / uçuş;  ödül = uçuş başına ortalama toplam ödül",
+              "  menzil bantları = o başlangıç menzilinden yapılan uçuşlarda başarı",
+              "  atış       = mavinin attığı füze sayısı;  Rmax_oranı = atış anında menzil / Rmax ortalaması (1 WEZ kenarı)",
+              "  pitbull, vuruş = atılan füzelerin pitbull'a giren ve vuran oranı",
+              "  WEZ P(at)  = kırmızı WEZ'imdeyken ve rafta füzem varken ajanın ateş olasılığı (sınav adımları ortalaması);",
+              "               sınav en olası eylemi seçtiği için bu %50'yi geçmeden sınavda atış görünmez. Başlangıç %10.",
+              "  hedef      = hedef sınavında başarı (son hedefin düşmanına karşı); karşılaştırma pilotu çıtadır",
               "  en çok seçilen = sınavın tüm kararları içinde manevraların payı",
-              "Ayrıntılı eğriler: .venv\\Scripts\\tensorboard.exe --logdir recordings\\agent"]
+              "Uçuş uçuş: degerlendirme.csv. Eğriler: .venv\\Scripts\\tensorboard.exe --logdir recordings\\agent"]
     path.write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
 # degerlendirme.csv: her sınav uçuşu bir satır. Excel (Türkçe) için ayraç ";" ve ondalık virgül.
-def append_exam_csv(path, timestep, exam_results):
+def append_exam_csv(path, timestep, exam_name, results):
     is_new_file = (not path.exists())
     with path.open("a", encoding="utf-8-sig", newline="") as file:
         writer = csv.writer(file, delimiter=";")
         if (is_new_file):
             writer.writerow(CSV_COLUMNS)
-        for result in sorted(exam_results, key=lambda result: result["fire_range_nm"]):
-            writer.writerow([timestep,
-                             excel_number(result["fire_range_nm"]),
+        for result in results:
+            writer.writerow([timestep, exam_name, result["stage"],
+                             excel_number(result["start_range_nm"]),
+                             result["enemy"],
                              result["outcome"],
-                             excel_number(result["duration_s"]),
-                             optional_excel_number(result["agent_fire_range_nm"]),
-                             result["agent_missile"],
-                             maneuver_share_text(collections.Counter(result["maneuver_counts"]))])
+                             excel_number(result["time_s"]),
+                             excel_number(result["reward"], 3),
+                             len(result["launch_range_ratios"]),
+                             " ".join(f"{ratio:.2f}".replace(".", ",") for ratio in result["launch_range_ratios"]),
+                             result["pitbull_count"],
+                             result["hit_count"],
+                             maneuver_share_text(collections.Counter(result["maneuver_counts"]))]
+                            + [excel_number(result["reward_parts"][part], 3) for part in REWARD_PARTS])
+
+
+# TensorBoard etiketi: boşluk yerine alt çizgi.
+def tag(name):
+    text = name.replace(" ", "_")
+    return text
+
+
+def mean_or_none(values):
+    mean = float(np.mean(values)) if (len(values) > 0) else None
+    return mean
 
 
 def percent_text(rate):
@@ -200,12 +370,17 @@ def percent_text(rate):
     return text
 
 
-def excel_number(value):
-    text = f"{value:.1f}".replace(".", ",")
+# Olasılık yüzde, bir ondalıkla (%1.9); küçük değişim de görünsün. Değer yoksa "-".
+def probability_text(probability):
+    text = "-" if (probability is None) else f"%{probability * 100:.1f}"
     return text
 
 
-# Değer yoksa (ör. mavi atmadı) boş hücre.
-def optional_excel_number(value):
-    text = "" if (value is None) else excel_number(value)
+def ratio_text(ratio):
+    text = "-" if (ratio is None) else f"{ratio:.2f}"
+    return text
+
+
+def excel_number(value, decimals=1):
+    text = f"{value:.{decimals}f}".replace(".", ",")
     return text

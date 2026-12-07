@@ -404,6 +404,7 @@ function paintSwatches(entity,target){
 }
 // Hesaplar bakış uçağının gözünden: seçili uçak, füze seçiliyse taşıyıcısı, seçim yoksa dost uçak.
 function relativePanel(){
+  agentPanel();
   const id=perspectiveId(),first=buffer.tracks.get(id)?.samples[0];
   el('relative').hidden=!first||viewTime===null;
   if(el('relative').hidden)return;
@@ -435,6 +436,65 @@ function relativePanel(){
     :distance(calc.threat_range_m)+' · M'+number(calc.threat_mach,2)+(calc.threat_pitbull?' · pitbull':'');
   paintSwatches(first,target);
 }
+// RL ajanının kararı: kayıttaki agent_* hesap sütunlarından (otopilot_agent sınav kayıtları). Ajan sütunu yoksa
+// (C++ kaydı, kırmızı uçak, ilk karardan önce) bölüm gizli. Yalnız uçak ya da ölçüm anı değişince yeniden çizilir.
+const AGENT_PROB='agent_prob_',AGENT_REWARD='agent_reward_';
+let agentSignature='',agentChart={key:'',startTime:0,endTime:1};
+function agentPanel(){
+  const id=perspectiveId(),track=buffer.tracks.get(id),first=track?.samples[0];
+  const entity=(first&&viewTime!==null)?(buffer.at(id,viewTime)??first):null;
+  const calc=entity?.calc??null;
+  const maneuverKeys=calc?Object.keys(calc).filter(key=>key.startsWith(AGENT_PROB)):[];
+  const isShown=(maneuverKeys.length>0&&Number.isFinite(calc[maneuverKeys[0]]));
+  el('agent-insight').hidden=!isShown;
+  const signature=isShown?buffer.session+':'+id+':'+entity.sim_time_s:'';
+  if(isShown&&signature!==agentSignature){
+    const probabilities=maneuverKeys.map(key=>[key.slice(AGENT_PROB.length),calc[key]]);
+    const best=Math.max(...probabilities.map(([,probability])=>probability));
+    renderAgentBars(el('agent-maneuvers'),probabilities,best);
+    renderAgentBars(el('agent-fire'),[['at',calc.agent_fire_prob]],calc.agent_fire_prob>0.5?calc.agent_fire_prob:null);
+    el('agent-value').textContent=Number.isFinite(calc.agent_value)?number(calc.agent_value,2):'—';
+    el('agent-reward').textContent='adım '+signedNumber(calc.agent_step_reward)+' · toplam '+signedNumber(calc.agent_return);
+    const parts=Object.keys(calc).filter(key=>key.startsWith(AGENT_REWARD)&&Number.isFinite(calc[key])&&calc[key]!==0);
+    el('agent-reward-parts').replaceChildren(...parts.map(key=>{
+      const item=document.createElement('li'),name=document.createElement('span'),value=document.createElement('output');
+      name.textContent=key.slice(AGENT_REWARD.length);value.textContent=signedNumber(calc[key]);item.append(name,value);return item;}));
+    el('agent-maneuver-inputs').textContent=calc.agent_maneuver_inputs_text||'—';
+    el('agent-fire-inputs').textContent=calc.agent_fire_inputs_text||'—';
+    renderAgentValueChart(id,track.samples,entity.sim_time_s);
+  }
+  agentSignature=signature;
+}
+// Olasılık çubukları: ad · çubuk · yüzde. chosen değerine eşit olan (en olası manevra, %50'yi geçen ateş) vurgulanır.
+function renderAgentBars(container,items,chosen){
+  container.replaceChildren(...items.map(([name,probability])=>{
+    const row=document.createElement('div'),label=document.createElement('span'),bar=document.createElement('div'),
+      fill=document.createElement('i'),value=document.createElement('output');
+    const share=Number.isFinite(probability)?Math.max(0,Math.min(1,probability)):0;
+    row.className=(probability===chosen)?'chosen':'';row.title=name+' %'+number(share*100,1);
+    label.textContent=name;bar.className='agent-bar';fill.style.width=(share*100).toFixed(1)+'%';bar.append(fill);
+    value.textContent='%'+number(share*100);row.append(label,bar,value);return row;}));
+}
+// Uçuş boyunca beklenti V(s): uçak başına bir kez çizilir (değer yalnız karar anlarında değişir), imleç ölçüm anında.
+function renderAgentValueChart(id,samples,time){
+  const key=buffer.session+':'+id;
+  if(key!==agentChart.key){
+    const points=[];let previous=null;
+    for(const sample of samples){
+      const value=sample.calc?.agent_value;
+      if(Number.isFinite(value)&&value!==previous){points.push([sample.sim_time_s,value]);previous=value;}
+    }
+    const values=points.map(([,value])=>value),low=Math.min(0,...values),high=Math.max(0,...values),span=(high-low)||1;
+    const startTime=points.length?points[0][0]:0,endTime=points.length?samples[samples.length-1].sim_time_s:1,duration=(endTime-startTime)||1;
+    const y=value=>4+(1-(value-low)/span)*56;
+    el('agent-value-line').setAttribute('points',points.map(([t,value])=>((t-startTime)/duration*240).toFixed(1)+','+y(value).toFixed(1)).join(' '));
+    el('agent-value-zero').setAttribute('y1',y(0).toFixed(1));el('agent-value-zero').setAttribute('y2',y(0).toFixed(1));
+    agentChart={key,startTime,endTime};
+  }
+  const x=Math.max(0,Math.min(240,(time-agentChart.startTime)/((agentChart.endTime-agentChart.startTime)||1)*240));
+  el('agent-value-cursor').setAttribute('x1',x.toFixed(1));el('agent-value-cursor').setAttribute('x2',x.toFixed(1));
+}
+const signedNumber=value=>Number.isFinite(value)?(value>=0?'+':'')+number(value,3):'—';
 function renderList(){
   if(!buffer.complete)return;
   for(const button of el('entity-list').querySelectorAll('.entity')){const active=button.closest('.aircraft-card').dataset.id===selected;button.classList.toggle('selected',active);button.setAttribute('aria-pressed',String(active));}

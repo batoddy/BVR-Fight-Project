@@ -1,73 +1,124 @@
-"""Bölümün koşulları: ödülün ve bölüm sonunun baktığı sorular. Her fonksiyon tek bir soruyu cevaplar.
-Hepsi koşucuyu (runner: sim + iki uçağın Picture'ı) ve bölüm ayarlarını (config/agent.yaml → episode) alır.
-Yeni ödül için gereken koşul buraya eklenir."""
-from otopilot_agent.bridge.episode_runner import fired_missile_states, has_fired
+"""Bölümün koşulları: bölüm sonunun, sonucun ve ödülün baktığı sorular. Her fonksiyon tek bir soruyu cevaplar.
+Hepsi koşucuyu (runner: sim + iki uçağın Picture'ı) ve ortak ayarları (common.yaml: uçak id'leri) alır."""
+FIRED_STATES = ("in_flight", "ended")
+
+
+def agent_picture(runner, common):
+    picture = runner.pictures[common.agent_id]
+    return picture
+
+
+def enemy_picture(runner, common):
+    picture = runner.pictures[common.enemy_id]
+    return picture
 
 
 # Mavi düştü mü: füze isabeti ya da yere çarpma.
-def is_agent_down(runner, episode_settings):
-    is_down = (runner.pictures[episode_settings.agent_id].health <= 0)
+def is_agent_down(runner, common):
+    is_down = (agent_picture(runner, common).health <= 0)
     return is_down
 
 
 # Kırmızı düştü mü.
-def is_enemy_down(runner, episode_settings):
-    is_down = (runner.pictures[episode_settings.enemy_id].health <= 0)
+def is_enemy_down(runner, common):
+    is_down = (enemy_picture(runner, common).health <= 0)
     return is_down
 
 
-# Kırmızı füzesini attı mı.
-def has_enemy_fired(runner, episode_settings):
-    is_fired = has_fired(runner, episode_settings.enemy_id)
+# Kırmızı en az bir füze attı mı.
+def has_enemy_fired(runner, common):
+    is_fired = any(missile.state in FIRED_STATES for missile in enemy_picture(runner, common).own_missiles)
     return is_fired
 
 
 # Havada füze var mı (iki tarafınki de).
 def is_missile_in_flight(runner):
-    is_in_flight = ("in_flight" in fired_missile_states(runner))
+    is_in_flight = any(missile.state == "in_flight"
+                       for picture in runner.pictures.values() for missile in picture.own_missiles)
     return is_in_flight
 
 
-# Gerçek bitiş: mavi düştü (hemen biter), ya da havada füze kalmadı ve kırmızı düştü ya da attı.
-# Kırmızı düşse de bölüm sürer: havadaki füzesi maviyi hâlâ vurabilir.
-def is_terminated(runner, episode_settings):
-    is_finished = (is_agent_down(runner, episode_settings)
+# İki tarafın da füzesi bitti mi: rafta da havada da füze yok.
+def are_missiles_spent(runner):
+    is_spent = not any(missile.state in ("ready", "in_flight")
+                       for picture in runner.pictures.values() for missile in picture.own_missiles)
+    return is_spent
+
+
+# Atış süresi doldu mu: bu süreden sonra havadaki füzeler beklenir, yeni atış beklenmez.
+def is_fire_time_over(runner, episode):
+    is_over = (runner.session.time_s >= episode.fire_time_limit_s)
+    return is_over
+
+
+# Gerçek bitiş: mavi düştü (hemen biter), ya da havada füze kalmadı ve
+# kırmızı düştü, iki tarafın da füzesi bitti ya da atış süresi doldu.
+# Kırmızı düşse de havadaki füzesi beklenir: maviyi hâlâ vurabilir.
+def is_terminated(runner, common, episode):
+    is_finished = (is_agent_down(runner, common)
                    or (not is_missile_in_flight(runner)
-                       and (is_enemy_down(runner, episode_settings) or has_enemy_fired(runner, episode_settings))))
+                       and (is_enemy_down(runner, common) or are_missiles_spent(runner)
+                            or is_fire_time_over(runner, episode))))
     return is_finished
 
 
-# Yarıda kesme: kırmızı süre içinde atmadı ya da sim süresi doldu.
-def is_truncated(runner, episode_settings):
-    enemy_fire_time_passed = (not has_enemy_fired(runner, episode_settings)
-                              and runner.session.time_s >= episode_settings.fire_time_limit_s)
-    is_cut = (not is_terminated(runner, episode_settings) and (enemy_fire_time_passed or runner.is_over))
+# Yarıda kesme: yalnız sim süresi doldu (scenario.yaml → world.duration_s).
+def is_truncated(runner, common, episode):
+    is_cut = (not is_terminated(runner, common, episode) and runner.is_over)
     return is_cut
 
 
-# Bölümün sonucu: vuruldu / düşürdü / kaçtı / atış yok; bölüm sürüyorsa "sürüyor".
-def episode_outcome(runner, episode_settings):
+# Bölümün sonucu; bölüm sürüyorsa "sürüyor".
+#   vuruldu  = mavi düştü (kırmızı da düşmüş olabilir)
+#   düşürdü  = kırmızı düştü, mavi sağ
+#   kaçtı    = kırmızı attı, ıskaladı; ikisi de sağ
+#   atış yok = kırmızı atmadı
+def episode_outcome(runner, common, episode):
+    is_over = (is_terminated(runner, common, episode) or is_truncated(runner, common, episode))
     outcome = "sürüyor"
-    if (is_agent_down(runner, episode_settings)):
+    if (is_agent_down(runner, common)):
         outcome = "vuruldu"
-    elif (is_terminated(runner, episode_settings) and is_enemy_down(runner, episode_settings)):
+    elif (is_over and is_enemy_down(runner, common)):
         outcome = "düşürdü"
-    elif (is_terminated(runner, episode_settings)):
+    elif (is_over and has_enemy_fired(runner, common)):
         outcome = "kaçtı"
-    elif (is_truncated(runner, episode_settings)):
+    elif (is_over):
         outcome = "atış yok"
     return outcome
 
 
-# Mavinin füzesi: vurdu / ıska / havada / atılmadı (L0'da tek füze; ilk atılanı söyler).
-def agent_missile_outcome(runner, episode_settings):
-    own_missiles = runner.pictures[episode_settings.agent_id].own_missiles
-    fired_missiles = [missile for missile in own_missiles if missile.state in ("in_flight", "ended")]
-    outcome = "atılmadı"
-    if (fired_missiles and fired_missiles[0].outcome == "hit"):
-        outcome = "vurdu"
-    elif (fired_missiles and fired_missiles[0].outcome == "lost"):
-        outcome = "ıska"
-    elif (fired_missiles):
-        outcome = "havada"
-    return outcome
+# Mavinin pitbull'a girmiş füze sayısı (havada ya da bitmiş; pitbull bir kez olunca kalır).
+def pitbull_count(picture):
+    count = sum(1 for missile in picture.own_missiles if missile.is_pitbull)
+    return count
+
+
+# Mavinin pitbull'dan önce datalink'i kopmuş füze sayısı.
+def datalink_lost_count(picture):
+    count = sum(1 for missile in picture.own_missiles if missile.has_lost_datalink)
+    return count
+
+
+# Havada, pitbull'a girmemiş ve şu an datalink'le güdülen füzelerimin sayısı.
+def datalink_missile_count(picture):
+    count = sum(1 for missile in picture.own_missiles
+                if (missile.state == "in_flight" and not missile.is_pitbull and missile.guidance_mode == "datalink"))
+    return count
+
+
+# Mavinin vurduğu füze sayısı.
+def hit_count(picture):
+    count = sum(1 for missile in picture.own_missiles if missile.outcome == "hit")
+    return count
+
+
+# Bana atılıp ıskalayan düşman füzesi sayısı.
+def enemy_missed_count(picture):
+    count = sum(1 for missile in picture.enemy_missiles if missile.outcome == "lost")
+    return count
+
+
+# Düşman radar gimbal'imin içinde mi (|ATA| ≤ gimbal; F-16: ±60°, profiles.py).
+def is_enemy_in_radar(picture):
+    is_in_radar = (picture.has_enemy and abs(picture.ata_deg) <= picture.profile.radar_gimbal_deg)
+    return is_in_radar

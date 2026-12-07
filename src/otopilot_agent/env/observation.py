@@ -1,14 +1,16 @@
 """Ajanın gözlemi: mavinin Picture'ından üretilen sabit boylu sayı vektörü. Ağın gördüğü tek şey budur.
 
 Vektörün düzeni (her parça aşağıda kendi fonksiyonunda):
-  kendim            10 sayı   irtifa, Mach, gaz, g, yatış sin/cos, tırmanma, dönüş hızı, ileri ivme, manevra yerine oturdu mu
-  düşman uçak       12 sayı   cisim özellikleri (9) + TA sin/cos + radar payı
+  kendim            11 sayı   irtifa, Mach, gaz, g, yatış sin/cos, tırmanma, dönüş hızı, ileri ivme, manevra yerine oturdu mu,
+                              geçen süre / süre sınırı
+  düşman uçak       15 sayı   cisim özellikleri (9) + TA sin/cos + radar payı + WEZ'imde mi + menzil / Rmax'ım
+                              + menzil / düşmanın Rmax'ı
   düşman füzeleri   17 sayı × yuva sayısı   cisim özellikleri (9) + uçuş süresi, pitbull, kapanma, çarpmaya kalan süre,
                                             füzenin burnunun bana açısı sin/cos, ivme + beni ıskaladı mı
   kendi füzelerim   10 sayı × yuva sayısı   hazır, havada, vurdu, ıska + uçuş süresi, güdümlü, pitbull,
                                             hedefe menzil, hedefe kapanma, hedefe kalan süre
   son eylem         manevra sayısı kadar 0/1 (one-hot) + son ateş kararı (0/1)
-  L0'da: 10 + 12 + 17 × 6 + 10 × 6 + 19 + 1 = 204 sayı
+  4 yuva, 10 eylem: 11 + 15 + 17 × 4 + 10 × 4 + 10 + 1 = 145 sayı
 
 Açılar sin/cos olarak verilir: 179° ile −179° birbirine yakın görünür, ±180 sıçraması olmaz.
 Ölçekler normalizasyon ayarıdır, veri değil: değerleri kabaca −1..1 aralığına getirir."""
@@ -16,7 +18,7 @@ import math
 
 import numpy as np
 
-from otopilot_agent.bridge import geometry
+from otopilot_agent.bridge import engagement, geometry
 
 ALTITUDE_SCALE_FT = 40000.0
 ALTITUDE_DIFFERENCE_SCALE_FT = 10000.0
@@ -31,9 +33,10 @@ TIME_TO_GO_SCALE_S = 60.0
 TIME_TO_GO_CAP_S = 120.0                 # füze yaklaşmıyorsa (kapanma ≤ 0) çarpmaya kalan süre bu değerde tutulur
 MISSILE_ACCELERATION_SCALE_KT_S = 100.0
 
-OWN_SIZE = 10
+OWN_SIZE = 11
 OBJECT_SIZE = 9
-ENEMY_AIRCRAFT_SIZE = OBJECT_SIZE + 3
+ENEMY_AIRCRAFT_SIZE = OBJECT_SIZE + 6
+WEZ_FLAG_INDEX = OWN_SIZE + OBJECT_SIZE + 3          # "düşman WEZ'imde mi" sayısının gözlemdeki yeri (rapor: WEZ P(at))
 MISSILE_SIZE = OBJECT_SIZE + 8
 OWN_MISSILE_STATUS_SIZE = 4
 OWN_MISSILE_FLIGHT_SIZE = 6
@@ -49,12 +52,44 @@ def observation_size(missile_slot_count, action_count):
     return size
 
 
+# Kendi füze yuvalarımın "hazır" sayılarının gözlemdeki yerleri (rapor: WEZ P(at) yalnız rafta füze varken toplanır).
+def ready_missile_indexes(missile_slot_count):
+    own_missiles_start = OWN_SIZE + ENEMY_AIRCRAFT_SIZE + MISSILE_SIZE * missile_slot_count
+    indexes = [own_missiles_start + slot * OWN_MISSILE_SIZE for slot in range(missile_slot_count)]
+    return indexes
+
+
+# Gözlemdeki her sayının adı ve grubu, sırasıyla (önem analizi: "karar en çok hangi girdiye bakıyor").
+# Sıra aşağıdaki fonksiyonlarla birebir aynı olmalı; boyu observation_size ile karşılaştırılır.
+def observation_feature_names(missile_slot_count, action_names):
+    object_names = ["var mı", "menzil", "ATA sin", "ATA cos", "irtifa farkı", "hız yönü sin", "hız yönü cos",
+                    "tırmanma", "hız"]
+    own = ["irtifa", "Mach", "gaz", "g", "yatış sin", "yatış cos", "tırmanma", "dönüş hızı", "ileri ivme",
+           "manevra oturdu", "geçen süre"]
+    enemy = object_names + ["TA sin", "TA cos", "radar payı", "WEZ'imde", "menzil / Rmax'ım", "menzil / düşmanın Rmax'ı"]
+    enemy_missile = object_names + ["uçuş süresi", "pitbull", "kapanma", "kalan süre", "burun açısı sin",
+                                    "burun açısı cos", "ivme", "ıskaladı"]
+    own_missile = ["hazır", "havada", "vurdu", "ıska", "uçuş süresi", "güdümlü", "pitbull", "hedefe menzil",
+                   "hedefe kapanma", "hedefe kalan süre"]
+    named_features = ([("kendim", f"ben: {name}") for name in own]
+                      + [("düşman uçak", f"düşman: {name}") for name in enemy]
+                      + [("düşman füzeleri", f"füze {slot + 1} {name}")
+                         for slot in range(missile_slot_count) for name in enemy_missile]
+                      + [("kendi füzelerim", f"füzem {slot + 1} {name}")
+                         for slot in range(missile_slot_count) for name in own_missile]
+                      + [("son eylem", f"son: {name}") for name in action_names] + [("son eylem", "son: ateş")])
+    if (len(named_features) != observation_size(missile_slot_count, len(action_names))):
+        raise ValueError("Gözlem adları gözlem boyuyla uyuşmuyor (observation.py).")
+    return named_features
+
+
 # Gözlemin tamamı: parçalar yukarıdaki düzende uç uca eklenir, float32 dizisine çevrilir.
 # Ortam bunu reset() ve step()'in dönüşünde ajana verir.
 # last_action: bölümün ilk gözleminde None (henüz eylem seçilmedi). last_fire: son adımda ateş kararı verildi mi.
 # is_maneuver_satisfied: seçili manevra yerine oturdu mu (AgentPilot.is_maneuver_satisfied); ilk gözlemde False.
-def build_observation(picture, last_action, last_fire, action_count, is_maneuver_satisfied):
-    values = (own_features(picture, is_maneuver_satisfied)
+# time_fraction: geçen süre / bölümün süre sınırı (süre sınırında bitebilen bölümde ajan saati görsün).
+def build_observation(picture, last_action, last_fire, action_count, is_maneuver_satisfied, time_fraction):
+    values = (own_features(picture, is_maneuver_satisfied, time_fraction)
               + enemy_aircraft_features(picture)
               + enemy_missile_features(picture)
               + own_missile_features(picture)
@@ -63,11 +98,12 @@ def build_observation(picture, last_action, last_fire, action_count, is_maneuver
     return observation
 
 
-# Kendim (10):
+# Kendim (11):
 #   irtifa, Mach, sim'in son uyguladığı gaz (0..1)
 #   g / profilin yapısal sınırı, yatış sin/cos (+ sağa yatık), tırmanma (uçuş yolu açısının sinüsü)
 #   dönüş hızı (+ sağa), ileri ivme (g; + hızlanıyor), manevra yerine oturdu mu (0/1)
-def own_features(picture, is_maneuver_satisfied):
+#   geçen süre / süre sınırı (1'i geçebilir: süre dolunca havadaki füzeler beklenir)
+def own_features(picture, is_maneuver_satisfied, time_fraction):
     own = picture.own
     roll_rad = math.radians(own.roll_deg)
     features = [own.altitude_ft / ALTITUDE_SCALE_FT,
@@ -78,22 +114,31 @@ def own_features(picture, is_maneuver_satisfied):
                 climb_sine(own),
                 picture.turn_rate_dps / TURN_RATE_SCALE_DPS,
                 picture.longitudinal_accel_g,
-                float(is_maneuver_satisfied)]
+                float(is_maneuver_satisfied),
+                time_fraction]
     return features
 
 
-# Düşman uçak (12): cisim özellikleri (9) + TA sin/cos + radar payı.
+# Düşman uçak (15): cisim özellikleri (9) + TA sin/cos + radar payı + WEZ'imde mi + iki Rmax oranı.
 #   TA: düşmanın burnuna göre benim açım (0 burnu bende, + onun sağındayım).
 #   Radar payı = (gimbal − |TA|) / gimbal: 1 burnu tam bende, 0 radar sınırında, − beni radarında tutamıyor
-#   (füzesini datalink'le güdemez). Düşman görünmüyorsa hepsi 0; "var mı" da 0 olduğu için ağ bunu ayırt eder.
+#   (füzesini datalink'le güdemez).
+#   WEZ'imde mi (0/1): en kısa menzilden uzak, Rmax'tan yakın (bridge/engagement.py; ateş de buna bağlı: pilots.can_fire).
+#   Menzil / Rmax'ım: 1 WEZ kenarı, küçüldükçe daha derinde (yakından atış).
+#   Menzil / düşmanın Rmax'ı: düşmanın füzesi (aynı AIM-120C) bana göre; 1'in altı: ben onun WEZ'indeyim.
+#   Düşman görünmüyorsa hepsi 0; "var mı" da 0 olduğu için ağ bunu ayırt eder.
 def enemy_aircraft_features(picture):
     features = [0.0] * ENEMY_AIRCRAFT_SIZE
     if (picture.has_enemy):
         ta_rad = math.radians(picture.ta_deg)
         gimbal_deg = picture.enemy_profile.radar_gimbal_deg
         radar_margin = (gimbal_deg - abs(picture.ta_deg)) / gimbal_deg
+        is_in_wez = engagement.in_wez(picture.own, picture.enemy)
+        range_to_my_max = picture.range_3d_nm / engagement.wez_max_nm(picture.own, picture.enemy)
+        range_to_enemy_max = picture.range_3d_nm / engagement.wez_max_nm(picture.enemy, picture.own)
         features = (object_features(picture.own, picture.enemy, AIRCRAFT_SPEED_SCALE_KT)
-                    + [math.sin(ta_rad), math.cos(ta_rad), radar_margin])
+                    + [math.sin(ta_rad), math.cos(ta_rad), radar_margin, float(is_in_wez),
+                       range_to_my_max, range_to_enemy_max])
     return features
 
 
@@ -122,18 +167,15 @@ def missile_threat_features(own, missile):
     features = [missile.flight_time_s / FLIGHT_TIME_SCALE_S,
                 float(missile.is_active),
                 closure_kt / CLOSURE_SCALE_KT,
-                time_to_go_s(own, missile.kinematics, closure_kt) / TIME_TO_GO_SCALE_S,
+                time_to_go_s(own, missile.kinematics) / TIME_TO_GO_SCALE_S,
                 math.sin(aspect_rad), math.cos(aspect_rad),
                 missile.acceleration_kt_s / MISSILE_ACCELERATION_SCALE_KT_S]
     return features
 
 
 # Çarpmaya kalan süre = menzil / kapanma hızı. Füze yaklaşmıyorsa üst sınırda tutulur (sonsuz yerine).
-def time_to_go_s(own, missile_kinematics, closure_kt):
-    remaining_s = TIME_TO_GO_CAP_S
-    if (closure_kt > 0.0):
-        range_nm = geometry.range_3d_nm(own, missile_kinematics)
-        remaining_s = min(range_nm / closure_kt * geometry.SECONDS_PER_HOUR, TIME_TO_GO_CAP_S)
+def time_to_go_s(own, missile_kinematics):
+    remaining_s = min(geometry.time_to_impact_s(own, missile_kinematics), TIME_TO_GO_CAP_S)
     return remaining_s
 
 
@@ -171,7 +213,7 @@ def missile_attack_features(target, missile):
                 float(missile.is_pitbull),
                 geometry.range_3d_nm(target, missile.kinematics) / RANGE_SCALE_NM,
                 closure_kt / CLOSURE_SCALE_KT,
-                time_to_go_s(target, missile.kinematics, closure_kt) / TIME_TO_GO_SCALE_S]
+                time_to_go_s(target, missile.kinematics) / TIME_TO_GO_SCALE_S]
     return features
 
 

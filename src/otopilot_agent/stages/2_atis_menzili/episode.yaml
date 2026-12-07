@@ -1,0 +1,6 @@
+# 2. aşama, atış menzili: kırmızı maviyi kovalar, füzesi yok; mavinin füzesi gelince notch ya da drag yapar.
+# Öğretilen: WEZ kenarından atılan füze savunmayla boşa gider, yakından atılan tutar.
+start_range_nm: [25, 60]
+fire_time_limit_s: 180
+exam_flights: 3                  # DUMAN TESTİ (gerçekte 6)
+mix: {}

@@ -1,0 +1,14 @@
+# 4. aşama, rastgele atan düşman: eğitim ayarları. Karar sayısı ilk koşu için tahmin; raporlara göre ayarlanacak.
+total_timesteps: 3000           # DUMAN TESTİ (gerçek eğitimde aşamaya göre 100k-400k)
+n_envs: 14                       # paralel eğitim ortamı = kullanılan çekirdek
+seed: 0                          # aynı tohum aynı eğitim
+# PPO ayarları (γ common.yaml'da: aşamalar arası sabit)
+learning_rate: 0.0003
+n_steps: 128                     # DUMAN TESTİ (gerçekte 512): güncelleme başına 14 × 128 = 1792 karar
+batch_size: 256
+n_epochs: 10
+ent_coef: 0.01                   # keşif teşviki
+# izleme
+eval_interval_steps: 5000       # DUMAN TESTİ: karar sayısından büyük → yalnız aşama başı ve sonu sınavı
+checkpoint_interval_steps: 50000 # bu kadar kararda bir model modeller/ara/ altına saklanır
+record_exam_flights: true        # aşama sınavının uçuşları ucuslar/ altına kaydedilir (görüntüleyici)

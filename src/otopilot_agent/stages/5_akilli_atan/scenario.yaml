@@ -1,0 +1,37 @@
+# 5. aşama, akıllı atan düşman: sim senaryosu. Biçim sim'in src/simulator/scenario.yaml'ı ile aynı (simulator.scenario.load_scenario okur).
+# Kırmızının konumu, iki uçağın yönü ve episode.yaml'da bandı verilen irtifa/hız her bölümde örnekleyiciyle ezilir
+# (bridge/episode_sampler.py); burada yazan değerler temeldir.
+world:
+  duration_s: 900              # atış süresi sınırı (600 s) + havadaki füzelerin bitmesi
+  sleep_s: 0.0                 # ajan beklemez; sim'in doğrulaması alanı istiyor
+  physics_steps_per_tick: 10   # 1 tick = 10 × 1/120 s = 1/12 s
+  sensors: false               # gerçek veri: düşman ve füze paketlerde gerçek konumla
+
+agents:
+  blue:
+    name: KZL
+    type: F16
+    team: Blue
+    ammo:
+      aim120c5: 4
+    throttle: 0.45             # 0..0.5 normal güç, 0.5..1 art yakıcı
+    spawn:                     # lat/long/heading: derece; alt: MSL metre; vel: m/s
+      lat: 59.0
+      long: 18.0
+      alt: 10000
+      vel: 300
+      heading: 0               # kuzeye
+
+  red:
+    name: Hostile
+    type: F16
+    team: Red
+    ammo:
+      aim120c5: 1
+    throttle: 0.45
+    spawn:
+      lat: 59.5                # örnekleyici ezer: mavinin start_range_nm kadar kuzeyi
+      long: 18.0
+      alt: 10000
+      vel: 300
+      heading: 180             # güneye: burun buruna

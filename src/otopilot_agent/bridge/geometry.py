@@ -152,6 +152,15 @@ def flank_heading_deg(own, picture, target_ta_deg, range_nm, response_s):
     return heading_deg
 
 
+def time_to_impact_s(own, other):
+    """other'ın bana varmasına kalan süre, s: menzil / kapanma hızı. Yaklaşmıyorsa sonsuz."""
+    closure = closure_kt(own, other)
+    remaining_s = math.inf
+    if (closure > 0.0):
+        remaining_s = range_3d_nm(own, other) / closure * SECONDS_PER_HOUR
+    return remaining_s
+
+
 def speed_kt(kinematics):
     """Hız vektörünün büyüklüğü (3B), kt."""
     north_kt, east_kt, down_kt = kinematics.velocity_ned_kt

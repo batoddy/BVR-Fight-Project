@@ -1,94 +1,140 @@
-"""Eğitim: PPO (Stable-Baselines3) ile L0 kaçış ajanını eğitir.
+"""Eğitim: müfredatın aşamalarını sırayla PPO (Stable-Baselines3) ile eğitir. Giriş: run.py.
 
-Akış:
-  1. Ayarlar okunur (config/agent.yaml).
-  2. Deney klasörü açılır: recordings/agent/<deney>/ (aynı ad varsa durur, üzerine yazmaz).
-  3. Eğitim ortamları kurulur: n_envs tane EvasionEnv, her biri ayrı işlemde (çekirdekte) koşar.
-  4. Sınav ortamları kurulur: eğitim sırasında belli aralıklarla ajan sabit bir sınav uçar (training/monitor.py).
-  5. PPO modeli kurulur, model.learn() ile eğitilir.
-     Ajan–ortam döngüsü (env.reset → ağ → env.step → ...) ve ağın güncellenmesi bu tek çağrının içinde döner.
-  6. Son model kaydedilir.
+Akış (run_curriculum):
+  1. Deney klasörü açılır: recordings/agent/<deney>/ (aynı ad varsa durur, üzerine yazmaz).
+  2. Sınav ortamları kurulur (bütün aşamalarda ortak); karşılaştırma pilotu hedef sınavını bir kez uçar.
+  3. Her aşama (train_stage): eğitim ortamları kurulur, model sıfırdan kurulur ya da önceki aşamanın modeli yüklenir,
+     model.learn() ile eğitilir, son model kaydedilir. Sonraki aşama bu aşamanın modelinden başlar (run.py → NEXT_STAGE_MODEL).
 
-Deney klasörü:
-  agent.yaml          bu eğitimin ayarlarının kopyası (aynı ayarla tekrar edilebilsin)
+Aşama klasörü recordings/agent/<deney>/<aşama>/:
+  ayarlar/            bu aşamanın 4 dosyası + common.yaml'ın kopyası (aynı ayarla tekrar edilebilsin)
   rapor.txt           her sınavın özeti (Not Defteri)
+  rapor.html          grafikli rapor (tarayıcı; açıkken dakikada bir yenilenir). Deney klasöründeki rapor.html aşamaları bağlar
   degerlendirme.csv   sınav uçuşları tek tek (Excel)
   ucuslar/            kaydedilen sınav uçuşları (görüntüleyicide bu klasör seçilir)
-  modeller/           best_model.zip (sınavda en iyi), final_model.zip (son), ara/ (ara kopyalar), evaluations.npz (SB3)
+  modeller/           best_model.zip (aşama sınavında en iyi), final_model.zip (son), ara/ (ara kopyalar)
   tensorboard/        öğrenme eğrileri. İzlemek için: .venv/Scripts/tensorboard --logdir recordings/agent"""
+import math
 import shutil
+from pathlib import Path
 
+import torch
 from stable_baselines3 import PPO
 from stable_baselines3.common.callbacks import CheckpointCallback
 from stable_baselines3.common.env_util import make_vec_env
 from stable_baselines3.common.vec_env import SubprocVecEnv
 
-from otopilot_agent.config.settings import SETTINGS_PATH, load_settings
-from otopilot_agent.env.evasion_env import EvasionEnv
+from otopilot_agent.env.actions import ACTION_COUNT
+from otopilot_agent.env.combat_env import CombatEnv
 from otopilot_agent.recording.episode_recorder import RECORDINGS_DIRECTORY
-from otopilot_agent.training.monitor import ExamCallback
+from otopilot_agent.settings import COMMON_PATH, STAGE_FILES, load_common, load_stage
+from otopilot_agent.training.monitor import (ExamCallback, TrainingStatsCallback, exam_flights, exam_summary, percent_text,
+                                             run_exam)
 
 EXPERIMENTS_DIRECTORY = RECORDINGS_DIRECTORY / "agent"
+FIRE_START_PROBABILITY = 0.10   # sıfırdan kurulan modelde her adım ateş olasılığı; ateş yalnız WEZ içinde olur (pilots.can_fire)
+EXAM_SEED = 0
 
 
-# Eğitimin tamamı. Ortamlar ayrı işlemlerde koştuğu için iş bitince (hata olsa da) kapatılır.
-def train(experiment_name, settings_path=SETTINGS_PATH):
-    settings = load_settings(settings_path)
-    training = settings.training
-    experiment_directory = create_experiment_directory(experiment_name, settings_path)
-    training_envs = make_parallel_envs(settings, training.seed)
-    exam_envs = make_parallel_envs(settings, training.seed)          # sınav menzilleri sabit listeden: tohum sonucu etkilemez
+# Müfredatın tamamı: aşamalar sırayla, her biri bir öncekinin modelinden başlar.
+# start_model_path: ilk aşamanın başlangıç modeli (None: sıfırdan). next_stage_model: "final_model" ya da "best_model".
+# Ortamlar ayrı işlemlerde koştuğu için iş bitince (hata olsa da) kapatılır.
+def run_curriculum(experiment_name, stage_names, start_model_path, next_stage_model):
+    common = load_common()
+    experiment_directory = EXPERIMENTS_DIRECTORY / experiment_name
+    experiment_directory.mkdir(parents=True, exist_ok=False)
+    exam_envs = make_exam_envs(common, stage_names)
     try:
-        model = create_model(training_envs, training, experiment_directory)
-        callbacks = [ExamCallback(exam_envs, settings, experiment_directory),
-                     checkpoint_callback(training, experiment_directory)]
-        print(f"Eğitim: {experiment_directory} | {training.total_timesteps} karar, {training.n_envs} paralel ortam")
-        model.learn(total_timesteps=training.total_timesteps, callback=callbacks, tb_log_name="ppo")
-        model.save(experiment_directory / "modeller" / "final_model")
+        baseline_summary = exam_summary(run_exam(exam_envs, exam_flights(common.target_stage, common.target_exam_flights,
+                                                                         is_baseline=True), common)[0])
+        print(f"Karşılaştırma pilotu hedef sınavında: başarı {percent_text(baseline_summary['success_rate'])}")
+        model_path = start_model_path
+        for stage_name in stage_names:
+            model_directory = train_stage(stage_name, common, experiment_directory, model_path, exam_envs, baseline_summary)
+            model_path = model_directory / f"{next_stage_model}.zip"
     finally:
-        training_envs.close()
         exam_envs.close()
 
 
-# recordings/agent/<deney>/ klasörünü açar, ayar dosyasının kopyasını içine koyar.
-# Klasör varsa hata verir: önceki deneyin sonuçları ezilmez.
-def create_experiment_directory(experiment_name, settings_path):
-    experiment_directory = EXPERIMENTS_DIRECTORY / experiment_name
-    experiment_directory.mkdir(parents=True, exist_ok=False)
-    shutil.copy(settings_path, experiment_directory / "agent.yaml")
-    return experiment_directory
+# Bir aşamanın eğitimi. Dönüş: aşamanın modeller/ klasörü.
+def train_stage(stage_name, common, experiment_directory, start_model_path, exam_envs, baseline_summary):
+    stage = load_stage(stage_name)
+    training = stage.training
+    stage_directory = create_stage_directory(experiment_directory, stage)
+    training_envs = make_parallel_envs(common, stage_name, training.n_envs, training.seed)
+    try:
+        model = create_model(training_envs, common, training, stage_directory, start_model_path)
+        callbacks = [ExamCallback(exam_envs, common, stage, stage_directory, baseline_summary),
+                     TrainingStatsCallback(),
+                     checkpoint_callback(training, stage_directory)]
+        start_text = "sıfırdan" if (start_model_path is None) else str(start_model_path)
+        print(f"Aşama {stage_name}: {training.total_timesteps} karar, {training.n_envs} paralel ortam, başlangıç {start_text}")
+        model.learn(total_timesteps=training.total_timesteps, callback=callbacks, tb_log_name="ppo")
+        model.save(stage_directory / "modeller" / "final_model")
+    finally:
+        training_envs.close()
+    model_directory = stage_directory / "modeller"
+    return model_directory
 
 
-# n_envs tane ortam, her biri ayrı işlemde (SubprocVecEnv): çekirdekler aynı anda uçuş koşar.
+# recordings/agent/<deney>/<aşama>/ klasörünü açar, aşamanın dosyalarını ve common.yaml'ı ayarlar/ altına kopyalar.
+def create_stage_directory(experiment_directory, stage):
+    stage_directory = experiment_directory / stage.name
+    settings_copy_directory = stage_directory / "ayarlar"
+    settings_copy_directory.mkdir(parents=True, exist_ok=False)
+    for file_name in STAGE_FILES:
+        shutil.copy(stage.directory / file_name, settings_copy_directory / file_name)
+    shutil.copy(COMMON_PATH, settings_copy_directory / COMMON_PATH.name)
+    return stage_directory
+
+
+# env_count tane ortam, her biri ayrı işlemde (SubprocVecEnv): çekirdekler aynı anda uçuş koşar.
 # make_vec_env her ortamı Monitor'la sarar: bölüm ödülü, uzunluğu ve başarı oranı TensorBoard'a buradan gider.
-# Ortam i'nin tohumu seed + i.
-def make_parallel_envs(settings, seed):
-    envs = make_vec_env(EvasionEnv, n_envs=settings.training.n_envs, seed=seed,
-                        vec_env_cls=SubprocVecEnv, env_kwargs=dict(settings=settings))
+def make_parallel_envs(common, stage_name, env_count, seed):
+    envs = make_vec_env(CombatEnv, n_envs=env_count, seed=seed, vec_env_cls=SubprocVecEnv,
+                        env_kwargs=dict(common=common, stage_name=stage_name))
     return envs
 
 
-# PPO, çok katmanlı (MLP) ağla. Ağın giriş ve çıkış boyunu SB3 ortamdan okur (observation_space 204, action_space [19 manevra, 2 ateş]).
-# MLP politikalarında CPU, GPU'dan hızlıdır (SB3 belgesi).
-def create_model(envs, training, experiment_directory):
-    model = PPO("MlpPolicy", envs,
-                learning_rate=training.learning_rate,
-                n_steps=training.n_steps,
-                batch_size=training.batch_size,
-                n_epochs=training.n_epochs,
-                gamma=training.gamma,
-                ent_coef=training.ent_coef,
-                seed=training.seed,
-                device="cpu",
-                tensorboard_log=str(experiment_directory / "tensorboard"),
-                verbose=1)
+# Sınav ortamları: en kalabalık sınav kadar (aşama sınavları ve hedef sınavı). Her sınav uçuşu ayrı ortamda koşar.
+def make_exam_envs(common, stage_names):
+    env_count = max([common.target_exam_flights] + [load_stage(stage_name).episode.exam_flights for stage_name in stage_names])
+    envs = make_parallel_envs(common, common.target_stage, env_count, EXAM_SEED)
+    return envs
+
+
+# PPO, çok katmanlı (MLP) ağla. MLP politikalarında CPU, GPU'dan hızlıdır (SB3 belgesi).
+# start_model_path None: sıfırdan kurulur, ateş çıkışı düşük olasılıkla başlatılır.
+# Verilirse model yüklenir: ağın ağırlıkları korunur, PPO ayarları bu aşamanın train.yaml'ından gelir.
+def create_model(envs, common, training, stage_directory, start_model_path):
+    ppo_settings = dict(learning_rate=training.learning_rate, n_steps=training.n_steps, batch_size=training.batch_size,
+                        n_epochs=training.n_epochs, gamma=common.gamma, ent_coef=training.ent_coef)
+    tensorboard_directory = str(stage_directory / "tensorboard")
+    if (start_model_path is None):
+        model = PPO("MlpPolicy", envs, seed=training.seed, device="cpu", tensorboard_log=tensorboard_directory, verbose=1,
+                    **ppo_settings)
+        lower_fire_start_probability(model)
+    else:
+        model = PPO.load(Path(start_model_path), env=envs, device="cpu", custom_objects=ppo_settings,
+                         tensorboard_log=tensorboard_directory, verbose=1)
+        model.set_random_seed(training.seed)
     return model
+
+
+# Ağın ateş çıkışını düşük olasılıkla başlatır: SB3 son katmanı sıfıra yakın kurduğu için başta P(at) = %50 olur.
+# "At" puanına ln(p / (1 − p)) eklenince P(at) = p. Çıkış sırası: manevra puanları, sonra [atma, at].
+# Yalnız başlangıç: ağ eğitimde bu puanı değiştirebilir.
+def lower_fire_start_probability(model):
+    fire_logit_index = ACTION_COUNT + 1
+    fire_bias = math.log(FIRE_START_PROBABILITY / (1.0 - FIRE_START_PROBABILITY))
+    with torch.no_grad():
+        model.policy.action_net.bias[fire_logit_index] += fire_bias
 
 
 # Her checkpoint_interval_steps kararda bir modeli modeller/ara/ altına kaydeder: gelişim adım adım saklanır,
 # uzun eğitim yarıda kalırsa da kaybolmaz.
-def checkpoint_callback(training, experiment_directory):
+def checkpoint_callback(training, stage_directory):
     callback = CheckpointCallback(save_freq=max(training.checkpoint_interval_steps // training.n_envs, 1),
-                                  save_path=str(experiment_directory / "modeller" / "ara"),
+                                  save_path=str(stage_directory / "modeller" / "ara"),
                                   name_prefix="ppo")
     return callback

@@ -99,3 +99,16 @@ kbd{display:inline-block;min-width:20px;padding:0 5px;border:1px solid var(--lin
 /* alt klasör: klasör satırları ve "↑ üst klasör" */
 .library-folder{padding-bottom:8px;border-style:dashed}.library-folder strong:before{content:"\1F4C1  "}
 .library-up{min-height:30px;padding:4px 10px;font-size:12px}.library-up strong:before{content:none}
+
+/* RL ajanının kararı (kayıtta agent_* hesap sütunları varsa görünür) */
+.agent-insight{margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}.agent-insight h3{font-size:14px;display:flex;gap:6px;align-items:baseline;flex-wrap:wrap}
+.agent-caption{font-size:12px;color:var(--muted);margin:12px 0 4px;display:flex;justify-content:space-between;gap:8px}.agent-caption strong{color:var(--text);font-weight:600;font-variant-numeric:tabular-nums}
+.agent-bars{display:grid;grid-template-columns:minmax(0,96px) minmax(0,1fr) 38px;gap:3px 8px;align-items:center;font-size:12px}
+.agent-bars span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.agent-bars output{text-align:right;font-variant-numeric:tabular-nums;color:var(--muted)}
+.agent-bar{height:8px;border-radius:4px;background:var(--line);overflow:hidden}.agent-bar i{display:block;height:100%;border-radius:4px;background:var(--muted)}
+.agent-bars .chosen span,.agent-bars .chosen output{color:var(--text);font-weight:600}.agent-bars .chosen .agent-bar i{background:var(--blue)}
+.agent-chart{width:100%;height:64px;display:block;background:var(--tint);border-radius:4px}
+#agent-value-line{stroke:var(--blue);stroke-width:1.5;vector-effect:non-scaling-stroke}#agent-value-zero{stroke:var(--muted);stroke-width:1;stroke-dasharray:3 3;vector-effect:non-scaling-stroke;opacity:.6}#agent-value-cursor{stroke:var(--text);stroke-width:1;vector-effect:non-scaling-stroke}
+.agent-list{list-style:none;margin:0;padding:0;font-size:12px;display:grid;gap:2px}.agent-list li{display:flex;justify-content:space-between;gap:8px}.agent-list output{font-variant-numeric:tabular-nums}
+.agent-inputs{display:grid;grid-template-columns:auto 1fr;gap:3px 8px;margin:0;font-size:12px}.agent-inputs dt{color:var(--muted)}.agent-inputs dd{margin:0;font-size:12px;white-space:normal;overflow-wrap:anywhere}
+.agent-bars>div{display:contents}

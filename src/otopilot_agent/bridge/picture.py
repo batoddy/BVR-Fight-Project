@@ -21,6 +21,7 @@ class OwnMissile:
     target_id: str | None = None
     outcome: str | None = None       # hit / lost (ended olunca)
     kinematics: Kinematics | None = None
+    has_lost_datalink: bool = False  # pitbull'dan önce datalink'ten ataletsel güdüme düştü mü (bir kez olunca kalır)
 
 
 @dataclass
@@ -73,10 +74,9 @@ class Picture:
 
     @property
     def primary_threat(self):
-        """Manevraların kaçtığı füze: uçuştaki ilk yuva. L0'da tek füze var; C++ threats::incoming
-        tehlike sıralaması (uçuş tablosuyla) çok füzeli aşamada eklenecek."""
+        """Manevraların kaçtığı füze: uçuştakiler içinde bana varmasına en az süre kalan. Uçuşta füze yoksa None."""
         in_flight = [missile for missile in self.enemy_missiles if missile.state == "in_flight"]
-        threat = in_flight[0] if in_flight else None
+        threat = min(in_flight, key=lambda missile: geometry.time_to_impact_s(self.own, missile.kinematics), default=None)
         return threat
 
     # Her tick koşucu çağırır. time_s: bu paketin zamanı (füze ivmesi iki tick arasındaki farktan hesaplanır).
@@ -121,6 +121,7 @@ class Picture:
             raise ValueError(f"{self.own_id}: {len(weapons)} füze var, yuva sınırı {self.max_missile_slots} (config max_missile_slots).")
         for weapon in weapons:
             missile = self.own_missiles[weapon["slot"]]
+            previous_guidance_mode = missile.guidance_mode
             missile.state = weapon["state"]
             missile.guidance_mode = weapon["guidance_mode"]
             missile.is_pitbull = weapon["is_pitbull"]
@@ -128,6 +129,8 @@ class Picture:
             missile.target_id = weapon["target_id"]
             missile.outcome = weapon["outcome"]
             missile.kinematics = Kinematics.from_packet(weapon["kinematics"]) if weapon["kinematics"] else None
+            is_datalink_lost = (previous_guidance_mode == "datalink" and missile.guidance_mode == "inertial")
+            missile.has_lost_datalink = (missile.has_lost_datalink or is_datalink_lost)
 
     # Uyarıdaki füzeyi kendi yuvasına yaz; ilk kez görülen ilk boş yuvaya girer. Listeden düşen uçuştaki füze biter.
     # Füze ivmesi: füze bir önceki tick'te de uçuştaysa hız farkı / süre; ilk görüldüğü tick'te 0.

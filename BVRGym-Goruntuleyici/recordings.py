@@ -342,7 +342,7 @@ def read_calculations(directory):
                         values[key] = times
                     elif key == 'phase':                             # eski kayıt sayı, protokol v2 ad (ör. CRANK)
                         values[key] = None if not raw else int(raw) if raw.isdigit() else raw
-                    elif key.endswith('_id') or key in ('decision', 'state'):   # metin alanları
+                    elif key.endswith('_id') or key.endswith('_text') or key in ('decision', 'state'):   # metin alanları (RL ajanının *_text sütunları dahil)
                         values[key] = raw or None
                     elif not raw:
                         values[key] = None
@@ -626,7 +626,7 @@ class RecordingStore:
             try:
                 files = recording_files(directory)
                 count = len(object_files(directory))
-                if count:
+                if is_flight_directory(directory):   # alt klasör: degerlendirme.csv gibi uçuş dışı CSV klasörü uçuş yapmaz
                     key = hashlib.sha256(str(directory).encode()).hexdigest()[:24]
                     modified = max(p.stat().st_mtime for p in files)
                     entries.append(dict(id=key, name=directory.name, path=str(directory), files=count,
@@ -820,17 +820,27 @@ class RecordingStore:
 # ALT KLASÖR: kökün altındaki uçuşlar (ör. recordings/agent/<koşu>/ucuslar/<uçuş>) menüde klasör satırı olarak görünür
 # ---------------------------------------------------------------------------
 FOLDER_SCAN_DEPTH = 5   # kökün çocuğundan en fazla bu kadar seviye aşağı bakılır
+TACVIEW_OBJECT_NAME = re.compile(r'.*\[[^\[\]]+\]')   # "F-16 (çağrı) [Blue]": renk ekli Tacview nesne adı
+
+
+def is_flight_directory(directory):
+    """Uçuş klasörü: nesne CSV'si var ve sim'in manifest.json'u ya da renk ekli Tacview nesne adı var.
+    Eğitim koşusu klasörlerindeki degerlendirme.csv gibi tablolar klasörü uçuş yapmaz."""
+    objects = object_files(directory)
+    is_flight = (bool(objects) and ((directory / 'manifest.json').is_file()
+                                    or any(TACVIEW_OBJECT_NAME.fullmatch(p.stem) for p in objects)))
+    return is_flight
 
 
 def flight_directories(directory, depth=FOLDER_SCAN_DEPTH):
-    """directory altındaki uçuş klasörleri (nesne CSV'si olan); uçuş klasörünün içine inilmez."""
+    """directory altındaki uçuş klasörleri; uçuş klasörünün içine inilmez."""
     flights = []
     try:
         children = sorted(p for p in directory.iterdir() if p.is_dir())
     except OSError:
         children = []
     for child in children:
-        if object_files(child):
+        if is_flight_directory(child):
             flights.append(child)
         elif depth > 1:
             flights += flight_directories(child, depth - 1)
@@ -856,7 +866,7 @@ def folder_entries(root, children):
     entries = []
     for child in sorted(children):
         try:
-            entry = None if object_files(child) else folder_entry(root, child)
+            entry = None if is_flight_directory(child) else folder_entry(root, child)
         except OSError:
             entry = None
         entries += [entry] if entry else []

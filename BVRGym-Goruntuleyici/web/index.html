@@ -182,6 +182,19 @@
             </dl>
           </section>
         </section>
+        <section id="agent-insight" class="agent-insight" hidden>
+          <h3>Ajanın kararı <span class="relative-target">RL ajanı: bu anki karar</span></h3>
+          <p class="agent-caption" title="Ağın her manevraya verdiği olasılık; sınavda en olası olan uçulur">Manevra olasılıkları</p>
+          <div id="agent-maneuvers" class="agent-bars"></div>
+          <p class="agent-caption" title="Ağın ateş etme olasılığı; sınavda %50'yi geçerse ve atış mümkünse atar">Ateş</p>
+          <div id="agent-fire" class="agent-bars"></div>
+          <p class="agent-caption" title="Değer ağının tahmini: bu durumdan sonra toplam ne kadar ödül bekliyor">Beklenti V(s) <strong id="agent-value">—</strong></p>
+          <svg id="agent-value-chart" class="agent-chart" viewBox="0 0 240 64" preserveAspectRatio="none" role="img" aria-label="Uçuş boyunca beklenti"><polyline id="agent-value-line" fill="none"/><line id="agent-value-zero" x1="0" x2="240"/><line id="agent-value-cursor" y1="0" y2="64"/></svg>
+          <p class="agent-caption" title="Son adımın ödülü ve kalemleri; toplam: bölüm başından beri">Ödül <strong id="agent-reward">—</strong></p>
+          <ul id="agent-reward-parts" class="agent-list"></ul>
+          <p class="agent-caption" title="Gradyan × girdi: kararı en çok etkileyen gözlem sayıları">Kararın en çok baktığı girdiler</p>
+          <dl class="agent-inputs"><dt>Manevra</dt><dd id="agent-maneuver-inputs">—</dd><dt>Ateş</dt><dd id="agent-fire-inputs">—</dd></dl>
+        </section>
       </div>
       <div id="detail-resizer" class="panel-resizer" role="separator" tabindex="0" aria-label="Bilgi paneli genişliği" aria-orientation="vertical"></div>
     </aside>

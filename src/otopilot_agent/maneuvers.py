@@ -247,6 +247,22 @@ class Recommit(Maneuver):
         return maneuver_status
 
 
+class RecommitPursuit(Recommit):
+    """Ajana özgü (C++'ta yok): recommit'in sert dönüşü atış açısına varana kadar, vardıktan sonra pure pursuit
+    (burun düşmanda, normal gaz). C++'ta FSM atış açısına varınca ateş edip başka duruma geçer; ajan manevrayı tutunca
+    düşman 30° açıkta ve art yakıcı hep açık kalıyordu (Mach 2'yi aşan hız, hızlı yakıt tüketimi)."""
+
+    def __init__(self, side=None):
+        super().__init__(side)
+        self.pursuit = Pursuit("pure")
+
+    def update(self, picture):
+        command = super().update(picture)                           # vardıysa has_reached burada işaretlenir
+        if (self.has_reached):
+            command = self.pursuit.update(picture)
+        return command
+
+
 class Crank(Maneuver):
     """crank.cpp: düşmanı radar sınırında (crank ATA) tutarak dön. RIGHT: düşman burnun solunda (ATA −), LEFT: sağında.
     Otomatik tarafta düşmanın burnunun karşı tarafına geçince taraf değişir; zorlanmış tarafta değişmez."""
@@ -427,47 +443,6 @@ class Pursuit(Maneuver):
         return maneuver_status
 
 
-class KeepCourse(Maneuver):
-    """Ajan için (C++'ta yok): seçildiği andaki burun yönünü tut; irtifa ve gaz son komuttaki gibi."""
-    phase = "KEEP_COURSE"
-
-    def __init__(self):
-        self.heading_deg = 0.0
-
-    def enter(self, picture):
-        self.heading_deg = picture.own.heading_deg            # seçildiği anki burun yönü
-
-    def update(self, picture):
-        command = FlightCommand.from_applied(picture.applied_command)
-        command.set_heading_deg(self.heading_deg)
-        return command
-
-
-class FlyHeading(Maneuver):
-    """fly_heading.cpp: verilen sabit yöne uç; irtifa aynı."""
-    phase = "FLY_HEADING"
-    THROTTLE = THROTTLE_DEFAULT
-    G_LIMIT = 4.0
-    ANGLE_TOLERANCE_DEG = 2.0
-
-    def __init__(self, heading_deg):
-        if (not math.isfinite(heading_deg)):
-            raise ValueError("FlyHeading yönü sonlu olmalı.")
-        self.heading_deg = wrap_180(heading_deg)
-
-    def update(self, picture):
-        command = FlightCommand.from_applied(picture.applied_command)
-        command.set_heading_deg(self.heading_deg).set_throttle(self.THROTTLE) \
-               .set_g_limit(self.G_LIMIT, picture.profile.max_g)
-        return command
-
-    def status(self, picture):
-        maneuver_status = RUNNING
-        if (abs(wrap_180(self.heading_deg - picture.own.heading_deg)) <= self.ANGLE_TOLERANCE_DEG):
-            maneuver_status = SATISFIED
-        return maneuver_status
-
-
 class Flank(Maneuver):
     """flank.cpp: düşmanın burnuna göre verilen yan açıda (TA), girişteki yatay menzilde kal."""
     phase = "FLANK"
@@ -495,35 +470,5 @@ class Flank(Maneuver):
     def status(self, picture):
         maneuver_status = RUNNING
         if (abs(wrap_180(self.target_ta_deg - picture.ta_deg)) <= self.tolerance_deg):
-            maneuver_status = SATISFIED
-        return maneuver_status
-
-
-class Offset(Maneuver):
-    """offset.cpp: düşman yönünden verilen açı kadar yana uç. RIGHT: bearing + açı, LEFT: bearing − açı."""
-    phase = "OFFSET"
-    THROTTLE = THROTTLE_DEFAULT
-    G_LIMIT = 4.0
-    ANGLE_TOLERANCE_DEG = 2.0
-
-    def __init__(self, offset_deg, side):
-        if (not math.isfinite(offset_deg) or not 0.0 <= offset_deg <= 180.0):
-            raise ValueError("Offset açısı sonlu ve 0..180 derece olmalı.")
-        self.offset_deg = offset_deg
-        self.side = check_side(side, allow_auto=False)
-
-    def update(self, picture):
-        target_heading_deg = picture.bearing_deg + self.offset_deg
-        if (self.side == LEFT):
-            target_heading_deg = picture.bearing_deg - self.offset_deg
-        command = FlightCommand.from_applied(picture.applied_command)
-        command.set_heading_deg(target_heading_deg).set_throttle(self.THROTTLE) \
-               .set_g_limit(self.G_LIMIT, picture.profile.max_g)
-        return command
-
-    def status(self, picture):
-        target_ata_deg = self.offset_deg if self.side == LEFT else -self.offset_deg
-        maneuver_status = RUNNING
-        if (abs(wrap_180(target_ata_deg - picture.ata_deg)) <= self.ANGLE_TOLERANCE_DEG):
             maneuver_status = SATISFIED
         return maneuver_status
