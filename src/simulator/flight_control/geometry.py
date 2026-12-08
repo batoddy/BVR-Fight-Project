@@ -6,6 +6,8 @@ import math
 
 import numpy as np
 
+from simulator.vec3 import cross3, norm3
+
 DOWN = np.array([0.0, 0.0, 1.0])
 
 
@@ -15,7 +17,7 @@ def wrap_pi(angle):
 
 
 def unit(vector):
-    norm = np.linalg.norm(vector)
+    norm = norm3(vector)
     return vector / norm if norm > 1e-9 else np.zeros(3)
 
 
@@ -43,8 +45,8 @@ def level_frame(v_hat, fallback_right):
     z = unit(perpendicular(DOWN, v_hat))
     if not z.any():                                      # V̂ dikey: aşağı yönü tanımsız
         y = unit(perpendicular(fallback_right, v_hat))
-        return np.cross(v_hat, y), y
-    return z, np.cross(z, v_hat)
+        return cross3(v_hat, y), y
+    return z, cross3(z, v_hat)
 
 
 def bank_angle(lift, v_hat, fallback_right):

@@ -23,6 +23,7 @@ STAGE_FILES = ("scenario.yaml", "episode.yaml", "train.yaml", "pilot.py")
 class RewardSettings:
     hit: float
     enemy_down: float
+    no_kill: float
     enemy_missile_missed: float
     launch: float
     aligned_launch: float
@@ -33,6 +34,7 @@ class RewardSettings:
     datalink: float
     datalink_lost: float
     radar_off: float
+    idle_step: float
 
 
 @dataclass(frozen=True)

@@ -4,5 +4,5 @@
 start_range_nm: [15, 45]
 agent_heading_offset_deg: [-40, 40]
 fire_time_limit_s: 120
-exam_flights: 3                  # DUMAN TESTİ (gerçekte 6)
+exam_flights: 6                  # aşama sınavının uçuş sayısı
 mix: {}

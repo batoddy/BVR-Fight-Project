@@ -5,6 +5,8 @@ OPRF kaynağı (scratchpad/oprf/missile-code.nas): guide() içinde guidanceLaw "
 """
 import numpy as np
 
+from simulator.vec3 import clip, cross3, norm3
+
 G0 = 9.80665  # Standart yerçekimi ivmesi (m/s²)
 
 
@@ -46,28 +48,28 @@ def acceleration_command(missile, estimate):
     closing_speed = abs(float(-np.dot(v_tm, los_unit)))
 
     # Bakış hattı açısal hız vektörü (LOS rate, rad/s): Omega = (r_tm x v_tm) / |r_tm|^2
-    omega = np.cross(r_tm, v_tm) / dist_sq
+    omega = cross3(r_tm, v_tm) / dist_sq
 
     # Navigasyon sabiti (OPRF'teki pro_constant; varsayılan 3.0)
     nav_const = float(getattr(missile.profile, "navigation_constant", 3.0))
 
     # LOS'a dik PN ivme komutu: a_los_perp = N * |V_c| * (Omega x los_unit)
-    a_pn = nav_const * closing_speed * np.cross(omega, los_unit)
+    a_pn = nav_const * closing_speed * cross3(omega, los_unit)
 
     # OPRF'teki toBody = cos(curr_deviation) düzeltmesi:
     # LOS'a dik ivmeyi füze gövde/hız dik eksenine ölçekler (1 / cos(sapma_acisi))
-    speed_m = float(np.linalg.norm(v_m))
+    speed_m = norm3(v_m)
     if speed_m > 1e-3:
         vel_unit = v_m / speed_m
         to_body = float(np.dot(vel_unit, los_unit))
         # Aşırı sapmalarda sıfıra bölünmeyi ve aşırı kazancı sınırla
-        to_body = np.clip(abs(to_body), 0.2, 1.0)
+        to_body = clip(abs(to_body), 0.2, 1.0)
         a_pn = a_pn / to_body
 
     # Yerçekimi telafisi (OPRF'teki gravComp = -attitudePN karşılığı):
     # ECEF koordinatlarında yerçekimi merkeze doğrudur (-r_m / |r_m| * g0).
     # İrtifa/yunuslama düşüşünü dengelemek için yerel yukarı yönlü (+r_m / |r_m| * g0) ivme eklenir.
-    r_m_norm = float(np.linalg.norm(r_m))
+    r_m_norm = norm3(r_m)
     if r_m_norm > 1e-3:
         up_unit = r_m / r_m_norm
         a_grav_comp = G0 * up_unit

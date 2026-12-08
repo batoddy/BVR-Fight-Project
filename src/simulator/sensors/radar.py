@@ -11,6 +11,7 @@ import math
 import numpy as np
 
 from simulator.physics import earth
+from simulator.vec3 import norm3
 
 NM_TO_M = 1852.0
 KT_TO_MPS = 1852.0 / 3600.0
@@ -33,7 +34,7 @@ class Radar:
         if not own.is_alive or not target.is_alive:
             return False
         los_ecef = target.position_ecef() - own.position_ecef()
-        distance = float(np.linalg.norm(los_ecef))
+        distance = norm3(los_ecef)
         if distance < 1e-6:
             return False
         los_ned = earth.ecef_to_ned(los_ecef, own.model.lat_deg, own.model.lon_deg)

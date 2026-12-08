@@ -11,6 +11,7 @@ import numpy as np
 from simulator.physics import atmosphere, earth
 from simulator.weapons import fuze, guidance
 from simulator.weapons.seeker import Seeker
+from simulator.vec3 import norm3
 
 G0 = 9.80665
 METERS_PER_FOOT = 0.3048
@@ -84,7 +85,7 @@ class Missile:
         """Bir fizik adımı. launcher/target: aircraft.Aircraft."""
         lat, lon, alt = earth.ecef_to_geodetic(self.position)
         _, _, density, sound_mps = atmosphere.state(alt)
-        speed = float(np.linalg.norm(self.velocity))
+        speed = norm3(self.velocity)
         v_hat = self.velocity / speed if speed > 1e-6 else np.zeros(3)
         mach = speed / sound_mps
 
@@ -94,10 +95,10 @@ class Missile:
             command = guidance.acceleration_command(self, estimate)
         command = command - np.dot(command, v_hat) * v_hat                  # yalnız yön değiştiren bileşen
         limit = max_g_at_density(density, self.profile.max_g) * G0
-        cmd_norm = float(np.linalg.norm(command))
+        cmd_norm = norm3(command)
         if cmd_norm > limit:
             command *= limit / cmd_norm
-        self.lateral_g = float(np.linalg.norm(command)) / G0
+        self.lateral_g = norm3(command) / G0
 
         thrust = self.thrust_n()
         cd = zero_lift_drag_coefficient(mach, self.profile.drag_coeff_base)
@@ -112,7 +113,7 @@ class Missile:
         self.mass_kg = max(self.mass_kg - thrust * dt * self.burn_rate_per_impulse, self.dry_mass_kg)
         self.time_s += dt
         _, _, alt_after = earth.ecef_to_geodetic(self.position)
-        mach_after = float(np.linalg.norm(self.velocity)) / atmosphere.state(alt_after)[3]
+        mach_after = norm3(self.velocity) / atmosphere.state(alt_after)[3]
         self._check_end(target, mach_after, alt_after)
 
     def thrust_n(self):
@@ -148,7 +149,7 @@ class Missile:
         """C++'a giden alanlar (uçaktakiyle aynı adlar); roll yok."""
         lat, lon, alt = earth.ecef_to_geodetic(self.position)
         north, east, down = earth.ecef_to_ned(self.velocity, lat, lon)
-        speed = float(np.linalg.norm(self.velocity))
+        speed = norm3(self.velocity)
         return dict(lat_deg=lat, lon_deg=lon, alt_m=alt,
                     yaw_deg=math.degrees(math.atan2(east, north)) % 360.0,
                     pitch_deg=math.degrees(math.atan2(-down, math.hypot(north, east))), roll_deg=0.0,

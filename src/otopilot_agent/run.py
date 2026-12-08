@@ -9,16 +9,17 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))   # src/: simulator
 
 from otopilot_agent.training.train import run_curriculum
 
-MODEL = None                        # None: sıfırdan. Ya da başlangıç modeli (Workspace'e göre yol), ör.:
+MODEL = "recordings/agent/deneme1/5_akilli_atan/modeller/best_model.zip"
+                                    # None: sıfırdan. Ya da başlangıç modeli (Workspace'e göre yol), ör.:
                                     # "recordings/agent/deneme/3_savunma/modeller/final_model.zip"
 NEXT_STAGE_MODEL = "final_model"    # bir aşamadan sonrakine geçen model: "final_model" (son) ya da "best_model" (sınavda en iyi)
 
 STAGES = [
-    "1_atis",                       # kırmızı kovalar, füzesi yok, savunmaz: WEZ'de at, crank'le güdümle
-    "2_atis_menzili",               # kırmızı mavinin füzesine notch/drag: yakından at
-    "3_savunma",                    # kırmızı hemen atar: notch/drag/out, karşı atış
-    "4_rastgele_atan",              # kırmızı 10-60 NM'de rastgele atar: atış ile savunmayı birleştir
-    "5_akilli_atan",                # kırmızı kendi Rmax'ının %f'sinde atar: kırmızının WEZ'ini oku
+    # "1_atis",                       # kırmızı kovalar, füzesi yok, savunmaz: WEZ'de at, crank'le güdümle
+    # "2_atis_menzili",               # kırmızı mavinin füzesine notch/drag: yakından at
+    # "3_savunma",                    # kırmızı hemen atar: notch/drag/out, karşı atış
+    # "4_rastgele_atan",              # kırmızı 10-60 NM'de rastgele atar: atış ile savunmayı birleştir
+    # "5_akilli_atan",                # kırmızı kendi Rmax'ının %f'sinde atar: kırmızının WEZ'ini oku
     "6_normal_dusman",              # normal düşman: atar, destekler, savunur, geri döner
     "7_normal_dusman_genel",        # normal düşman, rastgele menzil, yön, irtifa ve hız
 ]

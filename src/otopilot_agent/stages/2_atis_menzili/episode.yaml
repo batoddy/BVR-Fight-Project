@@ -2,5 +2,5 @@
 # Öğretilen: WEZ kenarından atılan füze savunmayla boşa gider, yakından atılan tutar.
 start_range_nm: [25, 60]
 fire_time_limit_s: 180
-exam_flights: 3                  # DUMAN TESTİ (gerçekte 6)
+exam_flights: 6                  # aşama sınavının uçuş sayısı
 mix: {}

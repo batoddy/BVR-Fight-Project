@@ -2,5 +2,5 @@
 # Öğretilen: atış ile savunmayı birleştirmek; kim önce atar.
 start_range_nm: [80, 80]
 fire_time_limit_s: 600
-exam_flights: 3                  # DUMAN TESTİ (gerçekte 6)
+exam_flights: 6                  # aşama sınavının uçuş sayısı
 mix: {}

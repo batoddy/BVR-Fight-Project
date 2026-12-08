@@ -6,6 +6,8 @@ import math
 
 import numpy as np
 
+from simulator.vec3 import norm3
+
 A_M = 6378137.0                    # WGS84 büyük yarı eksen
 F = 1.0 / 298.257223563            # WGS84 basıklık
 E2 = F * (2.0 - F)                 # birinci dışmerkezlik karesi
@@ -55,5 +57,5 @@ def ecef_to_ned(vector_ecef, lat_deg, lon_deg):
 
 def gravity_ecef(position):
     """Nokta kütle yerçekimi ivmesi (m/s²), Dünya merkezine doğru. Dönen eksen etkileri (Coriolis) ihmal."""
-    r = np.linalg.norm(position)
+    r = norm3(position)
     return -GM * position / r ** 3

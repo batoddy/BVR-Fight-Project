@@ -15,6 +15,8 @@ OPRF akışı:
 """
 import numpy as np
 
+from simulator.vec3 import clip, norm3
+
 PASS_GATE_M = 250.0   # OPRF missile-code.nas satır 4267: mesafe bu kapının içinde artmaya başlarsa füze geçmiştir
 
 
@@ -31,10 +33,10 @@ def proximity_result(missile, relative_now, relative_previous):
         return None
     if missile.time_s <= missile.profile.arming_s:                 # OPRF: life_time > arming_time
         return None
-    range_now_m = float(np.linalg.norm(relative_now))
-    if not (range_now_m > float(np.linalg.norm(relative_previous)) and range_now_m < PASS_GATE_M):
+    range_now_m = norm3(relative_now)
+    if not (range_now_m > norm3(relative_previous) and range_now_m < PASS_GATE_M):
         return None
     step = relative_now - relative_previous                        # OPRF subframeClosestRangeCoord: iki adım arası doğrusal
-    fraction = float(np.clip(-np.dot(relative_previous, step) / max(float(np.dot(step, step)), 1e-9), 0.0, 1.0))
-    closest_range_m = float(np.linalg.norm(relative_previous + fraction * step))
+    fraction = clip(float(-np.dot(relative_previous, step)) / max(float(np.dot(step, step)), 1e-9), 0.0, 1.0)
+    closest_range_m = norm3(relative_previous + fraction * step)
     return "hit" if closest_range_m < missile.profile.fuze_radius_m else "miss"   # OPRF explode(): range < reportDist

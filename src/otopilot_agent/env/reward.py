@@ -3,11 +3,11 @@
               mavi vuruldu −, kırmızı düştü +, kırmızının füzesi ıskaladı +,
               füzem pitbull'a girdi +, füzemin datalink'i pitbull'dan önce koptu −
   atışlar : bu adımda atılan her füze: atış cezası + açı (ATA) ödülü ya da cezası + yakınlık ödülü.
-            Füze atmak cezalı başlar; doğru açıyla ve yakından atınca ceza neredeyse sıfırlanır, asıl kazanç vuruştan gelir.
+            Füze atmak cezalı başlar; boşa giden atış pitbull'a girse bile net kâr bırakmaz, asıl kazanç vuruştan gelir.
             WEZ, radar gimbal ve salvo bekleme süresi tetik maskesiyle korunur (training/policy.py).
-  adım    : datalink'teki her füzem için + (pitbull'a kadar füzeyi desteklemek);
-            havada hiç füze yokken kırmızı radarımın dışındaysa − (kaçıp oyalanmak). Kırmızının füzesi havadayken
-            radar cezası yok: notch ve drag radarı kırmızıdan çevirir, savunma cezalanmaz.
+  adım    : havada hiç füze yokken adım başı pasiflik cezası (uzakta oyalanmak) ve kırmızı radarımın dışındaysa ek −;
+            bölüm mavi sağ ama kırmızı düşmeden bittiyse vuramama cezası −. Kırmızının füzesi havadayken
+            pasiflik ve radar cezası yok: notch ve drag radarı kırmızıdan çevirir, savunma cezalanmaz.
 Değerler common.yaml → reward; aşamalar arası sabit.
 Her parça kalemlerine ayrılmış bir sözlük döner ({kalem: değer}); adımın ödülü kalemlerin toplamıdır.
 Kalem dökümü rapora, TensorBoard'a ve sınav kayıtlarına gider: ajanın ödülü nereden topladığı görülür."""
@@ -15,13 +15,13 @@ from dataclasses import dataclass
 
 from otopilot_agent.env import conditions
 
-REWARD_PARTS = ("vurulma", "vurma", "düşman ıskası", "pitbull", "datalink kopması", "atış", "atış açısı", "yakın atış",
-                "datalink", "radar")
-REWARD_GROUPS = {"sonuç": ("vurulma", "vurma", "düşman ıskası"),       # raporun grafiği için kalemlerin grupları
+REWARD_PARTS = ("vurulma", "vurma", "vuramama", "düşman ıskası", "pitbull", "datalink kopması", "atış", "atış açısı",
+                "yakın atış", "datalink", "radar", "pasif")
+REWARD_GROUPS = {"sonuç": ("vurulma", "vurma", "vuramama", "düşman ıskası"),       # raporun grafiği için kalemlerin grupları
                  "atış": ("atış", "atış açısı", "yakın atış"),
                  "pitbull": ("pitbull",),
                  "datalink": ("datalink", "datalink kopması"),
-                 "radar": ("radar",)}
+                 "radar": ("radar", "pasif")}
 
 
 # Olay ödülünün sayımları: adımdan önce ve sonra okunur, fark o adımda olanlardır.
@@ -68,12 +68,20 @@ def launch_reward(launches, reward_settings):
     return parts
 
 
-# Adım başı ödül, kalemleriyle: datalink'teki füzelerim +, havada füze yokken kırmızı radarımın dışındaysa −.
-# Bölüm bittiyse 0.
+# Adım başı ödül ve bölüm sonu vuramama cezası, kalemleriyle:
+#   havada füze yokken pasiflik cezası (idle_step) ve kırmızı radarımın dışındaysa radar cezası (radar_off);
+#   bölüm bittiğinde mavi sağ ama kırmızı düşmediyse vuramama cezası (no_kill).
 def step_reward(runner, common, episode, reward_settings):
     picture = conditions.agent_picture(runner, common)
-    is_radar_off = (not conditions.is_missile_in_flight(runner) and not conditions.is_enemy_in_radar(picture))
-    is_running = (not conditions.is_terminated(runner, common, episode))
-    parts = {"datalink": is_running * conditions.datalink_missile_count(picture) * reward_settings.datalink,
-             "radar": (is_running and is_radar_off) * reward_settings.radar_off}
+    is_idle = (not conditions.is_missile_in_flight(runner))
+    is_radar_off = (is_idle and not conditions.is_enemy_in_radar(picture))
+    is_over = (conditions.is_terminated(runner, common, episode)
+               or conditions.is_truncated(runner, common, episode))
+    is_running = (not is_over)
+    is_no_kill = (is_over and not conditions.is_agent_down(runner, common)
+                  and not conditions.is_enemy_down(runner, common))
+    parts = {"vuramama": is_no_kill * reward_settings.no_kill,
+             "datalink": is_running * conditions.datalink_missile_count(picture) * reward_settings.datalink,
+             "radar": (is_running and is_radar_off) * reward_settings.radar_off,
+             "pasif": (is_running and is_idle) * reward_settings.idle_step}
     return parts

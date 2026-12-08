@@ -19,6 +19,8 @@ from dataclasses import dataclass
 
 import numpy as np
 
+from simulator.vec3 import clip, norm3
+
 MODES = ("none", "datalink", "inertial", "seeker")   # kayıttaki guidance_mode değerleri; "seeker"e ilk geçiş = pitbull olayı
 
 NM2M = 1852.0
@@ -47,10 +49,10 @@ def _ac_velocity(ac) -> np.ndarray:
 
 def _angle_deg(a: np.ndarray, b: np.ndarray) -> float:
     """İki vektör arasındaki açı (derece). OPRF FOV_check()'teki angleBetweenVectors karşılığı."""
-    na, nb = np.linalg.norm(a), np.linalg.norm(b)
+    na, nb = norm3(a), norm3(b)
     if na == 0.0 or nb == 0.0:
         return 180.0
-    return float(np.degrees(np.arccos(np.clip(np.dot(a, b) / (na * nb), -1.0, 1.0))))
+    return float(np.degrees(np.arccos(clip(np.dot(a, b) / (na * nb), -1.0, 1.0))))
 
 
 class Seeker:
@@ -90,7 +92,7 @@ class Seeker:
                 return None
             # station-manager AIM-120: struct.dist_m*M2NM < 10 and guidance == "sample".
             # dist_m, füzenin TAHMİNİ hedef konumuna uzaklığı (dist_curr_direct → t_coord_sampled).
-            if np.linalg.norm(est.position - m_pos) >= self.profile.pitbull_nm * NM2M:
+            if norm3(est.position - m_pos) >= self.profile.pitbull_nm * NM2M:
                 return est
             self._pitbull = True    # pitbull: bu adımdan itibaren kendi radarı
 
@@ -116,7 +118,7 @@ class Seeker:
         p = p0 + v0 * (time_s - t0)
         # OPRF irtifayı dead-reckon etmez (set_alt(blep_coord.alt()), dünya eğriliği yüzünden).
         # Karşılığı: yer merkezine uzaklığı son izdeki değerde tut.
-        p *= np.linalg.norm(p0) / np.linalg.norm(p)
+        p *= norm3(p0) / norm3(p)
         self.mode = "inertial"
         return TargetEstimate(p, v0.copy())
 
@@ -134,7 +136,7 @@ class Seeker:
         tgt_pos = _ac_position(target)
         los = tgt_pos - np.asarray(missile.position, dtype=float)
 
-        in_range = np.linalg.norm(los) <= self.profile.seeker_range_nm * NM2M      # detect_range_curr_nm
+        in_range = norm3(los) <= self.profile.seeker_range_nm * NM2M      # detect_range_curr_nm
         # FOV_check(me.hdg, me.pitch, ...): füzede AoA yok, burun = hız vektörü. seeker-field-deg / 2 = max_seeker_dev
         in_fov = _angle_deg(np.asarray(missile.velocity, dtype=float), los) <= self.profile.seeker_field_deg / 2.0
 
