@@ -23,7 +23,6 @@ dist/
 !.env.sample
 
 # Simulation recordings and runtime logs
-recordings/
 logs/
 *.log
 

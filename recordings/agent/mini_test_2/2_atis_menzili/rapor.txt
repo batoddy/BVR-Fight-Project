@@ -1,0 +1,40 @@
+Aşama: 2_atis_menzili    24000 karar, 16 paralel ortam
+Aşama sınavı: 6 uçuş, başlangıç 25-60 NM'ye eşit dağılı, rastgelelik kapalı
+Hedef sınavı: 6 uçuş, 7_normal_dusman_genel düşmanına karşı
+Karşılaştırma pilotu hedef sınavında: başarı %0 (kaçtı 5, düşürdü 0, vuruldu 1, atış yok 0)
+Grafikli hâli: rapor.html
+
+   karar  kaçtı düşürdü vuruldu atış_yok  başarı   ödül |  25-34  34-42  42-51  51-60 NM | atış Rmax_oranı pitbull vuruş | P(at) WEZ   iyi erken  tepe | ort. süre | hedef | en çok seçilen
+----------------------------------------------------------------------------------------------------------------------------------------------------------------
+       0      0       2       0        4     %33  -0.27 |   %100     %0     %0     %0    |   24       0.69    %100    %8 |     %62.9 %63.6 %59.6 %69.7 |     129 s |    %0 | recommit sağ %59, pure pursuit %15, notch sağ %12
+   12000      0       2       0        4     %33  -0.22 |   %100     %0     %0     %0    |   24       0.69    %100    %8 |     %61.2 %61.2 %57.0 %69.7 |     129 s |    %0 | recommit sağ %58, pure pursuit %37, hold %2
+   24000      0       4       0        2     %67   0.72 |   %100     %0   %100    %50    |   23       0.62     %96   %17 |     %53.5 %53.5 %53.9 %67.6 |     162 s |    %0 | recommit sağ %58, pure pursuit %15, crank sağ %10
+   24576      0       4       0        2     %67   0.81 |   %100     %0     %0   %100    |   21       0.56    %100   %19 |     %54.8 %56.9 %51.7 %69.5 |     141 s |    %0 | recommit sağ %57, pure pursuit %23, crank sağ %9
+
+En iyi model (aşama sınavının ortalama ödülüne göre): 24576. karar (modeller/best_model.zip)
+
+Son sınavın ödül kalemleri (uçuş başına ortalama, 24576. karar):
+  vurulma +0.000, vurma +1.333, vuramama -0.333, düşman ıskası +0.000, pitbull +0.210, datalink kopması +0.000, atış -0.525, atış açısı +0.070, yakın atış +0.093, datalink +0.000, radar +0.000, pasif -0.043
+
+Son sınavda kararın en çok baktığı girdiler (gradyan × girdi, 24576. karar):
+  manevra  : gruplar: kendim %15, düşman uçak %39, düşman füzeleri %0, kendi füzelerim %37, son eylem %9 | en etkili: düşman: hız yönü cos %14, düşman: ATA cos %7, son: ateş %4, füzem 1 pitbull %4, düşman: hız yönü sin %4
+  ateş     : gruplar: kendim %20, düşman uçak %45, düşman füzeleri %0, kendi füzelerim %22, son eylem %13 | en etkili: düşman: hız yönü cos %10, son: ateş %10, düşman: WEZ'imde %9, ben: manevra oturdu %8, düşman: ATA cos %7
+  beklenti : gruplar: kendim %10, düşman uçak %48, düşman füzeleri %0, kendi füzelerim %42, son eylem %1 | en etkili: düşman: menzil / Rmax'ım %12, düşman: radar payı %7, düşman: var mı %7, düşman: TA cos %7, füzem 1 havada %5
+
+Sütunlar (aşama sınavı):
+  kaçtı      = kırmızının füzesi boşa gitti, ikisi de sağ
+  düşürdü    = kırmızı düştü, mavi sağ
+  vuruldu    = mavi düştü (kırmızı da düşmüş olabilir)
+  atış_yok   = kırmızı atmadı (füzesi yok ya da süre doldu)
+  başarı     = episode.yaml success_outcomes'taki sonuçlar / uçuş;  ödül = uçuş başına ortalama toplam ödül
+  menzil bantları = o başlangıç menzilinden yapılan uçuşlarda başarı
+  atış       = mavinin attığı füze sayısı;  Rmax_oranı = atış anında menzil / Rmax ortalaması (1 WEZ kenarı)
+  pitbull, vuruş = atılan füzelerin pitbull'a giren ve vuran oranı
+  P(at)      = ajanın tetik açıkken adım başı ateş olasılığı (WEZ + gimbal + hazır füze + 10 s bekleme dolmuş).
+               WEZ: tetik açık tüm adımlar;  iyi: |ATA| ≤ 15° ve menzil/Rmax ≤ 0.7;
+               erken: menzil/Rmax > 0.85 ya da |ATA| > 15°. Sınav deterministiktir: P(at) > %50 ise 'at' der, art arda onaylanınca atar.
+               tepe: uçuştaki en yüksek P(at), uçuşların ortalaması = kararın keskinliği.
+               %90 üstü: model ne zaman atacağına karar vermiş; %50 civarı: kararsız; %50 altı: sınavda hiç atmaz.
+  hedef      = hedef sınavında başarı (son hedefin düşmanına karşı); karşılaştırma pilotu çıtadır
+  en çok seçilen = sınavın tüm kararları içinde manevraların payı
+Uçuş uçuş: degerlendirme.csv. Eğriler: .venv\Scripts\tensorboard.exe --logdir recordings\agent

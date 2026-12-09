@@ -12,7 +12,7 @@ import collections
 import numpy as np
 import torch
 
-from otopilot_agent.env.actions import ACTION_NAMES
+from otopilot_agent.env.actions import ACTION_NAMES, FIRE_INDEX
 from otopilot_agent.env.observation import observation_feature_names
 
 HEADS = ("manevra", "ateş", "beklenti")
@@ -20,8 +20,8 @@ TOP_INPUT_COUNT = 3                  # kayıtta karar başına yazılan en etkil
 TOP_FEATURE_COUNT = 10               # raporda gösterilen en etkili girdi sayısı
 
 
-# Bir grup gözlemin iç bilgileri. Dönüş: dict(maneuver_probabilities (n×10), fire_probability (n), value (n),
-# importance {çıktı: (n×girdi) payları}).
+# Bir grup gözlemin iç bilgileri. Dönüş: dict(maneuver_probabilities (n×10), fire_probability (n): P(at),
+# fire_request (n): sınavın deterministik "at" kararı (P(at) > %50 → 1; atış ardışık onayla), value (n), importance {çıktı: (n×girdi) payları}).
 def decision_insights(model, observations):
     policy = model.policy
     observation_tensor = policy.obs_to_tensor(observations)[0].detach().clone().requires_grad_(True)
@@ -30,13 +30,15 @@ def decision_insights(model, observations):
         maneuver_probabilities = maneuver_distribution.probs
         chosen_maneuvers = maneuver_probabilities.argmax(dim=1)
         outputs = {"manevra": maneuver_distribution.log_prob(chosen_maneuvers),
-                   "ateş": fire_distribution.logits[:, 1] - fire_distribution.logits[:, 0],
+                   "ateş": fire_distribution.logits[:, FIRE_INDEX] - fire_distribution.logits[:, 0],   # log P(at) − log P(atma)
                    "beklenti": policy.predict_values(observation_tensor).squeeze(-1)}
         gradients = {head: torch.autograd.grad(output.sum(), observation_tensor, retain_graph=True)[0]
                      for head, output in outputs.items()}
     importance = {head: importance_shares(gradient, observation_tensor) for head, gradient in gradients.items()}
+    fire_probability = fire_distribution.probs[:, FIRE_INDEX].detach().cpu().numpy()
     insights = dict(maneuver_probabilities=maneuver_probabilities.detach().cpu().numpy(),
-                    fire_probability=fire_distribution.probs[:, 1].detach().cpu().numpy(),
+                    fire_probability=fire_probability,
+                    fire_request=(fire_probability > 0.5).astype(np.int64),
                     value=outputs["beklenti"].detach().cpu().numpy(),
                     importance=importance)
     return insights

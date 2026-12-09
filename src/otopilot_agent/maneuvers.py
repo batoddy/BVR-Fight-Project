@@ -389,6 +389,12 @@ class Drag(Maneuver):
         return maneuver_status
 
 
+class Pump(Drag):
+    """Kırmızıya özgü (C++'ta yok): füzem pitbull'a girdi, artık desteğe gerek yok → drag gibi sırt dön, menzil aç.
+    Kayıtta savunma drag'inden ayrılsın diye ayrı ad taşır (KIRMIZI_PILOT.md)."""
+    phase = "PUMP"
+
+
 class Pursuit(Maneuver):
     """pursuit.cpp: pure burun düşmanda; lag gerisinde; lead önünde; collision LOS hızını sıfırlar."""
     PHASES = {"pure": "PURE_PURSUIT", "lag": "LAG_PURSUIT", "lead": "LEAD_PURSUIT", "collision": "COLLISION"}

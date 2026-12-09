@@ -1,7 +1,9 @@
-# 3. aşama, savunma: kırmızı bölümün ilk tick'inde atar, sonra crank'le füzesini güdümler.
+# 3. aşama, savunma: kırmızı bölümün ilk tick'inde atar, pitbull'a kadar crank'le güdümler, sonra pump'ta kalır.
 # Öğretilen: gelen füzeye notch / drag / out; datalink'i bırakma kararı; fırsat varsa karşı atış.
 # Kırmızı hemen attığı için mavi kaçıp atışı önleyemez. 55 NM'den gelen füze Rmax dışında (kolay), 15 NM'den gelen zor.
 start_range_nm: [15, 55]
 fire_time_limit_s: 180
-exam_flights: 6                  # aşama sınavının uçuş sayısı
-mix: {}
+success_outcomes: [kaçtı, düşürdü] # başarı sayılan sonuçlar (sınav, rapor, TensorBoard)
+mix:                             # eğitim bölümlerinin %20'si önceki aşamalardan (atışı unutmamaya karşı)
+  1_atis: 0.10
+  2_atis_menzili: 0.10

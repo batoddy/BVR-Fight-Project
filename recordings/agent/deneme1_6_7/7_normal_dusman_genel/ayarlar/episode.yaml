@@ -1,0 +1,19 @@
+# 7. aşama, normal düşman, rastgele geometri: 6. aşamanın düşmanı; başlangıç menzili, yönler, irtifalar ve hızlar rastgele.
+# Öğretilen: her başlangıçta çalışmak. İrtifa ve hız Rmax'ı değiştirir: menzil yargısı da genelleşir.
+# Hedef sınavı bu aşamanın düşmanına karşı uçulur (common.yaml → target_stage).
+start_range_nm: [40, 90]
+agent_heading_offset_deg: [-60, 60]
+enemy_heading_offset_deg: [-60, 60]
+agent_altitude_ft: [15000, 40000]
+enemy_altitude_ft: [15000, 40000]
+agent_speed_kt: [470, 700]       # 583 kt (sim varsayılanı 300 m/s) ±%20
+enemy_speed_kt: [470, 700]
+fire_time_limit_s: 600
+exam_flights: 6                  # aşama sınavının uçuş sayısı
+mix:                             # eğitim bölümlerinin %20'si önceki aşamalardan (unutmaya karşı)
+  1_atis: 0.033
+  2_atis_menzili: 0.033
+  3_savunma: 0.033
+  4_rastgele_atan: 0.033
+  5_akilli_atan: 0.033
+  6_normal_dusman: 0.033

@@ -36,6 +36,14 @@ class EpisodeRunner:
         if (self.recorder is not None):
             self.recorder.record_step()
         self._update_pictures()
+        for aircraft_id, pilot in self.pilots.items():
+            pilot.on_step(self.pictures[aircraft_id])
+
+    # Bölüm sonu satırı: tek uçağın ek bir karar satırı, son ölçümün zamanıyla (kayıt yoksa bir şey yapmaz).
+    # Karar satırları her kararda bir önceki adımın bilgisini taşır; son adımın sonucu ancak bölüm bitince yazılabilir.
+    def record_episode_end(self, aircraft_id, decision):
+        if (self.recorder is not None):
+            self.recorder.record_decisions({aircraft_id: self.decision_row(decision)})
 
     # Kayıt satırı: durum, manevra, karar metni + ek sütunlar (yoksa boş).
     def decision_row(self, decision):

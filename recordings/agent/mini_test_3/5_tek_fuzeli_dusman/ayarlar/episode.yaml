@@ -1,0 +1,12 @@
+# 5. aşama, tek füzeli normal düşman (KIRMIZI_PILOT.md): 6. aşamanın düşmanı, tek füzeyle. Yaklaşır, Rmax'ının %f'sinde
+# atar, pitbull'a kadar crank, sonra pump (%30 baskı), mavinin füzesine notch/drag, sonra recommit.
+# Öğretilen: savunan düşmanı vurmak. 4. aşamanın kırmızısı savunmaz (her atış vurur); burada kötü zamanlı atış ıskalar.
+# Çok füze (ikinci atışa karşı mesafe korumak) 6. aşamada.
+start_range_nm: [80, 80]
+fire_time_limit_s: 600
+success_outcomes: [düşürdü]      # başarı sayılan sonuçlar (sınav, rapor, TensorBoard)
+mix:                             # eğitim bölümlerinin %20'si önceki aşamalardan (unutmaya karşı)
+  1_atis: 0.05
+  2_atis_menzili: 0.05
+  3_savunma: 0.05
+  4_rastgele_atan: 0.05

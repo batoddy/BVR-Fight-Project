@@ -1,0 +1,41 @@
+Aşama: 7_normal_dusman_genel    400000 karar, 14 paralel ortam
+Aşama sınavı: 6 uçuş, başlangıç 40-90 NM'ye eşit dağılı, rastgelelik kapalı
+Hedef sınavı: 6 uçuş, 7_normal_dusman_genel düşmanına karşı
+Karşılaştırma pilotu hedef sınavında: başarı %83 (kaçtı 0, düşürdü 5, vuruldu 1, atış yok 0)
+Grafikli hâli: rapor.html
+
+   karar  kaçtı düşürdü vuruldu atış_yok  başarı   ödül |  40-52  52-65  65-78  78-90 NM | atış Rmax_oranı pitbull vuruş | P(at) WEZ   iyi erken | ort. süre | hedef | en çok seçilen
+----------------------------------------------------------------------------------------------------------------------------------------------------------------
+       0      0       5       1        0     %83   1.21 |    %50   %100   %100   %100    |   12       0.36     %83   %42 |      %5.2 %13.7  %1.9 |     270 s |   %83 | hold %18, recommit sağ %16, recommit sol %15
+   50008      0       5       1        0     %83   1.21 |    %50   %100   %100   %100    |   12       0.24     %83   %42 |      %4.8 %10.8  %2.6 |     269 s |   %83 | hold %24, recommit sol %23, recommit sağ %11
+  100002      0       6       0        0    %100   1.99 |   %100   %100   %100   %100    |   15       0.28    %100   %40 |      %4.6  %9.5  %3.1 |     292 s |  %100 | hold %23, recommit sol %18, pure pursuit %13
+  150010      0       6       0        0    %100   2.02 |   %100   %100   %100   %100    |   15       0.23    %100   %40 |      %5.2 %10.6  %2.8 |     281 s |  %100 | pure pursuit %24, hold %19, recommit sağ %19
+  200004      0       6       0        0    %100   2.02 |   %100   %100   %100   %100    |   12       0.19    %100   %50 |      %4.2  %8.9  %2.0 |     268 s |  %100 | recommit sol %31, recommit sağ %16, hold %15
+  250012      0       6       0        0    %100   2.01 |   %100   %100   %100   %100    |   14       0.22     %93   %43 |      %4.5 %12.4  %1.1 |     275 s |  %100 | recommit sağ %23, recommit sol %20, hold %20
+  300006      0       6       0        0    %100   2.04 |   %100   %100   %100   %100    |   11       0.16    %100   %55 |      %3.7 %11.8  %0.4 |     270 s |  %100 | recommit sağ %28, recommit sol %24, pure pursuit %14
+
+En iyi model (aşama sınavının ortalama ödülüne göre): 300006. karar (modeller/best_model.zip)
+
+Son sınavın ödül kalemleri (uçuş başına ortalama, 300006. karar):
+  vurulma +0.000, vurma +2.000, vuramama +0.000, düşman ıskası +0.100, pitbull +0.110, datalink kopması +0.000, atış -0.183, atış açısı +0.037, yakın atış +0.092, datalink +0.000, radar +0.000, pasif -0.113
+
+Son sınavda kararın en çok baktığı girdiler (gradyan × girdi, 300006. karar):
+  manevra  : gruplar: kendim %19, düşman uçak %41, düşman füzeleri %17, kendi füzelerim %18, son eylem %5 | en etkili: düşman: radar payı %7, ben: manevra oturdu %5, düşman: ATA cos %5, füzem 1 hazır %4, düşman: irtifa farkı %4
+  ateş     : gruplar: kendim %16, düşman uçak %54, düşman füzeleri %8, kendi füzelerim %18, son eylem %4 | en etkili: düşman: menzil / Rmax'ım %11, düşman: ATA cos %11, düşman: menzil / düşmanın Rmax'ı %11, düşman: hız yönü cos %7, füzem 3 hazır %5
+  beklenti : gruplar: kendim %22, düşman uçak %36, düşman füzeleri %15, kendi füzelerim %25, son eylem %1 | en etkili: ben: irtifa %11, düşman: menzil %8, füzem 4 hazır %6, füzem 1 hazır %6, düşman: ATA cos %6
+
+Sütunlar (aşama sınavı):
+  kaçtı      = kırmızının füzesi boşa gitti, ikisi de sağ
+  düşürdü    = kırmızı düştü, mavi sağ
+  vuruldu    = mavi düştü (kırmızı da düşmüş olabilir)
+  atış_yok   = kırmızı atmadı (füzesi yok ya da süre doldu)
+  başarı     = (kaçtı + düşürdü) / uçuş;  ödül = uçuş başına ortalama toplam ödül
+  menzil bantları = o başlangıç menzilinden yapılan uçuşlarda başarı
+  atış       = mavinin attığı füze sayısı;  Rmax_oranı = atış anında menzil / Rmax ortalaması (1 WEZ kenarı)
+  pitbull, vuruş = atılan füzelerin pitbull'a giren ve vuran oranı
+  P(at)      = ajanın tetik açıkken adım başı ateş olasılığı (WEZ + gimbal + hazır füze + 10 s bekleme dolmuş).
+               WEZ: tetik açık tüm adımlar;  iyi: |ATA| ≤ 15° ve menzil/Rmax ≤ 0.7;
+               erken: menzil/Rmax > 0.85 ya da |ATA| > 15°. Sınav deterministiktir: P(at) > %50 ise atar.
+  hedef      = hedef sınavında başarı (son hedefin düşmanına karşı); karşılaştırma pilotu çıtadır
+  en çok seçilen = sınavın tüm kararları içinde manevraların payı
+Uçuş uçuş: degerlendirme.csv. Eğriler: .venv\Scripts\tensorboard.exe --logdir recordings\agent

@@ -1,0 +1,40 @@
+Aşama: 2_atis_menzili    24000 karar, 16 paralel ortam
+Aşama sınavı: 6 uçuş, başlangıç 25-60 NM'ye eşit dağılı, rastgelelik kapalı
+Hedef sınavı: 6 uçuş, 7_normal_dusman_genel düşmanına karşı
+Karşılaştırma pilotu hedef sınavında: başarı %0 (kaçtı 5, düşürdü 0, vuruldu 1, atış yok 0)
+Grafikli hâli: rapor.html
+
+   karar  kaçtı düşürdü vuruldu atış_yok  başarı   ödül |  25-34  34-42  42-51  51-60 NM | atış Rmax_oranı pitbull vuruş | P(at) WEZ   iyi erken  tepe | ort. süre | hedef | en çok seçilen
+----------------------------------------------------------------------------------------------------------------------------------------------------------------
+       0      0       2       0        4     %33  -2.89 |   %100     %0     %0     %0    |   24       0.69    %100    %8 |     %62.3 %62.6 %59.8 %67.6 |     129 s |    %0 | recommit sağ %71, pure pursuit %10, hold %9
+   12000      0       2       0        4     %33  -2.91 |   %100     %0     %0     %0    |   24       0.69    %100    %8 |     %61.2 %60.2 %60.2 %69.2 |     130 s |    %0 | recommit sağ %48, pure pursuit %22, crank sağ %19
+   24000      0       6       0        0    %100   1.16 |   %100   %100   %100   %100    |   16       0.51    %100   %38 |     %50.7 %50.5 %51.2 %60.7 |     140 s |    %0 | recommit sağ %77, pure pursuit %7, crank sağ %5
+   24576      0       4       0        2     %67   0.74 |   %100   %100   %100     %0    |    4       0.12    %100  %100 |     %52.8 %53.3 %51.6 %63.7 |     157 s |    %0 | recommit sağ %98, out %1, crank sol %1
+
+En iyi model (aşama sınavının ortalama ödülüne göre): 24000. karar (modeller/best_model.zip)
+
+Son sınavın ödül kalemleri (uçuş başına ortalama, 24576. karar):
+  vurulma +0.000, vurma +1.333, vuramama -0.333, düşman ıskası +0.000, ıska +0.000, pitbull +0.040, datalink kopması +0.000, atış -0.100, atış açısı -0.033, yakın atış +0.035, datalink +0.000, radar -0.053, pasif -0.148
+
+Son sınavda kararın en çok baktığı girdiler (gradyan × girdi, 24576. karar):
+  manevra  : gruplar: kendim %29, düşman uçak %35, düşman füzeleri %0, kendi füzelerim %27, son eylem %10 | en etkili: füzem 3 hazır %12, ben: manevra oturdu %9, füzem 1 hazır %8, son: ateş %7, düşman: hız yönü cos %7
+  ateş     : gruplar: kendim %21, düşman uçak %43, düşman füzeleri %0, kendi füzelerim %21, son eylem %15 | en etkili: son: ateş %13, düşman: ATA cos %12, füzem 2 hazır %10, ben: manevra oturdu %10, düşman: WEZ'imde %9
+  beklenti : gruplar: kendim %13, düşman uçak %64, düşman füzeleri %0, kendi füzelerim %20, son eylem %3 | en etkili: düşman: TA cos %18, füzem 4 hazır %13, düşman: menzil / Rmax'ım %12, düşman: var mı %10, düşman: radar payı %8
+
+Sütunlar (aşama sınavı):
+  kaçtı      = kırmızının füzesi boşa gitti, ikisi de sağ
+  düşürdü    = kırmızı düştü, mavi sağ
+  vuruldu    = mavi düştü (kırmızı da düşmüş olabilir)
+  atış_yok   = kırmızı atmadı (füzesi yok ya da süre doldu)
+  başarı     = episode.yaml success_outcomes'taki sonuçlar / uçuş;  ödül = uçuş başına ortalama toplam ödül
+  menzil bantları = o başlangıç menzilinden yapılan uçuşlarda başarı
+  atış       = mavinin attığı füze sayısı;  Rmax_oranı = atış anında menzil / Rmax ortalaması (1 WEZ kenarı)
+  pitbull, vuruş = atılan füzelerin pitbull'a giren ve vuran oranı
+  P(at)      = ajanın tetik açıkken adım başı ateş olasılığı (WEZ + gimbal + hazır füze + 10 s bekleme dolmuş).
+               WEZ: tetik açık tüm adımlar;  iyi: |ATA| ≤ 15° ve menzil/Rmax ≤ 0.7;
+               erken: menzil/Rmax > 0.85 ya da |ATA| > 15°. Sınav deterministiktir: P(at) > %50 ise 'at' der, art arda onaylanınca atar.
+               tepe: uçuştaki en yüksek P(at), uçuşların ortalaması = kararın keskinliği.
+               %90 üstü: model ne zaman atacağına karar vermiş; %50 civarı: kararsız; %50 altı: sınavda hiç atmaz.
+  hedef      = hedef sınavında başarı (son hedefin düşmanına karşı); karşılaştırma pilotu çıtadır
+  en çok seçilen = sınavın tüm kararları içinde manevraların payı
+Uçuş uçuş: degerlendirme.csv. Eğriler: .venv\Scripts\tensorboard.exe --logdir recordings\agent

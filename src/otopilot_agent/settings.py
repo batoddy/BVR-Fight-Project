@@ -25,6 +25,7 @@ class RewardSettings:
     enemy_down: float
     no_kill: float
     enemy_missile_missed: float
+    miss: float
     launch: float
     aligned_launch: float
     misaligned_launch: float
@@ -44,10 +45,13 @@ class CommonSettings:
     missile_slots: int
     decision_ticks: int
     fire_cooldown_s: float
+    fire_confirm_steps: int
     gamma: float
     target_stage: str
     target_exam_flights: int
     reward: RewardSettings
+    episode_defaults: dict = field(default_factory=dict)
+    training_defaults: dict = field(default_factory=dict)
 
 
 # Bölümün örneklenmesi. Bant [en az, en çok]: her bölümde aralıktan düzgün seçilir; [x, x] sabit demek.
@@ -57,12 +61,14 @@ class EpisodeSettings:
     start_range_nm: list                         # kırmızı mavinin tam kuzeyine bu menzilde konur
     fire_time_limit_s: float                     # bu süre dolunca (havada füze yoksa) bölüm biter
     exam_flights: int                            # aşama sınavının uçuş sayısı; başlangıç menzilleri banda eşit dağılır
+    success_outcomes: list                       # başarı sayılan bölüm sonuçları, ör. [düşürdü] ya da [kaçtı, düşürdü]
     agent_heading_offset_deg: list = (0.0, 0.0)  # mavinin burnu kırmızıya bakan yönden bu kadar sapık başlar (+ sağa)
     enemy_heading_offset_deg: list = (0.0, 0.0)  # kırmızının burnu maviye bakan yönden bu kadar sapık başlar
     agent_altitude_ft: list | None = None
     enemy_altitude_ft: list | None = None
     agent_speed_kt: list | None = None
     enemy_speed_kt: list | None = None
+    enemy_missiles: list | None = None           # kırmızının füze sayısı [en az, en çok] (tam sayı); None: scenario.yaml'daki
     mix: dict = field(default_factory=dict)      # {önceki aşama: oran}: eğitim bölümlerinin bu oranı o aşamadan gelir
 
 
@@ -76,7 +82,10 @@ class TrainingSettings:
     batch_size: int
     n_epochs: int
     ent_coef: float
+    fire_entropy_scale: float                    # ateş kafasının entropi teşviki, manevranınkine göre (0: yok, 1: eşit)
     eval_interval_steps: int
+    early_stop_success: float                    # aşama sınavında bu başarı oranı ve üstü geçer sayılır
+    early_stop_exams: int                        # arka arkaya bu kadar geçen sınav (0. karar sınavı hariç) → aşama biter
     checkpoint_interval_steps: int
     record_exam_flights: bool                    # aşama sınavının uçuşları ucuslar/ altına kaydedilsin mi
 
@@ -97,15 +106,19 @@ def load_common(path=COMMON_PATH):
     return common
 
 
-# Aşamayı klasöründen okur. Aynı işlemde bir kez okunur (ortam her bölümde yeniden sormaz).
+# Aşamayı klasöründen okur: common.yaml'daki varsayılanların üstüne aşamanın episode.yaml ve train.yaml alanlarını yazar.
+# Aynı işlemde bir kez okunur (ortam her bölümde yeniden sormaz).
 @functools.cache
 def load_stage(stage_name):
+    common = load_common()
     directory = STAGES_DIRECTORY / stage_name
+    episode_data = {**common.episode_defaults, **(read_yaml(directory / "episode.yaml") or {})}
+    training_data = {**common.training_defaults, **(read_yaml(directory / "train.yaml") or {})}
     stage = Stage(name=stage_name,
                   directory=directory,
                   scenario=load_scenario(directory / "scenario.yaml"),
-                  episode=EpisodeSettings(**read_yaml(directory / "episode.yaml")),
-                  training=TrainingSettings(**read_yaml(directory / "train.yaml")),
+                  episode=EpisodeSettings(**episode_data),
+                  training=TrainingSettings(**training_data),
                   enemy_pilot=load_pilot_module(directory / "pilot.py").enemy_pilot)
     return stage
 

@@ -50,10 +50,11 @@ GUIDED_MODES = ("datalink", "seeker")    # füze hedefin güncel konumunu alıyo
 
 
 # Gözlem vektörünün boyu. Ortam bunu observation_space'e yazar; kütüphane ağın giriş katmanını bu boyla kurar.
-# Son eylem bloğu: manevra one-hot'u + son adımda ateş etti mi (1).
+# Son eylem bloğu: yalnız manevra one-hot'u (son ateş isteği verilmez: ardışık onayda 1-0-1-0 salınımını önler;
+# atış gerçekleştiğinde zaten atış bekleme süresi ve füzem havada bilgisi gözlemde görünür).
 def observation_size(missile_slot_count, action_count):
     size = (OWN_SIZE + ENEMY_AIRCRAFT_SIZE + (MISSILE_SIZE + OWN_MISSILE_SIZE) * missile_slot_count
-            + action_count + 1)
+            + action_count)
     return size
 
 
@@ -82,8 +83,7 @@ def observation_feature_names(missile_slot_count, action_names):
                          for slot in range(missile_slot_count) for name in enemy_missile]
                       + [("kendi füzelerim", f"füzem {slot + 1} {name}")
                          for slot in range(missile_slot_count) for name in own_missile]
-                      + [("son eylem", f"son: {name}") for name in action_names]
-                      + [("son eylem", "son: ateş")])
+                      + [("son eylem", f"son: {name}") for name in action_names])
     if (len(named_features) != observation_size(missile_slot_count, len(action_names))):
         raise ValueError("Gözlem adları gözlem boyuyla uyuşmuyor (observation.py).")
     return named_features
@@ -91,17 +91,17 @@ def observation_feature_names(missile_slot_count, action_names):
 
 # Gözlemin tamamı: parçalar yukarıdaki düzende uç uca eklenir, float32 dizisine çevrilir.
 # Ortam bunu reset() ve step()'in dönüşünde ajana verir.
-# last_action, last_fire: son seçilen manevra ve ateş kararı; bölümün ilk gözleminde None / False.
+# last_action: son seçilen manevra numarası; bölümün ilk gözleminde None.
 # is_maneuver_satisfied: seçili manevra yerine oturdu mu (AgentPilot.is_maneuver_satisfied); ilk gözlemde False.
 # time_fraction: geçen süre / bölümün süre sınırı (süre sınırında bitebilen bölümde ajan saati görsün).
 # cooldown_fraction: kalan atış bekleme süresi / bekleme sınırı (0..1); can_fire_now: tetik açık mı (0/1).
-def build_observation(picture, last_action, last_fire, action_count, is_maneuver_satisfied, time_fraction,
+def build_observation(picture, last_action, action_count, is_maneuver_satisfied, time_fraction,
                       cooldown_fraction=0.0, can_fire_now=False):
     values = (own_features(picture, is_maneuver_satisfied, time_fraction, cooldown_fraction, can_fire_now)
               + enemy_aircraft_features(picture)
               + enemy_missile_features(picture)
               + own_missile_features(picture)
-              + last_action_features(last_action, last_fire, action_count))
+              + last_action_features(last_action, action_count))
     observation = np.array(values, dtype=np.float32)
     return observation
 
@@ -228,14 +228,12 @@ def missile_attack_features(target, missile):
     return features
 
 
-# Son eylem: manevra one-hot'u (son seçilenin yeri 1) + son adımda ateş etti mi (0/1).
-# Ajan şu an ne uçtuğunu ve son adımda ateş emri verip vermediğini böyle bilir.
-def last_action_features(last_action, last_fire, action_count):
+# Son eylem: manevra one-hot'u (son seçilenin yeri 1). Ajan şu an ne uçtuğunu buradan bilir.
+def last_action_features(last_action, action_count):
     features = [0.0] * action_count
     if (last_action is not None):
         features[last_action] = 1.0
-    combined = features + [float(bool(last_fire))]
-    return combined
+    return features
 
 
 # Bana göre başka bir cisim (uçak ya da füze), 9 sayı:

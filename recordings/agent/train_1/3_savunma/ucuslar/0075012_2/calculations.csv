@@ -1,0 +1,871 @@
+time_s,id,state,phase,decision,agent_prob_hold,agent_prob_pure pursuit,agent_prob_crank sol,agent_prob_crank sağ,agent_prob_notch sol,agent_prob_notch sağ,agent_prob_drag,agent_prob_out,agent_prob_recommit sol,agent_prob_recommit sağ,agent_fire_prob,agent_fire_request,agent_value,agent_reward_vurulma,agent_reward_vurma,agent_reward_vuramama,agent_reward_düşman ıskası,agent_reward_pitbull,agent_reward_datalink kopması,agent_reward_atış,agent_reward_atış açısı,agent_reward_yakın atış,agent_reward_datalink,agent_reward_radar,agent_reward_pasif,agent_step_reward,agent_return,agent_maneuver_inputs_text,agent_fire_inputs_text
+0.0,blue,AGENT,RECOMMIT,recommit sol,0.132,0.1031,0.0335,0.0594,0.0763,0.014,0.0083,0.0069,0.4037,0.1628,0.042,0,-1.8663,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0,0,"ben: yatış cos %16, füzem 4 hazır %13, füzem 3 hazır %11","ben: yatış cos %13, düşman: hız yönü cos %12, düşman: menzil / düşmanın Rmax'ı %12"
+0.0,red,SHOOTER,CRANK,FIRE (18.6 NM),,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+0.08333333333333333,blue,AGENT,RECOMMIT,recommit sol,0.132,0.1031,0.0335,0.0594,0.0763,0.014,0.0083,0.0069,0.4037,0.1628,0.042,0,-1.8663,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0,0,"ben: yatış cos %16, füzem 4 hazır %13, füzem 3 hazır %11","ben: yatış cos %13, düşman: hız yönü cos %12, düşman: menzil / düşmanın Rmax'ı %12"
+0.08333333333333333,red,SHOOTER,CRANK,CRANK,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+0.16666666666666666,blue,AGENT,RECOMMIT,recommit sol,0.132,0.1031,0.0335,0.0594,0.0763,0.014,0.0083,0.0069,0.4037,0.1628,0.042,0,-1.8663,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0,0,"ben: yatış cos %16, füzem 4 hazır %13, füzem 3 hazır %11","ben: yatış cos %13, düşman: hız yönü cos %12, düşman: menzil / düşmanın Rmax'ı %12"
+0.16666666666666666,red,SHOOTER,CRANK,CRANK,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+0.25,blue,AGENT,RECOMMIT,recommit sol,0.132,0.1031,0.0335,0.0594,0.0763,0.014,0.0083,0.0069,0.4037,0.1628,0.042,0,-1.8663,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0,0,"ben: yatış cos %16, füzem 4 hazır %13, füzem 3 hazır %11","ben: yatış cos %13, düşman: hız yönü cos %12, düşman: menzil / düşmanın Rmax'ı %12"
+0.25,red,SHOOTER,CRANK,CRANK,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+0.3333333333333333,blue,AGENT,RECOMMIT,recommit sol,0.132,0.1031,0.0335,0.0594,0.0763,0.014,0.0083,0.0069,0.4037,0.1628,0.042,0,-1.8663,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0,0,"ben: yatış cos %16, füzem 4 hazır %13, füzem 3 hazır %11","ben: yatış cos %13, düşman: hız yönü cos %12, düşman: menzil / düşmanın Rmax'ı %12"
+0.3333333333333333,red,SHOOTER,CRANK,CRANK,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+0.4166666666666667,blue,AGENT,RECOMMIT,recommit sol,0.132,0.1031,0.0335,0.0594,0.0763,0.014,0.0083,0.0069,0.4037,0.1628,0.042,0,-1.8663,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0,0,"ben: yatış cos %16, füzem 4 hazır %13, füzem 3 hazır %11","ben: yatış cos %13, düşman: hız yönü cos %12, düşman: menzil / düşmanın Rmax'ı %12"
+0.4166666666666667,red,SHOOTER,CRANK,CRANK,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+0.5,blue,AGENT,RECOMMIT,recommit sol,0.132,0.1031,0.0335,0.0594,0.0763,0.014,0.0083,0.0069,0.4037,0.1628,0.042,0,-1.8663,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0,0,"ben: yatış cos %16, füzem 4 hazır %13, füzem 3 hazır %11","ben: yatış cos %13, düşman: hız yönü cos %12, düşman: menzil / düşmanın Rmax'ı %12"
+0.5,red,SHOOTER,CRANK,CRANK,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+0.5833333333333334,blue,AGENT,RECOMMIT,recommit sol,0.132,0.1031,0.0335,0.0594,0.0763,0.014,0.0083,0.0069,0.4037,0.1628,0.042,0,-1.8663,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0,0,"ben: yatış cos %16, füzem 4 hazır %13, füzem 3 hazır %11","ben: yatış cos %13, düşman: hız yönü cos %12, düşman: menzil / düşmanın Rmax'ı %12"
+0.5833333333333334,red,SHOOTER,CRANK,CRANK,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+0.6666666666666666,blue,AGENT,RECOMMIT,recommit sol,0.132,0.1031,0.0335,0.0594,0.0763,0.014,0.0083,0.0069,0.4037,0.1628,0.042,0,-1.8663,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0,0,"ben: yatış cos %16, füzem 4 hazır %13, füzem 3 hazır %11","ben: yatış cos %13, düşman: hız yönü cos %12, düşman: menzil / düşmanın Rmax'ı %12"
+0.6666666666666666,red,SHOOTER,CRANK,CRANK,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+0.75,blue,AGENT,RECOMMIT,recommit sol,0.132,0.1031,0.0335,0.0594,0.0763,0.014,0.0083,0.0069,0.4037,0.1628,0.042,0,-1.8663,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0,0,"ben: yatış cos %16, füzem 4 hazır %13, füzem 3 hazır %11","ben: yatış cos %13, düşman: hız yönü cos %12, düşman: menzil / düşmanın Rmax'ı %12"
+0.75,red,SHOOTER,CRANK,CRANK,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+0.8333333333333334,blue,AGENT,RECOMMIT,recommit sol,0.132,0.1031,0.0335,0.0594,0.0763,0.014,0.0083,0.0069,0.4037,0.1628,0.042,0,-1.8663,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0,0,"ben: yatış cos %16, füzem 4 hazır %13, füzem 3 hazır %11","ben: yatış cos %13, düşman: hız yönü cos %12, düşman: menzil / düşmanın Rmax'ı %12"
+0.8333333333333334,red,SHOOTER,CRANK,CRANK,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+0.9166666666666666,blue,AGENT,RECOMMIT,recommit sol,0.132,0.1031,0.0335,0.0594,0.0763,0.014,0.0083,0.0069,0.4037,0.1628,0.042,0,-1.8663,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0,0,"ben: yatış cos %16, füzem 4 hazır %13, füzem 3 hazır %11","ben: yatış cos %13, düşman: hız yönü cos %12, düşman: menzil / düşmanın Rmax'ı %12"
+0.9166666666666666,red,SHOOTER,CRANK,CRANK,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+1.0,blue,AGENT,RECOMMIT,recommit sol,0.132,0.1031,0.0335,0.0594,0.0763,0.014,0.0083,0.0069,0.4037,0.1628,0.042,0,-1.8663,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0,0,"ben: yatış cos %16, füzem 4 hazır %13, füzem 3 hazır %11","ben: yatış cos %13, düşman: hız yönü cos %12, düşman: menzil / düşmanın Rmax'ı %12"
+1.0,red,SHOOTER,CRANK,CRANK,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+1.0833333333333333,blue,AGENT,RECOMMIT,recommit sol,0.132,0.1031,0.0335,0.0594,0.0763,0.014,0.0083,0.0069,0.4037,0.1628,0.042,0,-1.8663,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0,0,"ben: yatış cos %16, füzem 4 hazır %13, füzem 3 hazır %11","ben: yatış cos %13, düşman: hız yönü cos %12, düşman: menzil / düşmanın Rmax'ı %12"
+1.0833333333333333,red,SHOOTER,CRANK,CRANK,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+1.1666666666666667,blue,AGENT,RECOMMIT,recommit sol,0.132,0.1031,0.0335,0.0594,0.0763,0.014,0.0083,0.0069,0.4037,0.1628,0.042,0,-1.8663,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0,0,"ben: yatış cos %16, füzem 4 hazır %13, füzem 3 hazır %11","ben: yatış cos %13, düşman: hız yönü cos %12, düşman: menzil / düşmanın Rmax'ı %12"
+1.1666666666666667,red,SHOOTER,CRANK,CRANK,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+1.25,blue,AGENT,RECOMMIT,recommit sol,0.132,0.1031,0.0335,0.0594,0.0763,0.014,0.0083,0.0069,0.4037,0.1628,0.042,0,-1.8663,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0,0,"ben: yatış cos %16, füzem 4 hazır %13, füzem 3 hazır %11","ben: yatış cos %13, düşman: hız yönü cos %12, düşman: menzil / düşmanın Rmax'ı %12"
+1.25,red,SHOOTER,CRANK,CRANK,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+1.3333333333333333,blue,AGENT,RECOMMIT,recommit sol,0.132,0.1031,0.0335,0.0594,0.0763,0.014,0.0083,0.0069,0.4037,0.1628,0.042,0,-1.8663,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0,0,"ben: yatış cos %16, füzem 4 hazır %13, füzem 3 hazır %11","ben: yatış cos %13, düşman: hız yönü cos %12, düşman: menzil / düşmanın Rmax'ı %12"
+1.3333333333333333,red,SHOOTER,CRANK,CRANK,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+1.4166666666666667,blue,AGENT,RECOMMIT,recommit sol,0.132,0.1031,0.0335,0.0594,0.0763,0.014,0.0083,0.0069,0.4037,0.1628,0.042,0,-1.8663,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0,0,"ben: yatış cos %16, füzem 4 hazır %13, füzem 3 hazır %11","ben: yatış cos %13, düşman: hız yönü cos %12, düşman: menzil / düşmanın Rmax'ı %12"
+1.4166666666666667,red,SHOOTER,CRANK,CRANK,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+1.5,blue,AGENT,RECOMMIT,recommit sol,0.132,0.1031,0.0335,0.0594,0.0763,0.014,0.0083,0.0069,0.4037,0.1628,0.042,0,-1.8663,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0,0,"ben: yatış cos %16, füzem 4 hazır %13, füzem 3 hazır %11","ben: yatış cos %13, düşman: hız yönü cos %12, düşman: menzil / düşmanın Rmax'ı %12"
+1.5,red,SHOOTER,CRANK,CRANK,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+1.5833333333333333,blue,AGENT,RECOMMIT,recommit sol,0.132,0.1031,0.0335,0.0594,0.0763,0.014,0.0083,0.0069,0.4037,0.1628,0.042,0,-1.8663,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0,0,"ben: yatış cos %16, füzem 4 hazır %13, füzem 3 hazır %11","ben: yatış cos %13, düşman: hız yönü cos %12, düşman: menzil / düşmanın Rmax'ı %12"
+1.5833333333333333,red,SHOOTER,CRANK,CRANK,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+1.6666666666666667,blue,AGENT,RECOMMIT,recommit sol,0.132,0.1031,0.0335,0.0594,0.0763,0.014,0.0083,0.0069,0.4037,0.1628,0.042,0,-1.8663,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0,0,"ben: yatış cos %16, füzem 4 hazır %13, füzem 3 hazır %11","ben: yatış cos %13, düşman: hız yönü cos %12, düşman: menzil / düşmanın Rmax'ı %12"
+1.6666666666666667,red,SHOOTER,CRANK,CRANK,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+1.75,blue,AGENT,RECOMMIT,recommit sol,0.132,0.1031,0.0335,0.0594,0.0763,0.014,0.0083,0.0069,0.4037,0.1628,0.042,0,-1.8663,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0,0,"ben: yatış cos %16, füzem 4 hazır %13, füzem 3 hazır %11","ben: yatış cos %13, düşman: hız yönü cos %12, düşman: menzil / düşmanın Rmax'ı %12"
+1.75,red,SHOOTER,CRANK,CRANK,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+1.8333333333333333,blue,AGENT,RECOMMIT,recommit sol,0.132,0.1031,0.0335,0.0594,0.0763,0.014,0.0083,0.0069,0.4037,0.1628,0.042,0,-1.8663,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0,0,"ben: yatış cos %16, füzem 4 hazır %13, füzem 3 hazır %11","ben: yatış cos %13, düşman: hız yönü cos %12, düşman: menzil / düşmanın Rmax'ı %12"
+1.8333333333333333,red,SHOOTER,CRANK,CRANK,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+1.9166666666666667,blue,AGENT,RECOMMIT,recommit sol,0.132,0.1031,0.0335,0.0594,0.0763,0.014,0.0083,0.0069,0.4037,0.1628,0.042,0,-1.8663,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0,0,"ben: yatış cos %16, füzem 4 hazır %13, füzem 3 hazır %11","ben: yatış cos %13, düşman: hız yönü cos %12, düşman: menzil / düşmanın Rmax'ı %12"
+1.9166666666666667,red,SHOOTER,CRANK,CRANK,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+2.0,blue,AGENT,RECOMMIT,recommit sol,0.2351,0.0748,0.0231,0.0672,0.1056,0.0218,0.0056,0.0064,0.2808,0.1797,0.3302,0,-1.9154,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,0.0,"ben: manevra oturdu %11, füze 1 ivme %9, füzem 4 hazır %9","ben: yatış cos %11, düşman: hız yönü cos %9, düşman: menzil / düşmanın Rmax'ı %9"
+2.0,red,SHOOTER,CRANK,CRANK,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+2.0833333333333335,blue,AGENT,RECOMMIT,recommit sol,0.2351,0.0748,0.0231,0.0672,0.1056,0.0218,0.0056,0.0064,0.2808,0.1797,0.3302,0,-1.9154,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,0.0,"ben: manevra oturdu %11, füze 1 ivme %9, füzem 4 hazır %9","ben: yatış cos %11, düşman: hız yönü cos %9, düşman: menzil / düşmanın Rmax'ı %9"
+2.0833333333333335,red,SHOOTER,CRANK,CRANK,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+2.1666666666666665,blue,AGENT,RECOMMIT,recommit sol,0.2351,0.0748,0.0231,0.0672,0.1056,0.0218,0.0056,0.0064,0.2808,0.1797,0.3302,0,-1.9154,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,0.0,"ben: manevra oturdu %11, füze 1 ivme %9, füzem 4 hazır %9","ben: yatış cos %11, düşman: hız yönü cos %9, düşman: menzil / düşmanın Rmax'ı %9"
+2.1666666666666665,red,SHOOTER,CRANK,CRANK,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+2.25,blue,AGENT,RECOMMIT,recommit sol,0.2351,0.0748,0.0231,0.0672,0.1056,0.0218,0.0056,0.0064,0.2808,0.1797,0.3302,0,-1.9154,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,0.0,"ben: manevra oturdu %11, füze 1 ivme %9, füzem 4 hazır %9","ben: yatış cos %11, düşman: hız yönü cos %9, düşman: menzil / düşmanın Rmax'ı %9"
+2.25,red,SHOOTER,CRANK,CRANK,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+2.3333333333333335,blue,AGENT,RECOMMIT,recommit sol,0.2351,0.0748,0.0231,0.0672,0.1056,0.0218,0.0056,0.0064,0.2808,0.1797,0.3302,0,-1.9154,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,0.0,"ben: manevra oturdu %11, füze 1 ivme %9, füzem 4 hazır %9","ben: yatış cos %11, düşman: hız yönü cos %9, düşman: menzil / düşmanın Rmax'ı %9"
+2.3333333333333335,red,SHOOTER,CRANK,CRANK,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+2.4166666666666665,blue,AGENT,RECOMMIT,recommit sol,0.2351,0.0748,0.0231,0.0672,0.1056,0.0218,0.0056,0.0064,0.2808,0.1797,0.3302,0,-1.9154,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,0.0,"ben: manevra oturdu %11, füze 1 ivme %9, füzem 4 hazır %9","ben: yatış cos %11, düşman: hız yönü cos %9, düşman: menzil / düşmanın Rmax'ı %9"
+2.4166666666666665,red,SHOOTER,CRANK,CRANK,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+2.5,blue,AGENT,RECOMMIT,recommit sol,0.2351,0.0748,0.0231,0.0672,0.1056,0.0218,0.0056,0.0064,0.2808,0.1797,0.3302,0,-1.9154,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,0.0,"ben: manevra oturdu %11, füze 1 ivme %9, füzem 4 hazır %9","ben: yatış cos %11, düşman: hız yönü cos %9, düşman: menzil / düşmanın Rmax'ı %9"
+2.5,red,SHOOTER,CRANK,CRANK,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+2.5833333333333335,blue,AGENT,RECOMMIT,recommit sol,0.2351,0.0748,0.0231,0.0672,0.1056,0.0218,0.0056,0.0064,0.2808,0.1797,0.3302,0,-1.9154,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,0.0,"ben: manevra oturdu %11, füze 1 ivme %9, füzem 4 hazır %9","ben: yatış cos %11, düşman: hız yönü cos %9, düşman: menzil / düşmanın Rmax'ı %9"
+2.5833333333333335,red,SHOOTER,CRANK,CRANK,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+2.6666666666666665,blue,AGENT,RECOMMIT,recommit sol,0.2351,0.0748,0.0231,0.0672,0.1056,0.0218,0.0056,0.0064,0.2808,0.1797,0.3302,0,-1.9154,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,0.0,"ben: manevra oturdu %11, füze 1 ivme %9, füzem 4 hazır %9","ben: yatış cos %11, düşman: hız yönü cos %9, düşman: menzil / düşmanın Rmax'ı %9"
+2.6666666666666665,red,SHOOTER,CRANK,CRANK,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+2.75,blue,AGENT,RECOMMIT,recommit sol,0.2351,0.0748,0.0231,0.0672,0.1056,0.0218,0.0056,0.0064,0.2808,0.1797,0.3302,0,-1.9154,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,0.0,"ben: manevra oturdu %11, füze 1 ivme %9, füzem 4 hazır %9","ben: yatış cos %11, düşman: hız yönü cos %9, düşman: menzil / düşmanın Rmax'ı %9"
+2.75,red,SHOOTER,CRANK,CRANK,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+2.8333333333333335,blue,AGENT,RECOMMIT,recommit sol,0.2351,0.0748,0.0231,0.0672,0.1056,0.0218,0.0056,0.0064,0.2808,0.1797,0.3302,0,-1.9154,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,0.0,"ben: manevra oturdu %11, füze 1 ivme %9, füzem 4 hazır %9","ben: yatış cos %11, düşman: hız yönü cos %9, düşman: menzil / düşmanın Rmax'ı %9"
+2.8333333333333335,red,SHOOTER,CRANK,CRANK,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+2.9166666666666665,blue,AGENT,RECOMMIT,recommit sol,0.2351,0.0748,0.0231,0.0672,0.1056,0.0218,0.0056,0.0064,0.2808,0.1797,0.3302,0,-1.9154,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,0.0,"ben: manevra oturdu %11, füze 1 ivme %9, füzem 4 hazır %9","ben: yatış cos %11, düşman: hız yönü cos %9, düşman: menzil / düşmanın Rmax'ı %9"
+2.9166666666666665,red,SHOOTER,CRANK,CRANK,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+3.0,blue,AGENT,RECOMMIT,recommit sol,0.2351,0.0748,0.0231,0.0672,0.1056,0.0218,0.0056,0.0064,0.2808,0.1797,0.3302,0,-1.9154,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,0.0,"ben: manevra oturdu %11, füze 1 ivme %9, füzem 4 hazır %9","ben: yatış cos %11, düşman: hız yönü cos %9, düşman: menzil / düşmanın Rmax'ı %9"
+3.0,red,SHOOTER,CRANK,CRANK,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+3.0833333333333335,blue,AGENT,RECOMMIT,recommit sol,0.2351,0.0748,0.0231,0.0672,0.1056,0.0218,0.0056,0.0064,0.2808,0.1797,0.3302,0,-1.9154,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,0.0,"ben: manevra oturdu %11, füze 1 ivme %9, füzem 4 hazır %9","ben: yatış cos %11, düşman: hız yönü cos %9, düşman: menzil / düşmanın Rmax'ı %9"
+3.0833333333333335,red,SHOOTER,CRANK,CRANK,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+3.1666666666666665,blue,AGENT,RECOMMIT,recommit sol,0.2351,0.0748,0.0231,0.0672,0.1056,0.0218,0.0056,0.0064,0.2808,0.1797,0.3302,0,-1.9154,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,0.0,"ben: manevra oturdu %11, füze 1 ivme %9, füzem 4 hazır %9","ben: yatış cos %11, düşman: hız yönü cos %9, düşman: menzil / düşmanın Rmax'ı %9"
+3.1666666666666665,red,SHOOTER,CRANK,CRANK,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+3.25,blue,AGENT,RECOMMIT,recommit sol,0.2351,0.0748,0.0231,0.0672,0.1056,0.0218,0.0056,0.0064,0.2808,0.1797,0.3302,0,-1.9154,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,0.0,"ben: manevra oturdu %11, füze 1 ivme %9, füzem 4 hazır %9","ben: yatış cos %11, düşman: hız yönü cos %9, düşman: menzil / düşmanın Rmax'ı %9"
+3.25,red,SHOOTER,CRANK,CRANK,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+3.3333333333333335,blue,AGENT,RECOMMIT,recommit sol,0.2351,0.0748,0.0231,0.0672,0.1056,0.0218,0.0056,0.0064,0.2808,0.1797,0.3302,0,-1.9154,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,0.0,"ben: manevra oturdu %11, füze 1 ivme %9, füzem 4 hazır %9","ben: yatış cos %11, düşman: hız yönü cos %9, düşman: menzil / düşmanın Rmax'ı %9"
+3.3333333333333335,red,SHOOTER,CRANK,CRANK,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+3.4166666666666665,blue,AGENT,RECOMMIT,recommit sol,0.2351,0.0748,0.0231,0.0672,0.1056,0.0218,0.0056,0.0064,0.2808,0.1797,0.3302,0,-1.9154,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,0.0,"ben: manevra oturdu %11, füze 1 ivme %9, füzem 4 hazır %9","ben: yatış cos %11, düşman: hız yönü cos %9, düşman: menzil / düşmanın Rmax'ı %9"
+3.4166666666666665,red,SHOOTER,CRANK,CRANK,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+3.5,blue,AGENT,RECOMMIT,recommit sol,0.2351,0.0748,0.0231,0.0672,0.1056,0.0218,0.0056,0.0064,0.2808,0.1797,0.3302,0,-1.9154,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,0.0,"ben: manevra oturdu %11, füze 1 ivme %9, füzem 4 hazır %9","ben: yatış cos %11, düşman: hız yönü cos %9, düşman: menzil / düşmanın Rmax'ı %9"
+3.5,red,SHOOTER,CRANK,CRANK,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+3.5833333333333335,blue,AGENT,RECOMMIT,recommit sol,0.2351,0.0748,0.0231,0.0672,0.1056,0.0218,0.0056,0.0064,0.2808,0.1797,0.3302,0,-1.9154,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,0.0,"ben: manevra oturdu %11, füze 1 ivme %9, füzem 4 hazır %9","ben: yatış cos %11, düşman: hız yönü cos %9, düşman: menzil / düşmanın Rmax'ı %9"
+3.5833333333333335,red,SHOOTER,CRANK,CRANK,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+3.6666666666666665,blue,AGENT,RECOMMIT,recommit sol,0.2351,0.0748,0.0231,0.0672,0.1056,0.0218,0.0056,0.0064,0.2808,0.1797,0.3302,0,-1.9154,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,0.0,"ben: manevra oturdu %11, füze 1 ivme %9, füzem 4 hazır %9","ben: yatış cos %11, düşman: hız yönü cos %9, düşman: menzil / düşmanın Rmax'ı %9"
+3.6666666666666665,red,SHOOTER,CRANK,CRANK,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+3.75,blue,AGENT,RECOMMIT,recommit sol,0.2351,0.0748,0.0231,0.0672,0.1056,0.0218,0.0056,0.0064,0.2808,0.1797,0.3302,0,-1.9154,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,0.0,"ben: manevra oturdu %11, füze 1 ivme %9, füzem 4 hazır %9","ben: yatış cos %11, düşman: hız yönü cos %9, düşman: menzil / düşmanın Rmax'ı %9"
+3.75,red,SHOOTER,CRANK,CRANK,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+3.8333333333333335,blue,AGENT,RECOMMIT,recommit sol,0.2351,0.0748,0.0231,0.0672,0.1056,0.0218,0.0056,0.0064,0.2808,0.1797,0.3302,0,-1.9154,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,0.0,"ben: manevra oturdu %11, füze 1 ivme %9, füzem 4 hazır %9","ben: yatış cos %11, düşman: hız yönü cos %9, düşman: menzil / düşmanın Rmax'ı %9"
+3.8333333333333335,red,SHOOTER,CRANK,CRANK,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+3.9166666666666665,blue,AGENT,RECOMMIT,recommit sol,0.2351,0.0748,0.0231,0.0672,0.1056,0.0218,0.0056,0.0064,0.2808,0.1797,0.3302,0,-1.9154,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,0.0,"ben: manevra oturdu %11, füze 1 ivme %9, füzem 4 hazır %9","ben: yatış cos %11, düşman: hız yönü cos %9, düşman: menzil / düşmanın Rmax'ı %9"
+3.9166666666666665,red,SHOOTER,CRANK,CRANK,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+4.0,blue,AGENT,RECOMMIT,recommit sol,0.2329,0.0851,0.0286,0.0532,0.1337,0.0224,0.0068,0.0067,0.2671,0.1636,0.4809,0,-1.8986,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,0.0,"ben: manevra oturdu %11, füze 1 ivme %9, füzem 4 hazır %8","ben: yatış cos %11, düşman: hız yönü cos %9, düşman: menzil / düşmanın Rmax'ı %9"
+4.0,red,SHOOTER,CRANK,CRANK,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+4.083333333333333,blue,AGENT,RECOMMIT,recommit sol,0.2329,0.0851,0.0286,0.0532,0.1337,0.0224,0.0068,0.0067,0.2671,0.1636,0.4809,0,-1.8986,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,0.0,"ben: manevra oturdu %11, füze 1 ivme %9, füzem 4 hazır %8","ben: yatış cos %11, düşman: hız yönü cos %9, düşman: menzil / düşmanın Rmax'ı %9"
+4.083333333333333,red,SHOOTER,CRANK,CRANK,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+4.166666666666667,blue,AGENT,RECOMMIT,recommit sol,0.2329,0.0851,0.0286,0.0532,0.1337,0.0224,0.0068,0.0067,0.2671,0.1636,0.4809,0,-1.8986,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,0.0,"ben: manevra oturdu %11, füze 1 ivme %9, füzem 4 hazır %8","ben: yatış cos %11, düşman: hız yönü cos %9, düşman: menzil / düşmanın Rmax'ı %9"
+4.166666666666667,red,SHOOTER,CRANK,CRANK,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+4.25,blue,AGENT,RECOMMIT,recommit sol,0.2329,0.0851,0.0286,0.0532,0.1337,0.0224,0.0068,0.0067,0.2671,0.1636,0.4809,0,-1.8986,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,0.0,"ben: manevra oturdu %11, füze 1 ivme %9, füzem 4 hazır %8","ben: yatış cos %11, düşman: hız yönü cos %9, düşman: menzil / düşmanın Rmax'ı %9"
+4.25,red,SHOOTER,CRANK,CRANK,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+4.333333333333333,blue,AGENT,RECOMMIT,recommit sol,0.2329,0.0851,0.0286,0.0532,0.1337,0.0224,0.0068,0.0067,0.2671,0.1636,0.4809,0,-1.8986,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,0.0,"ben: manevra oturdu %11, füze 1 ivme %9, füzem 4 hazır %8","ben: yatış cos %11, düşman: hız yönü cos %9, düşman: menzil / düşmanın Rmax'ı %9"
+4.333333333333333,red,SHOOTER,CRANK,CRANK,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+4.416666666666667,blue,AGENT,RECOMMIT,recommit sol,0.2329,0.0851,0.0286,0.0532,0.1337,0.0224,0.0068,0.0067,0.2671,0.1636,0.4809,0,-1.8986,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,0.0,"ben: manevra oturdu %11, füze 1 ivme %9, füzem 4 hazır %8","ben: yatış cos %11, düşman: hız yönü cos %9, düşman: menzil / düşmanın Rmax'ı %9"
+4.416666666666667,red,SHOOTER,CRANK,CRANK,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+4.5,blue,AGENT,RECOMMIT,recommit sol,0.2329,0.0851,0.0286,0.0532,0.1337,0.0224,0.0068,0.0067,0.2671,0.1636,0.4809,0,-1.8986,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,0.0,"ben: manevra oturdu %11, füze 1 ivme %9, füzem 4 hazır %8","ben: yatış cos %11, düşman: hız yönü cos %9, düşman: menzil / düşmanın Rmax'ı %9"
+4.5,red,SHOOTER,CRANK,CRANK,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+4.583333333333333,blue,AGENT,RECOMMIT,recommit sol,0.2329,0.0851,0.0286,0.0532,0.1337,0.0224,0.0068,0.0067,0.2671,0.1636,0.4809,0,-1.8986,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,0.0,"ben: manevra oturdu %11, füze 1 ivme %9, füzem 4 hazır %8","ben: yatış cos %11, düşman: hız yönü cos %9, düşman: menzil / düşmanın Rmax'ı %9"
+4.583333333333333,red,SHOOTER,CRANK,CRANK,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+4.666666666666667,blue,AGENT,RECOMMIT,recommit sol,0.2329,0.0851,0.0286,0.0532,0.1337,0.0224,0.0068,0.0067,0.2671,0.1636,0.4809,0,-1.8986,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,0.0,"ben: manevra oturdu %11, füze 1 ivme %9, füzem 4 hazır %8","ben: yatış cos %11, düşman: hız yönü cos %9, düşman: menzil / düşmanın Rmax'ı %9"
+4.666666666666667,red,SHOOTER,CRANK,CRANK,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+4.75,blue,AGENT,RECOMMIT,recommit sol,0.2329,0.0851,0.0286,0.0532,0.1337,0.0224,0.0068,0.0067,0.2671,0.1636,0.4809,0,-1.8986,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,0.0,"ben: manevra oturdu %11, füze 1 ivme %9, füzem 4 hazır %8","ben: yatış cos %11, düşman: hız yönü cos %9, düşman: menzil / düşmanın Rmax'ı %9"
+4.75,red,SHOOTER,CRANK,CRANK,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+4.833333333333333,blue,AGENT,RECOMMIT,recommit sol,0.2329,0.0851,0.0286,0.0532,0.1337,0.0224,0.0068,0.0067,0.2671,0.1636,0.4809,0,-1.8986,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,0.0,"ben: manevra oturdu %11, füze 1 ivme %9, füzem 4 hazır %8","ben: yatış cos %11, düşman: hız yönü cos %9, düşman: menzil / düşmanın Rmax'ı %9"
+4.833333333333333,red,SHOOTER,CRANK,CRANK,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+4.916666666666667,blue,AGENT,RECOMMIT,recommit sol,0.2329,0.0851,0.0286,0.0532,0.1337,0.0224,0.0068,0.0067,0.2671,0.1636,0.4809,0,-1.8986,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,0.0,"ben: manevra oturdu %11, füze 1 ivme %9, füzem 4 hazır %8","ben: yatış cos %11, düşman: hız yönü cos %9, düşman: menzil / düşmanın Rmax'ı %9"
+4.916666666666667,red,SHOOTER,CRANK,CRANK,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+5.0,blue,AGENT,RECOMMIT,recommit sol,0.2329,0.0851,0.0286,0.0532,0.1337,0.0224,0.0068,0.0067,0.2671,0.1636,0.4809,0,-1.8986,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,0.0,"ben: manevra oturdu %11, füze 1 ivme %9, füzem 4 hazır %8","ben: yatış cos %11, düşman: hız yönü cos %9, düşman: menzil / düşmanın Rmax'ı %9"
+5.0,red,SHOOTER,CRANK,CRANK,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+5.083333333333333,blue,AGENT,RECOMMIT,recommit sol,0.2329,0.0851,0.0286,0.0532,0.1337,0.0224,0.0068,0.0067,0.2671,0.1636,0.4809,0,-1.8986,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,0.0,"ben: manevra oturdu %11, füze 1 ivme %9, füzem 4 hazır %8","ben: yatış cos %11, düşman: hız yönü cos %9, düşman: menzil / düşmanın Rmax'ı %9"
+5.083333333333333,red,SHOOTER,CRANK,CRANK,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+5.166666666666667,blue,AGENT,RECOMMIT,recommit sol,0.2329,0.0851,0.0286,0.0532,0.1337,0.0224,0.0068,0.0067,0.2671,0.1636,0.4809,0,-1.8986,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,0.0,"ben: manevra oturdu %11, füze 1 ivme %9, füzem 4 hazır %8","ben: yatış cos %11, düşman: hız yönü cos %9, düşman: menzil / düşmanın Rmax'ı %9"
+5.166666666666667,red,SHOOTER,CRANK,CRANK,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+5.25,blue,AGENT,RECOMMIT,recommit sol,0.2329,0.0851,0.0286,0.0532,0.1337,0.0224,0.0068,0.0067,0.2671,0.1636,0.4809,0,-1.8986,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,0.0,"ben: manevra oturdu %11, füze 1 ivme %9, füzem 4 hazır %8","ben: yatış cos %11, düşman: hız yönü cos %9, düşman: menzil / düşmanın Rmax'ı %9"
+5.25,red,SHOOTER,CRANK,CRANK,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+5.333333333333333,blue,AGENT,RECOMMIT,recommit sol,0.2329,0.0851,0.0286,0.0532,0.1337,0.0224,0.0068,0.0067,0.2671,0.1636,0.4809,0,-1.8986,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,0.0,"ben: manevra oturdu %11, füze 1 ivme %9, füzem 4 hazır %8","ben: yatış cos %11, düşman: hız yönü cos %9, düşman: menzil / düşmanın Rmax'ı %9"
+5.333333333333333,red,SHOOTER,CRANK,CRANK,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+5.416666666666667,blue,AGENT,RECOMMIT,recommit sol,0.2329,0.0851,0.0286,0.0532,0.1337,0.0224,0.0068,0.0067,0.2671,0.1636,0.4809,0,-1.8986,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,0.0,"ben: manevra oturdu %11, füze 1 ivme %9, füzem 4 hazır %8","ben: yatış cos %11, düşman: hız yönü cos %9, düşman: menzil / düşmanın Rmax'ı %9"
+5.416666666666667,red,SHOOTER,CRANK,CRANK,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+5.5,blue,AGENT,RECOMMIT,recommit sol,0.2329,0.0851,0.0286,0.0532,0.1337,0.0224,0.0068,0.0067,0.2671,0.1636,0.4809,0,-1.8986,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,0.0,"ben: manevra oturdu %11, füze 1 ivme %9, füzem 4 hazır %8","ben: yatış cos %11, düşman: hız yönü cos %9, düşman: menzil / düşmanın Rmax'ı %9"
+5.5,red,SHOOTER,CRANK,CRANK,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+5.583333333333333,blue,AGENT,RECOMMIT,recommit sol,0.2329,0.0851,0.0286,0.0532,0.1337,0.0224,0.0068,0.0067,0.2671,0.1636,0.4809,0,-1.8986,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,0.0,"ben: manevra oturdu %11, füze 1 ivme %9, füzem 4 hazır %8","ben: yatış cos %11, düşman: hız yönü cos %9, düşman: menzil / düşmanın Rmax'ı %9"
+5.583333333333333,red,SHOOTER,CRANK,CRANK,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+5.666666666666667,blue,AGENT,RECOMMIT,recommit sol,0.2329,0.0851,0.0286,0.0532,0.1337,0.0224,0.0068,0.0067,0.2671,0.1636,0.4809,0,-1.8986,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,0.0,"ben: manevra oturdu %11, füze 1 ivme %9, füzem 4 hazır %8","ben: yatış cos %11, düşman: hız yönü cos %9, düşman: menzil / düşmanın Rmax'ı %9"
+5.666666666666667,red,SHOOTER,CRANK,CRANK,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+5.75,blue,AGENT,RECOMMIT,recommit sol,0.2329,0.0851,0.0286,0.0532,0.1337,0.0224,0.0068,0.0067,0.2671,0.1636,0.4809,0,-1.8986,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,0.0,"ben: manevra oturdu %11, füze 1 ivme %9, füzem 4 hazır %8","ben: yatış cos %11, düşman: hız yönü cos %9, düşman: menzil / düşmanın Rmax'ı %9"
+5.75,red,SHOOTER,CRANK,CRANK,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+5.833333333333333,blue,AGENT,RECOMMIT,recommit sol,0.2329,0.0851,0.0286,0.0532,0.1337,0.0224,0.0068,0.0067,0.2671,0.1636,0.4809,0,-1.8986,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,0.0,"ben: manevra oturdu %11, füze 1 ivme %9, füzem 4 hazır %8","ben: yatış cos %11, düşman: hız yönü cos %9, düşman: menzil / düşmanın Rmax'ı %9"
+5.833333333333333,red,SHOOTER,CRANK,CRANK,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+5.916666666666667,blue,AGENT,RECOMMIT,recommit sol,0.2329,0.0851,0.0286,0.0532,0.1337,0.0224,0.0068,0.0067,0.2671,0.1636,0.4809,0,-1.8986,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,0.0,"ben: manevra oturdu %11, füze 1 ivme %9, füzem 4 hazır %8","ben: yatış cos %11, düşman: hız yönü cos %9, düşman: menzil / düşmanın Rmax'ı %9"
+5.916666666666667,red,SHOOTER,CRANK,CRANK,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+6.0,blue,AGENT,RECOMMIT,recommit sol + FIRE (16.7 NM),0.2296,0.095,0.0354,0.0428,0.1637,0.0229,0.0086,0.0073,0.2455,0.1492,0.5846,1,-1.8874,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,0.0,"ben: manevra oturdu %10, füze 1 ivme %9, füzem 3 hazır %7","ben: yatış cos %11, ben: tetik açık %9, düşman: menzil / düşmanın Rmax'ı %8"
+6.0,red,SHOOTER,CRANK,CRANK,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+6.083333333333333,blue,AGENT,RECOMMIT,recommit sol,0.2296,0.095,0.0354,0.0428,0.1637,0.0229,0.0086,0.0073,0.2455,0.1492,0.5846,1,-1.8874,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,0.0,"ben: manevra oturdu %10, füze 1 ivme %9, füzem 3 hazır %7","ben: yatış cos %11, ben: tetik açık %9, düşman: menzil / düşmanın Rmax'ı %8"
+6.083333333333333,red,SHOOTER,CRANK,CRANK,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+6.166666666666667,blue,AGENT,RECOMMIT,recommit sol,0.2296,0.095,0.0354,0.0428,0.1637,0.0229,0.0086,0.0073,0.2455,0.1492,0.5846,1,-1.8874,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,0.0,"ben: manevra oturdu %10, füze 1 ivme %9, füzem 3 hazır %7","ben: yatış cos %11, ben: tetik açık %9, düşman: menzil / düşmanın Rmax'ı %8"
+6.166666666666667,red,SHOOTER,CRANK,CRANK,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+6.25,blue,AGENT,RECOMMIT,recommit sol,0.2296,0.095,0.0354,0.0428,0.1637,0.0229,0.0086,0.0073,0.2455,0.1492,0.5846,1,-1.8874,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,0.0,"ben: manevra oturdu %10, füze 1 ivme %9, füzem 3 hazır %7","ben: yatış cos %11, ben: tetik açık %9, düşman: menzil / düşmanın Rmax'ı %8"
+6.25,red,SHOOTER,CRANK,CRANK,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+6.333333333333333,blue,AGENT,RECOMMIT,recommit sol,0.2296,0.095,0.0354,0.0428,0.1637,0.0229,0.0086,0.0073,0.2455,0.1492,0.5846,1,-1.8874,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,0.0,"ben: manevra oturdu %10, füze 1 ivme %9, füzem 3 hazır %7","ben: yatış cos %11, ben: tetik açık %9, düşman: menzil / düşmanın Rmax'ı %8"
+6.333333333333333,red,SHOOTER,CRANK,CRANK,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+6.416666666666667,blue,AGENT,RECOMMIT,recommit sol,0.2296,0.095,0.0354,0.0428,0.1637,0.0229,0.0086,0.0073,0.2455,0.1492,0.5846,1,-1.8874,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,0.0,"ben: manevra oturdu %10, füze 1 ivme %9, füzem 3 hazır %7","ben: yatış cos %11, ben: tetik açık %9, düşman: menzil / düşmanın Rmax'ı %8"
+6.416666666666667,red,SHOOTER,CRANK,CRANK,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+6.5,blue,AGENT,RECOMMIT,recommit sol,0.2296,0.095,0.0354,0.0428,0.1637,0.0229,0.0086,0.0073,0.2455,0.1492,0.5846,1,-1.8874,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,0.0,"ben: manevra oturdu %10, füze 1 ivme %9, füzem 3 hazır %7","ben: yatış cos %11, ben: tetik açık %9, düşman: menzil / düşmanın Rmax'ı %8"
+6.5,red,SHOOTER,CRANK,CRANK,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+6.583333333333333,blue,AGENT,RECOMMIT,recommit sol,0.2296,0.095,0.0354,0.0428,0.1637,0.0229,0.0086,0.0073,0.2455,0.1492,0.5846,1,-1.8874,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,0.0,"ben: manevra oturdu %10, füze 1 ivme %9, füzem 3 hazır %7","ben: yatış cos %11, ben: tetik açık %9, düşman: menzil / düşmanın Rmax'ı %8"
+6.583333333333333,red,SHOOTER,CRANK,CRANK,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+6.666666666666667,blue,AGENT,RECOMMIT,recommit sol,0.2296,0.095,0.0354,0.0428,0.1637,0.0229,0.0086,0.0073,0.2455,0.1492,0.5846,1,-1.8874,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,0.0,"ben: manevra oturdu %10, füze 1 ivme %9, füzem 3 hazır %7","ben: yatış cos %11, ben: tetik açık %9, düşman: menzil / düşmanın Rmax'ı %8"
+6.666666666666667,red,SHOOTER,CRANK,CRANK,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+6.75,blue,AGENT,RECOMMIT,recommit sol,0.2296,0.095,0.0354,0.0428,0.1637,0.0229,0.0086,0.0073,0.2455,0.1492,0.5846,1,-1.8874,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,0.0,"ben: manevra oturdu %10, füze 1 ivme %9, füzem 3 hazır %7","ben: yatış cos %11, ben: tetik açık %9, düşman: menzil / düşmanın Rmax'ı %8"
+6.75,red,SHOOTER,CRANK,CRANK,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+6.833333333333333,blue,AGENT,RECOMMIT,recommit sol,0.2296,0.095,0.0354,0.0428,0.1637,0.0229,0.0086,0.0073,0.2455,0.1492,0.5846,1,-1.8874,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,0.0,"ben: manevra oturdu %10, füze 1 ivme %9, füzem 3 hazır %7","ben: yatış cos %11, ben: tetik açık %9, düşman: menzil / düşmanın Rmax'ı %8"
+6.833333333333333,red,SHOOTER,CRANK,CRANK,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+6.916666666666667,blue,AGENT,RECOMMIT,recommit sol,0.2296,0.095,0.0354,0.0428,0.1637,0.0229,0.0086,0.0073,0.2455,0.1492,0.5846,1,-1.8874,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,0.0,"ben: manevra oturdu %10, füze 1 ivme %9, füzem 3 hazır %7","ben: yatış cos %11, ben: tetik açık %9, düşman: menzil / düşmanın Rmax'ı %8"
+6.916666666666667,red,SHOOTER,CRANK,CRANK,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+7.0,blue,AGENT,RECOMMIT,recommit sol,0.2296,0.095,0.0354,0.0428,0.1637,0.0229,0.0086,0.0073,0.2455,0.1492,0.5846,1,-1.8874,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,0.0,"ben: manevra oturdu %10, füze 1 ivme %9, füzem 3 hazır %7","ben: yatış cos %11, ben: tetik açık %9, düşman: menzil / düşmanın Rmax'ı %8"
+7.0,red,SHOOTER,CRANK,CRANK,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+7.083333333333333,blue,AGENT,RECOMMIT,recommit sol,0.2296,0.095,0.0354,0.0428,0.1637,0.0229,0.0086,0.0073,0.2455,0.1492,0.5846,1,-1.8874,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,0.0,"ben: manevra oturdu %10, füze 1 ivme %9, füzem 3 hazır %7","ben: yatış cos %11, ben: tetik açık %9, düşman: menzil / düşmanın Rmax'ı %8"
+7.083333333333333,red,SHOOTER,CRANK,CRANK,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+7.166666666666667,blue,AGENT,RECOMMIT,recommit sol,0.2296,0.095,0.0354,0.0428,0.1637,0.0229,0.0086,0.0073,0.2455,0.1492,0.5846,1,-1.8874,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,0.0,"ben: manevra oturdu %10, füze 1 ivme %9, füzem 3 hazır %7","ben: yatış cos %11, ben: tetik açık %9, düşman: menzil / düşmanın Rmax'ı %8"
+7.166666666666667,red,SHOOTER,CRANK,CRANK,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+7.25,blue,AGENT,RECOMMIT,recommit sol,0.2296,0.095,0.0354,0.0428,0.1637,0.0229,0.0086,0.0073,0.2455,0.1492,0.5846,1,-1.8874,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,0.0,"ben: manevra oturdu %10, füze 1 ivme %9, füzem 3 hazır %7","ben: yatış cos %11, ben: tetik açık %9, düşman: menzil / düşmanın Rmax'ı %8"
+7.25,red,SHOOTER,CRANK,CRANK,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+7.333333333333333,blue,AGENT,RECOMMIT,recommit sol,0.2296,0.095,0.0354,0.0428,0.1637,0.0229,0.0086,0.0073,0.2455,0.1492,0.5846,1,-1.8874,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,0.0,"ben: manevra oturdu %10, füze 1 ivme %9, füzem 3 hazır %7","ben: yatış cos %11, ben: tetik açık %9, düşman: menzil / düşmanın Rmax'ı %8"
+7.333333333333333,red,SHOOTER,CRANK,CRANK,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+7.416666666666667,blue,AGENT,RECOMMIT,recommit sol,0.2296,0.095,0.0354,0.0428,0.1637,0.0229,0.0086,0.0073,0.2455,0.1492,0.5846,1,-1.8874,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,0.0,"ben: manevra oturdu %10, füze 1 ivme %9, füzem 3 hazır %7","ben: yatış cos %11, ben: tetik açık %9, düşman: menzil / düşmanın Rmax'ı %8"
+7.416666666666667,red,SHOOTER,CRANK,CRANK,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+7.5,blue,AGENT,RECOMMIT,recommit sol,0.2296,0.095,0.0354,0.0428,0.1637,0.0229,0.0086,0.0073,0.2455,0.1492,0.5846,1,-1.8874,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,0.0,"ben: manevra oturdu %10, füze 1 ivme %9, füzem 3 hazır %7","ben: yatış cos %11, ben: tetik açık %9, düşman: menzil / düşmanın Rmax'ı %8"
+7.5,red,SHOOTER,CRANK,CRANK,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+7.583333333333333,blue,AGENT,RECOMMIT,recommit sol,0.2296,0.095,0.0354,0.0428,0.1637,0.0229,0.0086,0.0073,0.2455,0.1492,0.5846,1,-1.8874,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,0.0,"ben: manevra oturdu %10, füze 1 ivme %9, füzem 3 hazır %7","ben: yatış cos %11, ben: tetik açık %9, düşman: menzil / düşmanın Rmax'ı %8"
+7.583333333333333,red,SHOOTER,CRANK,CRANK,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+7.666666666666667,blue,AGENT,RECOMMIT,recommit sol,0.2296,0.095,0.0354,0.0428,0.1637,0.0229,0.0086,0.0073,0.2455,0.1492,0.5846,1,-1.8874,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,0.0,"ben: manevra oturdu %10, füze 1 ivme %9, füzem 3 hazır %7","ben: yatış cos %11, ben: tetik açık %9, düşman: menzil / düşmanın Rmax'ı %8"
+7.666666666666667,red,SHOOTER,CRANK,CRANK,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+7.75,blue,AGENT,RECOMMIT,recommit sol,0.2296,0.095,0.0354,0.0428,0.1637,0.0229,0.0086,0.0073,0.2455,0.1492,0.5846,1,-1.8874,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,0.0,"ben: manevra oturdu %10, füze 1 ivme %9, füzem 3 hazır %7","ben: yatış cos %11, ben: tetik açık %9, düşman: menzil / düşmanın Rmax'ı %8"
+7.75,red,SHOOTER,CRANK,CRANK,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+7.833333333333333,blue,AGENT,RECOMMIT,recommit sol,0.2296,0.095,0.0354,0.0428,0.1637,0.0229,0.0086,0.0073,0.2455,0.1492,0.5846,1,-1.8874,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,0.0,"ben: manevra oturdu %10, füze 1 ivme %9, füzem 3 hazır %7","ben: yatış cos %11, ben: tetik açık %9, düşman: menzil / düşmanın Rmax'ı %8"
+7.833333333333333,red,SHOOTER,CRANK,CRANK,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+7.916666666666667,blue,AGENT,RECOMMIT,recommit sol,0.2296,0.095,0.0354,0.0428,0.1637,0.0229,0.0086,0.0073,0.2455,0.1492,0.5846,1,-1.8874,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,0.0,"ben: manevra oturdu %10, füze 1 ivme %9, füzem 3 hazır %7","ben: yatış cos %11, ben: tetik açık %9, düşman: menzil / düşmanın Rmax'ı %8"
+7.916666666666667,red,SHOOTER,CRANK,CRANK,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+8.0,blue,AGENT,PURE_PURSUIT,pure pursuit,0.0379,0.2355,0.0616,0.109,0.1086,0.1131,0.0606,0.1219,0.0606,0.0913,0.0,0,-1.8992,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.15,0.02,0.0395,0.0,-0.0,-0.0,-0.0905,-0.0905,"düşman: hız yönü sin %11, düşman: ATA cos %11, son: recommit sol %9",tetik kilitli
+8.0,red,SHOOTER,CRANK,CRANK,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+8.083333333333334,blue,AGENT,PURE_PURSUIT,pure pursuit,0.0379,0.2355,0.0616,0.109,0.1086,0.1131,0.0606,0.1219,0.0606,0.0913,0.0,0,-1.8992,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.15,0.02,0.0395,0.0,-0.0,-0.0,-0.0905,-0.0905,"düşman: hız yönü sin %11, düşman: ATA cos %11, son: recommit sol %9",tetik kilitli
+8.083333333333334,red,SHOOTER,CRANK,CRANK,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+8.166666666666666,blue,AGENT,PURE_PURSUIT,pure pursuit,0.0379,0.2355,0.0616,0.109,0.1086,0.1131,0.0606,0.1219,0.0606,0.0913,0.0,0,-1.8992,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.15,0.02,0.0395,0.0,-0.0,-0.0,-0.0905,-0.0905,"düşman: hız yönü sin %11, düşman: ATA cos %11, son: recommit sol %9",tetik kilitli
+8.166666666666666,red,SHOOTER,CRANK,CRANK,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+8.25,blue,AGENT,PURE_PURSUIT,pure pursuit,0.0379,0.2355,0.0616,0.109,0.1086,0.1131,0.0606,0.1219,0.0606,0.0913,0.0,0,-1.8992,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.15,0.02,0.0395,0.0,-0.0,-0.0,-0.0905,-0.0905,"düşman: hız yönü sin %11, düşman: ATA cos %11, son: recommit sol %9",tetik kilitli
+8.25,red,SHOOTER,CRANK,CRANK,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+8.333333333333334,blue,AGENT,PURE_PURSUIT,pure pursuit,0.0379,0.2355,0.0616,0.109,0.1086,0.1131,0.0606,0.1219,0.0606,0.0913,0.0,0,-1.8992,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.15,0.02,0.0395,0.0,-0.0,-0.0,-0.0905,-0.0905,"düşman: hız yönü sin %11, düşman: ATA cos %11, son: recommit sol %9",tetik kilitli
+8.333333333333334,red,SHOOTER,CRANK,CRANK,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+8.416666666666666,blue,AGENT,PURE_PURSUIT,pure pursuit,0.0379,0.2355,0.0616,0.109,0.1086,0.1131,0.0606,0.1219,0.0606,0.0913,0.0,0,-1.8992,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.15,0.02,0.0395,0.0,-0.0,-0.0,-0.0905,-0.0905,"düşman: hız yönü sin %11, düşman: ATA cos %11, son: recommit sol %9",tetik kilitli
+8.416666666666666,red,SHOOTER,CRANK,CRANK,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+8.5,blue,AGENT,PURE_PURSUIT,pure pursuit,0.0379,0.2355,0.0616,0.109,0.1086,0.1131,0.0606,0.1219,0.0606,0.0913,0.0,0,-1.8992,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.15,0.02,0.0395,0.0,-0.0,-0.0,-0.0905,-0.0905,"düşman: hız yönü sin %11, düşman: ATA cos %11, son: recommit sol %9",tetik kilitli
+8.5,red,SHOOTER,CRANK,CRANK,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+8.583333333333334,blue,AGENT,PURE_PURSUIT,pure pursuit,0.0379,0.2355,0.0616,0.109,0.1086,0.1131,0.0606,0.1219,0.0606,0.0913,0.0,0,-1.8992,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.15,0.02,0.0395,0.0,-0.0,-0.0,-0.0905,-0.0905,"düşman: hız yönü sin %11, düşman: ATA cos %11, son: recommit sol %9",tetik kilitli
+8.583333333333334,red,SHOOTER,CRANK,CRANK,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+8.666666666666666,blue,AGENT,PURE_PURSUIT,pure pursuit,0.0379,0.2355,0.0616,0.109,0.1086,0.1131,0.0606,0.1219,0.0606,0.0913,0.0,0,-1.8992,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.15,0.02,0.0395,0.0,-0.0,-0.0,-0.0905,-0.0905,"düşman: hız yönü sin %11, düşman: ATA cos %11, son: recommit sol %9",tetik kilitli
+8.666666666666666,red,SHOOTER,CRANK,CRANK,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+8.75,blue,AGENT,PURE_PURSUIT,pure pursuit,0.0379,0.2355,0.0616,0.109,0.1086,0.1131,0.0606,0.1219,0.0606,0.0913,0.0,0,-1.8992,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.15,0.02,0.0395,0.0,-0.0,-0.0,-0.0905,-0.0905,"düşman: hız yönü sin %11, düşman: ATA cos %11, son: recommit sol %9",tetik kilitli
+8.75,red,SHOOTER,CRANK,CRANK,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+8.833333333333334,blue,AGENT,PURE_PURSUIT,pure pursuit,0.0379,0.2355,0.0616,0.109,0.1086,0.1131,0.0606,0.1219,0.0606,0.0913,0.0,0,-1.8992,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.15,0.02,0.0395,0.0,-0.0,-0.0,-0.0905,-0.0905,"düşman: hız yönü sin %11, düşman: ATA cos %11, son: recommit sol %9",tetik kilitli
+8.833333333333334,red,SHOOTER,CRANK,CRANK,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+8.916666666666666,blue,AGENT,PURE_PURSUIT,pure pursuit,0.0379,0.2355,0.0616,0.109,0.1086,0.1131,0.0606,0.1219,0.0606,0.0913,0.0,0,-1.8992,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.15,0.02,0.0395,0.0,-0.0,-0.0,-0.0905,-0.0905,"düşman: hız yönü sin %11, düşman: ATA cos %11, son: recommit sol %9",tetik kilitli
+8.916666666666666,red,SHOOTER,CRANK,CRANK,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+9.0,blue,AGENT,PURE_PURSUIT,pure pursuit,0.0379,0.2355,0.0616,0.109,0.1086,0.1131,0.0606,0.1219,0.0606,0.0913,0.0,0,-1.8992,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.15,0.02,0.0395,0.0,-0.0,-0.0,-0.0905,-0.0905,"düşman: hız yönü sin %11, düşman: ATA cos %11, son: recommit sol %9",tetik kilitli
+9.0,red,SHOOTER,CRANK,CRANK,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+9.083333333333334,blue,AGENT,PURE_PURSUIT,pure pursuit,0.0379,0.2355,0.0616,0.109,0.1086,0.1131,0.0606,0.1219,0.0606,0.0913,0.0,0,-1.8992,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.15,0.02,0.0395,0.0,-0.0,-0.0,-0.0905,-0.0905,"düşman: hız yönü sin %11, düşman: ATA cos %11, son: recommit sol %9",tetik kilitli
+9.083333333333334,red,SHOOTER,CRANK,CRANK,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+9.166666666666666,blue,AGENT,PURE_PURSUIT,pure pursuit,0.0379,0.2355,0.0616,0.109,0.1086,0.1131,0.0606,0.1219,0.0606,0.0913,0.0,0,-1.8992,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.15,0.02,0.0395,0.0,-0.0,-0.0,-0.0905,-0.0905,"düşman: hız yönü sin %11, düşman: ATA cos %11, son: recommit sol %9",tetik kilitli
+9.166666666666666,red,SHOOTER,CRANK,CRANK,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+9.25,blue,AGENT,PURE_PURSUIT,pure pursuit,0.0379,0.2355,0.0616,0.109,0.1086,0.1131,0.0606,0.1219,0.0606,0.0913,0.0,0,-1.8992,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.15,0.02,0.0395,0.0,-0.0,-0.0,-0.0905,-0.0905,"düşman: hız yönü sin %11, düşman: ATA cos %11, son: recommit sol %9",tetik kilitli
+9.25,red,SHOOTER,CRANK,CRANK,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+9.333333333333334,blue,AGENT,PURE_PURSUIT,pure pursuit,0.0379,0.2355,0.0616,0.109,0.1086,0.1131,0.0606,0.1219,0.0606,0.0913,0.0,0,-1.8992,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.15,0.02,0.0395,0.0,-0.0,-0.0,-0.0905,-0.0905,"düşman: hız yönü sin %11, düşman: ATA cos %11, son: recommit sol %9",tetik kilitli
+9.333333333333334,red,SHOOTER,CRANK,CRANK,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+9.416666666666666,blue,AGENT,PURE_PURSUIT,pure pursuit,0.0379,0.2355,0.0616,0.109,0.1086,0.1131,0.0606,0.1219,0.0606,0.0913,0.0,0,-1.8992,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.15,0.02,0.0395,0.0,-0.0,-0.0,-0.0905,-0.0905,"düşman: hız yönü sin %11, düşman: ATA cos %11, son: recommit sol %9",tetik kilitli
+9.416666666666666,red,SHOOTER,CRANK,CRANK,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+9.5,blue,AGENT,PURE_PURSUIT,pure pursuit,0.0379,0.2355,0.0616,0.109,0.1086,0.1131,0.0606,0.1219,0.0606,0.0913,0.0,0,-1.8992,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.15,0.02,0.0395,0.0,-0.0,-0.0,-0.0905,-0.0905,"düşman: hız yönü sin %11, düşman: ATA cos %11, son: recommit sol %9",tetik kilitli
+9.5,red,SHOOTER,CRANK,CRANK,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+9.583333333333334,blue,AGENT,PURE_PURSUIT,pure pursuit,0.0379,0.2355,0.0616,0.109,0.1086,0.1131,0.0606,0.1219,0.0606,0.0913,0.0,0,-1.8992,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.15,0.02,0.0395,0.0,-0.0,-0.0,-0.0905,-0.0905,"düşman: hız yönü sin %11, düşman: ATA cos %11, son: recommit sol %9",tetik kilitli
+9.583333333333334,red,SHOOTER,CRANK,CRANK,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+9.666666666666666,blue,AGENT,PURE_PURSUIT,pure pursuit,0.0379,0.2355,0.0616,0.109,0.1086,0.1131,0.0606,0.1219,0.0606,0.0913,0.0,0,-1.8992,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.15,0.02,0.0395,0.0,-0.0,-0.0,-0.0905,-0.0905,"düşman: hız yönü sin %11, düşman: ATA cos %11, son: recommit sol %9",tetik kilitli
+9.666666666666666,red,SHOOTER,CRANK,CRANK,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+9.75,blue,AGENT,PURE_PURSUIT,pure pursuit,0.0379,0.2355,0.0616,0.109,0.1086,0.1131,0.0606,0.1219,0.0606,0.0913,0.0,0,-1.8992,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.15,0.02,0.0395,0.0,-0.0,-0.0,-0.0905,-0.0905,"düşman: hız yönü sin %11, düşman: ATA cos %11, son: recommit sol %9",tetik kilitli
+9.75,red,SHOOTER,CRANK,CRANK,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+9.833333333333334,blue,AGENT,PURE_PURSUIT,pure pursuit,0.0379,0.2355,0.0616,0.109,0.1086,0.1131,0.0606,0.1219,0.0606,0.0913,0.0,0,-1.8992,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.15,0.02,0.0395,0.0,-0.0,-0.0,-0.0905,-0.0905,"düşman: hız yönü sin %11, düşman: ATA cos %11, son: recommit sol %9",tetik kilitli
+9.833333333333334,red,SHOOTER,CRANK,CRANK,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+9.916666666666666,blue,AGENT,PURE_PURSUIT,pure pursuit,0.0379,0.2355,0.0616,0.109,0.1086,0.1131,0.0606,0.1219,0.0606,0.0913,0.0,0,-1.8992,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.15,0.02,0.0395,0.0,-0.0,-0.0,-0.0905,-0.0905,"düşman: hız yönü sin %11, düşman: ATA cos %11, son: recommit sol %9",tetik kilitli
+9.916666666666666,red,SHOOTER,CRANK,CRANK,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+10.0,blue,AGENT,PURE_PURSUIT,pure pursuit,0.0177,0.2163,0.094,0.0444,0.1983,0.054,0.1856,0.105,0.0491,0.0354,0.0,0,-1.8563,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0905,"düşman: ATA cos %11, füzem 3 hazır %7, füzem 1 hedefe kapanma %6",tetik kilitli
+10.0,red,SHOOTER,CRANK,CRANK,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+10.083333333333334,blue,AGENT,PURE_PURSUIT,pure pursuit,0.0177,0.2163,0.094,0.0444,0.1983,0.054,0.1856,0.105,0.0491,0.0354,0.0,0,-1.8563,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0905,"düşman: ATA cos %11, füzem 3 hazır %7, füzem 1 hedefe kapanma %6",tetik kilitli
+10.083333333333334,red,SHOOTER,CRANK,CRANK,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+10.166666666666666,blue,AGENT,PURE_PURSUIT,pure pursuit,0.0177,0.2163,0.094,0.0444,0.1983,0.054,0.1856,0.105,0.0491,0.0354,0.0,0,-1.8563,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0905,"düşman: ATA cos %11, füzem 3 hazır %7, füzem 1 hedefe kapanma %6",tetik kilitli
+10.166666666666666,red,SHOOTER,CRANK,CRANK,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+10.25,blue,AGENT,PURE_PURSUIT,pure pursuit,0.0177,0.2163,0.094,0.0444,0.1983,0.054,0.1856,0.105,0.0491,0.0354,0.0,0,-1.8563,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0905,"düşman: ATA cos %11, füzem 3 hazır %7, füzem 1 hedefe kapanma %6",tetik kilitli
+10.25,red,SHOOTER,CRANK,CRANK,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+10.333333333333334,blue,AGENT,PURE_PURSUIT,pure pursuit,0.0177,0.2163,0.094,0.0444,0.1983,0.054,0.1856,0.105,0.0491,0.0354,0.0,0,-1.8563,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0905,"düşman: ATA cos %11, füzem 3 hazır %7, füzem 1 hedefe kapanma %6",tetik kilitli
+10.333333333333334,red,SHOOTER,CRANK,CRANK,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+10.416666666666666,blue,AGENT,PURE_PURSUIT,pure pursuit,0.0177,0.2163,0.094,0.0444,0.1983,0.054,0.1856,0.105,0.0491,0.0354,0.0,0,-1.8563,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0905,"düşman: ATA cos %11, füzem 3 hazır %7, füzem 1 hedefe kapanma %6",tetik kilitli
+10.416666666666666,red,SHOOTER,CRANK,CRANK,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+10.5,blue,AGENT,PURE_PURSUIT,pure pursuit,0.0177,0.2163,0.094,0.0444,0.1983,0.054,0.1856,0.105,0.0491,0.0354,0.0,0,-1.8563,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0905,"düşman: ATA cos %11, füzem 3 hazır %7, füzem 1 hedefe kapanma %6",tetik kilitli
+10.5,red,SHOOTER,CRANK,CRANK,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+10.583333333333334,blue,AGENT,PURE_PURSUIT,pure pursuit,0.0177,0.2163,0.094,0.0444,0.1983,0.054,0.1856,0.105,0.0491,0.0354,0.0,0,-1.8563,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0905,"düşman: ATA cos %11, füzem 3 hazır %7, füzem 1 hedefe kapanma %6",tetik kilitli
+10.583333333333334,red,SHOOTER,CRANK,CRANK,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+10.666666666666666,blue,AGENT,PURE_PURSUIT,pure pursuit,0.0177,0.2163,0.094,0.0444,0.1983,0.054,0.1856,0.105,0.0491,0.0354,0.0,0,-1.8563,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0905,"düşman: ATA cos %11, füzem 3 hazır %7, füzem 1 hedefe kapanma %6",tetik kilitli
+10.666666666666666,red,SHOOTER,CRANK,CRANK,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+10.75,blue,AGENT,PURE_PURSUIT,pure pursuit,0.0177,0.2163,0.094,0.0444,0.1983,0.054,0.1856,0.105,0.0491,0.0354,0.0,0,-1.8563,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0905,"düşman: ATA cos %11, füzem 3 hazır %7, füzem 1 hedefe kapanma %6",tetik kilitli
+10.75,red,SHOOTER,CRANK,CRANK,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+10.833333333333334,blue,AGENT,PURE_PURSUIT,pure pursuit,0.0177,0.2163,0.094,0.0444,0.1983,0.054,0.1856,0.105,0.0491,0.0354,0.0,0,-1.8563,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0905,"düşman: ATA cos %11, füzem 3 hazır %7, füzem 1 hedefe kapanma %6",tetik kilitli
+10.833333333333334,red,SHOOTER,CRANK,CRANK,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+10.916666666666666,blue,AGENT,PURE_PURSUIT,pure pursuit,0.0177,0.2163,0.094,0.0444,0.1983,0.054,0.1856,0.105,0.0491,0.0354,0.0,0,-1.8563,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0905,"düşman: ATA cos %11, füzem 3 hazır %7, füzem 1 hedefe kapanma %6",tetik kilitli
+10.916666666666666,red,SHOOTER,CRANK,CRANK,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+11.0,blue,AGENT,PURE_PURSUIT,pure pursuit,0.0177,0.2163,0.094,0.0444,0.1983,0.054,0.1856,0.105,0.0491,0.0354,0.0,0,-1.8563,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0905,"düşman: ATA cos %11, füzem 3 hazır %7, füzem 1 hedefe kapanma %6",tetik kilitli
+11.0,red,SHOOTER,CRANK,CRANK,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+11.083333333333334,blue,AGENT,PURE_PURSUIT,pure pursuit,0.0177,0.2163,0.094,0.0444,0.1983,0.054,0.1856,0.105,0.0491,0.0354,0.0,0,-1.8563,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0905,"düşman: ATA cos %11, füzem 3 hazır %7, füzem 1 hedefe kapanma %6",tetik kilitli
+11.083333333333334,red,SHOOTER,CRANK,CRANK,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+11.166666666666666,blue,AGENT,PURE_PURSUIT,pure pursuit,0.0177,0.2163,0.094,0.0444,0.1983,0.054,0.1856,0.105,0.0491,0.0354,0.0,0,-1.8563,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0905,"düşman: ATA cos %11, füzem 3 hazır %7, füzem 1 hedefe kapanma %6",tetik kilitli
+11.166666666666666,red,SHOOTER,CRANK,CRANK,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+11.25,blue,AGENT,PURE_PURSUIT,pure pursuit,0.0177,0.2163,0.094,0.0444,0.1983,0.054,0.1856,0.105,0.0491,0.0354,0.0,0,-1.8563,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0905,"düşman: ATA cos %11, füzem 3 hazır %7, füzem 1 hedefe kapanma %6",tetik kilitli
+11.25,red,SHOOTER,CRANK,CRANK,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+11.333333333333334,blue,AGENT,PURE_PURSUIT,pure pursuit,0.0177,0.2163,0.094,0.0444,0.1983,0.054,0.1856,0.105,0.0491,0.0354,0.0,0,-1.8563,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0905,"düşman: ATA cos %11, füzem 3 hazır %7, füzem 1 hedefe kapanma %6",tetik kilitli
+11.333333333333334,red,SHOOTER,CRANK,CRANK,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+11.416666666666666,blue,AGENT,PURE_PURSUIT,pure pursuit,0.0177,0.2163,0.094,0.0444,0.1983,0.054,0.1856,0.105,0.0491,0.0354,0.0,0,-1.8563,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0905,"düşman: ATA cos %11, füzem 3 hazır %7, füzem 1 hedefe kapanma %6",tetik kilitli
+11.416666666666666,red,SHOOTER,CRANK,CRANK,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+11.5,blue,AGENT,PURE_PURSUIT,pure pursuit,0.0177,0.2163,0.094,0.0444,0.1983,0.054,0.1856,0.105,0.0491,0.0354,0.0,0,-1.8563,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0905,"düşman: ATA cos %11, füzem 3 hazır %7, füzem 1 hedefe kapanma %6",tetik kilitli
+11.5,red,SHOOTER,CRANK,CRANK,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+11.583333333333334,blue,AGENT,PURE_PURSUIT,pure pursuit,0.0177,0.2163,0.094,0.0444,0.1983,0.054,0.1856,0.105,0.0491,0.0354,0.0,0,-1.8563,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0905,"düşman: ATA cos %11, füzem 3 hazır %7, füzem 1 hedefe kapanma %6",tetik kilitli
+11.583333333333334,red,SHOOTER,CRANK,CRANK,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+11.666666666666666,blue,AGENT,PURE_PURSUIT,pure pursuit,0.0177,0.2163,0.094,0.0444,0.1983,0.054,0.1856,0.105,0.0491,0.0354,0.0,0,-1.8563,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0905,"düşman: ATA cos %11, füzem 3 hazır %7, füzem 1 hedefe kapanma %6",tetik kilitli
+11.666666666666666,red,SHOOTER,CRANK,CRANK,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+11.75,blue,AGENT,PURE_PURSUIT,pure pursuit,0.0177,0.2163,0.094,0.0444,0.1983,0.054,0.1856,0.105,0.0491,0.0354,0.0,0,-1.8563,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0905,"düşman: ATA cos %11, füzem 3 hazır %7, füzem 1 hedefe kapanma %6",tetik kilitli
+11.75,red,SHOOTER,CRANK,CRANK,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+11.833333333333334,blue,AGENT,PURE_PURSUIT,pure pursuit,0.0177,0.2163,0.094,0.0444,0.1983,0.054,0.1856,0.105,0.0491,0.0354,0.0,0,-1.8563,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0905,"düşman: ATA cos %11, füzem 3 hazır %7, füzem 1 hedefe kapanma %6",tetik kilitli
+11.833333333333334,red,SHOOTER,CRANK,CRANK,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+11.916666666666666,blue,AGENT,PURE_PURSUIT,pure pursuit,0.0177,0.2163,0.094,0.0444,0.1983,0.054,0.1856,0.105,0.0491,0.0354,0.0,0,-1.8563,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0905,"düşman: ATA cos %11, füzem 3 hazır %7, füzem 1 hedefe kapanma %6",tetik kilitli
+11.916666666666666,red,SHOOTER,CRANK,CRANK,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+12.0,blue,AGENT,DRAG,drag,0.0168,0.1933,0.0976,0.0379,0.1899,0.0485,0.2306,0.1114,0.0444,0.0296,0.0,0,-1.8803,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0905,"düşman: ATA cos %12, düşman: hız yönü sin %10, son: pure pursuit %7",tetik kilitli
+12.0,red,SHOOTER,CRANK,CRANK,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+12.083333333333334,blue,AGENT,DRAG,drag,0.0168,0.1933,0.0976,0.0379,0.1899,0.0485,0.2306,0.1114,0.0444,0.0296,0.0,0,-1.8803,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0905,"düşman: ATA cos %12, düşman: hız yönü sin %10, son: pure pursuit %7",tetik kilitli
+12.083333333333334,red,SHOOTER,CRANK,CRANK,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+12.166666666666666,blue,AGENT,DRAG,drag,0.0168,0.1933,0.0976,0.0379,0.1899,0.0485,0.2306,0.1114,0.0444,0.0296,0.0,0,-1.8803,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0905,"düşman: ATA cos %12, düşman: hız yönü sin %10, son: pure pursuit %7",tetik kilitli
+12.166666666666666,red,SHOOTER,CRANK,CRANK,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+12.25,blue,AGENT,DRAG,drag,0.0168,0.1933,0.0976,0.0379,0.1899,0.0485,0.2306,0.1114,0.0444,0.0296,0.0,0,-1.8803,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0905,"düşman: ATA cos %12, düşman: hız yönü sin %10, son: pure pursuit %7",tetik kilitli
+12.25,red,SHOOTER,CRANK,CRANK,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+12.333333333333334,blue,AGENT,DRAG,drag,0.0168,0.1933,0.0976,0.0379,0.1899,0.0485,0.2306,0.1114,0.0444,0.0296,0.0,0,-1.8803,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0905,"düşman: ATA cos %12, düşman: hız yönü sin %10, son: pure pursuit %7",tetik kilitli
+12.333333333333334,red,SHOOTER,CRANK,CRANK,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+12.416666666666666,blue,AGENT,DRAG,drag,0.0168,0.1933,0.0976,0.0379,0.1899,0.0485,0.2306,0.1114,0.0444,0.0296,0.0,0,-1.8803,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0905,"düşman: ATA cos %12, düşman: hız yönü sin %10, son: pure pursuit %7",tetik kilitli
+12.416666666666666,red,SHOOTER,CRANK,CRANK,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+12.5,blue,AGENT,DRAG,drag,0.0168,0.1933,0.0976,0.0379,0.1899,0.0485,0.2306,0.1114,0.0444,0.0296,0.0,0,-1.8803,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0905,"düşman: ATA cos %12, düşman: hız yönü sin %10, son: pure pursuit %7",tetik kilitli
+12.5,red,SHOOTER,CRANK,CRANK,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+12.583333333333334,blue,AGENT,DRAG,drag,0.0168,0.1933,0.0976,0.0379,0.1899,0.0485,0.2306,0.1114,0.0444,0.0296,0.0,0,-1.8803,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0905,"düşman: ATA cos %12, düşman: hız yönü sin %10, son: pure pursuit %7",tetik kilitli
+12.583333333333334,red,SHOOTER,CRANK,CRANK,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+12.666666666666666,blue,AGENT,DRAG,drag,0.0168,0.1933,0.0976,0.0379,0.1899,0.0485,0.2306,0.1114,0.0444,0.0296,0.0,0,-1.8803,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0905,"düşman: ATA cos %12, düşman: hız yönü sin %10, son: pure pursuit %7",tetik kilitli
+12.666666666666666,red,SHOOTER,CRANK,CRANK,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+12.75,blue,AGENT,DRAG,drag,0.0168,0.1933,0.0976,0.0379,0.1899,0.0485,0.2306,0.1114,0.0444,0.0296,0.0,0,-1.8803,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0905,"düşman: ATA cos %12, düşman: hız yönü sin %10, son: pure pursuit %7",tetik kilitli
+12.75,red,SHOOTER,CRANK,CRANK,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+12.833333333333334,blue,AGENT,DRAG,drag,0.0168,0.1933,0.0976,0.0379,0.1899,0.0485,0.2306,0.1114,0.0444,0.0296,0.0,0,-1.8803,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0905,"düşman: ATA cos %12, düşman: hız yönü sin %10, son: pure pursuit %7",tetik kilitli
+12.833333333333334,red,SHOOTER,CRANK,CRANK,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+12.916666666666666,blue,AGENT,DRAG,drag,0.0168,0.1933,0.0976,0.0379,0.1899,0.0485,0.2306,0.1114,0.0444,0.0296,0.0,0,-1.8803,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0905,"düşman: ATA cos %12, düşman: hız yönü sin %10, son: pure pursuit %7",tetik kilitli
+12.916666666666666,red,SHOOTER,CRANK,CRANK,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+13.0,blue,AGENT,DRAG,drag,0.0168,0.1933,0.0976,0.0379,0.1899,0.0485,0.2306,0.1114,0.0444,0.0296,0.0,0,-1.8803,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0905,"düşman: ATA cos %12, düşman: hız yönü sin %10, son: pure pursuit %7",tetik kilitli
+13.0,red,SHOOTER,CRANK,CRANK,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+13.083333333333334,blue,AGENT,DRAG,drag,0.0168,0.1933,0.0976,0.0379,0.1899,0.0485,0.2306,0.1114,0.0444,0.0296,0.0,0,-1.8803,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0905,"düşman: ATA cos %12, düşman: hız yönü sin %10, son: pure pursuit %7",tetik kilitli
+13.083333333333334,red,SHOOTER,CRANK,CRANK,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+13.166666666666666,blue,AGENT,DRAG,drag,0.0168,0.1933,0.0976,0.0379,0.1899,0.0485,0.2306,0.1114,0.0444,0.0296,0.0,0,-1.8803,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0905,"düşman: ATA cos %12, düşman: hız yönü sin %10, son: pure pursuit %7",tetik kilitli
+13.166666666666666,red,SHOOTER,CRANK,CRANK,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+13.25,blue,AGENT,DRAG,drag,0.0168,0.1933,0.0976,0.0379,0.1899,0.0485,0.2306,0.1114,0.0444,0.0296,0.0,0,-1.8803,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0905,"düşman: ATA cos %12, düşman: hız yönü sin %10, son: pure pursuit %7",tetik kilitli
+13.25,red,SHOOTER,CRANK,CRANK,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+13.333333333333334,blue,AGENT,DRAG,drag,0.0168,0.1933,0.0976,0.0379,0.1899,0.0485,0.2306,0.1114,0.0444,0.0296,0.0,0,-1.8803,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0905,"düşman: ATA cos %12, düşman: hız yönü sin %10, son: pure pursuit %7",tetik kilitli
+13.333333333333334,red,SHOOTER,CRANK,CRANK,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+13.416666666666666,blue,AGENT,DRAG,drag,0.0168,0.1933,0.0976,0.0379,0.1899,0.0485,0.2306,0.1114,0.0444,0.0296,0.0,0,-1.8803,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0905,"düşman: ATA cos %12, düşman: hız yönü sin %10, son: pure pursuit %7",tetik kilitli
+13.416666666666666,red,SHOOTER,CRANK,CRANK,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+13.5,blue,AGENT,DRAG,drag,0.0168,0.1933,0.0976,0.0379,0.1899,0.0485,0.2306,0.1114,0.0444,0.0296,0.0,0,-1.8803,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0905,"düşman: ATA cos %12, düşman: hız yönü sin %10, son: pure pursuit %7",tetik kilitli
+13.5,red,SHOOTER,PUMP,PUMP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+13.583333333333334,blue,AGENT,DRAG,drag,0.0168,0.1933,0.0976,0.0379,0.1899,0.0485,0.2306,0.1114,0.0444,0.0296,0.0,0,-1.8803,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0905,"düşman: ATA cos %12, düşman: hız yönü sin %10, son: pure pursuit %7",tetik kilitli
+13.583333333333334,red,SHOOTER,PUMP,PUMP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+13.666666666666666,blue,AGENT,DRAG,drag,0.0168,0.1933,0.0976,0.0379,0.1899,0.0485,0.2306,0.1114,0.0444,0.0296,0.0,0,-1.8803,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0905,"düşman: ATA cos %12, düşman: hız yönü sin %10, son: pure pursuit %7",tetik kilitli
+13.666666666666666,red,SHOOTER,PUMP,PUMP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+13.75,blue,AGENT,DRAG,drag,0.0168,0.1933,0.0976,0.0379,0.1899,0.0485,0.2306,0.1114,0.0444,0.0296,0.0,0,-1.8803,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0905,"düşman: ATA cos %12, düşman: hız yönü sin %10, son: pure pursuit %7",tetik kilitli
+13.75,red,SHOOTER,PUMP,PUMP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+13.833333333333334,blue,AGENT,DRAG,drag,0.0168,0.1933,0.0976,0.0379,0.1899,0.0485,0.2306,0.1114,0.0444,0.0296,0.0,0,-1.8803,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0905,"düşman: ATA cos %12, düşman: hız yönü sin %10, son: pure pursuit %7",tetik kilitli
+13.833333333333334,red,SHOOTER,PUMP,PUMP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+13.916666666666666,blue,AGENT,DRAG,drag,0.0168,0.1933,0.0976,0.0379,0.1899,0.0485,0.2306,0.1114,0.0444,0.0296,0.0,0,-1.8803,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0905,"düşman: ATA cos %12, düşman: hız yönü sin %10, son: pure pursuit %7",tetik kilitli
+13.916666666666666,red,SHOOTER,PUMP,PUMP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+14.0,blue,AGENT,DRAG,drag,0.0444,0.1159,0.1007,0.0192,0.0637,0.0185,0.4784,0.0797,0.0586,0.0209,0.0,0,-1.9183,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0905,"son: drag %15, düşman: hız yönü sin %10, düşman: ATA cos %9",tetik kilitli
+14.0,red,SHOOTER,PUMP,PUMP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+14.083333333333334,blue,AGENT,DRAG,drag,0.0444,0.1159,0.1007,0.0192,0.0637,0.0185,0.4784,0.0797,0.0586,0.0209,0.0,0,-1.9183,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0905,"son: drag %15, düşman: hız yönü sin %10, düşman: ATA cos %9",tetik kilitli
+14.083333333333334,red,SHOOTER,PUMP,PUMP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+14.166666666666666,blue,AGENT,DRAG,drag,0.0444,0.1159,0.1007,0.0192,0.0637,0.0185,0.4784,0.0797,0.0586,0.0209,0.0,0,-1.9183,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0905,"son: drag %15, düşman: hız yönü sin %10, düşman: ATA cos %9",tetik kilitli
+14.166666666666666,red,SHOOTER,PUMP,PUMP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+14.25,blue,AGENT,DRAG,drag,0.0444,0.1159,0.1007,0.0192,0.0637,0.0185,0.4784,0.0797,0.0586,0.0209,0.0,0,-1.9183,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0905,"son: drag %15, düşman: hız yönü sin %10, düşman: ATA cos %9",tetik kilitli
+14.25,red,SHOOTER,PUMP,PUMP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+14.333333333333334,blue,AGENT,DRAG,drag,0.0444,0.1159,0.1007,0.0192,0.0637,0.0185,0.4784,0.0797,0.0586,0.0209,0.0,0,-1.9183,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0905,"son: drag %15, düşman: hız yönü sin %10, düşman: ATA cos %9",tetik kilitli
+14.333333333333334,red,SHOOTER,PUMP,PUMP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+14.416666666666666,blue,AGENT,DRAG,drag,0.0444,0.1159,0.1007,0.0192,0.0637,0.0185,0.4784,0.0797,0.0586,0.0209,0.0,0,-1.9183,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0905,"son: drag %15, düşman: hız yönü sin %10, düşman: ATA cos %9",tetik kilitli
+14.416666666666666,red,SHOOTER,PUMP,PUMP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+14.5,blue,AGENT,DRAG,drag,0.0444,0.1159,0.1007,0.0192,0.0637,0.0185,0.4784,0.0797,0.0586,0.0209,0.0,0,-1.9183,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0905,"son: drag %15, düşman: hız yönü sin %10, düşman: ATA cos %9",tetik kilitli
+14.5,red,SHOOTER,PUMP,PUMP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+14.583333333333334,blue,AGENT,DRAG,drag,0.0444,0.1159,0.1007,0.0192,0.0637,0.0185,0.4784,0.0797,0.0586,0.0209,0.0,0,-1.9183,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0905,"son: drag %15, düşman: hız yönü sin %10, düşman: ATA cos %9",tetik kilitli
+14.583333333333334,red,SHOOTER,PUMP,PUMP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+14.666666666666666,blue,AGENT,DRAG,drag,0.0444,0.1159,0.1007,0.0192,0.0637,0.0185,0.4784,0.0797,0.0586,0.0209,0.0,0,-1.9183,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0905,"son: drag %15, düşman: hız yönü sin %10, düşman: ATA cos %9",tetik kilitli
+14.666666666666666,red,SHOOTER,PUMP,PUMP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+14.75,blue,AGENT,DRAG,drag,0.0444,0.1159,0.1007,0.0192,0.0637,0.0185,0.4784,0.0797,0.0586,0.0209,0.0,0,-1.9183,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0905,"son: drag %15, düşman: hız yönü sin %10, düşman: ATA cos %9",tetik kilitli
+14.75,red,SHOOTER,PUMP,PUMP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+14.833333333333334,blue,AGENT,DRAG,drag,0.0444,0.1159,0.1007,0.0192,0.0637,0.0185,0.4784,0.0797,0.0586,0.0209,0.0,0,-1.9183,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0905,"son: drag %15, düşman: hız yönü sin %10, düşman: ATA cos %9",tetik kilitli
+14.833333333333334,red,SHOOTER,PUMP,PUMP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+14.916666666666666,blue,AGENT,DRAG,drag,0.0444,0.1159,0.1007,0.0192,0.0637,0.0185,0.4784,0.0797,0.0586,0.0209,0.0,0,-1.9183,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0905,"son: drag %15, düşman: hız yönü sin %10, düşman: ATA cos %9",tetik kilitli
+14.916666666666666,red,SHOOTER,PUMP,PUMP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+15.0,blue,AGENT,DRAG,drag,0.0444,0.1159,0.1007,0.0192,0.0637,0.0185,0.4784,0.0797,0.0586,0.0209,0.0,0,-1.9183,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0905,"son: drag %15, düşman: hız yönü sin %10, düşman: ATA cos %9",tetik kilitli
+15.0,red,SHOOTER,PUMP,PUMP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+15.083333333333334,blue,AGENT,DRAG,drag,0.0444,0.1159,0.1007,0.0192,0.0637,0.0185,0.4784,0.0797,0.0586,0.0209,0.0,0,-1.9183,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0905,"son: drag %15, düşman: hız yönü sin %10, düşman: ATA cos %9",tetik kilitli
+15.083333333333334,red,SHOOTER,PUMP,PUMP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+15.166666666666666,blue,AGENT,DRAG,drag,0.0444,0.1159,0.1007,0.0192,0.0637,0.0185,0.4784,0.0797,0.0586,0.0209,0.0,0,-1.9183,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0905,"son: drag %15, düşman: hız yönü sin %10, düşman: ATA cos %9",tetik kilitli
+15.166666666666666,red,SHOOTER,PUMP,PUMP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+15.25,blue,AGENT,DRAG,drag,0.0444,0.1159,0.1007,0.0192,0.0637,0.0185,0.4784,0.0797,0.0586,0.0209,0.0,0,-1.9183,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0905,"son: drag %15, düşman: hız yönü sin %10, düşman: ATA cos %9",tetik kilitli
+15.25,red,SHOOTER,PUMP,PUMP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+15.333333333333334,blue,AGENT,DRAG,drag,0.0444,0.1159,0.1007,0.0192,0.0637,0.0185,0.4784,0.0797,0.0586,0.0209,0.0,0,-1.9183,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0905,"son: drag %15, düşman: hız yönü sin %10, düşman: ATA cos %9",tetik kilitli
+15.333333333333334,red,SHOOTER,PUMP,PUMP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+15.416666666666666,blue,AGENT,DRAG,drag,0.0444,0.1159,0.1007,0.0192,0.0637,0.0185,0.4784,0.0797,0.0586,0.0209,0.0,0,-1.9183,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0905,"son: drag %15, düşman: hız yönü sin %10, düşman: ATA cos %9",tetik kilitli
+15.416666666666666,red,SHOOTER,PUMP,PUMP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+15.5,blue,AGENT,DRAG,drag,0.0444,0.1159,0.1007,0.0192,0.0637,0.0185,0.4784,0.0797,0.0586,0.0209,0.0,0,-1.9183,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0905,"son: drag %15, düşman: hız yönü sin %10, düşman: ATA cos %9",tetik kilitli
+15.5,red,SHOOTER,PUMP,PUMP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+15.583333333333334,blue,AGENT,DRAG,drag,0.0444,0.1159,0.1007,0.0192,0.0637,0.0185,0.4784,0.0797,0.0586,0.0209,0.0,0,-1.9183,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0905,"son: drag %15, düşman: hız yönü sin %10, düşman: ATA cos %9",tetik kilitli
+15.583333333333334,red,SHOOTER,PUMP,PUMP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+15.666666666666666,blue,AGENT,DRAG,drag,0.0444,0.1159,0.1007,0.0192,0.0637,0.0185,0.4784,0.0797,0.0586,0.0209,0.0,0,-1.9183,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0905,"son: drag %15, düşman: hız yönü sin %10, düşman: ATA cos %9",tetik kilitli
+15.666666666666666,red,SHOOTER,PUMP,PUMP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+15.75,blue,AGENT,DRAG,drag,0.0444,0.1159,0.1007,0.0192,0.0637,0.0185,0.4784,0.0797,0.0586,0.0209,0.0,0,-1.9183,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0905,"son: drag %15, düşman: hız yönü sin %10, düşman: ATA cos %9",tetik kilitli
+15.75,red,SHOOTER,PUMP,PUMP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+15.833333333333334,blue,AGENT,DRAG,drag,0.0444,0.1159,0.1007,0.0192,0.0637,0.0185,0.4784,0.0797,0.0586,0.0209,0.0,0,-1.9183,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0905,"son: drag %15, düşman: hız yönü sin %10, düşman: ATA cos %9",tetik kilitli
+15.833333333333334,red,SHOOTER,PUMP,PUMP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+15.916666666666666,blue,AGENT,DRAG,drag,0.0444,0.1159,0.1007,0.0192,0.0637,0.0185,0.4784,0.0797,0.0586,0.0209,0.0,0,-1.9183,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0905,"son: drag %15, düşman: hız yönü sin %10, düşman: ATA cos %9",tetik kilitli
+15.916666666666666,red,SHOOTER,PUMP,PUMP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+16.0,blue,AGENT,DRAG,drag,0.074,0.0951,0.0748,0.0246,0.0387,0.0174,0.5042,0.0834,0.0656,0.0222,0.0002,0,-1.8581,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0905,"düşman: hız yönü sin %15, son: drag %11, füzem 1 hedefe kapanma %9","son: drag %9, ben: tetik açık %8, düşman: hız yönü sin %8"
+16.0,red,SHOOTER,PUMP,PUMP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+16.083333333333332,blue,AGENT,DRAG,drag,0.074,0.0951,0.0748,0.0246,0.0387,0.0174,0.5042,0.0834,0.0656,0.0222,0.0002,0,-1.8581,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0905,"düşman: hız yönü sin %15, son: drag %11, füzem 1 hedefe kapanma %9","son: drag %9, ben: tetik açık %8, düşman: hız yönü sin %8"
+16.083333333333332,red,SHOOTER,PUMP,PUMP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+16.166666666666668,blue,AGENT,DRAG,drag,0.074,0.0951,0.0748,0.0246,0.0387,0.0174,0.5042,0.0834,0.0656,0.0222,0.0002,0,-1.8581,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0905,"düşman: hız yönü sin %15, son: drag %11, füzem 1 hedefe kapanma %9","son: drag %9, ben: tetik açık %8, düşman: hız yönü sin %8"
+16.166666666666668,red,SHOOTER,PUMP,PUMP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+16.25,blue,AGENT,DRAG,drag,0.074,0.0951,0.0748,0.0246,0.0387,0.0174,0.5042,0.0834,0.0656,0.0222,0.0002,0,-1.8581,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0905,"düşman: hız yönü sin %15, son: drag %11, füzem 1 hedefe kapanma %9","son: drag %9, ben: tetik açık %8, düşman: hız yönü sin %8"
+16.25,red,SHOOTER,PUMP,PUMP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+16.333333333333332,blue,AGENT,DRAG,drag,0.074,0.0951,0.0748,0.0246,0.0387,0.0174,0.5042,0.0834,0.0656,0.0222,0.0002,0,-1.8581,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0905,"düşman: hız yönü sin %15, son: drag %11, füzem 1 hedefe kapanma %9","son: drag %9, ben: tetik açık %8, düşman: hız yönü sin %8"
+16.333333333333332,red,SHOOTER,PUMP,PUMP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+16.416666666666668,blue,AGENT,DRAG,drag,0.074,0.0951,0.0748,0.0246,0.0387,0.0174,0.5042,0.0834,0.0656,0.0222,0.0002,0,-1.8581,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0905,"düşman: hız yönü sin %15, son: drag %11, füzem 1 hedefe kapanma %9","son: drag %9, ben: tetik açık %8, düşman: hız yönü sin %8"
+16.416666666666668,red,SHOOTER,PUMP,PUMP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+16.5,blue,AGENT,DRAG,drag,0.074,0.0951,0.0748,0.0246,0.0387,0.0174,0.5042,0.0834,0.0656,0.0222,0.0002,0,-1.8581,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0905,"düşman: hız yönü sin %15, son: drag %11, füzem 1 hedefe kapanma %9","son: drag %9, ben: tetik açık %8, düşman: hız yönü sin %8"
+16.5,red,SHOOTER,PUMP,PUMP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+16.583333333333332,blue,AGENT,DRAG,drag,0.074,0.0951,0.0748,0.0246,0.0387,0.0174,0.5042,0.0834,0.0656,0.0222,0.0002,0,-1.8581,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0905,"düşman: hız yönü sin %15, son: drag %11, füzem 1 hedefe kapanma %9","son: drag %9, ben: tetik açık %8, düşman: hız yönü sin %8"
+16.583333333333332,red,SHOOTER,PUMP,PUMP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+16.666666666666668,blue,AGENT,DRAG,drag,0.074,0.0951,0.0748,0.0246,0.0387,0.0174,0.5042,0.0834,0.0656,0.0222,0.0002,0,-1.8581,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0905,"düşman: hız yönü sin %15, son: drag %11, füzem 1 hedefe kapanma %9","son: drag %9, ben: tetik açık %8, düşman: hız yönü sin %8"
+16.666666666666668,red,SHOOTER,PUMP,PUMP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+16.75,blue,AGENT,DRAG,drag,0.074,0.0951,0.0748,0.0246,0.0387,0.0174,0.5042,0.0834,0.0656,0.0222,0.0002,0,-1.8581,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0905,"düşman: hız yönü sin %15, son: drag %11, füzem 1 hedefe kapanma %9","son: drag %9, ben: tetik açık %8, düşman: hız yönü sin %8"
+16.75,red,SHOOTER,PUMP,PUMP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+16.833333333333332,blue,AGENT,DRAG,drag,0.074,0.0951,0.0748,0.0246,0.0387,0.0174,0.5042,0.0834,0.0656,0.0222,0.0002,0,-1.8581,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0905,"düşman: hız yönü sin %15, son: drag %11, füzem 1 hedefe kapanma %9","son: drag %9, ben: tetik açık %8, düşman: hız yönü sin %8"
+16.833333333333332,red,SHOOTER,PUMP,PUMP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+16.916666666666668,blue,AGENT,DRAG,drag,0.074,0.0951,0.0748,0.0246,0.0387,0.0174,0.5042,0.0834,0.0656,0.0222,0.0002,0,-1.8581,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0905,"düşman: hız yönü sin %15, son: drag %11, füzem 1 hedefe kapanma %9","son: drag %9, ben: tetik açık %8, düşman: hız yönü sin %8"
+16.916666666666668,red,SHOOTER,PUMP,PUMP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+17.0,blue,AGENT,DRAG,drag,0.074,0.0951,0.0748,0.0246,0.0387,0.0174,0.5042,0.0834,0.0656,0.0222,0.0002,0,-1.8581,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0905,"düşman: hız yönü sin %15, son: drag %11, füzem 1 hedefe kapanma %9","son: drag %9, ben: tetik açık %8, düşman: hız yönü sin %8"
+17.0,red,SHOOTER,PUMP,PUMP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+17.083333333333332,blue,AGENT,DRAG,drag,0.074,0.0951,0.0748,0.0246,0.0387,0.0174,0.5042,0.0834,0.0656,0.0222,0.0002,0,-1.8581,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0905,"düşman: hız yönü sin %15, son: drag %11, füzem 1 hedefe kapanma %9","son: drag %9, ben: tetik açık %8, düşman: hız yönü sin %8"
+17.083333333333332,red,SHOOTER,PUMP,PUMP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+17.166666666666668,blue,AGENT,DRAG,drag,0.074,0.0951,0.0748,0.0246,0.0387,0.0174,0.5042,0.0834,0.0656,0.0222,0.0002,0,-1.8581,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0905,"düşman: hız yönü sin %15, son: drag %11, füzem 1 hedefe kapanma %9","son: drag %9, ben: tetik açık %8, düşman: hız yönü sin %8"
+17.166666666666668,red,SHOOTER,PUMP,PUMP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+17.25,blue,AGENT,DRAG,drag,0.074,0.0951,0.0748,0.0246,0.0387,0.0174,0.5042,0.0834,0.0656,0.0222,0.0002,0,-1.8581,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0905,"düşman: hız yönü sin %15, son: drag %11, füzem 1 hedefe kapanma %9","son: drag %9, ben: tetik açık %8, düşman: hız yönü sin %8"
+17.25,red,SHOOTER,PUMP,PUMP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+17.333333333333332,blue,AGENT,DRAG,drag,0.074,0.0951,0.0748,0.0246,0.0387,0.0174,0.5042,0.0834,0.0656,0.0222,0.0002,0,-1.8581,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0905,"düşman: hız yönü sin %15, son: drag %11, füzem 1 hedefe kapanma %9","son: drag %9, ben: tetik açık %8, düşman: hız yönü sin %8"
+17.333333333333332,red,SHOOTER,PUMP,PUMP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+17.416666666666668,blue,AGENT,DRAG,drag,0.074,0.0951,0.0748,0.0246,0.0387,0.0174,0.5042,0.0834,0.0656,0.0222,0.0002,0,-1.8581,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0905,"düşman: hız yönü sin %15, son: drag %11, füzem 1 hedefe kapanma %9","son: drag %9, ben: tetik açık %8, düşman: hız yönü sin %8"
+17.416666666666668,red,SHOOTER,PUMP,PUMP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+17.5,blue,AGENT,DRAG,drag,0.074,0.0951,0.0748,0.0246,0.0387,0.0174,0.5042,0.0834,0.0656,0.0222,0.0002,0,-1.8581,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0905,"düşman: hız yönü sin %15, son: drag %11, füzem 1 hedefe kapanma %9","son: drag %9, ben: tetik açık %8, düşman: hız yönü sin %8"
+17.5,red,SHOOTER,PUMP,PUMP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+17.583333333333332,blue,AGENT,DRAG,drag,0.074,0.0951,0.0748,0.0246,0.0387,0.0174,0.5042,0.0834,0.0656,0.0222,0.0002,0,-1.8581,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0905,"düşman: hız yönü sin %15, son: drag %11, füzem 1 hedefe kapanma %9","son: drag %9, ben: tetik açık %8, düşman: hız yönü sin %8"
+17.583333333333332,red,SHOOTER,PUMP,PUMP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+17.666666666666668,blue,AGENT,DRAG,drag,0.074,0.0951,0.0748,0.0246,0.0387,0.0174,0.5042,0.0834,0.0656,0.0222,0.0002,0,-1.8581,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0905,"düşman: hız yönü sin %15, son: drag %11, füzem 1 hedefe kapanma %9","son: drag %9, ben: tetik açık %8, düşman: hız yönü sin %8"
+17.666666666666668,red,SHOOTER,PUMP,PUMP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+17.75,blue,AGENT,DRAG,drag,0.074,0.0951,0.0748,0.0246,0.0387,0.0174,0.5042,0.0834,0.0656,0.0222,0.0002,0,-1.8581,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0905,"düşman: hız yönü sin %15, son: drag %11, füzem 1 hedefe kapanma %9","son: drag %9, ben: tetik açık %8, düşman: hız yönü sin %8"
+17.75,red,SHOOTER,PUMP,PUMP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+17.833333333333332,blue,AGENT,DRAG,drag,0.074,0.0951,0.0748,0.0246,0.0387,0.0174,0.5042,0.0834,0.0656,0.0222,0.0002,0,-1.8581,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0905,"düşman: hız yönü sin %15, son: drag %11, füzem 1 hedefe kapanma %9","son: drag %9, ben: tetik açık %8, düşman: hız yönü sin %8"
+17.833333333333332,red,SHOOTER,PUMP,PUMP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+17.916666666666668,blue,AGENT,DRAG,drag,0.074,0.0951,0.0748,0.0246,0.0387,0.0174,0.5042,0.0834,0.0656,0.0222,0.0002,0,-1.8581,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0905,"düşman: hız yönü sin %15, son: drag %11, füzem 1 hedefe kapanma %9","son: drag %9, ben: tetik açık %8, düşman: hız yönü sin %8"
+17.916666666666668,red,SHOOTER,PUMP,PUMP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+18.0,blue,AGENT,DRAG,drag,0.0764,0.0797,0.0676,0.0331,0.0237,0.0188,0.526,0.0935,0.0589,0.0224,0.0001,0,-1.7995,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0905,"düşman: hız yönü sin %15, son: drag %8, füzem 1 hedefe kapanma %8","ben: tetik açık %9, son: drag %8, düşman: hız yönü sin %8"
+18.0,red,SHOOTER,PUMP,PUMP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+18.083333333333332,blue,AGENT,DRAG,drag,0.0764,0.0797,0.0676,0.0331,0.0237,0.0188,0.526,0.0935,0.0589,0.0224,0.0001,0,-1.7995,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0905,"düşman: hız yönü sin %15, son: drag %8, füzem 1 hedefe kapanma %8","ben: tetik açık %9, son: drag %8, düşman: hız yönü sin %8"
+18.083333333333332,red,SHOOTER,PUMP,PUMP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+18.166666666666668,blue,AGENT,DRAG,drag,0.0764,0.0797,0.0676,0.0331,0.0237,0.0188,0.526,0.0935,0.0589,0.0224,0.0001,0,-1.7995,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0905,"düşman: hız yönü sin %15, son: drag %8, füzem 1 hedefe kapanma %8","ben: tetik açık %9, son: drag %8, düşman: hız yönü sin %8"
+18.166666666666668,red,SHOOTER,PUMP,PUMP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+18.25,blue,AGENT,DRAG,drag,0.0764,0.0797,0.0676,0.0331,0.0237,0.0188,0.526,0.0935,0.0589,0.0224,0.0001,0,-1.7995,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0905,"düşman: hız yönü sin %15, son: drag %8, füzem 1 hedefe kapanma %8","ben: tetik açık %9, son: drag %8, düşman: hız yönü sin %8"
+18.25,red,SHOOTER,PUMP,PUMP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+18.333333333333332,blue,AGENT,DRAG,drag,0.0764,0.0797,0.0676,0.0331,0.0237,0.0188,0.526,0.0935,0.0589,0.0224,0.0001,0,-1.7995,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0905,"düşman: hız yönü sin %15, son: drag %8, füzem 1 hedefe kapanma %8","ben: tetik açık %9, son: drag %8, düşman: hız yönü sin %8"
+18.333333333333332,red,SHOOTER,PUMP,PUMP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+18.416666666666668,blue,AGENT,DRAG,drag,0.0764,0.0797,0.0676,0.0331,0.0237,0.0188,0.526,0.0935,0.0589,0.0224,0.0001,0,-1.7995,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0905,"düşman: hız yönü sin %15, son: drag %8, füzem 1 hedefe kapanma %8","ben: tetik açık %9, son: drag %8, düşman: hız yönü sin %8"
+18.416666666666668,red,SHOOTER,PUMP,PUMP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+18.5,blue,AGENT,DRAG,drag,0.0764,0.0797,0.0676,0.0331,0.0237,0.0188,0.526,0.0935,0.0589,0.0224,0.0001,0,-1.7995,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0905,"düşman: hız yönü sin %15, son: drag %8, füzem 1 hedefe kapanma %8","ben: tetik açık %9, son: drag %8, düşman: hız yönü sin %8"
+18.5,red,SHOOTER,PUMP,PUMP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+18.583333333333332,blue,AGENT,DRAG,drag,0.0764,0.0797,0.0676,0.0331,0.0237,0.0188,0.526,0.0935,0.0589,0.0224,0.0001,0,-1.7995,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0905,"düşman: hız yönü sin %15, son: drag %8, füzem 1 hedefe kapanma %8","ben: tetik açık %9, son: drag %8, düşman: hız yönü sin %8"
+18.583333333333332,red,SHOOTER,PUMP,PUMP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+18.666666666666668,blue,AGENT,DRAG,drag,0.0764,0.0797,0.0676,0.0331,0.0237,0.0188,0.526,0.0935,0.0589,0.0224,0.0001,0,-1.7995,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0905,"düşman: hız yönü sin %15, son: drag %8, füzem 1 hedefe kapanma %8","ben: tetik açık %9, son: drag %8, düşman: hız yönü sin %8"
+18.666666666666668,red,SHOOTER,PUMP,PUMP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+18.75,blue,AGENT,DRAG,drag,0.0764,0.0797,0.0676,0.0331,0.0237,0.0188,0.526,0.0935,0.0589,0.0224,0.0001,0,-1.7995,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0905,"düşman: hız yönü sin %15, son: drag %8, füzem 1 hedefe kapanma %8","ben: tetik açık %9, son: drag %8, düşman: hız yönü sin %8"
+18.75,red,SHOOTER,PUMP,PUMP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+18.833333333333332,blue,AGENT,DRAG,drag,0.0764,0.0797,0.0676,0.0331,0.0237,0.0188,0.526,0.0935,0.0589,0.0224,0.0001,0,-1.7995,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0905,"düşman: hız yönü sin %15, son: drag %8, füzem 1 hedefe kapanma %8","ben: tetik açık %9, son: drag %8, düşman: hız yönü sin %8"
+18.833333333333332,red,SHOOTER,PUMP,PUMP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+18.916666666666668,blue,AGENT,DRAG,drag,0.0764,0.0797,0.0676,0.0331,0.0237,0.0188,0.526,0.0935,0.0589,0.0224,0.0001,0,-1.7995,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0905,"düşman: hız yönü sin %15, son: drag %8, füzem 1 hedefe kapanma %8","ben: tetik açık %9, son: drag %8, düşman: hız yönü sin %8"
+18.916666666666668,red,SHOOTER,PUMP,PUMP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+19.0,blue,AGENT,DRAG,drag,0.0764,0.0797,0.0676,0.0331,0.0237,0.0188,0.526,0.0935,0.0589,0.0224,0.0001,0,-1.7995,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0905,"düşman: hız yönü sin %15, son: drag %8, füzem 1 hedefe kapanma %8","ben: tetik açık %9, son: drag %8, düşman: hız yönü sin %8"
+19.0,red,SHOOTER,PUMP,PUMP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+19.083333333333332,blue,AGENT,DRAG,drag,0.0764,0.0797,0.0676,0.0331,0.0237,0.0188,0.526,0.0935,0.0589,0.0224,0.0001,0,-1.7995,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0905,"düşman: hız yönü sin %15, son: drag %8, füzem 1 hedefe kapanma %8","ben: tetik açık %9, son: drag %8, düşman: hız yönü sin %8"
+19.083333333333332,red,SHOOTER,PUMP,PUMP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+19.166666666666668,blue,AGENT,DRAG,drag,0.0764,0.0797,0.0676,0.0331,0.0237,0.0188,0.526,0.0935,0.0589,0.0224,0.0001,0,-1.7995,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0905,"düşman: hız yönü sin %15, son: drag %8, füzem 1 hedefe kapanma %8","ben: tetik açık %9, son: drag %8, düşman: hız yönü sin %8"
+19.166666666666668,red,SHOOTER,PUMP,PUMP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+19.25,blue,AGENT,DRAG,drag,0.0764,0.0797,0.0676,0.0331,0.0237,0.0188,0.526,0.0935,0.0589,0.0224,0.0001,0,-1.7995,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0905,"düşman: hız yönü sin %15, son: drag %8, füzem 1 hedefe kapanma %8","ben: tetik açık %9, son: drag %8, düşman: hız yönü sin %8"
+19.25,red,SHOOTER,PUMP,PUMP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+19.333333333333332,blue,AGENT,DRAG,drag,0.0764,0.0797,0.0676,0.0331,0.0237,0.0188,0.526,0.0935,0.0589,0.0224,0.0001,0,-1.7995,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0905,"düşman: hız yönü sin %15, son: drag %8, füzem 1 hedefe kapanma %8","ben: tetik açık %9, son: drag %8, düşman: hız yönü sin %8"
+19.333333333333332,red,SHOOTER,PUMP,PUMP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+19.416666666666668,blue,AGENT,DRAG,drag,0.0764,0.0797,0.0676,0.0331,0.0237,0.0188,0.526,0.0935,0.0589,0.0224,0.0001,0,-1.7995,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0905,"düşman: hız yönü sin %15, son: drag %8, füzem 1 hedefe kapanma %8","ben: tetik açık %9, son: drag %8, düşman: hız yönü sin %8"
+19.416666666666668,red,SHOOTER,PUMP,PUMP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+19.5,blue,AGENT,DRAG,drag,0.0764,0.0797,0.0676,0.0331,0.0237,0.0188,0.526,0.0935,0.0589,0.0224,0.0001,0,-1.7995,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0905,"düşman: hız yönü sin %15, son: drag %8, füzem 1 hedefe kapanma %8","ben: tetik açık %9, son: drag %8, düşman: hız yönü sin %8"
+19.5,red,SHOOTER,PUMP,PUMP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+19.583333333333332,blue,AGENT,DRAG,drag,0.0764,0.0797,0.0676,0.0331,0.0237,0.0188,0.526,0.0935,0.0589,0.0224,0.0001,0,-1.7995,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0905,"düşman: hız yönü sin %15, son: drag %8, füzem 1 hedefe kapanma %8","ben: tetik açık %9, son: drag %8, düşman: hız yönü sin %8"
+19.583333333333332,red,SHOOTER,PUMP,PUMP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+19.666666666666668,blue,AGENT,DRAG,drag,0.0764,0.0797,0.0676,0.0331,0.0237,0.0188,0.526,0.0935,0.0589,0.0224,0.0001,0,-1.7995,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0905,"düşman: hız yönü sin %15, son: drag %8, füzem 1 hedefe kapanma %8","ben: tetik açık %9, son: drag %8, düşman: hız yönü sin %8"
+19.666666666666668,red,SHOOTER,PUMP,PUMP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+19.75,blue,AGENT,DRAG,drag,0.0764,0.0797,0.0676,0.0331,0.0237,0.0188,0.526,0.0935,0.0589,0.0224,0.0001,0,-1.7995,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0905,"düşman: hız yönü sin %15, son: drag %8, füzem 1 hedefe kapanma %8","ben: tetik açık %9, son: drag %8, düşman: hız yönü sin %8"
+19.75,red,SHOOTER,PUMP,PUMP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+19.833333333333332,blue,AGENT,DRAG,drag,0.0764,0.0797,0.0676,0.0331,0.0237,0.0188,0.526,0.0935,0.0589,0.0224,0.0001,0,-1.7995,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0905,"düşman: hız yönü sin %15, son: drag %8, füzem 1 hedefe kapanma %8","ben: tetik açık %9, son: drag %8, düşman: hız yönü sin %8"
+19.833333333333332,red,SHOOTER,PUMP,PUMP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+19.916666666666668,blue,AGENT,DRAG,drag,0.0764,0.0797,0.0676,0.0331,0.0237,0.0188,0.526,0.0935,0.0589,0.0224,0.0001,0,-1.7995,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0905,"düşman: hız yönü sin %15, son: drag %8, füzem 1 hedefe kapanma %8","ben: tetik açık %9, son: drag %8, düşman: hız yönü sin %8"
+19.916666666666668,red,SHOOTER,PUMP,PUMP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+20.0,blue,AGENT,DRAG,drag,0.0984,0.0551,0.0621,0.0564,0.0086,0.0289,0.4504,0.1403,0.0618,0.038,0.0,0,-1.7848,-0.0,0.0,-0.0,0.0,0.06,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.06,-0.0305,"düşman: ATA sin %14, düşman: hız yönü sin %10, son: drag %7","ben: tetik açık %10, son: drag %8, düşman: menzil / Rmax'ım %6"
+20.0,red,SHOOTER,PUMP,PUMP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+20.083333333333332,blue,AGENT,DRAG,drag,0.0984,0.0551,0.0621,0.0564,0.0086,0.0289,0.4504,0.1403,0.0618,0.038,0.0,0,-1.7848,-0.0,0.0,-0.0,0.0,0.06,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.06,-0.0305,"düşman: ATA sin %14, düşman: hız yönü sin %10, son: drag %7","ben: tetik açık %10, son: drag %8, düşman: menzil / Rmax'ım %6"
+20.083333333333332,red,SHOOTER,PUMP,PUMP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+20.166666666666668,blue,AGENT,DRAG,drag,0.0984,0.0551,0.0621,0.0564,0.0086,0.0289,0.4504,0.1403,0.0618,0.038,0.0,0,-1.7848,-0.0,0.0,-0.0,0.0,0.06,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.06,-0.0305,"düşman: ATA sin %14, düşman: hız yönü sin %10, son: drag %7","ben: tetik açık %10, son: drag %8, düşman: menzil / Rmax'ım %6"
+20.166666666666668,red,SHOOTER,PUMP,PUMP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+20.25,blue,AGENT,DRAG,drag,0.0984,0.0551,0.0621,0.0564,0.0086,0.0289,0.4504,0.1403,0.0618,0.038,0.0,0,-1.7848,-0.0,0.0,-0.0,0.0,0.06,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.06,-0.0305,"düşman: ATA sin %14, düşman: hız yönü sin %10, son: drag %7","ben: tetik açık %10, son: drag %8, düşman: menzil / Rmax'ım %6"
+20.25,red,SHOOTER,PUMP,PUMP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+20.333333333333332,blue,AGENT,DRAG,drag,0.0984,0.0551,0.0621,0.0564,0.0086,0.0289,0.4504,0.1403,0.0618,0.038,0.0,0,-1.7848,-0.0,0.0,-0.0,0.0,0.06,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.06,-0.0305,"düşman: ATA sin %14, düşman: hız yönü sin %10, son: drag %7","ben: tetik açık %10, son: drag %8, düşman: menzil / Rmax'ım %6"
+20.333333333333332,red,SHOOTER,PUMP,PUMP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+20.416666666666668,blue,AGENT,DRAG,drag,0.0984,0.0551,0.0621,0.0564,0.0086,0.0289,0.4504,0.1403,0.0618,0.038,0.0,0,-1.7848,-0.0,0.0,-0.0,0.0,0.06,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.06,-0.0305,"düşman: ATA sin %14, düşman: hız yönü sin %10, son: drag %7","ben: tetik açık %10, son: drag %8, düşman: menzil / Rmax'ım %6"
+20.416666666666668,red,SHOOTER,PUMP,PUMP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+20.5,blue,AGENT,DRAG,drag,0.0984,0.0551,0.0621,0.0564,0.0086,0.0289,0.4504,0.1403,0.0618,0.038,0.0,0,-1.7848,-0.0,0.0,-0.0,0.0,0.06,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.06,-0.0305,"düşman: ATA sin %14, düşman: hız yönü sin %10, son: drag %7","ben: tetik açık %10, son: drag %8, düşman: menzil / Rmax'ım %6"
+20.5,red,SHOOTER,PUMP,PUMP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+20.583333333333332,blue,AGENT,DRAG,drag,0.0984,0.0551,0.0621,0.0564,0.0086,0.0289,0.4504,0.1403,0.0618,0.038,0.0,0,-1.7848,-0.0,0.0,-0.0,0.0,0.06,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.06,-0.0305,"düşman: ATA sin %14, düşman: hız yönü sin %10, son: drag %7","ben: tetik açık %10, son: drag %8, düşman: menzil / Rmax'ım %6"
+20.583333333333332,red,SHOOTER,PUMP,PUMP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+20.666666666666668,blue,AGENT,DRAG,drag,0.0984,0.0551,0.0621,0.0564,0.0086,0.0289,0.4504,0.1403,0.0618,0.038,0.0,0,-1.7848,-0.0,0.0,-0.0,0.0,0.06,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.06,-0.0305,"düşman: ATA sin %14, düşman: hız yönü sin %10, son: drag %7","ben: tetik açık %10, son: drag %8, düşman: menzil / Rmax'ım %6"
+20.666666666666668,red,SHOOTER,PUMP,PUMP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+20.75,blue,AGENT,DRAG,drag,0.0984,0.0551,0.0621,0.0564,0.0086,0.0289,0.4504,0.1403,0.0618,0.038,0.0,0,-1.7848,-0.0,0.0,-0.0,0.0,0.06,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.06,-0.0305,"düşman: ATA sin %14, düşman: hız yönü sin %10, son: drag %7","ben: tetik açık %10, son: drag %8, düşman: menzil / Rmax'ım %6"
+20.75,red,SHOOTER,PUMP,PUMP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+20.833333333333332,blue,AGENT,DRAG,drag,0.0984,0.0551,0.0621,0.0564,0.0086,0.0289,0.4504,0.1403,0.0618,0.038,0.0,0,-1.7848,-0.0,0.0,-0.0,0.0,0.06,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.06,-0.0305,"düşman: ATA sin %14, düşman: hız yönü sin %10, son: drag %7","ben: tetik açık %10, son: drag %8, düşman: menzil / Rmax'ım %6"
+20.833333333333332,red,SHOOTER,PUMP,PUMP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+20.916666666666668,blue,AGENT,DRAG,drag,0.0984,0.0551,0.0621,0.0564,0.0086,0.0289,0.4504,0.1403,0.0618,0.038,0.0,0,-1.7848,-0.0,0.0,-0.0,0.0,0.06,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.06,-0.0305,"düşman: ATA sin %14, düşman: hız yönü sin %10, son: drag %7","ben: tetik açık %10, son: drag %8, düşman: menzil / Rmax'ım %6"
+20.916666666666668,red,SHOOTER,PUMP,PUMP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+21.0,blue,AGENT,DRAG,drag,0.0984,0.0551,0.0621,0.0564,0.0086,0.0289,0.4504,0.1403,0.0618,0.038,0.0,0,-1.7848,-0.0,0.0,-0.0,0.0,0.06,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.06,-0.0305,"düşman: ATA sin %14, düşman: hız yönü sin %10, son: drag %7","ben: tetik açık %10, son: drag %8, düşman: menzil / Rmax'ım %6"
+21.0,red,SHOOTER,PUMP,PUMP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+21.083333333333332,blue,AGENT,DRAG,drag,0.0984,0.0551,0.0621,0.0564,0.0086,0.0289,0.4504,0.1403,0.0618,0.038,0.0,0,-1.7848,-0.0,0.0,-0.0,0.0,0.06,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.06,-0.0305,"düşman: ATA sin %14, düşman: hız yönü sin %10, son: drag %7","ben: tetik açık %10, son: drag %8, düşman: menzil / Rmax'ım %6"
+21.083333333333332,red,SHOOTER,PUMP,PUMP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+21.166666666666668,blue,AGENT,DRAG,drag,0.0984,0.0551,0.0621,0.0564,0.0086,0.0289,0.4504,0.1403,0.0618,0.038,0.0,0,-1.7848,-0.0,0.0,-0.0,0.0,0.06,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.06,-0.0305,"düşman: ATA sin %14, düşman: hız yönü sin %10, son: drag %7","ben: tetik açık %10, son: drag %8, düşman: menzil / Rmax'ım %6"
+21.166666666666668,red,SHOOTER,PUMP,PUMP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+21.25,blue,AGENT,DRAG,drag,0.0984,0.0551,0.0621,0.0564,0.0086,0.0289,0.4504,0.1403,0.0618,0.038,0.0,0,-1.7848,-0.0,0.0,-0.0,0.0,0.06,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.06,-0.0305,"düşman: ATA sin %14, düşman: hız yönü sin %10, son: drag %7","ben: tetik açık %10, son: drag %8, düşman: menzil / Rmax'ım %6"
+21.25,red,SHOOTER,PUMP,PUMP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+21.333333333333332,blue,AGENT,DRAG,drag,0.0984,0.0551,0.0621,0.0564,0.0086,0.0289,0.4504,0.1403,0.0618,0.038,0.0,0,-1.7848,-0.0,0.0,-0.0,0.0,0.06,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.06,-0.0305,"düşman: ATA sin %14, düşman: hız yönü sin %10, son: drag %7","ben: tetik açık %10, son: drag %8, düşman: menzil / Rmax'ım %6"
+21.333333333333332,red,SHOOTER,PUMP,PUMP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+21.416666666666668,blue,AGENT,DRAG,drag,0.0984,0.0551,0.0621,0.0564,0.0086,0.0289,0.4504,0.1403,0.0618,0.038,0.0,0,-1.7848,-0.0,0.0,-0.0,0.0,0.06,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.06,-0.0305,"düşman: ATA sin %14, düşman: hız yönü sin %10, son: drag %7","ben: tetik açık %10, son: drag %8, düşman: menzil / Rmax'ım %6"
+21.416666666666668,red,SHOOTER,PUMP,PUMP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+21.5,blue,AGENT,DRAG,drag,0.0984,0.0551,0.0621,0.0564,0.0086,0.0289,0.4504,0.1403,0.0618,0.038,0.0,0,-1.7848,-0.0,0.0,-0.0,0.0,0.06,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.06,-0.0305,"düşman: ATA sin %14, düşman: hız yönü sin %10, son: drag %7","ben: tetik açık %10, son: drag %8, düşman: menzil / Rmax'ım %6"
+21.5,red,SHOOTER,PUMP,PUMP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+21.583333333333332,blue,AGENT,DRAG,drag,0.0984,0.0551,0.0621,0.0564,0.0086,0.0289,0.4504,0.1403,0.0618,0.038,0.0,0,-1.7848,-0.0,0.0,-0.0,0.0,0.06,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.06,-0.0305,"düşman: ATA sin %14, düşman: hız yönü sin %10, son: drag %7","ben: tetik açık %10, son: drag %8, düşman: menzil / Rmax'ım %6"
+21.583333333333332,red,SHOOTER,PUMP,PUMP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+21.666666666666668,blue,AGENT,DRAG,drag,0.0984,0.0551,0.0621,0.0564,0.0086,0.0289,0.4504,0.1403,0.0618,0.038,0.0,0,-1.7848,-0.0,0.0,-0.0,0.0,0.06,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.06,-0.0305,"düşman: ATA sin %14, düşman: hız yönü sin %10, son: drag %7","ben: tetik açık %10, son: drag %8, düşman: menzil / Rmax'ım %6"
+21.666666666666668,red,SHOOTER,PUMP,PUMP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+21.75,blue,AGENT,DRAG,drag,0.0984,0.0551,0.0621,0.0564,0.0086,0.0289,0.4504,0.1403,0.0618,0.038,0.0,0,-1.7848,-0.0,0.0,-0.0,0.0,0.06,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.06,-0.0305,"düşman: ATA sin %14, düşman: hız yönü sin %10, son: drag %7","ben: tetik açık %10, son: drag %8, düşman: menzil / Rmax'ım %6"
+21.75,red,SHOOTER,PUMP,PUMP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+21.833333333333332,blue,AGENT,DRAG,drag,0.0984,0.0551,0.0621,0.0564,0.0086,0.0289,0.4504,0.1403,0.0618,0.038,0.0,0,-1.7848,-0.0,0.0,-0.0,0.0,0.06,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.06,-0.0305,"düşman: ATA sin %14, düşman: hız yönü sin %10, son: drag %7","ben: tetik açık %10, son: drag %8, düşman: menzil / Rmax'ım %6"
+21.833333333333332,red,SHOOTER,PUMP,PUMP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+21.916666666666668,blue,AGENT,DRAG,drag,0.0984,0.0551,0.0621,0.0564,0.0086,0.0289,0.4504,0.1403,0.0618,0.038,0.0,0,-1.7848,-0.0,0.0,-0.0,0.0,0.06,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.06,-0.0305,"düşman: ATA sin %14, düşman: hız yönü sin %10, son: drag %7","ben: tetik açık %10, son: drag %8, düşman: menzil / Rmax'ım %6"
+21.916666666666668,red,SHOOTER,PUMP,PUMP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+22.0,blue,AGENT,DRAG,drag,0.0864,0.0501,0.0614,0.0797,0.0068,0.036,0.4214,0.1621,0.0548,0.0413,0.0,0,-1.7096,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0305,"düşman: ATA sin %20, son: drag %9, füze 1 hız yönü sin %7",tetik kilitli
+22.0,red,SHOOTER,PUMP,PUMP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+22.083333333333332,blue,AGENT,DRAG,drag,0.0864,0.0501,0.0614,0.0797,0.0068,0.036,0.4214,0.1621,0.0548,0.0413,0.0,0,-1.7096,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0305,"düşman: ATA sin %20, son: drag %9, füze 1 hız yönü sin %7",tetik kilitli
+22.083333333333332,red,SHOOTER,PUMP,PUMP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+22.166666666666668,blue,AGENT,DRAG,drag,0.0864,0.0501,0.0614,0.0797,0.0068,0.036,0.4214,0.1621,0.0548,0.0413,0.0,0,-1.7096,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0305,"düşman: ATA sin %20, son: drag %9, füze 1 hız yönü sin %7",tetik kilitli
+22.166666666666668,red,SHOOTER,PUMP,PUMP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+22.25,blue,AGENT,DRAG,drag,0.0864,0.0501,0.0614,0.0797,0.0068,0.036,0.4214,0.1621,0.0548,0.0413,0.0,0,-1.7096,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0305,"düşman: ATA sin %20, son: drag %9, füze 1 hız yönü sin %7",tetik kilitli
+22.25,red,SHOOTER,PUMP,PUMP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+22.333333333333332,blue,AGENT,DRAG,drag,0.0864,0.0501,0.0614,0.0797,0.0068,0.036,0.4214,0.1621,0.0548,0.0413,0.0,0,-1.7096,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0305,"düşman: ATA sin %20, son: drag %9, füze 1 hız yönü sin %7",tetik kilitli
+22.333333333333332,red,SHOOTER,PUMP,PUMP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+22.416666666666668,blue,AGENT,DRAG,drag,0.0864,0.0501,0.0614,0.0797,0.0068,0.036,0.4214,0.1621,0.0548,0.0413,0.0,0,-1.7096,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0305,"düşman: ATA sin %20, son: drag %9, füze 1 hız yönü sin %7",tetik kilitli
+22.416666666666668,red,SHOOTER,PUMP,PUMP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+22.5,blue,AGENT,DRAG,drag,0.0864,0.0501,0.0614,0.0797,0.0068,0.036,0.4214,0.1621,0.0548,0.0413,0.0,0,-1.7096,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0305,"düşman: ATA sin %20, son: drag %9, füze 1 hız yönü sin %7",tetik kilitli
+22.5,red,SHOOTER,PUMP,PUMP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+22.583333333333332,blue,AGENT,DRAG,drag,0.0864,0.0501,0.0614,0.0797,0.0068,0.036,0.4214,0.1621,0.0548,0.0413,0.0,0,-1.7096,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0305,"düşman: ATA sin %20, son: drag %9, füze 1 hız yönü sin %7",tetik kilitli
+22.583333333333332,red,SHOOTER,PUMP,PUMP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+22.666666666666668,blue,AGENT,DRAG,drag,0.0864,0.0501,0.0614,0.0797,0.0068,0.036,0.4214,0.1621,0.0548,0.0413,0.0,0,-1.7096,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0305,"düşman: ATA sin %20, son: drag %9, füze 1 hız yönü sin %7",tetik kilitli
+22.666666666666668,red,SHOOTER,PUMP,PUMP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+22.75,blue,AGENT,DRAG,drag,0.0864,0.0501,0.0614,0.0797,0.0068,0.036,0.4214,0.1621,0.0548,0.0413,0.0,0,-1.7096,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0305,"düşman: ATA sin %20, son: drag %9, füze 1 hız yönü sin %7",tetik kilitli
+22.75,red,SHOOTER,PUMP,PUMP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+22.833333333333332,blue,AGENT,DRAG,drag,0.0864,0.0501,0.0614,0.0797,0.0068,0.036,0.4214,0.1621,0.0548,0.0413,0.0,0,-1.7096,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0305,"düşman: ATA sin %20, son: drag %9, füze 1 hız yönü sin %7",tetik kilitli
+22.833333333333332,red,SHOOTER,PUMP,PUMP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+22.916666666666668,blue,AGENT,DRAG,drag,0.0864,0.0501,0.0614,0.0797,0.0068,0.036,0.4214,0.1621,0.0548,0.0413,0.0,0,-1.7096,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0305,"düşman: ATA sin %20, son: drag %9, füze 1 hız yönü sin %7",tetik kilitli
+22.916666666666668,red,SHOOTER,PUMP,PUMP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+23.0,blue,AGENT,DRAG,drag,0.0864,0.0501,0.0614,0.0797,0.0068,0.036,0.4214,0.1621,0.0548,0.0413,0.0,0,-1.7096,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0305,"düşman: ATA sin %20, son: drag %9, füze 1 hız yönü sin %7",tetik kilitli
+23.0,red,SHOOTER,PUMP,PUMP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+23.083333333333332,blue,AGENT,DRAG,drag,0.0864,0.0501,0.0614,0.0797,0.0068,0.036,0.4214,0.1621,0.0548,0.0413,0.0,0,-1.7096,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0305,"düşman: ATA sin %20, son: drag %9, füze 1 hız yönü sin %7",tetik kilitli
+23.083333333333332,red,SHOOTER,PUMP,PUMP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+23.166666666666668,blue,AGENT,DRAG,drag,0.0864,0.0501,0.0614,0.0797,0.0068,0.036,0.4214,0.1621,0.0548,0.0413,0.0,0,-1.7096,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0305,"düşman: ATA sin %20, son: drag %9, füze 1 hız yönü sin %7",tetik kilitli
+23.166666666666668,red,SHOOTER,PUMP,PUMP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+23.25,blue,AGENT,DRAG,drag,0.0864,0.0501,0.0614,0.0797,0.0068,0.036,0.4214,0.1621,0.0548,0.0413,0.0,0,-1.7096,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0305,"düşman: ATA sin %20, son: drag %9, füze 1 hız yönü sin %7",tetik kilitli
+23.25,red,SHOOTER,PUMP,PUMP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+23.333333333333332,blue,AGENT,DRAG,drag,0.0864,0.0501,0.0614,0.0797,0.0068,0.036,0.4214,0.1621,0.0548,0.0413,0.0,0,-1.7096,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0305,"düşman: ATA sin %20, son: drag %9, füze 1 hız yönü sin %7",tetik kilitli
+23.333333333333332,red,SHOOTER,PUMP,PUMP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+23.416666666666668,blue,AGENT,DRAG,drag,0.0864,0.0501,0.0614,0.0797,0.0068,0.036,0.4214,0.1621,0.0548,0.0413,0.0,0,-1.7096,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0305,"düşman: ATA sin %20, son: drag %9, füze 1 hız yönü sin %7",tetik kilitli
+23.416666666666668,red,SHOOTER,PUMP,PUMP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+23.5,blue,AGENT,DRAG,drag,0.0864,0.0501,0.0614,0.0797,0.0068,0.036,0.4214,0.1621,0.0548,0.0413,0.0,0,-1.7096,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0305,"düşman: ATA sin %20, son: drag %9, füze 1 hız yönü sin %7",tetik kilitli
+23.5,red,SHOOTER,PUMP,PUMP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+23.583333333333332,blue,AGENT,DRAG,drag,0.0864,0.0501,0.0614,0.0797,0.0068,0.036,0.4214,0.1621,0.0548,0.0413,0.0,0,-1.7096,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0305,"düşman: ATA sin %20, son: drag %9, füze 1 hız yönü sin %7",tetik kilitli
+23.583333333333332,red,SHOOTER,PUMP,PUMP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+23.666666666666668,blue,AGENT,DRAG,drag,0.0864,0.0501,0.0614,0.0797,0.0068,0.036,0.4214,0.1621,0.0548,0.0413,0.0,0,-1.7096,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0305,"düşman: ATA sin %20, son: drag %9, füze 1 hız yönü sin %7",tetik kilitli
+23.666666666666668,red,SHOOTER,PUMP,PUMP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+23.75,blue,AGENT,DRAG,drag,0.0864,0.0501,0.0614,0.0797,0.0068,0.036,0.4214,0.1621,0.0548,0.0413,0.0,0,-1.7096,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0305,"düşman: ATA sin %20, son: drag %9, füze 1 hız yönü sin %7",tetik kilitli
+23.75,red,SHOOTER,PUMP,PUMP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+23.833333333333332,blue,AGENT,DRAG,drag,0.0864,0.0501,0.0614,0.0797,0.0068,0.036,0.4214,0.1621,0.0548,0.0413,0.0,0,-1.7096,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0305,"düşman: ATA sin %20, son: drag %9, füze 1 hız yönü sin %7",tetik kilitli
+23.833333333333332,red,SHOOTER,PUMP,PUMP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+23.916666666666668,blue,AGENT,DRAG,drag,0.0864,0.0501,0.0614,0.0797,0.0068,0.036,0.4214,0.1621,0.0548,0.0413,0.0,0,-1.7096,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0305,"düşman: ATA sin %20, son: drag %9, füze 1 hız yönü sin %7",tetik kilitli
+23.916666666666668,red,SHOOTER,PUMP,PUMP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+24.0,blue,AGENT,DRAG,drag,0.1213,0.0444,0.0532,0.1193,0.0058,0.0431,0.3064,0.1762,0.0689,0.0614,0.0,0,-1.5297,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0305,"düşman: ATA sin %20, düşman: hız yönü sin %13, son: drag %10",tetik kilitli
+24.0,red,SHOOTER,PUMP,PUMP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+24.083333333333332,blue,AGENT,DRAG,drag,0.1213,0.0444,0.0532,0.1193,0.0058,0.0431,0.3064,0.1762,0.0689,0.0614,0.0,0,-1.5297,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0305,"düşman: ATA sin %20, düşman: hız yönü sin %13, son: drag %10",tetik kilitli
+24.083333333333332,red,SHOOTER,PUMP,PUMP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+24.166666666666668,blue,AGENT,DRAG,drag,0.1213,0.0444,0.0532,0.1193,0.0058,0.0431,0.3064,0.1762,0.0689,0.0614,0.0,0,-1.5297,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0305,"düşman: ATA sin %20, düşman: hız yönü sin %13, son: drag %10",tetik kilitli
+24.166666666666668,red,SHOOTER,PUMP,PUMP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+24.25,blue,AGENT,DRAG,drag,0.1213,0.0444,0.0532,0.1193,0.0058,0.0431,0.3064,0.1762,0.0689,0.0614,0.0,0,-1.5297,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0305,"düşman: ATA sin %20, düşman: hız yönü sin %13, son: drag %10",tetik kilitli
+24.25,red,SHOOTER,PUMP,PUMP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+24.333333333333332,blue,AGENT,DRAG,drag,0.1213,0.0444,0.0532,0.1193,0.0058,0.0431,0.3064,0.1762,0.0689,0.0614,0.0,0,-1.5297,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0305,"düşman: ATA sin %20, düşman: hız yönü sin %13, son: drag %10",tetik kilitli
+24.333333333333332,red,SHOOTER,PUMP,PUMP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+24.416666666666668,blue,AGENT,DRAG,drag,0.1213,0.0444,0.0532,0.1193,0.0058,0.0431,0.3064,0.1762,0.0689,0.0614,0.0,0,-1.5297,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0305,"düşman: ATA sin %20, düşman: hız yönü sin %13, son: drag %10",tetik kilitli
+24.416666666666668,red,SHOOTER,PUMP,PUMP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+24.5,blue,AGENT,DRAG,drag,0.1213,0.0444,0.0532,0.1193,0.0058,0.0431,0.3064,0.1762,0.0689,0.0614,0.0,0,-1.5297,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0305,"düşman: ATA sin %20, düşman: hız yönü sin %13, son: drag %10",tetik kilitli
+24.5,red,SHOOTER,PUMP,PUMP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+24.583333333333332,blue,AGENT,DRAG,drag,0.1213,0.0444,0.0532,0.1193,0.0058,0.0431,0.3064,0.1762,0.0689,0.0614,0.0,0,-1.5297,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0305,"düşman: ATA sin %20, düşman: hız yönü sin %13, son: drag %10",tetik kilitli
+24.583333333333332,red,SHOOTER,PUMP,PUMP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+24.666666666666668,blue,AGENT,DRAG,drag,0.1213,0.0444,0.0532,0.1193,0.0058,0.0431,0.3064,0.1762,0.0689,0.0614,0.0,0,-1.5297,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0305,"düşman: ATA sin %20, düşman: hız yönü sin %13, son: drag %10",tetik kilitli
+24.666666666666668,red,SHOOTER,PUMP,PUMP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+24.75,blue,AGENT,DRAG,drag,0.1213,0.0444,0.0532,0.1193,0.0058,0.0431,0.3064,0.1762,0.0689,0.0614,0.0,0,-1.5297,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0305,"düşman: ATA sin %20, düşman: hız yönü sin %13, son: drag %10",tetik kilitli
+24.75,red,SHOOTER,PUMP,PUMP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+24.833333333333332,blue,AGENT,DRAG,drag,0.1213,0.0444,0.0532,0.1193,0.0058,0.0431,0.3064,0.1762,0.0689,0.0614,0.0,0,-1.5297,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0305,"düşman: ATA sin %20, düşman: hız yönü sin %13, son: drag %10",tetik kilitli
+24.833333333333332,red,SHOOTER,PUMP,PUMP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+24.916666666666668,blue,AGENT,DRAG,drag,0.1213,0.0444,0.0532,0.1193,0.0058,0.0431,0.3064,0.1762,0.0689,0.0614,0.0,0,-1.5297,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0305,"düşman: ATA sin %20, düşman: hız yönü sin %13, son: drag %10",tetik kilitli
+24.916666666666668,red,SHOOTER,PUMP,PUMP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+25.0,blue,AGENT,DRAG,drag,0.1213,0.0444,0.0532,0.1193,0.0058,0.0431,0.3064,0.1762,0.0689,0.0614,0.0,0,-1.5297,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0305,"düşman: ATA sin %20, düşman: hız yönü sin %13, son: drag %10",tetik kilitli
+25.0,red,SHOOTER,PUMP,PUMP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+25.083333333333332,blue,AGENT,DRAG,drag,0.1213,0.0444,0.0532,0.1193,0.0058,0.0431,0.3064,0.1762,0.0689,0.0614,0.0,0,-1.5297,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0305,"düşman: ATA sin %20, düşman: hız yönü sin %13, son: drag %10",tetik kilitli
+25.083333333333332,red,SHOOTER,PUMP,PUMP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+25.166666666666668,blue,AGENT,DRAG,drag,0.1213,0.0444,0.0532,0.1193,0.0058,0.0431,0.3064,0.1762,0.0689,0.0614,0.0,0,-1.5297,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0305,"düşman: ATA sin %20, düşman: hız yönü sin %13, son: drag %10",tetik kilitli
+25.166666666666668,red,SHOOTER,PUMP,PUMP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+25.25,blue,AGENT,DRAG,drag,0.1213,0.0444,0.0532,0.1193,0.0058,0.0431,0.3064,0.1762,0.0689,0.0614,0.0,0,-1.5297,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0305,"düşman: ATA sin %20, düşman: hız yönü sin %13, son: drag %10",tetik kilitli
+25.25,red,SHOOTER,PUMP,PUMP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+25.333333333333332,blue,AGENT,DRAG,drag,0.1213,0.0444,0.0532,0.1193,0.0058,0.0431,0.3064,0.1762,0.0689,0.0614,0.0,0,-1.5297,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0305,"düşman: ATA sin %20, düşman: hız yönü sin %13, son: drag %10",tetik kilitli
+25.333333333333332,red,SHOOTER,PUMP,PUMP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+25.416666666666668,blue,AGENT,DRAG,drag,0.1213,0.0444,0.0532,0.1193,0.0058,0.0431,0.3064,0.1762,0.0689,0.0614,0.0,0,-1.5297,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0305,"düşman: ATA sin %20, düşman: hız yönü sin %13, son: drag %10",tetik kilitli
+25.416666666666668,red,SHOOTER,PUMP,PUMP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+25.5,blue,AGENT,DRAG,drag,0.1213,0.0444,0.0532,0.1193,0.0058,0.0431,0.3064,0.1762,0.0689,0.0614,0.0,0,-1.5297,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0305,"düşman: ATA sin %20, düşman: hız yönü sin %13, son: drag %10",tetik kilitli
+25.5,red,SHOOTER,PUMP,PUMP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+25.583333333333332,blue,AGENT,DRAG,drag,0.1213,0.0444,0.0532,0.1193,0.0058,0.0431,0.3064,0.1762,0.0689,0.0614,0.0,0,-1.5297,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0305,"düşman: ATA sin %20, düşman: hız yönü sin %13, son: drag %10",tetik kilitli
+25.583333333333332,red,SHOOTER,PUMP,PUMP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+25.666666666666668,blue,AGENT,DRAG,drag,0.1213,0.0444,0.0532,0.1193,0.0058,0.0431,0.3064,0.1762,0.0689,0.0614,0.0,0,-1.5297,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0305,"düşman: ATA sin %20, düşman: hız yönü sin %13, son: drag %10",tetik kilitli
+25.666666666666668,red,SHOOTER,PUMP,PUMP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+25.75,blue,AGENT,DRAG,drag,0.1213,0.0444,0.0532,0.1193,0.0058,0.0431,0.3064,0.1762,0.0689,0.0614,0.0,0,-1.5297,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0305,"düşman: ATA sin %20, düşman: hız yönü sin %13, son: drag %10",tetik kilitli
+25.75,red,SHOOTER,PUMP,PUMP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+25.833333333333332,blue,AGENT,DRAG,drag,0.1213,0.0444,0.0532,0.1193,0.0058,0.0431,0.3064,0.1762,0.0689,0.0614,0.0,0,-1.5297,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0305,"düşman: ATA sin %20, düşman: hız yönü sin %13, son: drag %10",tetik kilitli
+25.833333333333332,red,SHOOTER,PUMP,PUMP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+25.916666666666668,blue,AGENT,DRAG,drag,0.1213,0.0444,0.0532,0.1193,0.0058,0.0431,0.3064,0.1762,0.0689,0.0614,0.0,0,-1.5297,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0305,"düşman: ATA sin %20, düşman: hız yönü sin %13, son: drag %10",tetik kilitli
+25.916666666666668,red,SHOOTER,PUMP,PUMP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+26.0,blue,AGENT,DRAG,drag,0.1748,0.0398,0.0515,0.1404,0.0059,0.0452,0.2008,0.1568,0.0939,0.0909,0.0,0,-1.2983,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0305,"düşman: hız yönü sin %22, düşman: ATA sin %18, son: drag %11",tetik kilitli
+26.0,red,SHOOTER,PUMP,PUMP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+26.083333333333332,blue,AGENT,DRAG,drag,0.1748,0.0398,0.0515,0.1404,0.0059,0.0452,0.2008,0.1568,0.0939,0.0909,0.0,0,-1.2983,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0305,"düşman: hız yönü sin %22, düşman: ATA sin %18, son: drag %11",tetik kilitli
+26.083333333333332,red,SHOOTER,PUMP,PUMP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+26.166666666666668,blue,AGENT,DRAG,drag,0.1748,0.0398,0.0515,0.1404,0.0059,0.0452,0.2008,0.1568,0.0939,0.0909,0.0,0,-1.2983,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0305,"düşman: hız yönü sin %22, düşman: ATA sin %18, son: drag %11",tetik kilitli
+26.166666666666668,red,SHOOTER,PUMP,PUMP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+26.25,blue,AGENT,DRAG,drag,0.1748,0.0398,0.0515,0.1404,0.0059,0.0452,0.2008,0.1568,0.0939,0.0909,0.0,0,-1.2983,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0305,"düşman: hız yönü sin %22, düşman: ATA sin %18, son: drag %11",tetik kilitli
+26.25,red,SHOOTER,PUMP,PUMP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+26.333333333333332,blue,AGENT,DRAG,drag,0.1748,0.0398,0.0515,0.1404,0.0059,0.0452,0.2008,0.1568,0.0939,0.0909,0.0,0,-1.2983,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0305,"düşman: hız yönü sin %22, düşman: ATA sin %18, son: drag %11",tetik kilitli
+26.333333333333332,red,SHOOTER,PUMP,PUMP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+26.416666666666668,blue,AGENT,DRAG,drag,0.1748,0.0398,0.0515,0.1404,0.0059,0.0452,0.2008,0.1568,0.0939,0.0909,0.0,0,-1.2983,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0305,"düşman: hız yönü sin %22, düşman: ATA sin %18, son: drag %11",tetik kilitli
+26.416666666666668,red,SHOOTER,PUMP,PUMP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+26.5,blue,AGENT,DRAG,drag,0.1748,0.0398,0.0515,0.1404,0.0059,0.0452,0.2008,0.1568,0.0939,0.0909,0.0,0,-1.2983,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0305,"düşman: hız yönü sin %22, düşman: ATA sin %18, son: drag %11",tetik kilitli
+26.5,red,SHOOTER,PUMP,PUMP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+26.583333333333332,blue,AGENT,DRAG,drag,0.1748,0.0398,0.0515,0.1404,0.0059,0.0452,0.2008,0.1568,0.0939,0.0909,0.0,0,-1.2983,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0305,"düşman: hız yönü sin %22, düşman: ATA sin %18, son: drag %11",tetik kilitli
+26.583333333333332,red,SHOOTER,PUMP,PUMP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+26.666666666666668,blue,AGENT,DRAG,drag,0.1748,0.0398,0.0515,0.1404,0.0059,0.0452,0.2008,0.1568,0.0939,0.0909,0.0,0,-1.2983,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0305,"düşman: hız yönü sin %22, düşman: ATA sin %18, son: drag %11",tetik kilitli
+26.666666666666668,red,SHOOTER,PUMP,PUMP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+26.75,blue,AGENT,DRAG,drag,0.1748,0.0398,0.0515,0.1404,0.0059,0.0452,0.2008,0.1568,0.0939,0.0909,0.0,0,-1.2983,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0305,"düşman: hız yönü sin %22, düşman: ATA sin %18, son: drag %11",tetik kilitli
+26.75,red,SHOOTER,PUMP,PUMP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+26.833333333333332,blue,AGENT,DRAG,drag,0.1748,0.0398,0.0515,0.1404,0.0059,0.0452,0.2008,0.1568,0.0939,0.0909,0.0,0,-1.2983,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0305,"düşman: hız yönü sin %22, düşman: ATA sin %18, son: drag %11",tetik kilitli
+26.833333333333332,red,SHOOTER,PUMP,PUMP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+26.916666666666668,blue,AGENT,DRAG,drag,0.1748,0.0398,0.0515,0.1404,0.0059,0.0452,0.2008,0.1568,0.0939,0.0909,0.0,0,-1.2983,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0305,"düşman: hız yönü sin %22, düşman: ATA sin %18, son: drag %11",tetik kilitli
+26.916666666666668,red,SHOOTER,PUMP,PUMP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+27.0,blue,AGENT,DRAG,drag,0.1748,0.0398,0.0515,0.1404,0.0059,0.0452,0.2008,0.1568,0.0939,0.0909,0.0,0,-1.2983,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0305,"düşman: hız yönü sin %22, düşman: ATA sin %18, son: drag %11",tetik kilitli
+27.0,red,SHOOTER,PUMP,PUMP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+27.083333333333332,blue,AGENT,DRAG,drag,0.1748,0.0398,0.0515,0.1404,0.0059,0.0452,0.2008,0.1568,0.0939,0.0909,0.0,0,-1.2983,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0305,"düşman: hız yönü sin %22, düşman: ATA sin %18, son: drag %11",tetik kilitli
+27.083333333333332,red,SHOOTER,PUMP,PUMP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+27.166666666666668,blue,AGENT,DRAG,drag,0.1748,0.0398,0.0515,0.1404,0.0059,0.0452,0.2008,0.1568,0.0939,0.0909,0.0,0,-1.2983,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0305,"düşman: hız yönü sin %22, düşman: ATA sin %18, son: drag %11",tetik kilitli
+27.166666666666668,red,SHOOTER,PUMP,PUMP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+27.25,blue,AGENT,DRAG,drag,0.1748,0.0398,0.0515,0.1404,0.0059,0.0452,0.2008,0.1568,0.0939,0.0909,0.0,0,-1.2983,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0305,"düşman: hız yönü sin %22, düşman: ATA sin %18, son: drag %11",tetik kilitli
+27.25,red,SHOOTER,PUMP,PUMP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+27.333333333333332,blue,AGENT,DRAG,drag,0.1748,0.0398,0.0515,0.1404,0.0059,0.0452,0.2008,0.1568,0.0939,0.0909,0.0,0,-1.2983,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0305,"düşman: hız yönü sin %22, düşman: ATA sin %18, son: drag %11",tetik kilitli
+27.333333333333332,red,SHOOTER,PUMP,PUMP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+27.416666666666668,blue,AGENT,DRAG,drag,0.1748,0.0398,0.0515,0.1404,0.0059,0.0452,0.2008,0.1568,0.0939,0.0909,0.0,0,-1.2983,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0305,"düşman: hız yönü sin %22, düşman: ATA sin %18, son: drag %11",tetik kilitli
+27.416666666666668,red,SHOOTER,PUMP,PUMP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+27.5,blue,AGENT,DRAG,drag,0.1748,0.0398,0.0515,0.1404,0.0059,0.0452,0.2008,0.1568,0.0939,0.0909,0.0,0,-1.2983,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0305,"düşman: hız yönü sin %22, düşman: ATA sin %18, son: drag %11",tetik kilitli
+27.5,red,SHOOTER,PUMP,PUMP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+27.583333333333332,blue,AGENT,DRAG,drag,0.1748,0.0398,0.0515,0.1404,0.0059,0.0452,0.2008,0.1568,0.0939,0.0909,0.0,0,-1.2983,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0305,"düşman: hız yönü sin %22, düşman: ATA sin %18, son: drag %11",tetik kilitli
+27.583333333333332,red,SHOOTER,PUMP,PUMP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+27.666666666666668,blue,AGENT,DRAG,drag,0.1748,0.0398,0.0515,0.1404,0.0059,0.0452,0.2008,0.1568,0.0939,0.0909,0.0,0,-1.2983,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0305,"düşman: hız yönü sin %22, düşman: ATA sin %18, son: drag %11",tetik kilitli
+27.666666666666668,red,SHOOTER,PUMP,PUMP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+27.75,blue,AGENT,DRAG,drag,0.1748,0.0398,0.0515,0.1404,0.0059,0.0452,0.2008,0.1568,0.0939,0.0909,0.0,0,-1.2983,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0305,"düşman: hız yönü sin %22, düşman: ATA sin %18, son: drag %11",tetik kilitli
+27.75,red,SHOOTER,PUMP,PUMP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+27.833333333333332,blue,AGENT,DRAG,drag,0.1748,0.0398,0.0515,0.1404,0.0059,0.0452,0.2008,0.1568,0.0939,0.0909,0.0,0,-1.2983,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0305,"düşman: hız yönü sin %22, düşman: ATA sin %18, son: drag %11",tetik kilitli
+27.833333333333332,red,SHOOTER,PUMP,PUMP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+27.916666666666668,blue,AGENT,DRAG,drag,0.1748,0.0398,0.0515,0.1404,0.0059,0.0452,0.2008,0.1568,0.0939,0.0909,0.0,0,-1.2983,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0305,"düşman: hız yönü sin %22, düşman: ATA sin %18, son: drag %11",tetik kilitli
+27.916666666666668,red,SHOOTER,PUMP,PUMP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+28.0,blue,AGENT,HOLD,hold,0.2392,0.0365,0.0575,0.1204,0.007,0.0405,0.1394,0.1189,0.1215,0.1192,0.0,0,-1.0737,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0305,"düşman: menzil / düşmanın Rmax'ı %8, düşman: hız yönü sin %7, düşman: menzil / Rmax'ım %7",tetik kilitli
+28.0,red,SHOOTER,PUMP,PUMP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+28.083333333333332,blue,AGENT,HOLD,hold,0.2392,0.0365,0.0575,0.1204,0.007,0.0405,0.1394,0.1189,0.1215,0.1192,0.0,0,-1.0737,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0305,"düşman: menzil / düşmanın Rmax'ı %8, düşman: hız yönü sin %7, düşman: menzil / Rmax'ım %7",tetik kilitli
+28.083333333333332,red,SHOOTER,PUMP,PUMP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+28.166666666666668,blue,AGENT,HOLD,hold,0.2392,0.0365,0.0575,0.1204,0.007,0.0405,0.1394,0.1189,0.1215,0.1192,0.0,0,-1.0737,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0305,"düşman: menzil / düşmanın Rmax'ı %8, düşman: hız yönü sin %7, düşman: menzil / Rmax'ım %7",tetik kilitli
+28.166666666666668,red,SHOOTER,PUMP,PUMP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+28.25,blue,AGENT,HOLD,hold,0.2392,0.0365,0.0575,0.1204,0.007,0.0405,0.1394,0.1189,0.1215,0.1192,0.0,0,-1.0737,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0305,"düşman: menzil / düşmanın Rmax'ı %8, düşman: hız yönü sin %7, düşman: menzil / Rmax'ım %7",tetik kilitli
+28.25,red,SHOOTER,PUMP,PUMP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+28.333333333333332,blue,AGENT,HOLD,hold,0.2392,0.0365,0.0575,0.1204,0.007,0.0405,0.1394,0.1189,0.1215,0.1192,0.0,0,-1.0737,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0305,"düşman: menzil / düşmanın Rmax'ı %8, düşman: hız yönü sin %7, düşman: menzil / Rmax'ım %7",tetik kilitli
+28.333333333333332,red,SHOOTER,PUMP,PUMP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+28.416666666666668,blue,AGENT,HOLD,hold,0.2392,0.0365,0.0575,0.1204,0.007,0.0405,0.1394,0.1189,0.1215,0.1192,0.0,0,-1.0737,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0305,"düşman: menzil / düşmanın Rmax'ı %8, düşman: hız yönü sin %7, düşman: menzil / Rmax'ım %7",tetik kilitli
+28.416666666666668,red,SHOOTER,PUMP,PUMP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+28.5,blue,AGENT,HOLD,hold,0.2392,0.0365,0.0575,0.1204,0.007,0.0405,0.1394,0.1189,0.1215,0.1192,0.0,0,-1.0737,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0305,"düşman: menzil / düşmanın Rmax'ı %8, düşman: hız yönü sin %7, düşman: menzil / Rmax'ım %7",tetik kilitli
+28.5,red,SHOOTER,PUMP,PUMP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+28.583333333333332,blue,AGENT,HOLD,hold,0.2392,0.0365,0.0575,0.1204,0.007,0.0405,0.1394,0.1189,0.1215,0.1192,0.0,0,-1.0737,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0305,"düşman: menzil / düşmanın Rmax'ı %8, düşman: hız yönü sin %7, düşman: menzil / Rmax'ım %7",tetik kilitli
+28.583333333333332,red,SHOOTER,PUMP,PUMP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+28.666666666666668,blue,AGENT,HOLD,hold,0.2392,0.0365,0.0575,0.1204,0.007,0.0405,0.1394,0.1189,0.1215,0.1192,0.0,0,-1.0737,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0305,"düşman: menzil / düşmanın Rmax'ı %8, düşman: hız yönü sin %7, düşman: menzil / Rmax'ım %7",tetik kilitli
+28.666666666666668,red,SHOOTER,PUMP,PUMP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+28.75,blue,AGENT,HOLD,hold,0.2392,0.0365,0.0575,0.1204,0.007,0.0405,0.1394,0.1189,0.1215,0.1192,0.0,0,-1.0737,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0305,"düşman: menzil / düşmanın Rmax'ı %8, düşman: hız yönü sin %7, düşman: menzil / Rmax'ım %7",tetik kilitli
+28.75,red,SHOOTER,PUMP,PUMP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+28.833333333333332,blue,AGENT,HOLD,hold,0.2392,0.0365,0.0575,0.1204,0.007,0.0405,0.1394,0.1189,0.1215,0.1192,0.0,0,-1.0737,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0305,"düşman: menzil / düşmanın Rmax'ı %8, düşman: hız yönü sin %7, düşman: menzil / Rmax'ım %7",tetik kilitli
+28.833333333333332,red,SHOOTER,PUMP,PUMP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+28.916666666666668,blue,AGENT,HOLD,hold,0.2392,0.0365,0.0575,0.1204,0.007,0.0405,0.1394,0.1189,0.1215,0.1192,0.0,0,-1.0737,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0305,"düşman: menzil / düşmanın Rmax'ı %8, düşman: hız yönü sin %7, düşman: menzil / Rmax'ım %7",tetik kilitli
+28.916666666666668,red,SHOOTER,PUMP,PUMP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+29.0,blue,AGENT,HOLD,hold,0.2392,0.0365,0.0575,0.1204,0.007,0.0405,0.1394,0.1189,0.1215,0.1192,0.0,0,-1.0737,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0305,"düşman: menzil / düşmanın Rmax'ı %8, düşman: hız yönü sin %7, düşman: menzil / Rmax'ım %7",tetik kilitli
+29.0,red,SHOOTER,PUMP,PUMP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+29.083333333333332,blue,AGENT,HOLD,hold,0.2392,0.0365,0.0575,0.1204,0.007,0.0405,0.1394,0.1189,0.1215,0.1192,0.0,0,-1.0737,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0305,"düşman: menzil / düşmanın Rmax'ı %8, düşman: hız yönü sin %7, düşman: menzil / Rmax'ım %7",tetik kilitli
+29.083333333333332,red,SHOOTER,PUMP,PUMP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+29.166666666666668,blue,AGENT,HOLD,hold,0.2392,0.0365,0.0575,0.1204,0.007,0.0405,0.1394,0.1189,0.1215,0.1192,0.0,0,-1.0737,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0305,"düşman: menzil / düşmanın Rmax'ı %8, düşman: hız yönü sin %7, düşman: menzil / Rmax'ım %7",tetik kilitli
+29.166666666666668,red,SHOOTER,PUMP,PUMP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+29.25,blue,AGENT,HOLD,hold,0.2392,0.0365,0.0575,0.1204,0.007,0.0405,0.1394,0.1189,0.1215,0.1192,0.0,0,-1.0737,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0305,"düşman: menzil / düşmanın Rmax'ı %8, düşman: hız yönü sin %7, düşman: menzil / Rmax'ım %7",tetik kilitli
+29.25,red,SHOOTER,PUMP,PUMP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+29.333333333333332,blue,AGENT,HOLD,hold,0.2392,0.0365,0.0575,0.1204,0.007,0.0405,0.1394,0.1189,0.1215,0.1192,0.0,0,-1.0737,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0305,"düşman: menzil / düşmanın Rmax'ı %8, düşman: hız yönü sin %7, düşman: menzil / Rmax'ım %7",tetik kilitli
+29.333333333333332,red,SHOOTER,PUMP,PUMP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+29.416666666666668,blue,AGENT,HOLD,hold,0.2392,0.0365,0.0575,0.1204,0.007,0.0405,0.1394,0.1189,0.1215,0.1192,0.0,0,-1.0737,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0305,"düşman: menzil / düşmanın Rmax'ı %8, düşman: hız yönü sin %7, düşman: menzil / Rmax'ım %7",tetik kilitli
+29.416666666666668,red,SHOOTER,PUMP,PUMP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+29.5,blue,AGENT,HOLD,hold,0.2392,0.0365,0.0575,0.1204,0.007,0.0405,0.1394,0.1189,0.1215,0.1192,0.0,0,-1.0737,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0305,"düşman: menzil / düşmanın Rmax'ı %8, düşman: hız yönü sin %7, düşman: menzil / Rmax'ım %7",tetik kilitli
+29.5,red,SHOOTER,PUMP,PUMP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+29.583333333333332,blue,AGENT,HOLD,hold,0.2392,0.0365,0.0575,0.1204,0.007,0.0405,0.1394,0.1189,0.1215,0.1192,0.0,0,-1.0737,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0305,"düşman: menzil / düşmanın Rmax'ı %8, düşman: hız yönü sin %7, düşman: menzil / Rmax'ım %7",tetik kilitli
+29.583333333333332,red,SHOOTER,PUMP,PUMP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+29.666666666666668,blue,AGENT,HOLD,hold,0.2392,0.0365,0.0575,0.1204,0.007,0.0405,0.1394,0.1189,0.1215,0.1192,0.0,0,-1.0737,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0305,"düşman: menzil / düşmanın Rmax'ı %8, düşman: hız yönü sin %7, düşman: menzil / Rmax'ım %7",tetik kilitli
+29.666666666666668,red,SHOOTER,PUMP,PUMP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+29.75,blue,AGENT,HOLD,hold,0.2392,0.0365,0.0575,0.1204,0.007,0.0405,0.1394,0.1189,0.1215,0.1192,0.0,0,-1.0737,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0305,"düşman: menzil / düşmanın Rmax'ı %8, düşman: hız yönü sin %7, düşman: menzil / Rmax'ım %7",tetik kilitli
+29.75,red,SHOOTER,PUMP,PUMP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+29.833333333333332,blue,AGENT,HOLD,hold,0.2392,0.0365,0.0575,0.1204,0.007,0.0405,0.1394,0.1189,0.1215,0.1192,0.0,0,-1.0737,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0305,"düşman: menzil / düşmanın Rmax'ı %8, düşman: hız yönü sin %7, düşman: menzil / Rmax'ım %7",tetik kilitli
+29.833333333333332,red,SHOOTER,PUMP,PUMP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+29.916666666666668,blue,AGENT,HOLD,hold,0.2392,0.0365,0.0575,0.1204,0.007,0.0405,0.1394,0.1189,0.1215,0.1192,0.0,0,-1.0737,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0305,"düşman: menzil / düşmanın Rmax'ı %8, düşman: hız yönü sin %7, düşman: menzil / Rmax'ım %7",tetik kilitli
+29.916666666666668,red,SHOOTER,PUMP,PUMP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+30.0,blue,AGENT,HOLD,hold,0.2271,0.0315,0.0383,0.2023,0.007,0.047,0.0738,0.1176,0.0928,0.1626,0.0,0,-1.0234,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0305,"düşman: menzil / düşmanın Rmax'ı %9, düşman: menzil / Rmax'ım %8, ben: yatış cos %8",tetik kilitli
+30.0,red,SHOOTER,PUMP,PUMP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+30.083333333333332,blue,AGENT,HOLD,hold,0.2271,0.0315,0.0383,0.2023,0.007,0.047,0.0738,0.1176,0.0928,0.1626,0.0,0,-1.0234,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0305,"düşman: menzil / düşmanın Rmax'ı %9, düşman: menzil / Rmax'ım %8, ben: yatış cos %8",tetik kilitli
+30.083333333333332,red,SHOOTER,PUMP,PUMP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+30.166666666666668,blue,AGENT,HOLD,hold,0.2271,0.0315,0.0383,0.2023,0.007,0.047,0.0738,0.1176,0.0928,0.1626,0.0,0,-1.0234,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0305,"düşman: menzil / düşmanın Rmax'ı %9, düşman: menzil / Rmax'ım %8, ben: yatış cos %8",tetik kilitli
+30.166666666666668,red,SHOOTER,PUMP,PUMP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+30.25,blue,AGENT,HOLD,hold,0.2271,0.0315,0.0383,0.2023,0.007,0.047,0.0738,0.1176,0.0928,0.1626,0.0,0,-1.0234,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0305,"düşman: menzil / düşmanın Rmax'ı %9, düşman: menzil / Rmax'ım %8, ben: yatış cos %8",tetik kilitli
+30.25,red,SHOOTER,PUMP,PUMP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+30.333333333333332,blue,AGENT,HOLD,hold,0.2271,0.0315,0.0383,0.2023,0.007,0.047,0.0738,0.1176,0.0928,0.1626,0.0,0,-1.0234,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0305,"düşman: menzil / düşmanın Rmax'ı %9, düşman: menzil / Rmax'ım %8, ben: yatış cos %8",tetik kilitli
+30.333333333333332,red,SHOOTER,PUMP,PUMP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+30.416666666666668,blue,AGENT,HOLD,hold,0.2271,0.0315,0.0383,0.2023,0.007,0.047,0.0738,0.1176,0.0928,0.1626,0.0,0,-1.0234,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0305,"düşman: menzil / düşmanın Rmax'ı %9, düşman: menzil / Rmax'ım %8, ben: yatış cos %8",tetik kilitli
+30.416666666666668,red,SHOOTER,PUMP,PUMP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+30.5,blue,AGENT,HOLD,hold,0.2271,0.0315,0.0383,0.2023,0.007,0.047,0.0738,0.1176,0.0928,0.1626,0.0,0,-1.0234,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0305,"düşman: menzil / düşmanın Rmax'ı %9, düşman: menzil / Rmax'ım %8, ben: yatış cos %8",tetik kilitli
+30.5,red,SHOOTER,PUMP,PUMP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+30.583333333333332,blue,AGENT,HOLD,hold,0.2271,0.0315,0.0383,0.2023,0.007,0.047,0.0738,0.1176,0.0928,0.1626,0.0,0,-1.0234,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0305,"düşman: menzil / düşmanın Rmax'ı %9, düşman: menzil / Rmax'ım %8, ben: yatış cos %8",tetik kilitli
+30.583333333333332,red,SHOOTER,PUMP,PUMP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+30.666666666666668,blue,AGENT,HOLD,hold,0.2271,0.0315,0.0383,0.2023,0.007,0.047,0.0738,0.1176,0.0928,0.1626,0.0,0,-1.0234,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0305,"düşman: menzil / düşmanın Rmax'ı %9, düşman: menzil / Rmax'ım %8, ben: yatış cos %8",tetik kilitli
+30.666666666666668,red,SHOOTER,PUMP,PUMP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+30.75,blue,AGENT,HOLD,hold,0.2271,0.0315,0.0383,0.2023,0.007,0.047,0.0738,0.1176,0.0928,0.1626,0.0,0,-1.0234,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0305,"düşman: menzil / düşmanın Rmax'ı %9, düşman: menzil / Rmax'ım %8, ben: yatış cos %8",tetik kilitli
+30.75,red,SHOOTER,PUMP,PUMP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+30.833333333333332,blue,AGENT,HOLD,hold,0.2271,0.0315,0.0383,0.2023,0.007,0.047,0.0738,0.1176,0.0928,0.1626,0.0,0,-1.0234,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0305,"düşman: menzil / düşmanın Rmax'ı %9, düşman: menzil / Rmax'ım %8, ben: yatış cos %8",tetik kilitli
+30.833333333333332,red,SHOOTER,PUMP,PUMP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+30.916666666666668,blue,AGENT,HOLD,hold,0.2271,0.0315,0.0383,0.2023,0.007,0.047,0.0738,0.1176,0.0928,0.1626,0.0,0,-1.0234,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0305,"düşman: menzil / düşmanın Rmax'ı %9, düşman: menzil / Rmax'ım %8, ben: yatış cos %8",tetik kilitli
+30.916666666666668,red,SHOOTER,PUMP,PUMP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+31.0,blue,AGENT,HOLD,hold,0.2271,0.0315,0.0383,0.2023,0.007,0.047,0.0738,0.1176,0.0928,0.1626,0.0,0,-1.0234,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0305,"düşman: menzil / düşmanın Rmax'ı %9, düşman: menzil / Rmax'ım %8, ben: yatış cos %8",tetik kilitli
+31.0,red,SHOOTER,PUMP,PUMP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+31.083333333333332,blue,AGENT,HOLD,hold,0.2271,0.0315,0.0383,0.2023,0.007,0.047,0.0738,0.1176,0.0928,0.1626,0.0,0,-1.0234,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0305,"düşman: menzil / düşmanın Rmax'ı %9, düşman: menzil / Rmax'ım %8, ben: yatış cos %8",tetik kilitli
+31.083333333333332,red,SHOOTER,PUMP,PUMP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+31.166666666666668,blue,AGENT,HOLD,hold,0.2271,0.0315,0.0383,0.2023,0.007,0.047,0.0738,0.1176,0.0928,0.1626,0.0,0,-1.0234,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0305,"düşman: menzil / düşmanın Rmax'ı %9, düşman: menzil / Rmax'ım %8, ben: yatış cos %8",tetik kilitli
+31.166666666666668,red,SHOOTER,PUMP,PUMP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+31.25,blue,AGENT,HOLD,hold,0.2271,0.0315,0.0383,0.2023,0.007,0.047,0.0738,0.1176,0.0928,0.1626,0.0,0,-1.0234,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0305,"düşman: menzil / düşmanın Rmax'ı %9, düşman: menzil / Rmax'ım %8, ben: yatış cos %8",tetik kilitli
+31.25,red,SHOOTER,PUMP,PUMP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+31.333333333333332,blue,AGENT,HOLD,hold,0.2271,0.0315,0.0383,0.2023,0.007,0.047,0.0738,0.1176,0.0928,0.1626,0.0,0,-1.0234,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0305,"düşman: menzil / düşmanın Rmax'ı %9, düşman: menzil / Rmax'ım %8, ben: yatış cos %8",tetik kilitli
+31.333333333333332,red,SHOOTER,PUMP,PUMP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+31.416666666666668,blue,AGENT,HOLD,hold,0.2271,0.0315,0.0383,0.2023,0.007,0.047,0.0738,0.1176,0.0928,0.1626,0.0,0,-1.0234,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0305,"düşman: menzil / düşmanın Rmax'ı %9, düşman: menzil / Rmax'ım %8, ben: yatış cos %8",tetik kilitli
+31.416666666666668,red,SHOOTER,PUMP,PUMP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+31.5,blue,AGENT,HOLD,hold,0.2271,0.0315,0.0383,0.2023,0.007,0.047,0.0738,0.1176,0.0928,0.1626,0.0,0,-1.0234,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0305,"düşman: menzil / düşmanın Rmax'ı %9, düşman: menzil / Rmax'ım %8, ben: yatış cos %8",tetik kilitli
+31.5,red,SHOOTER,PUMP,PUMP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+31.583333333333332,blue,AGENT,HOLD,hold,0.2271,0.0315,0.0383,0.2023,0.007,0.047,0.0738,0.1176,0.0928,0.1626,0.0,0,-1.0234,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0305,"düşman: menzil / düşmanın Rmax'ı %9, düşman: menzil / Rmax'ım %8, ben: yatış cos %8",tetik kilitli
+31.583333333333332,red,SHOOTER,PUMP,PUMP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+31.666666666666668,blue,AGENT,HOLD,hold,0.2271,0.0315,0.0383,0.2023,0.007,0.047,0.0738,0.1176,0.0928,0.1626,0.0,0,-1.0234,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0305,"düşman: menzil / düşmanın Rmax'ı %9, düşman: menzil / Rmax'ım %8, ben: yatış cos %8",tetik kilitli
+31.666666666666668,red,SHOOTER,PUMP,PUMP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+31.75,blue,AGENT,HOLD,hold,0.2271,0.0315,0.0383,0.2023,0.007,0.047,0.0738,0.1176,0.0928,0.1626,0.0,0,-1.0234,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0305,"düşman: menzil / düşmanın Rmax'ı %9, düşman: menzil / Rmax'ım %8, ben: yatış cos %8",tetik kilitli
+31.75,red,SHOOTER,PUMP,PUMP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+31.833333333333332,blue,AGENT,HOLD,hold,0.2271,0.0315,0.0383,0.2023,0.007,0.047,0.0738,0.1176,0.0928,0.1626,0.0,0,-1.0234,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0305,"düşman: menzil / düşmanın Rmax'ı %9, düşman: menzil / Rmax'ım %8, ben: yatış cos %8",tetik kilitli
+31.833333333333332,red,SHOOTER,PUMP,PUMP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+31.916666666666668,blue,AGENT,HOLD,hold,0.2271,0.0315,0.0383,0.2023,0.007,0.047,0.0738,0.1176,0.0928,0.1626,0.0,0,-1.0234,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0305,"düşman: menzil / düşmanın Rmax'ı %9, düşman: menzil / Rmax'ım %8, ben: yatış cos %8",tetik kilitli
+31.916666666666668,red,SHOOTER,PUMP,PUMP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+32.0,blue,AGENT,CRANK,crank sağ,0.2308,0.0345,0.0361,0.2352,0.008,0.0449,0.0749,0.1032,0.0929,0.1395,0.0,0,-0.9842,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0305,"düşman: ATA sin %14, füze 1 ATA sin %11, düşman: hız yönü sin %9",tetik kilitli
+32.0,red,SHOOTER,PUMP,PUMP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+32.083333333333336,blue,AGENT,CRANK,crank sağ,0.2308,0.0345,0.0361,0.2352,0.008,0.0449,0.0749,0.1032,0.0929,0.1395,0.0,0,-0.9842,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0305,"düşman: ATA sin %14, füze 1 ATA sin %11, düşman: hız yönü sin %9",tetik kilitli
+32.083333333333336,red,SHOOTER,PUMP,PUMP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+32.166666666666664,blue,AGENT,CRANK,crank sağ,0.2308,0.0345,0.0361,0.2352,0.008,0.0449,0.0749,0.1032,0.0929,0.1395,0.0,0,-0.9842,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0305,"düşman: ATA sin %14, füze 1 ATA sin %11, düşman: hız yönü sin %9",tetik kilitli
+32.166666666666664,red,SHOOTER,PUMP,PUMP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+32.25,blue,AGENT,CRANK,crank sağ,0.2308,0.0345,0.0361,0.2352,0.008,0.0449,0.0749,0.1032,0.0929,0.1395,0.0,0,-0.9842,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0305,"düşman: ATA sin %14, füze 1 ATA sin %11, düşman: hız yönü sin %9",tetik kilitli
+32.25,red,SHOOTER,PUMP,PUMP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+32.333333333333336,blue,AGENT,CRANK,crank sağ,0.2308,0.0345,0.0361,0.2352,0.008,0.0449,0.0749,0.1032,0.0929,0.1395,0.0,0,-0.9842,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0305,"düşman: ATA sin %14, füze 1 ATA sin %11, düşman: hız yönü sin %9",tetik kilitli
+32.333333333333336,red,SHOOTER,PUMP,PUMP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+32.416666666666664,blue,AGENT,CRANK,crank sağ,0.2308,0.0345,0.0361,0.2352,0.008,0.0449,0.0749,0.1032,0.0929,0.1395,0.0,0,-0.9842,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0305,"düşman: ATA sin %14, füze 1 ATA sin %11, düşman: hız yönü sin %9",tetik kilitli
+32.416666666666664,red,SHOOTER,PUMP,PUMP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+32.5,blue,AGENT,CRANK,crank sağ,0.2308,0.0345,0.0361,0.2352,0.008,0.0449,0.0749,0.1032,0.0929,0.1395,0.0,0,-0.9842,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0305,"düşman: ATA sin %14, füze 1 ATA sin %11, düşman: hız yönü sin %9",tetik kilitli
+32.5,red,SHOOTER,PUMP,PUMP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+32.583333333333336,blue,AGENT,CRANK,crank sağ,0.2308,0.0345,0.0361,0.2352,0.008,0.0449,0.0749,0.1032,0.0929,0.1395,0.0,0,-0.9842,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0305,"düşman: ATA sin %14, füze 1 ATA sin %11, düşman: hız yönü sin %9",tetik kilitli
+32.583333333333336,red,SHOOTER,PUMP,PUMP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+32.666666666666664,blue,AGENT,CRANK,crank sağ,0.2308,0.0345,0.0361,0.2352,0.008,0.0449,0.0749,0.1032,0.0929,0.1395,0.0,0,-0.9842,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0305,"düşman: ATA sin %14, füze 1 ATA sin %11, düşman: hız yönü sin %9",tetik kilitli
+32.666666666666664,red,SHOOTER,PUMP,PUMP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+32.75,blue,AGENT,CRANK,crank sağ,0.2308,0.0345,0.0361,0.2352,0.008,0.0449,0.0749,0.1032,0.0929,0.1395,0.0,0,-0.9842,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0305,"düşman: ATA sin %14, füze 1 ATA sin %11, düşman: hız yönü sin %9",tetik kilitli
+32.75,red,SHOOTER,PUMP,PUMP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+32.833333333333336,blue,AGENT,CRANK,crank sağ,0.2308,0.0345,0.0361,0.2352,0.008,0.0449,0.0749,0.1032,0.0929,0.1395,0.0,0,-0.9842,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0305,"düşman: ATA sin %14, füze 1 ATA sin %11, düşman: hız yönü sin %9",tetik kilitli
+32.833333333333336,red,SHOOTER,PUMP,PUMP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+32.916666666666664,blue,AGENT,CRANK,crank sağ,0.2308,0.0345,0.0361,0.2352,0.008,0.0449,0.0749,0.1032,0.0929,0.1395,0.0,0,-0.9842,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0305,"düşman: ATA sin %14, füze 1 ATA sin %11, düşman: hız yönü sin %9",tetik kilitli
+32.916666666666664,red,SHOOTER,PUMP,PUMP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+33.0,blue,AGENT,CRANK,crank sağ,0.2308,0.0345,0.0361,0.2352,0.008,0.0449,0.0749,0.1032,0.0929,0.1395,0.0,0,-0.9842,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0305,"düşman: ATA sin %14, füze 1 ATA sin %11, düşman: hız yönü sin %9",tetik kilitli
+33.0,red,SHOOTER,PUMP,PUMP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+33.083333333333336,blue,AGENT,CRANK,crank sağ,0.2308,0.0345,0.0361,0.2352,0.008,0.0449,0.0749,0.1032,0.0929,0.1395,0.0,0,-0.9842,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0305,"düşman: ATA sin %14, füze 1 ATA sin %11, düşman: hız yönü sin %9",tetik kilitli
+33.083333333333336,red,SHOOTER,PUMP,PUMP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+33.166666666666664,blue,AGENT,CRANK,crank sağ,0.2308,0.0345,0.0361,0.2352,0.008,0.0449,0.0749,0.1032,0.0929,0.1395,0.0,0,-0.9842,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0305,"düşman: ATA sin %14, füze 1 ATA sin %11, düşman: hız yönü sin %9",tetik kilitli
+33.166666666666664,red,SHOOTER,PUMP,PUMP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+33.25,blue,AGENT,CRANK,crank sağ,0.2308,0.0345,0.0361,0.2352,0.008,0.0449,0.0749,0.1032,0.0929,0.1395,0.0,0,-0.9842,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0305,"düşman: ATA sin %14, füze 1 ATA sin %11, düşman: hız yönü sin %9",tetik kilitli
+33.25,red,SHOOTER,PUMP,PUMP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+33.333333333333336,blue,AGENT,CRANK,crank sağ,0.2308,0.0345,0.0361,0.2352,0.008,0.0449,0.0749,0.1032,0.0929,0.1395,0.0,0,-0.9842,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0305,"düşman: ATA sin %14, füze 1 ATA sin %11, düşman: hız yönü sin %9",tetik kilitli
+33.333333333333336,red,SHOOTER,PUMP,PUMP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+33.416666666666664,blue,AGENT,CRANK,crank sağ,0.2308,0.0345,0.0361,0.2352,0.008,0.0449,0.0749,0.1032,0.0929,0.1395,0.0,0,-0.9842,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0305,"düşman: ATA sin %14, füze 1 ATA sin %11, düşman: hız yönü sin %9",tetik kilitli
+33.416666666666664,red,SHOOTER,PUMP,PUMP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+33.5,blue,AGENT,CRANK,crank sağ,0.2308,0.0345,0.0361,0.2352,0.008,0.0449,0.0749,0.1032,0.0929,0.1395,0.0,0,-0.9842,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0305,"düşman: ATA sin %14, füze 1 ATA sin %11, düşman: hız yönü sin %9",tetik kilitli
+33.5,red,SHOOTER,PUMP,PUMP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+33.583333333333336,blue,AGENT,CRANK,crank sağ,0.2308,0.0345,0.0361,0.2352,0.008,0.0449,0.0749,0.1032,0.0929,0.1395,0.0,0,-0.9842,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0305,"düşman: ATA sin %14, füze 1 ATA sin %11, düşman: hız yönü sin %9",tetik kilitli
+33.583333333333336,red,SHOOTER,PUMP,PUMP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+33.666666666666664,blue,AGENT,CRANK,crank sağ,0.2308,0.0345,0.0361,0.2352,0.008,0.0449,0.0749,0.1032,0.0929,0.1395,0.0,0,-0.9842,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0305,"düşman: ATA sin %14, füze 1 ATA sin %11, düşman: hız yönü sin %9",tetik kilitli
+33.666666666666664,red,SHOOTER,PUMP,PUMP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+33.75,blue,AGENT,CRANK,crank sağ,0.2308,0.0345,0.0361,0.2352,0.008,0.0449,0.0749,0.1032,0.0929,0.1395,0.0,0,-0.9842,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0305,"düşman: ATA sin %14, füze 1 ATA sin %11, düşman: hız yönü sin %9",tetik kilitli
+33.75,red,SHOOTER,PUMP,PUMP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+33.833333333333336,blue,AGENT,CRANK,crank sağ,0.2308,0.0345,0.0361,0.2352,0.008,0.0449,0.0749,0.1032,0.0929,0.1395,0.0,0,-0.9842,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0305,"düşman: ATA sin %14, füze 1 ATA sin %11, düşman: hız yönü sin %9",tetik kilitli
+33.833333333333336,red,SHOOTER,PUMP,PUMP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+33.916666666666664,blue,AGENT,CRANK,crank sağ,0.2308,0.0345,0.0361,0.2352,0.008,0.0449,0.0749,0.1032,0.0929,0.1395,0.0,0,-0.9842,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0305,"düşman: ATA sin %14, füze 1 ATA sin %11, düşman: hız yönü sin %9",tetik kilitli
+33.916666666666664,red,SHOOTER,PUMP,PUMP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+34.0,blue,AGENT,RECOMMIT,recommit sağ,0.1934,0.0487,0.0465,0.182,0.0063,0.0582,0.0366,0.0661,0.1488,0.2133,0.0,0,-1.0835,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0305,"düşman: hız yönü sin %14, düşman: menzil / Rmax'ım %10, füze 1 ATA sin %8",tetik kilitli
+34.0,red,SHOOTER,PUMP,PUMP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+34.083333333333336,blue,AGENT,RECOMMIT,recommit sağ,0.1934,0.0487,0.0465,0.182,0.0063,0.0582,0.0366,0.0661,0.1488,0.2133,0.0,0,-1.0835,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0305,"düşman: hız yönü sin %14, düşman: menzil / Rmax'ım %10, füze 1 ATA sin %8",tetik kilitli
+34.083333333333336,red,SHOOTER,PUMP,PUMP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+34.166666666666664,blue,AGENT,RECOMMIT,recommit sağ,0.1934,0.0487,0.0465,0.182,0.0063,0.0582,0.0366,0.0661,0.1488,0.2133,0.0,0,-1.0835,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0305,"düşman: hız yönü sin %14, düşman: menzil / Rmax'ım %10, füze 1 ATA sin %8",tetik kilitli
+34.166666666666664,red,SHOOTER,PUMP,PUMP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+34.25,blue,AGENT,RECOMMIT,recommit sağ,0.1934,0.0487,0.0465,0.182,0.0063,0.0582,0.0366,0.0661,0.1488,0.2133,0.0,0,-1.0835,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0305,"düşman: hız yönü sin %14, düşman: menzil / Rmax'ım %10, füze 1 ATA sin %8",tetik kilitli
+34.25,red,SHOOTER,PUMP,PUMP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+34.333333333333336,blue,AGENT,RECOMMIT,recommit sağ,0.1934,0.0487,0.0465,0.182,0.0063,0.0582,0.0366,0.0661,0.1488,0.2133,0.0,0,-1.0835,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0305,"düşman: hız yönü sin %14, düşman: menzil / Rmax'ım %10, füze 1 ATA sin %8",tetik kilitli
+34.333333333333336,red,SHOOTER,PUMP,PUMP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+34.416666666666664,blue,AGENT,RECOMMIT,recommit sağ,0.1934,0.0487,0.0465,0.182,0.0063,0.0582,0.0366,0.0661,0.1488,0.2133,0.0,0,-1.0835,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0305,"düşman: hız yönü sin %14, düşman: menzil / Rmax'ım %10, füze 1 ATA sin %8",tetik kilitli
+34.416666666666664,red,SHOOTER,PUMP,PUMP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+34.5,blue,AGENT,RECOMMIT,recommit sağ,0.1934,0.0487,0.0465,0.182,0.0063,0.0582,0.0366,0.0661,0.1488,0.2133,0.0,0,-1.0835,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0305,"düşman: hız yönü sin %14, düşman: menzil / Rmax'ım %10, füze 1 ATA sin %8",tetik kilitli
+34.5,red,SHOOTER,PUMP,PUMP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+34.583333333333336,blue,AGENT,RECOMMIT,recommit sağ,0.1934,0.0487,0.0465,0.182,0.0063,0.0582,0.0366,0.0661,0.1488,0.2133,0.0,0,-1.0835,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0305,"düşman: hız yönü sin %14, düşman: menzil / Rmax'ım %10, füze 1 ATA sin %8",tetik kilitli
+34.583333333333336,red,SHOOTER,PUMP,PUMP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+34.666666666666664,blue,AGENT,RECOMMIT,recommit sağ,0.1934,0.0487,0.0465,0.182,0.0063,0.0582,0.0366,0.0661,0.1488,0.2133,0.0,0,-1.0835,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0305,"düşman: hız yönü sin %14, düşman: menzil / Rmax'ım %10, füze 1 ATA sin %8",tetik kilitli
+34.666666666666664,red,SHOOTER,PUMP,PUMP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+34.75,blue,AGENT,RECOMMIT,recommit sağ,0.1934,0.0487,0.0465,0.182,0.0063,0.0582,0.0366,0.0661,0.1488,0.2133,0.0,0,-1.0835,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0305,"düşman: hız yönü sin %14, düşman: menzil / Rmax'ım %10, füze 1 ATA sin %8",tetik kilitli
+34.75,red,SHOOTER,PUMP,PUMP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+34.833333333333336,blue,AGENT,RECOMMIT,recommit sağ,0.1934,0.0487,0.0465,0.182,0.0063,0.0582,0.0366,0.0661,0.1488,0.2133,0.0,0,-1.0835,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0305,"düşman: hız yönü sin %14, düşman: menzil / Rmax'ım %10, füze 1 ATA sin %8",tetik kilitli
+34.833333333333336,red,SHOOTER,PUMP,PUMP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+34.916666666666664,blue,AGENT,RECOMMIT,recommit sağ,0.1934,0.0487,0.0465,0.182,0.0063,0.0582,0.0366,0.0661,0.1488,0.2133,0.0,0,-1.0835,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0305,"düşman: hız yönü sin %14, düşman: menzil / Rmax'ım %10, füze 1 ATA sin %8",tetik kilitli
+34.916666666666664,red,SHOOTER,PUMP,PUMP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+35.0,blue,AGENT,RECOMMIT,recommit sağ,0.1934,0.0487,0.0465,0.182,0.0063,0.0582,0.0366,0.0661,0.1488,0.2133,0.0,0,-1.0835,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0305,"düşman: hız yönü sin %14, düşman: menzil / Rmax'ım %10, füze 1 ATA sin %8",tetik kilitli
+35.0,red,SHOOTER,PUMP,PUMP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+35.083333333333336,blue,AGENT,RECOMMIT,recommit sağ,0.1934,0.0487,0.0465,0.182,0.0063,0.0582,0.0366,0.0661,0.1488,0.2133,0.0,0,-1.0835,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0305,"düşman: hız yönü sin %14, düşman: menzil / Rmax'ım %10, füze 1 ATA sin %8",tetik kilitli
+35.083333333333336,red,SHOOTER,PUMP,PUMP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+35.166666666666664,blue,AGENT,RECOMMIT,recommit sağ,0.1934,0.0487,0.0465,0.182,0.0063,0.0582,0.0366,0.0661,0.1488,0.2133,0.0,0,-1.0835,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0305,"düşman: hız yönü sin %14, düşman: menzil / Rmax'ım %10, füze 1 ATA sin %8",tetik kilitli
+35.166666666666664,red,SHOOTER,PUMP,PUMP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+35.25,blue,AGENT,RECOMMIT,recommit sağ,0.1934,0.0487,0.0465,0.182,0.0063,0.0582,0.0366,0.0661,0.1488,0.2133,0.0,0,-1.0835,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0305,"düşman: hız yönü sin %14, düşman: menzil / Rmax'ım %10, füze 1 ATA sin %8",tetik kilitli
+35.25,red,SHOOTER,PUMP,PUMP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+35.333333333333336,blue,AGENT,RECOMMIT,recommit sağ,0.1934,0.0487,0.0465,0.182,0.0063,0.0582,0.0366,0.0661,0.1488,0.2133,0.0,0,-1.0835,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0305,"düşman: hız yönü sin %14, düşman: menzil / Rmax'ım %10, füze 1 ATA sin %8",tetik kilitli
+35.333333333333336,red,SHOOTER,PUMP,PUMP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+35.416666666666664,blue,AGENT,RECOMMIT,recommit sağ,0.1934,0.0487,0.0465,0.182,0.0063,0.0582,0.0366,0.0661,0.1488,0.2133,0.0,0,-1.0835,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0305,"düşman: hız yönü sin %14, düşman: menzil / Rmax'ım %10, füze 1 ATA sin %8",tetik kilitli
+35.416666666666664,red,SHOOTER,PUMP,PUMP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+35.5,blue,AGENT,RECOMMIT,recommit sağ,0.1934,0.0487,0.0465,0.182,0.0063,0.0582,0.0366,0.0661,0.1488,0.2133,0.0,0,-1.0835,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0305,"düşman: hız yönü sin %14, düşman: menzil / Rmax'ım %10, füze 1 ATA sin %8",tetik kilitli
+35.5,red,SHOOTER,PUMP,PUMP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+35.583333333333336,blue,AGENT,RECOMMIT,recommit sağ,0.1934,0.0487,0.0465,0.182,0.0063,0.0582,0.0366,0.0661,0.1488,0.2133,0.0,0,-1.0835,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0305,"düşman: hız yönü sin %14, düşman: menzil / Rmax'ım %10, füze 1 ATA sin %8",tetik kilitli
+35.583333333333336,red,SHOOTER,PUMP,PUMP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+35.666666666666664,blue,AGENT,RECOMMIT,recommit sağ,0.1934,0.0487,0.0465,0.182,0.0063,0.0582,0.0366,0.0661,0.1488,0.2133,0.0,0,-1.0835,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0305,"düşman: hız yönü sin %14, düşman: menzil / Rmax'ım %10, füze 1 ATA sin %8",tetik kilitli
+35.666666666666664,red,SHOOTER,PUMP,PUMP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+35.75,blue,AGENT,RECOMMIT,recommit sağ,0.1934,0.0487,0.0465,0.182,0.0063,0.0582,0.0366,0.0661,0.1488,0.2133,0.0,0,-1.0835,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0305,"düşman: hız yönü sin %14, düşman: menzil / Rmax'ım %10, füze 1 ATA sin %8",tetik kilitli
+35.75,red,SHOOTER,PUMP,PUMP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+35.833333333333336,blue,AGENT,RECOMMIT,recommit sağ,0.1934,0.0487,0.0465,0.182,0.0063,0.0582,0.0366,0.0661,0.1488,0.2133,0.0,0,-1.0835,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0305,"düşman: hız yönü sin %14, düşman: menzil / Rmax'ım %10, füze 1 ATA sin %8",tetik kilitli
+35.833333333333336,red,SHOOTER,PUMP,PUMP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+35.916666666666664,blue,AGENT,RECOMMIT,recommit sağ,0.1934,0.0487,0.0465,0.182,0.0063,0.0582,0.0366,0.0661,0.1488,0.2133,0.0,0,-1.0835,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0305,"düşman: hız yönü sin %14, düşman: menzil / Rmax'ım %10, füze 1 ATA sin %8",tetik kilitli
+35.916666666666664,red,SHOOTER,PUMP,PUMP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+36.0,blue,AGENT,CRANK,crank sağ,0.1285,0.0492,0.0442,0.2187,0.005,0.0469,0.0512,0.1289,0.118,0.2094,0.0,0,-1.1869,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0305,"düşman: ATA sin %14, füze 1 ATA sin %13, füze 1 hız yönü sin %12",tetik kilitli
+36.0,red,SHOOTER,PUMP,PUMP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+36.083333333333336,blue,AGENT,CRANK,crank sağ,0.1285,0.0492,0.0442,0.2187,0.005,0.0469,0.0512,0.1289,0.118,0.2094,0.0,0,-1.1869,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0305,"düşman: ATA sin %14, füze 1 ATA sin %13, füze 1 hız yönü sin %12",tetik kilitli
+36.083333333333336,red,SHOOTER,PUMP,PUMP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+36.166666666666664,blue,AGENT,CRANK,crank sağ,0.1285,0.0492,0.0442,0.2187,0.005,0.0469,0.0512,0.1289,0.118,0.2094,0.0,0,-1.1869,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0305,"düşman: ATA sin %14, füze 1 ATA sin %13, füze 1 hız yönü sin %12",tetik kilitli
+36.166666666666664,red,SHOOTER,PUMP,PUMP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,

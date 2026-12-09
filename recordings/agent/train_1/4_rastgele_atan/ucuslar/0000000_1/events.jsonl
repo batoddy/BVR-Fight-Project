@@ -1,0 +1,6 @@
+{"seq": 1, "sim_time_s": 137.08333333333334, "agent": "blue", "type": "missile_launch_warning", "missile_id": "red/missile/0", "owner_id": "red"}
+{"seq": 2, "sim_time_s": 137.08333333333334, "agent": "red", "type": "launch_accepted", "request_id": null, "slot": 0, "target_id": "blue", "ammo": 0}
+{"seq": 3, "sim_time_s": 173.75, "agent": "blue", "type": "missile_active_warning", "missile_id": "red/missile/0"}
+{"seq": 4, "sim_time_s": 173.75, "agent": "red", "type": "missile_pitbull", "slot": 0, "ammo": 0}
+{"seq": 5, "sim_time_s": 199.58333333333334, "agent": "blue", "type": "hit_received", "missile_id": "red/missile/0", "health": 0}
+{"seq": 6, "sim_time_s": 199.58333333333334, "agent": "red", "type": "missile_hit", "slot": 0, "target_id": "blue", "ammo": 0}

@@ -1,0 +1,16 @@
+# 6. aşama, normal düşman: eğitim ayarları. Karar sayısı ilk koşu için tahmin; raporlara göre ayarlanacak.
+total_timesteps: 200000          # üst sınır; sınav early_stop_exams kez arka arkaya geçerse daha önce biter
+n_envs: 14                       # paralel eğitim ortamı = kullanılan çekirdek
+seed: 0                          # aynı tohum aynı eğitim
+# PPO ayarları (γ common.yaml'da: aşamalar arası sabit)
+learning_rate: 0.0003
+n_steps: 512                     # güncelleme başına 14 × 512 = 7168 karar
+batch_size: 256
+n_epochs: 10
+ent_coef: 0.01                   # keşif teşviki
+# izleme
+eval_interval_steps: 25000       # bu kadar kararda bir aşama + hedef sınavı
+early_stop_success: 1.0          # aşama sınavında bu başarı oranı ve üstü geçer sayılır
+early_stop_exams: 2              # arka arkaya bu kadar geçen sınav (0. karar hariç) → aşama biter
+checkpoint_interval_steps: 50000 # bu kadar kararda bir model modeller/ara/ altına saklanır
+record_exam_flights: true        # aşama sınavının uçuşları ucuslar/ altına kaydedilir (görüntüleyici)

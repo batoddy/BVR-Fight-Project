@@ -1,0 +1,10 @@
+{
+ "stage": "1_atis",
+ "timestep": 28672,
+ "total_timesteps": 25000,
+ "success_rate": 0.0,
+ "target_success_rate": 0.0,
+ "baseline_success_rate": 0.0,
+ "mean_reward": -1.1713333333333333,
+ "exam_count": 4
+}

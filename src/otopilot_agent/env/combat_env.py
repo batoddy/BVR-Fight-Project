@@ -9,7 +9,7 @@ Ajan ile ortam nasıl konuşur:
 
     gözlem = env.reset()
     döngü:
-        eylem = ağ(gözlem)                                   # ağ iki sayı seçer: [manevra 0..9, ateş 0 bekle / 1 şimdi at]
+        eylem = ağ(gözlem)                                   # ağ iki sayı seçer: [manevra 0..9, ateş 0 atma / 1 at]
         gözlem, ödül, bitti, kesildi, _ = env.step(eylem)    # ortam o manevrayı 2 s uçar, ateş emri varsa atar
         kütüphane bunları biriktirir, belli aralıklarla ağı günceller (öğrenme)
         bitti ya da kesildiyse: gözlem = env.reset()
@@ -30,13 +30,13 @@ from otopilot_agent.bridge.episode_runner import EpisodeRunner
 from otopilot_agent.bridge.episode_sampler import exam_episode, sample_episode
 from otopilot_agent.env import conditions
 from otopilot_agent.env import reward as rewards
-from otopilot_agent.env.actions import ACTION_COUNT, ACTION_NAMES, FIRE_CHOICE_COUNT, build_actions
+from otopilot_agent.env.actions import ACTION_COUNT, ACTION_NAMES, FIRE_CHOICE_COUNT, FIRE_INDEX, build_actions
 from otopilot_agent.env.observation import build_observation, observation_size
-from otopilot_agent.maneuvers import Notch
-from otopilot_agent.pilots import AgentPilot, NormalPilot
+from otopilot_agent.pilots import AgentPilot, NormalPilot, PilotDecision
 from otopilot_agent.settings import load_stage
 
-# Karşılaştırma pilotu (mavi, kurallı): Rmax'ın %70'inde atar, crank'le destekler, füze 30 s'ye gelince notch, sonra recommit.
+# Karşılaştırma pilotu (mavi, kurallı, rastgelesiz): Rmax'ın %70'inde atar, crank'le destekler, pitbull'da pump,
+# füze 30 s'ye gelince notch, sonra recommit (KIRMIZI_PILOT.md'deki normal pilot, sabit ayarlarla).
 BASELINE_FIRE_FRACTION = 0.7
 BASELINE_DEFENSE_TIME_S = 30.0
 
@@ -61,8 +61,8 @@ class CombatEnv(gym.Env):
 
     # common: common.yaml (settings.load_common). stage_name: eğitim bölümlerinin aşaması.
     # Ağın giriş ve çıkış boyu burada tanımlanır:
-    #   action_space      → [manevra 0..9, ateş 0 bekle / 1 şimdi at (tetik kilitliyken maskelenir)]
-    #   observation_space → 147 sayılık vektör (env/observation.py)
+    #   action_space      → [manevra 0..9, ateş 0 atma / 1 at (tetik kilitliyken maskelenir)]
+    #   observation_space → 200 sayılık vektör (6 füze yuvasıyla; env/observation.py)
     def __init__(self, common, stage_name):
         self.common = common
         self.stage = load_stage(stage_name)
@@ -76,14 +76,14 @@ class CombatEnv(gym.Env):
         self.blue_pilot = None                         # AgentPilot ya da karşılaştırma pilotu
         self.is_baseline = False
         self.last_action = None                        # son manevra numarası
-        self.last_fire = False                         # son adımda ateş emri
+        self.last_fire_request = False                 # son adımda "at" seçildi mi (gözleme girer)
         self.maneuver_counts = collections.Counter()   # bu bölümde manevra seçim sayıları (rapor)
         self.event_counts = None                       # son adım sonundaki olay sayımları (ödül)
         self.rewarded_launch_count = 0                 # ödülü verilmiş atış sayısı
         self.last_reward_parts = {}                    # son adımın ödül dökümü
         self.reward_totals = collections.Counter()     # bu bölümün ödül dökümü (kalem başına toplam)
         self.wez_ready_steps = 0                       # bu bölümde tetik açıkken geçen adım (hazır füze, WEZ, gimbal, cooldown)
-        self.wez_fire_requests = 0                     # bunların kaçında ajan "şimdi at" dedi
+        self.wez_fire_requests = 0                     # bunların kaçında ajan "at" dedi
         self.decision_insight = None                   # monitor'ün verdiği, sıradaki kararın iç bilgileri
         self.is_recording_insight = False
 
@@ -117,11 +117,16 @@ class CombatEnv(gym.Env):
 
     # Bir karar adımı: eylemi pilota ver → 2 s uç → ödül ve durum.
     def step(self, action):
-        self.apply_action(action)
+        is_fire_possible_before = (not self.is_baseline and self.blue_pilot.can_fire_now(self.agent_picture()))
+        self.apply_action(action, is_fire_possible_before)
+        if (is_fire_possible_before and self.last_fire_request):
+            self.wez_fire_requests += 1                # "at" kararı (ardışık onayda atış ikinci "at"ta olur)
         self.fly_decision_interval()
         reward = self.step_reward()
         is_terminated = conditions.is_terminated(self.runner, self.common, self.episode_stage.episode)
         is_truncated = conditions.is_truncated(self.runner, self.common, self.episode_stage.episode)
+        if ((is_terminated or is_truncated) and self.is_recording_insight):
+            self.record_episode_end()
         return self.observation(), reward, is_terminated, is_truncated, self.step_info()
 
     # Kayıt açıksa dosyaları kapatır. Yeni bölümden önce ve iş bitince çağrılır.
@@ -143,14 +148,16 @@ class CombatEnv(gym.Env):
 
     # Pilotları ve koşucuyu kurar, bölümün sayaçlarını sıfırlar.
     def start_episode(self, recording_path):
-        self.blue_pilot = AgentPilot(build_actions(), self.common.fire_cooldown_s)
+        self.blue_pilot = AgentPilot(build_actions(), self.common.fire_cooldown_s, self.common.fire_confirm_steps)
         if (self.is_baseline):
-            self.blue_pilot = NormalPilot(BASELINE_FIRE_FRACTION, Notch(), BASELINE_DEFENSE_TIME_S, crank_side=None)
+            self.blue_pilot = NormalPilot(np.random.default_rng(0), (BASELINE_FIRE_FRACTION, BASELINE_FIRE_FRACTION),
+                                          (BASELINE_DEFENSE_TIME_S, BASELINE_DEFENSE_TIME_S), notch_share=1.0,
+                                          press_share=0.0, crank_sides=(None,))
         pilots = {self.common.agent_id: self.blue_pilot, self.common.enemy_id: self.setup.enemy_pilot}
         insight_columns = INSIGHT_COLUMNS if (self.is_recording_insight) else ()
         self.runner = EpisodeRunner(self.setup.scenario, pilots, self.common.missile_slots, recording_path, insight_columns)
         self.last_action = None
-        self.last_fire = False
+        self.last_fire_request = False
         self.maneuver_counts = collections.Counter()
         self.event_counts = rewards.event_counts(self.runner, self.common)
         self.rewarded_launch_count = 0
@@ -160,18 +167,14 @@ class CombatEnv(gym.Env):
         self.wez_fire_requests = 0
         self.decision_insight = None
 
-    # Ağın eylemi [manevra, ateş] mavinin pilotuna verilir; ateş adımın ilk tick'inde bir kez denenir.
-    # Tetik açıkken (hazır füze, WEZ, gimbal, cooldown dolmuş) ajanın "at" deyip demediği sayılır (eğitimde WEZ ateş oranı).
-    # Karşılaştırma pilotu eylemi kullanmaz.
-    def apply_action(self, action):
+    # Ağın eylemi [manevra, ateş] mavinin pilotuna verilir; art arda fire_confirm_steps "at" olunca adımın ilk tick'inde
+    # tetik çekilir. Tetik açıkken başlayan adımlar sayılır (eğitimde WEZ ateş oranı). Karşılaştırma pilotu eylemi kullanmaz.
+    def apply_action(self, action, is_fire_possible=False):
         self.last_action = int(action[0])
-        self.last_fire = bool(action[1])
+        self.last_fire_request = (int(action[1]) == FIRE_INDEX)
         if (not self.is_baseline):
-            picture = self.agent_picture()
-            is_fire_possible = self.blue_pilot.can_fire_now(picture)
-            self.wez_ready_steps += is_fire_possible
-            self.wez_fire_requests += (is_fire_possible and self.last_fire)
-            self.blue_pilot.select(self.last_action, self.last_fire)
+            self.wez_ready_steps += int(is_fire_possible)
+            self.blue_pilot.select(self.last_action, int(action[1]))
             self.blue_pilot.insight = self.recorded_insight()
             self.maneuver_counts[ACTION_NAMES[self.last_action]] += 1
 
@@ -186,6 +189,16 @@ class CombatEnv(gym.Env):
             insight["agent_step_reward"] = round(sum(self.last_reward_parts.values()), 4)
             insight["agent_return"] = round(sum(self.reward_totals.values()), 4)
         return insight
+
+    # Bölüm sonu satırı (yalnız kayıtlı sınav uçuşunda). Karar satırları bir önceki adımın ödülünü taşıdığı için son adımın
+    # ödülü (vurma, vuramama, vurulma) başka hiçbir satıra girmez; burada son ölçüm anına yazılır.
+    # Olasılıklar ve beklenti son kararınkidir; ödül dökümü son adımın, toplam bölümün tamamı.
+    def record_episode_end(self):
+        outcome = conditions.episode_outcome(self.runner, self.common, self.episode_stage.episode)
+        _, maneuver = self.blue_pilot.actions[self.blue_pilot.action]
+        decision = PilotDecision(None, state="AGENT", phase=maneuver.phase, decision=f"BÖLÜM SONU: {outcome}",
+                                 insight=self.recorded_insight())
+        self.runner.record_episode_end(self.common.agent_id, decision)
 
     # decision_ticks kadar (2 s) uçar, bölüm biterse erken durur.
     def fly_decision_interval(self):
@@ -229,7 +242,7 @@ class CombatEnv(gym.Env):
                 cooldown_fraction = self.blue_pilot.cooldown_remaining_s(picture.time_s) / self.common.fire_cooldown_s
             can_fire_now = self.blue_pilot.can_fire_now(picture)
         time_fraction = self.runner.session.time_s / self.episode_stage.episode.fire_time_limit_s
-        observation = build_observation(picture, self.last_action, self.last_fire, ACTION_COUNT,
+        observation = build_observation(picture, self.last_action, ACTION_COUNT,
                                         is_maneuver_satisfied, time_fraction, cooldown_fraction, can_fire_now)
         return observation
 
@@ -239,7 +252,7 @@ class CombatEnv(gym.Env):
         if (self.is_episode_over()):
             picture = self.agent_picture()
             outcome = conditions.episode_outcome(self.runner, self.common, self.episode_stage.episode)
-            info.update(is_success=(outcome in ("kaçtı", "düşürdü")),
+            info.update(is_success=(outcome in self.episode_stage.episode.success_outcomes),
                         outcome=outcome,
                         stage=self.episode_stage.name,
                         start_range_nm=self.setup.start_range_nm,

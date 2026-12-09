@@ -1,18 +1,19 @@
-"""6. aşama, normal düşman: kırmızı yaklaşır, Rmax'ının %f'sinde atar, crank'le füzesini destekler,
-mavinin füzesi T saniyeye gelince notch ya da drag yapar, tehdit geçince recommit."""
-from otopilot_agent.maneuvers import LEFT, RIGHT, Drag, Notch
+"""6. aşama, normal düşman: kırmızı yaklaşır, atar, pitbull'a kadar crank'le destekler, sonra pump ya da baskı;
+mavinin füzesine notch ya da drag, sonra recommit ve yeniden atış (2-3 füze).
+Davranış: KIRMIZI_PILOT.md."""
+from otopilot_agent.maneuvers import Notch
 from otopilot_agent.pilots import NormalPilot
 
-FIRE_FRACTION_BAND = (0.5, 0.9)      # atış felsefesi: Rmax'ın bu oranında atar (Dantas 2022 yaklaşımı)
+FIRE_FRACTION_BAND = (0.5, 0.9)      # atış felsefesi: Rmax'ın bu oranında atar (Dantas 2022 yaklaşımı); her atışta yeniden seçilir
 DEFENSE_TIME_BAND_S = (20.0, 40.0)   # mavinin füzesinin varmasına bu kadar kala savunur (tasarım tercihi, kaynaksız)
+NOTCH_SHARE = 0.5                    # savunmanın notch olma olasılığı (kalanı drag)
+PRESS_SHARE = 0.3                    # pitbull'da pump yerine baskıya devam etme olasılığı
 
 
-# Normal düşman. Atış oranı, savunma türü ve zamanı, crank tarafı her bölümde rastgele: ajan tek bir düşmanı ezberlemez.
+# Normal düşman. Atış oranı ve crank tarafı her atışta, savunma her gelen füzede, pump/baskı her pitbull'da rastgele:
+# ajan tek bir düşmanı ezberlemez. Füze sayısı episode.yaml enemy_missiles'tan.
 def enemy_pilot(rng):
-    fire_fraction = float(rng.uniform(*FIRE_FRACTION_BAND))
-    is_notch = (rng.random() < 0.5)
-    defense_time_s = float(rng.uniform(*DEFENSE_TIME_BAND_S))
-    pilot = NormalPilot(fire_fraction=fire_fraction, defense=Notch() if is_notch else Drag(), defense_time_s=defense_time_s,
-                        crank_side=LEFT if (rng.random() < 0.5) else RIGHT)
-    description = f"Rmax %{fire_fraction * 100:.0f}, {'notch' if is_notch else 'drag'} {defense_time_s:.0f} s"
+    pilot = NormalPilot(rng, FIRE_FRACTION_BAND, DEFENSE_TIME_BAND_S, NOTCH_SHARE, PRESS_SHARE)
+    description = (f"ilk atış Rmax %{pilot.fire_fraction * 100:.0f},"
+                   f" ilk savunma {'notch' if isinstance(pilot.defense, Notch) else 'drag'} {pilot.defense_time_s:.0f} s")
     return pilot, description

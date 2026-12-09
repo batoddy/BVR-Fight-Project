@@ -1,0 +1,10 @@
+{
+ "stage": "3_savunma",
+ "timestep": 150528,
+ "total_timesteps": 150000,
+ "success_rate": 0.6666666666666666,
+ "target_success_rate": 0.3333333333333333,
+ "baseline_success_rate": 0.8333333333333334,
+ "mean_reward": 0.7438622283004982,
+ "exam_count": 8
+}

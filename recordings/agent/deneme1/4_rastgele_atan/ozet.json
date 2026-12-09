@@ -1,0 +1,10 @@
+{
+ "stage": "4_rastgele_atan",
+ "timestep": 301056,
+ "total_timesteps": 300000,
+ "success_rate": 1.0,
+ "target_success_rate": 0.8333333333333334,
+ "baseline_success_rate": 0.8333333333333334,
+ "mean_reward": 1.9418788747011366,
+ "exam_count": 8
+}

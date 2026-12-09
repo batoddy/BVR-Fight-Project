@@ -24,6 +24,9 @@ from simulator.vec3 import clip, norm3
 MODES = ("none", "datalink", "inertial", "seeker")   # kayıttaki guidance_mode değerleri; "seeker"e ilk geçiş = pitbull olayı
 
 NM2M = 1852.0
+REACQUIRE_MARGIN_DEG = 5.0   # kaybedilen hedef görüş alanı kenarının bu kadar içine girince yeniden yakalanır (tasarım tercihi)
+                             # Pay yokken hedef tam kenardayken güdümlü ve güdümsüz adımlar sırayla gelir: kilit her
+                             # fizik adımında kopup geri gelir (kayıtlarda uçuş başına yüzlerce olay, güdüm yarı yarıya).
 
 
 @dataclass
@@ -62,6 +65,7 @@ class Seeker:
 
         self._track = None          # son veri bağı paketi (konum, hız, zaman) — OPRF'teki son blep
         self._pitbull = False       # "sample" → "radar" geçişi yapıldı mı (geri dönüş yok)
+        self._is_lost = False       # pitbull sonrası hedef görüş alanından çıktı mı (yeniden yakalama payı uygulanır)
 
     @property
     def is_pitbull(self):
@@ -138,12 +142,18 @@ class Seeker:
 
         in_range = norm3(los) <= self.profile.seeker_range_nm * NM2M      # detect_range_curr_nm
         # FOV_check(me.hdg, me.pitch, ...): füzede AoA yok, burun = hız vektörü. seeker-field-deg / 2 = max_seeker_dev
-        in_fov = _angle_deg(np.asarray(missile.velocity, dtype=float), los) <= self.profile.seeker_field_deg / 2.0
+        # Hedef kaybedildiyse görüş alanı REACQUIRE_MARGIN_DEG daralır: kenarda kilit her adım gidip gelmez.
+        half_field_deg = self.profile.seeker_field_deg / 2.0
+        if self._is_lost:
+            half_field_deg -= REACQUIRE_MARGIN_DEG
+        in_fov = _angle_deg(np.asarray(missile.velocity, dtype=float), los) <= half_field_deg
 
         if not (in_range and in_fov):
-            # reaquire = true: güdüm bu adım yok, hedef görüş alanına dönerse yeniden yakalanır
+            # reaquire = true: güdüm bu adım yok, hedef görüş alanına (payıyla) dönerse yeniden yakalanır
+            self._is_lost = True
             self.mode = "none"
             return None
 
+        self._is_lost = False
         self.mode = "seeker"
         return TargetEstimate(tgt_pos.copy(), _ac_velocity(target).copy())

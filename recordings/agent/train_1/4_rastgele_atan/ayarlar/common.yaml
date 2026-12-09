@@ -1,0 +1,28 @@
+# Aşamalar arası sabit ayarlar. Bunlardan biri değişirse önceki aşamaların modelleri bu ayarla çalışmaz:
+# gözlem ve eylem boyu, karar aralığı ya da ödülün anlamı değişir.
+
+agent_id: blue                       # ajan (mavi)
+enemy_id: red                        # rakip (kırmızı); pilotu aşamanın pilot.py'sinden gelir
+missile_slots: 6                     # gözlemde her tarafın füze yuvası sayısı (kırmızı en çok 6 füze)
+decision_ticks: 24                   # karar aralığı: 24 × 1/12 s = 2 s
+fire_cooldown_s: 10.0                # iki atış arası en az bekleme süresi, s (salvo kilidi)
+gamma: 0.995                         # gelecekteki ödülün indirimi
+target_stage: 7_normal_dusman_genel  # hedef sınavı bu aşamanın düşmanına karşı uçulur (her sınavda)
+target_exam_flights: 12              # hedef sınavının uçuş sayısı
+
+# Ödül: doğru davranışa ödül, yanlışa ceza. Hesap: env/reward.py.
+reward:
+  hit: -2.0                          # mavi vuruldu (bölüm biter)
+  enemy_down: 2.0                    # kırmızı düştü
+  no_kill: -0.5                      # bölüm bittiğinde mavi sağ ama kırmızı düşmedi (süre ya da mühimmat bitti)
+  enemy_missile_missed: 0.05         # kırmızının füzesi ıskaladı (çok füzeli kırmızıya uyum)
+  launch: -0.15                      # her atış (en yakın mesafede bile boşa atış net kâr bırakmaz)
+  aligned_launch: 0.02               # |ATA| ≤ aligned_launch_ata_deg iken atış
+  misaligned_launch: -0.05           # |ATA| > aligned_launch_ata_deg iken atış
+  aligned_launch_ata_deg: 15.0
+  close_launch: 0.06                 # atış anında × (1 − menzil / Rmax): WEZ kenarında 0, dibinde 0.06
+  pitbull: 0.06                      # füzem pitbull'a girdi (füze başına bir kez)
+  datalink: 0.0                      # adım başı datalink ödülü kapalı (uzak atış süresini ödüllendirmemesi için)
+  datalink_lost: -0.25               # füzemin datalink'i pitbull'dan önce koptu (füze başına bir kez)
+  radar_off: -0.005                  # havada hiç füze yokken kırmızı radar gimbal'imin dışında, adım başı
+  idle_step: -0.002                  # havada hiç füze yokken adım başı pasiflik cezası (savunmada 0)

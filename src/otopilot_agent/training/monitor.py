@@ -5,7 +5,8 @@ Aşama başında, her eval_interval_steps kararda bir ve aşama sonunda (ExamCal
      her sınav birebir aynı uçuşlardır. record_exam_flights açıksa ucuslar/<karar>_<sıra>/ altına kaydedilir; kayıtta
      ajanın her kararının olasılıkları, beklentisi, ödül dökümü ve en etkili girdileri de vardır (görüntüleyici "Ajan").
   2. Hedef sınavı: son hedefin (common.yaml → target_stage) düşmanına karşı target_exam_flights uçuş.
-  Sınav %100 deterministiktir (zar yok): manevra en olası seçenek, ateş ise tetik açıkken P(at) > %50 ise atılır.
+  Sınav %100 deterministiktir (zar yok): manevra en olası seçenek, ateş ise tetik açıkken P(at) > %50 ise "at" denir
+  (ardışık onay: art arda fire_confirm_steps "at" olunca füze çıkar, common.yaml).
   Aşama sınavının ortalama ödülü öncekilerden iyiyse model modeller/best_model.zip olarak saklanır.
   Aşama sınavında kararların girdilere duyarlılığı toplanır (insight.py).
   3. rapor.txt, rapor.html (grafikli, report_html.py) ve deneyin rapor.html'i baştan yazılır; degerlendirme.csv'ye
@@ -54,17 +55,24 @@ class ExamCallback(BaseCallback):
         self.last_exam_timestep = None
         self.best_mean_reward = -math.inf
         self.best_model_timestep = None
+        self.passed_exam_count = 0             # arka arkaya early_stop_success'i geçen aşama sınavı (0. karar hariç)
 
     # Aşama başı sınavı: eğitimden önceki durum (yeni aşamanın düşmanı kayıttan hemen görülür).
     def _on_training_start(self):
         self.run_exams()
         self.next_exam_timestep = self.stage.training.eval_interval_steps
 
+    # False dönerse eğitim durur (erken bitirme): aşama sınavı early_stop_exams kez arka arkaya eşiği geçti.
     def _on_step(self):
+        is_continuing = True
         if (self.num_timesteps >= self.next_exam_timestep):
             self.run_exams()
             self.next_exam_timestep += self.stage.training.eval_interval_steps
-        return True
+            if (self.passed_exam_count >= self.stage.training.early_stop_exams):
+                print(f"Erken bitirme: {self.stage.name} aşama sınavı {self.passed_exam_count} kez arka arkaya"
+                      f" %{self.stage.training.early_stop_success * 100:.0f} ve üstü ({self.num_timesteps}. karar)")
+                is_continuing = False
+        return is_continuing
 
     # Aşama sonu sınavı: son model (son sınav tam sonda yapılmadıysa).
     def _on_training_end(self):
@@ -78,12 +86,19 @@ class ExamCallback(BaseCallback):
             recording_directory = self.stage_directory / "ucuslar"
         stage_flights = exam_flights(self.stage.name, self.stage.episode.exam_flights, recording_directory,
                                      f"{self.num_timesteps:07d}")   # tam karar sayısı: aşama sonu sınavı da ayrı klasör alır
-        target_flights = exam_flights(self.common.target_stage, self.common.target_exam_flights)
         importance = ImportanceCollector(self.common.missile_slots)
         stage_results, fire_probabilities = run_exam(self.exam_envs, stage_flights, self.common, self.model, importance)
-        target_results, _ = run_exam(self.exam_envs, target_flights, self.common, self.model)
+        # Aşama hedefin kendisiyse iki sınav aynı uçuşlardır (sabit tohum): hedef sınavı ayrıca koşulmaz.
+        is_target_stage = (self.stage.name == self.common.target_stage
+                           and self.stage.episode.exam_flights == self.common.target_exam_flights)
+        target_results = stage_results
+        if (not is_target_stage):
+            target_flights = exam_flights(self.common.target_stage, self.common.target_exam_flights)
+            target_results, _ = run_exam(self.exam_envs, target_flights, self.common, self.model)
         stage_summary = exam_summary(stage_results)
         target_summary = exam_summary(target_results)
+        is_passed = (stage_summary["success_rate"] >= self.stage.training.early_stop_success)
+        self.passed_exam_count = (self.passed_exam_count + 1) if (is_passed and self.num_timesteps > 0) else 0
         if (stage_summary["mean_reward"] > self.best_mean_reward):
             self.best_mean_reward = stage_summary["mean_reward"]
             self.best_model_timestep = self.num_timesteps
@@ -94,13 +109,16 @@ class ExamCallback(BaseCallback):
                                    wez_fire_probability=mean_or_none(fire_probabilities["wez"]),
                                    good_fire_probability=mean_or_none(fire_probabilities["iyi"]),
                                    early_fire_probability=mean_or_none(fire_probabilities["erken"]),
+                                   peak_fire_probability=mean_or_none(fire_probabilities["tepe"]),
                                    importance=importance_summary))
         self.log_exam(stage_summary, target_summary, importance_summary)
         write_report_text(self.stage_directory / "rapor.txt", self.stage, self.common, self.exam_rows,
                           self.baseline_summary, self.best_model_timestep)
         append_exam_csv(self.stage_directory / "degerlendirme.csv", self.num_timesteps, "aşama", stage_results)
-        append_exam_csv(self.stage_directory / "degerlendirme.csv", self.num_timesteps, "hedef", target_results)
-        latest_flights = ([("aşama", result) for result in stage_results] + [("hedef", result) for result in target_results])
+        latest_flights = [("aşama", result) for result in stage_results]
+        if (not is_target_stage):
+            append_exam_csv(self.stage_directory / "degerlendirme.csv", self.num_timesteps, "hedef", target_results)
+            latest_flights += [("hedef", result) for result in target_results]
         write_stage_html(self.stage_directory / "rapor.html", self.stage, self.common, self.exam_rows,
                          self.baseline_summary, self.best_model_timestep, latest_flights)
         write_experiment_html(self.stage_directory.parent)
@@ -174,9 +192,9 @@ def exam_flights(stage_name, flight_count, recording_directory=None, recording_p
 
 # Uçuşları sınav ortamlarına dağıtır (ortam i → uçuş i), hepsi bitene kadar uçurur. model None: karşılaştırma pilotu
 # (eylem kullanılmaz). Her adımda ajanın iç bilgileri hesaplanır: manevra en olası seçenek, ateş deterministik
-# (tetik açıkken P(at) > %50 ise atar); kayıtlı uçuşa kararın bilgileri gönderilir; importance verilirse önem toplanır.
-# Dönüş: uçuşların bölüm sonu bilgisi (+ toplam ödül) ve ateş olasılıklarının grupları (fire_probability_groups).
-# Fazla ortamlar eğitim bölümü uçar, sonuçları alınmaz.
+# (tetik açıkken P(at) > %50 ise "at" der; atış ardışık onayla); kayıtlı uçuşa kararın bilgileri gönderilir; importance verilirse önem toplanır.
+# Dönüş: uçuşların bölüm sonu bilgisi (+ toplam ödül) ve ateş olasılıklarının grupları (fire_probability_groups;
+# "tepe": tetiğin açıldığı her uçuşta en yüksek P(at), kararın keskinliği). Fazla ortamlar eğitim bölümü uçar, sonuçları alınmaz.
 def run_exam(exam_envs, flights, common, model=None, importance=None):
     env_count = exam_envs.num_envs
     for env_index in range(env_count):
@@ -190,16 +208,20 @@ def run_exam(exam_envs, flights, common, model=None, importance=None):
     total_rewards = np.zeros(env_count)
     results = [None] * len(flights)
     fire_probabilities = {group: [] for group in FIRE_PROBABILITY_GROUPS}
+    peak_fire_probabilities = np.full(env_count, -1.0)   # uçuş başına tetik açıkken en yüksek P(at); -1: tetik hiç açılmadı
     while is_flying.any():
         actions = np.zeros((env_count, 2), dtype=np.int64)
         if (model is not None):
             insights = decision_insights(model, observations)
             can_fire_mask = fire_possible_rows(observations)
-            fire_requests = (insights["fire_probability"] > 0.5).astype(np.int64)
+            fire_requests = insights["fire_request"]
             actions = np.stack([insights["maneuver_probabilities"].argmax(axis=1), fire_requests], axis=1)
             groups = fire_probability_groups(observations, insights["fire_probability"], is_flying, common)
             for group, values in groups.items():
                 fire_probabilities[group] += values
+            is_trigger_open = (is_flying & can_fire_mask)
+            peak_fire_probabilities[is_trigger_open] = np.maximum(peak_fire_probabilities[is_trigger_open],
+                                                                  insights["fire_probability"][is_trigger_open])
             if (importance is not None):
                 importance.add(insights, is_flying, can_fire_mask)
             for env_index in np.flatnonzero(is_flying & is_recorded):
@@ -211,6 +233,7 @@ def run_exam(exam_envs, flights, common, model=None, importance=None):
         for env_index in np.flatnonzero(is_flying & dones):
             results[env_index] = dict(infos[env_index], reward=float(total_rewards[env_index]))
             is_flying[env_index] = False
+    fire_probabilities["tepe"] = [float(peak) for peak in peak_fire_probabilities[:len(flights)] if (peak >= 0.0)]
     return results, fire_probabilities
 
 
@@ -252,7 +275,7 @@ def exam_summary(results):
     maneuver_total = max(sum(all_maneuvers.values()), 1)
     summary = dict(escaped=outcomes["kaçtı"], shot_down=outcomes["düşürdü"], hit=outcomes["vuruldu"],
                    no_fire=outcomes["atış yok"],
-                   success_rate=(outcomes["kaçtı"] + outcomes["düşürdü"]) / flight_count,
+                   success_rate=sum(result["is_success"] for result in results) / flight_count,
                    mean_reward=sum(result["reward"] for result in results) / flight_count,
                    mean_duration_s=sum(result["time_s"] for result in results) / flight_count,
                    launch_count=launch_count,
@@ -280,7 +303,7 @@ def band_success_rates(results, start_range_band_nm):
                             or (is_last_band and result["start_range_nm"] == edges_nm[-1])]
             rate = None
             if (band_results):
-                rate = sum(result["outcome"] in ("kaçtı", "düşürdü") for result in band_results) / len(band_results)
+                rate = sum(result["is_success"] for result in band_results) / len(band_results)
             rates.append(rate)
     return rates
 
@@ -313,7 +336,7 @@ def write_report_text(path, stage, common, exam_rows, baseline_summary, best_mod
              "Grafikli hâli: rapor.html",
              "",
              f"   karar  kaçtı düşürdü vuruldu atış_yok  başarı   ödül | {band_titles} |"
-             f" atış Rmax_oranı pitbull vuruş | P(at) WEZ   iyi erken | ort. süre | hedef | en çok seçilen",
+             f" atış Rmax_oranı pitbull vuruş | P(at) WEZ   iyi erken  tepe | ort. süre | hedef | en çok seçilen",
              "-" * 160]
     for row in exam_rows:
         summary = row["stage"]
@@ -323,7 +346,8 @@ def write_report_text(path, stage, common, exam_rows, baseline_summary, best_mod
                      f" | {band_texts}    | {summary['launch_count']:4d} {ratio_text(summary['mean_launch_ratio']):>10}"
                      f" {percent_text(summary['pitbull_rate']):>7} {percent_text(summary['hit_rate']):>5}"
                      f" | {probability_text(row['wez_fire_probability']):>9} {probability_text(row['good_fire_probability']):>5}"
-                     f" {probability_text(row['early_fire_probability']):>5} | {summary['mean_duration_s']:7.0f} s"
+                     f" {probability_text(row['early_fire_probability']):>5} {probability_text(row['peak_fire_probability']):>5}"
+                     f" | {summary['mean_duration_s']:7.0f} s"
                      f" | {percent_text(row['target']['success_rate']):>5} | {summary['top_maneuvers']}")
     last_row = exam_rows[-1]
     best_text = "henüz yok" if (best_model_timestep is None) else f"{best_model_timestep}. karar (modeller/best_model.zip)"
@@ -348,13 +372,15 @@ def write_report_text(path, stage, common, exam_rows, baseline_summary, best_mod
               "  düşürdü    = kırmızı düştü, mavi sağ",
               "  vuruldu    = mavi düştü (kırmızı da düşmüş olabilir)",
               "  atış_yok   = kırmızı atmadı (füzesi yok ya da süre doldu)",
-              "  başarı     = (kaçtı + düşürdü) / uçuş;  ödül = uçuş başına ortalama toplam ödül",
+              "  başarı     = episode.yaml success_outcomes'taki sonuçlar / uçuş;  ödül = uçuş başına ortalama toplam ödül",
               "  menzil bantları = o başlangıç menzilinden yapılan uçuşlarda başarı",
               "  atış       = mavinin attığı füze sayısı;  Rmax_oranı = atış anında menzil / Rmax ortalaması (1 WEZ kenarı)",
               "  pitbull, vuruş = atılan füzelerin pitbull'a giren ve vuran oranı",
               "  P(at)      = ajanın tetik açıkken adım başı ateş olasılığı (WEZ + gimbal + hazır füze + 10 s bekleme dolmuş).",
               "               WEZ: tetik açık tüm adımlar;  iyi: |ATA| ≤ 15° ve menzil/Rmax ≤ 0.7;",
-              "               erken: menzil/Rmax > 0.85 ya da |ATA| > 15°. Sınav deterministiktir: P(at) > %50 ise atar.",
+              "               erken: menzil/Rmax > 0.85 ya da |ATA| > 15°. Sınav deterministiktir: P(at) > %50 ise 'at' der, art arda onaylanınca atar.",
+              "               tepe: uçuştaki en yüksek P(at), uçuşların ortalaması = kararın keskinliği.",
+              "               %90 üstü: model ne zaman atacağına karar vermiş; %50 civarı: kararsız; %50 altı: sınavda hiç atmaz.",
               "  hedef      = hedef sınavında başarı (son hedefin düşmanına karşı); karşılaştırma pilotu çıtadır",
               "  en çok seçilen = sınavın tüm kararları içinde manevraların payı",
               "Uçuş uçuş: degerlendirme.csv. Eğriler: .venv\\Scripts\\tensorboard.exe --logdir recordings\\agent"]

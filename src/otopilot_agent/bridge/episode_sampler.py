@@ -42,6 +42,11 @@ def sample_episode(stage, common, rng, start_range_nm=None):
     set_from_band(agent_spawn, "vel", episode.agent_speed_kt, METERS_PER_SECOND_PER_KT, rng)
     set_from_band(enemy_spawn, "vel", episode.enemy_speed_kt, METERS_PER_SECOND_PER_KT, rng)
     enemy_pilot, enemy_description = stage.enemy_pilot(rng)
+    if (episode.enemy_missiles is not None):
+        enemy_ammo = scenario["agents"][common.enemy_id]["ammo"]
+        missile_count = int(rng.integers(episode.enemy_missiles[0], episode.enemy_missiles[1] + 1))
+        enemy_ammo[next(iter(enemy_ammo))] = missile_count                       # senaryodaki tek füze tipinin sayısı
+        enemy_description = f"{enemy_description}, {missile_count} füze"
     setup = EpisodeSetup(stage.name, scenario, enemy_pilot, start_range_nm, enemy_description)
     return setup
 

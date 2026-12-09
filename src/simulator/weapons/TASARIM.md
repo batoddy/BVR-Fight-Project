@@ -36,7 +36,7 @@ Kural: her sayı kaynaklı; kaynak yoksa "geçici + gerekçe" ve raporlanır.
 | Veri bağı | Atan uçak hedefi radar görüş bölgesinde tutuyorsa (gövde ekseninden ±60° azimut ve yükseklik) füze hedefin gerçek konumunu ve hızını alır | OPRF `apg-68.nas` field of regard ±60°; `missile-code.nas` `guidance == "sample"` |
 | Tahmin | Ölçüm yoksa son ölçüm + hız × geçen süre; irtifa son değerde | `missile-code.nas` `guide()` dead-reckon |
 | Pitbull | Füzenin tahmin ettiği hedef konumuna mesafe < 10 NM → kendi arayıcısı | `station-manager.nas` AIM-120 |
-| Arayıcı | Hedef füze ekseninden ±67.5° (toplam 135°) ve 38.8 NM içinde → gerçek hedef konumu; değilse güdüm yok, yeniden yakalamayı dener | `f16-payload.xml` seeker-field-deg, max-fire-range-nm (detect-range tanımsız) |
+| Arayıcı | Hedef füze ekseninden ±67.5° (toplam 135°) ve 38.8 NM içinde → gerçek hedef konumu; değilse güdüm yok, yeniden yakalamayı dener; kaybedilen hedef ±62.5°'ye (5° pay) dönünce yakalanır | `f16-payload.xml` seeker-field-deg, max-fire-range-nm (detect-range tanımsız); 5° pay tasarım tercihi (kenarda kilit her adım gidip geliyordu) |
 | Notch | Arayıcıda yok (karar 2026-11-12) | — |
 | Güdüm yasası | PN, sabit N (OPRF varsayılanı; kodda doğrula) + yerçekimi telafisi | `missile-code.nas` `proportionality-constant` |
 | Loft | Yok (OPRF AIM-120 loft-altitude = 0) | `f16-payload.xml` |

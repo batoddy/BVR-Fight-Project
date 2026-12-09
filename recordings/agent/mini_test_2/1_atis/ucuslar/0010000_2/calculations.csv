@@ -1,0 +1,817 @@
+time_s,id,state,phase,decision,agent_prob_hold,agent_prob_pure pursuit,agent_prob_crank sol,agent_prob_crank sağ,agent_prob_notch sol,agent_prob_notch sağ,agent_prob_drag,agent_prob_out,agent_prob_recommit sol,agent_prob_recommit sağ,agent_fire_prob,agent_fire_request,agent_value,agent_reward_vurulma,agent_reward_vurma,agent_reward_vuramama,agent_reward_düşman ıskası,agent_reward_pitbull,agent_reward_datalink kopması,agent_reward_atış,agent_reward_atış açısı,agent_reward_yakın atış,agent_reward_datalink,agent_reward_radar,agent_reward_pasif,agent_step_reward,agent_return,agent_maneuver_inputs_text,agent_fire_inputs_text
+0.0,blue,AGENT,RECOMMIT,recommit sağ,0.1083,0.0885,0.0999,0.0858,0.1014,0.0865,0.0847,0.0914,0.0904,0.1629,0.6303,1,0.4273,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0,0,"füzem 3 hazır %12, füzem 1 hazır %11, füzem 2 hazır %9","füzem 2 hazır %14, füzem 1 hazır %12, düşman: WEZ'imde %10"
+0.0,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+0.08333333333333333,blue,AGENT,RECOMMIT,recommit sağ,0.1083,0.0885,0.0999,0.0858,0.1014,0.0865,0.0847,0.0914,0.0904,0.1629,0.6303,1,0.4273,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0,0,"füzem 3 hazır %12, füzem 1 hazır %11, füzem 2 hazır %9","füzem 2 hazır %14, füzem 1 hazır %12, düşman: WEZ'imde %10"
+0.08333333333333333,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+0.16666666666666666,blue,AGENT,RECOMMIT,recommit sağ,0.1083,0.0885,0.0999,0.0858,0.1014,0.0865,0.0847,0.0914,0.0904,0.1629,0.6303,1,0.4273,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0,0,"füzem 3 hazır %12, füzem 1 hazır %11, füzem 2 hazır %9","füzem 2 hazır %14, füzem 1 hazır %12, düşman: WEZ'imde %10"
+0.16666666666666666,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+0.25,blue,AGENT,RECOMMIT,recommit sağ,0.1083,0.0885,0.0999,0.0858,0.1014,0.0865,0.0847,0.0914,0.0904,0.1629,0.6303,1,0.4273,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0,0,"füzem 3 hazır %12, füzem 1 hazır %11, füzem 2 hazır %9","füzem 2 hazır %14, füzem 1 hazır %12, düşman: WEZ'imde %10"
+0.25,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+0.3333333333333333,blue,AGENT,RECOMMIT,recommit sağ,0.1083,0.0885,0.0999,0.0858,0.1014,0.0865,0.0847,0.0914,0.0904,0.1629,0.6303,1,0.4273,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0,0,"füzem 3 hazır %12, füzem 1 hazır %11, füzem 2 hazır %9","füzem 2 hazır %14, füzem 1 hazır %12, düşman: WEZ'imde %10"
+0.3333333333333333,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+0.4166666666666667,blue,AGENT,RECOMMIT,recommit sağ,0.1083,0.0885,0.0999,0.0858,0.1014,0.0865,0.0847,0.0914,0.0904,0.1629,0.6303,1,0.4273,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0,0,"füzem 3 hazır %12, füzem 1 hazır %11, füzem 2 hazır %9","füzem 2 hazır %14, füzem 1 hazır %12, düşman: WEZ'imde %10"
+0.4166666666666667,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+0.5,blue,AGENT,RECOMMIT,recommit sağ,0.1083,0.0885,0.0999,0.0858,0.1014,0.0865,0.0847,0.0914,0.0904,0.1629,0.6303,1,0.4273,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0,0,"füzem 3 hazır %12, füzem 1 hazır %11, füzem 2 hazır %9","füzem 2 hazır %14, füzem 1 hazır %12, düşman: WEZ'imde %10"
+0.5,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+0.5833333333333334,blue,AGENT,RECOMMIT,recommit sağ,0.1083,0.0885,0.0999,0.0858,0.1014,0.0865,0.0847,0.0914,0.0904,0.1629,0.6303,1,0.4273,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0,0,"füzem 3 hazır %12, füzem 1 hazır %11, füzem 2 hazır %9","füzem 2 hazır %14, füzem 1 hazır %12, düşman: WEZ'imde %10"
+0.5833333333333334,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+0.6666666666666666,blue,AGENT,RECOMMIT,recommit sağ,0.1083,0.0885,0.0999,0.0858,0.1014,0.0865,0.0847,0.0914,0.0904,0.1629,0.6303,1,0.4273,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0,0,"füzem 3 hazır %12, füzem 1 hazır %11, füzem 2 hazır %9","füzem 2 hazır %14, füzem 1 hazır %12, düşman: WEZ'imde %10"
+0.6666666666666666,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+0.75,blue,AGENT,RECOMMIT,recommit sağ,0.1083,0.0885,0.0999,0.0858,0.1014,0.0865,0.0847,0.0914,0.0904,0.1629,0.6303,1,0.4273,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0,0,"füzem 3 hazır %12, füzem 1 hazır %11, füzem 2 hazır %9","füzem 2 hazır %14, füzem 1 hazır %12, düşman: WEZ'imde %10"
+0.75,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+0.8333333333333334,blue,AGENT,RECOMMIT,recommit sağ,0.1083,0.0885,0.0999,0.0858,0.1014,0.0865,0.0847,0.0914,0.0904,0.1629,0.6303,1,0.4273,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0,0,"füzem 3 hazır %12, füzem 1 hazır %11, füzem 2 hazır %9","füzem 2 hazır %14, füzem 1 hazır %12, düşman: WEZ'imde %10"
+0.8333333333333334,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+0.9166666666666666,blue,AGENT,RECOMMIT,recommit sağ,0.1083,0.0885,0.0999,0.0858,0.1014,0.0865,0.0847,0.0914,0.0904,0.1629,0.6303,1,0.4273,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0,0,"füzem 3 hazır %12, füzem 1 hazır %11, füzem 2 hazır %9","füzem 2 hazır %14, füzem 1 hazır %12, düşman: WEZ'imde %10"
+0.9166666666666666,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+1.0,blue,AGENT,RECOMMIT,recommit sağ,0.1083,0.0885,0.0999,0.0858,0.1014,0.0865,0.0847,0.0914,0.0904,0.1629,0.6303,1,0.4273,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0,0,"füzem 3 hazır %12, füzem 1 hazır %11, füzem 2 hazır %9","füzem 2 hazır %14, füzem 1 hazır %12, düşman: WEZ'imde %10"
+1.0,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+1.0833333333333333,blue,AGENT,RECOMMIT,recommit sağ,0.1083,0.0885,0.0999,0.0858,0.1014,0.0865,0.0847,0.0914,0.0904,0.1629,0.6303,1,0.4273,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0,0,"füzem 3 hazır %12, füzem 1 hazır %11, füzem 2 hazır %9","füzem 2 hazır %14, füzem 1 hazır %12, düşman: WEZ'imde %10"
+1.0833333333333333,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+1.1666666666666667,blue,AGENT,RECOMMIT,recommit sağ,0.1083,0.0885,0.0999,0.0858,0.1014,0.0865,0.0847,0.0914,0.0904,0.1629,0.6303,1,0.4273,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0,0,"füzem 3 hazır %12, füzem 1 hazır %11, füzem 2 hazır %9","füzem 2 hazır %14, füzem 1 hazır %12, düşman: WEZ'imde %10"
+1.1666666666666667,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+1.25,blue,AGENT,RECOMMIT,recommit sağ,0.1083,0.0885,0.0999,0.0858,0.1014,0.0865,0.0847,0.0914,0.0904,0.1629,0.6303,1,0.4273,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0,0,"füzem 3 hazır %12, füzem 1 hazır %11, füzem 2 hazır %9","füzem 2 hazır %14, füzem 1 hazır %12, düşman: WEZ'imde %10"
+1.25,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+1.3333333333333333,blue,AGENT,RECOMMIT,recommit sağ,0.1083,0.0885,0.0999,0.0858,0.1014,0.0865,0.0847,0.0914,0.0904,0.1629,0.6303,1,0.4273,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0,0,"füzem 3 hazır %12, füzem 1 hazır %11, füzem 2 hazır %9","füzem 2 hazır %14, füzem 1 hazır %12, düşman: WEZ'imde %10"
+1.3333333333333333,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+1.4166666666666667,blue,AGENT,RECOMMIT,recommit sağ,0.1083,0.0885,0.0999,0.0858,0.1014,0.0865,0.0847,0.0914,0.0904,0.1629,0.6303,1,0.4273,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0,0,"füzem 3 hazır %12, füzem 1 hazır %11, füzem 2 hazır %9","füzem 2 hazır %14, füzem 1 hazır %12, düşman: WEZ'imde %10"
+1.4166666666666667,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+1.5,blue,AGENT,RECOMMIT,recommit sağ,0.1083,0.0885,0.0999,0.0858,0.1014,0.0865,0.0847,0.0914,0.0904,0.1629,0.6303,1,0.4273,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0,0,"füzem 3 hazır %12, füzem 1 hazır %11, füzem 2 hazır %9","füzem 2 hazır %14, füzem 1 hazır %12, düşman: WEZ'imde %10"
+1.5,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+1.5833333333333333,blue,AGENT,RECOMMIT,recommit sağ,0.1083,0.0885,0.0999,0.0858,0.1014,0.0865,0.0847,0.0914,0.0904,0.1629,0.6303,1,0.4273,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0,0,"füzem 3 hazır %12, füzem 1 hazır %11, füzem 2 hazır %9","füzem 2 hazır %14, füzem 1 hazır %12, düşman: WEZ'imde %10"
+1.5833333333333333,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+1.6666666666666667,blue,AGENT,RECOMMIT,recommit sağ,0.1083,0.0885,0.0999,0.0858,0.1014,0.0865,0.0847,0.0914,0.0904,0.1629,0.6303,1,0.4273,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0,0,"füzem 3 hazır %12, füzem 1 hazır %11, füzem 2 hazır %9","füzem 2 hazır %14, füzem 1 hazır %12, düşman: WEZ'imde %10"
+1.6666666666666667,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+1.75,blue,AGENT,RECOMMIT,recommit sağ,0.1083,0.0885,0.0999,0.0858,0.1014,0.0865,0.0847,0.0914,0.0904,0.1629,0.6303,1,0.4273,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0,0,"füzem 3 hazır %12, füzem 1 hazır %11, füzem 2 hazır %9","füzem 2 hazır %14, füzem 1 hazır %12, düşman: WEZ'imde %10"
+1.75,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+1.8333333333333333,blue,AGENT,RECOMMIT,recommit sağ,0.1083,0.0885,0.0999,0.0858,0.1014,0.0865,0.0847,0.0914,0.0904,0.1629,0.6303,1,0.4273,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0,0,"füzem 3 hazır %12, füzem 1 hazır %11, füzem 2 hazır %9","füzem 2 hazır %14, füzem 1 hazır %12, düşman: WEZ'imde %10"
+1.8333333333333333,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+1.9166666666666667,blue,AGENT,RECOMMIT,recommit sağ,0.1083,0.0885,0.0999,0.0858,0.1014,0.0865,0.0847,0.0914,0.0904,0.1629,0.6303,1,0.4273,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0,0,"füzem 3 hazır %12, füzem 1 hazır %11, füzem 2 hazır %9","füzem 2 hazır %14, füzem 1 hazır %12, düşman: WEZ'imde %10"
+1.9166666666666667,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+2.0,blue,AGENT,RECOMMIT,recommit sağ + FIRE (20.4 NM),0.0993,0.0921,0.1084,0.0887,0.0977,0.0967,0.0917,0.0948,0.0892,0.1414,0.6532,1,0.4537,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.002,-0.002,-0.002,"son: ateş %23, füzem 3 hazır %9, düşman: hız yönü cos %7","son: ateş %20, ben: manevra oturdu %14, ben: yatış sin %11"
+2.0,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+2.0833333333333335,blue,AGENT,RECOMMIT,recommit sağ,0.0993,0.0921,0.1084,0.0887,0.0977,0.0967,0.0917,0.0948,0.0892,0.1414,0.6532,1,0.4537,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.002,-0.002,-0.002,"son: ateş %23, füzem 3 hazır %9, düşman: hız yönü cos %7","son: ateş %20, ben: manevra oturdu %14, ben: yatış sin %11"
+2.0833333333333335,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+2.1666666666666665,blue,AGENT,RECOMMIT,recommit sağ,0.0993,0.0921,0.1084,0.0887,0.0977,0.0967,0.0917,0.0948,0.0892,0.1414,0.6532,1,0.4537,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.002,-0.002,-0.002,"son: ateş %23, füzem 3 hazır %9, düşman: hız yönü cos %7","son: ateş %20, ben: manevra oturdu %14, ben: yatış sin %11"
+2.1666666666666665,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+2.25,blue,AGENT,RECOMMIT,recommit sağ,0.0993,0.0921,0.1084,0.0887,0.0977,0.0967,0.0917,0.0948,0.0892,0.1414,0.6532,1,0.4537,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.002,-0.002,-0.002,"son: ateş %23, füzem 3 hazır %9, düşman: hız yönü cos %7","son: ateş %20, ben: manevra oturdu %14, ben: yatış sin %11"
+2.25,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+2.3333333333333335,blue,AGENT,RECOMMIT,recommit sağ,0.0993,0.0921,0.1084,0.0887,0.0977,0.0967,0.0917,0.0948,0.0892,0.1414,0.6532,1,0.4537,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.002,-0.002,-0.002,"son: ateş %23, füzem 3 hazır %9, düşman: hız yönü cos %7","son: ateş %20, ben: manevra oturdu %14, ben: yatış sin %11"
+2.3333333333333335,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+2.4166666666666665,blue,AGENT,RECOMMIT,recommit sağ,0.0993,0.0921,0.1084,0.0887,0.0977,0.0967,0.0917,0.0948,0.0892,0.1414,0.6532,1,0.4537,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.002,-0.002,-0.002,"son: ateş %23, füzem 3 hazır %9, düşman: hız yönü cos %7","son: ateş %20, ben: manevra oturdu %14, ben: yatış sin %11"
+2.4166666666666665,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+2.5,blue,AGENT,RECOMMIT,recommit sağ,0.0993,0.0921,0.1084,0.0887,0.0977,0.0967,0.0917,0.0948,0.0892,0.1414,0.6532,1,0.4537,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.002,-0.002,-0.002,"son: ateş %23, füzem 3 hazır %9, düşman: hız yönü cos %7","son: ateş %20, ben: manevra oturdu %14, ben: yatış sin %11"
+2.5,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+2.5833333333333335,blue,AGENT,RECOMMIT,recommit sağ,0.0993,0.0921,0.1084,0.0887,0.0977,0.0967,0.0917,0.0948,0.0892,0.1414,0.6532,1,0.4537,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.002,-0.002,-0.002,"son: ateş %23, füzem 3 hazır %9, düşman: hız yönü cos %7","son: ateş %20, ben: manevra oturdu %14, ben: yatış sin %11"
+2.5833333333333335,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+2.6666666666666665,blue,AGENT,RECOMMIT,recommit sağ,0.0993,0.0921,0.1084,0.0887,0.0977,0.0967,0.0917,0.0948,0.0892,0.1414,0.6532,1,0.4537,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.002,-0.002,-0.002,"son: ateş %23, füzem 3 hazır %9, düşman: hız yönü cos %7","son: ateş %20, ben: manevra oturdu %14, ben: yatış sin %11"
+2.6666666666666665,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+2.75,blue,AGENT,RECOMMIT,recommit sağ,0.0993,0.0921,0.1084,0.0887,0.0977,0.0967,0.0917,0.0948,0.0892,0.1414,0.6532,1,0.4537,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.002,-0.002,-0.002,"son: ateş %23, füzem 3 hazır %9, düşman: hız yönü cos %7","son: ateş %20, ben: manevra oturdu %14, ben: yatış sin %11"
+2.75,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+2.8333333333333335,blue,AGENT,RECOMMIT,recommit sağ,0.0993,0.0921,0.1084,0.0887,0.0977,0.0967,0.0917,0.0948,0.0892,0.1414,0.6532,1,0.4537,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.002,-0.002,-0.002,"son: ateş %23, füzem 3 hazır %9, düşman: hız yönü cos %7","son: ateş %20, ben: manevra oturdu %14, ben: yatış sin %11"
+2.8333333333333335,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+2.9166666666666665,blue,AGENT,RECOMMIT,recommit sağ,0.0993,0.0921,0.1084,0.0887,0.0977,0.0967,0.0917,0.0948,0.0892,0.1414,0.6532,1,0.4537,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.002,-0.002,-0.002,"son: ateş %23, füzem 3 hazır %9, düşman: hız yönü cos %7","son: ateş %20, ben: manevra oturdu %14, ben: yatış sin %11"
+2.9166666666666665,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+3.0,blue,AGENT,RECOMMIT,recommit sağ,0.0993,0.0921,0.1084,0.0887,0.0977,0.0967,0.0917,0.0948,0.0892,0.1414,0.6532,1,0.4537,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.002,-0.002,-0.002,"son: ateş %23, füzem 3 hazır %9, düşman: hız yönü cos %7","son: ateş %20, ben: manevra oturdu %14, ben: yatış sin %11"
+3.0,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+3.0833333333333335,blue,AGENT,RECOMMIT,recommit sağ,0.0993,0.0921,0.1084,0.0887,0.0977,0.0967,0.0917,0.0948,0.0892,0.1414,0.6532,1,0.4537,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.002,-0.002,-0.002,"son: ateş %23, füzem 3 hazır %9, düşman: hız yönü cos %7","son: ateş %20, ben: manevra oturdu %14, ben: yatış sin %11"
+3.0833333333333335,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+3.1666666666666665,blue,AGENT,RECOMMIT,recommit sağ,0.0993,0.0921,0.1084,0.0887,0.0977,0.0967,0.0917,0.0948,0.0892,0.1414,0.6532,1,0.4537,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.002,-0.002,-0.002,"son: ateş %23, füzem 3 hazır %9, düşman: hız yönü cos %7","son: ateş %20, ben: manevra oturdu %14, ben: yatış sin %11"
+3.1666666666666665,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+3.25,blue,AGENT,RECOMMIT,recommit sağ,0.0993,0.0921,0.1084,0.0887,0.0977,0.0967,0.0917,0.0948,0.0892,0.1414,0.6532,1,0.4537,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.002,-0.002,-0.002,"son: ateş %23, füzem 3 hazır %9, düşman: hız yönü cos %7","son: ateş %20, ben: manevra oturdu %14, ben: yatış sin %11"
+3.25,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+3.3333333333333335,blue,AGENT,RECOMMIT,recommit sağ,0.0993,0.0921,0.1084,0.0887,0.0977,0.0967,0.0917,0.0948,0.0892,0.1414,0.6532,1,0.4537,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.002,-0.002,-0.002,"son: ateş %23, füzem 3 hazır %9, düşman: hız yönü cos %7","son: ateş %20, ben: manevra oturdu %14, ben: yatış sin %11"
+3.3333333333333335,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+3.4166666666666665,blue,AGENT,RECOMMIT,recommit sağ,0.0993,0.0921,0.1084,0.0887,0.0977,0.0967,0.0917,0.0948,0.0892,0.1414,0.6532,1,0.4537,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.002,-0.002,-0.002,"son: ateş %23, füzem 3 hazır %9, düşman: hız yönü cos %7","son: ateş %20, ben: manevra oturdu %14, ben: yatış sin %11"
+3.4166666666666665,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+3.5,blue,AGENT,RECOMMIT,recommit sağ,0.0993,0.0921,0.1084,0.0887,0.0977,0.0967,0.0917,0.0948,0.0892,0.1414,0.6532,1,0.4537,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.002,-0.002,-0.002,"son: ateş %23, füzem 3 hazır %9, düşman: hız yönü cos %7","son: ateş %20, ben: manevra oturdu %14, ben: yatış sin %11"
+3.5,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+3.5833333333333335,blue,AGENT,RECOMMIT,recommit sağ,0.0993,0.0921,0.1084,0.0887,0.0977,0.0967,0.0917,0.0948,0.0892,0.1414,0.6532,1,0.4537,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.002,-0.002,-0.002,"son: ateş %23, füzem 3 hazır %9, düşman: hız yönü cos %7","son: ateş %20, ben: manevra oturdu %14, ben: yatış sin %11"
+3.5833333333333335,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+3.6666666666666665,blue,AGENT,RECOMMIT,recommit sağ,0.0993,0.0921,0.1084,0.0887,0.0977,0.0967,0.0917,0.0948,0.0892,0.1414,0.6532,1,0.4537,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.002,-0.002,-0.002,"son: ateş %23, füzem 3 hazır %9, düşman: hız yönü cos %7","son: ateş %20, ben: manevra oturdu %14, ben: yatış sin %11"
+3.6666666666666665,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+3.75,blue,AGENT,RECOMMIT,recommit sağ,0.0993,0.0921,0.1084,0.0887,0.0977,0.0967,0.0917,0.0948,0.0892,0.1414,0.6532,1,0.4537,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.002,-0.002,-0.002,"son: ateş %23, füzem 3 hazır %9, düşman: hız yönü cos %7","son: ateş %20, ben: manevra oturdu %14, ben: yatış sin %11"
+3.75,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+3.8333333333333335,blue,AGENT,RECOMMIT,recommit sağ,0.0993,0.0921,0.1084,0.0887,0.0977,0.0967,0.0917,0.0948,0.0892,0.1414,0.6532,1,0.4537,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.002,-0.002,-0.002,"son: ateş %23, füzem 3 hazır %9, düşman: hız yönü cos %7","son: ateş %20, ben: manevra oturdu %14, ben: yatış sin %11"
+3.8333333333333335,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+3.9166666666666665,blue,AGENT,RECOMMIT,recommit sağ,0.0993,0.0921,0.1084,0.0887,0.0977,0.0967,0.0917,0.0948,0.0892,0.1414,0.6532,1,0.4537,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.002,-0.002,-0.002,"son: ateş %23, füzem 3 hazır %9, düşman: hız yönü cos %7","son: ateş %20, ben: manevra oturdu %14, ben: yatış sin %11"
+3.9166666666666665,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+4.0,blue,AGENT,RECOMMIT,recommit sağ,0.1266,0.0909,0.1042,0.0875,0.0867,0.1021,0.0853,0.0877,0.0961,0.1329,0.0,0,0.753,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.15,0.02,0.0362,0.0,-0.0,-0.0,-0.0938,-0.0958,"son: ateş %19, füzem 3 hazır %8, füzem 1 havada %8",tetik kilitli
+4.0,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+4.083333333333333,blue,AGENT,RECOMMIT,recommit sağ,0.1266,0.0909,0.1042,0.0875,0.0867,0.1021,0.0853,0.0877,0.0961,0.1329,0.0,0,0.753,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.15,0.02,0.0362,0.0,-0.0,-0.0,-0.0938,-0.0958,"son: ateş %19, füzem 3 hazır %8, füzem 1 havada %8",tetik kilitli
+4.083333333333333,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+4.166666666666667,blue,AGENT,RECOMMIT,recommit sağ,0.1266,0.0909,0.1042,0.0875,0.0867,0.1021,0.0853,0.0877,0.0961,0.1329,0.0,0,0.753,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.15,0.02,0.0362,0.0,-0.0,-0.0,-0.0938,-0.0958,"son: ateş %19, füzem 3 hazır %8, füzem 1 havada %8",tetik kilitli
+4.166666666666667,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+4.25,blue,AGENT,RECOMMIT,recommit sağ,0.1266,0.0909,0.1042,0.0875,0.0867,0.1021,0.0853,0.0877,0.0961,0.1329,0.0,0,0.753,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.15,0.02,0.0362,0.0,-0.0,-0.0,-0.0938,-0.0958,"son: ateş %19, füzem 3 hazır %8, füzem 1 havada %8",tetik kilitli
+4.25,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+4.333333333333333,blue,AGENT,RECOMMIT,recommit sağ,0.1266,0.0909,0.1042,0.0875,0.0867,0.1021,0.0853,0.0877,0.0961,0.1329,0.0,0,0.753,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.15,0.02,0.0362,0.0,-0.0,-0.0,-0.0938,-0.0958,"son: ateş %19, füzem 3 hazır %8, füzem 1 havada %8",tetik kilitli
+4.333333333333333,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+4.416666666666667,blue,AGENT,RECOMMIT,recommit sağ,0.1266,0.0909,0.1042,0.0875,0.0867,0.1021,0.0853,0.0877,0.0961,0.1329,0.0,0,0.753,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.15,0.02,0.0362,0.0,-0.0,-0.0,-0.0938,-0.0958,"son: ateş %19, füzem 3 hazır %8, füzem 1 havada %8",tetik kilitli
+4.416666666666667,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+4.5,blue,AGENT,RECOMMIT,recommit sağ,0.1266,0.0909,0.1042,0.0875,0.0867,0.1021,0.0853,0.0877,0.0961,0.1329,0.0,0,0.753,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.15,0.02,0.0362,0.0,-0.0,-0.0,-0.0938,-0.0958,"son: ateş %19, füzem 3 hazır %8, füzem 1 havada %8",tetik kilitli
+4.5,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+4.583333333333333,blue,AGENT,RECOMMIT,recommit sağ,0.1266,0.0909,0.1042,0.0875,0.0867,0.1021,0.0853,0.0877,0.0961,0.1329,0.0,0,0.753,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.15,0.02,0.0362,0.0,-0.0,-0.0,-0.0938,-0.0958,"son: ateş %19, füzem 3 hazır %8, füzem 1 havada %8",tetik kilitli
+4.583333333333333,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+4.666666666666667,blue,AGENT,RECOMMIT,recommit sağ,0.1266,0.0909,0.1042,0.0875,0.0867,0.1021,0.0853,0.0877,0.0961,0.1329,0.0,0,0.753,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.15,0.02,0.0362,0.0,-0.0,-0.0,-0.0938,-0.0958,"son: ateş %19, füzem 3 hazır %8, füzem 1 havada %8",tetik kilitli
+4.666666666666667,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+4.75,blue,AGENT,RECOMMIT,recommit sağ,0.1266,0.0909,0.1042,0.0875,0.0867,0.1021,0.0853,0.0877,0.0961,0.1329,0.0,0,0.753,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.15,0.02,0.0362,0.0,-0.0,-0.0,-0.0938,-0.0958,"son: ateş %19, füzem 3 hazır %8, füzem 1 havada %8",tetik kilitli
+4.75,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+4.833333333333333,blue,AGENT,RECOMMIT,recommit sağ,0.1266,0.0909,0.1042,0.0875,0.0867,0.1021,0.0853,0.0877,0.0961,0.1329,0.0,0,0.753,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.15,0.02,0.0362,0.0,-0.0,-0.0,-0.0938,-0.0958,"son: ateş %19, füzem 3 hazır %8, füzem 1 havada %8",tetik kilitli
+4.833333333333333,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+4.916666666666667,blue,AGENT,RECOMMIT,recommit sağ,0.1266,0.0909,0.1042,0.0875,0.0867,0.1021,0.0853,0.0877,0.0961,0.1329,0.0,0,0.753,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.15,0.02,0.0362,0.0,-0.0,-0.0,-0.0938,-0.0958,"son: ateş %19, füzem 3 hazır %8, füzem 1 havada %8",tetik kilitli
+4.916666666666667,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+5.0,blue,AGENT,RECOMMIT,recommit sağ,0.1266,0.0909,0.1042,0.0875,0.0867,0.1021,0.0853,0.0877,0.0961,0.1329,0.0,0,0.753,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.15,0.02,0.0362,0.0,-0.0,-0.0,-0.0938,-0.0958,"son: ateş %19, füzem 3 hazır %8, füzem 1 havada %8",tetik kilitli
+5.0,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+5.083333333333333,blue,AGENT,RECOMMIT,recommit sağ,0.1266,0.0909,0.1042,0.0875,0.0867,0.1021,0.0853,0.0877,0.0961,0.1329,0.0,0,0.753,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.15,0.02,0.0362,0.0,-0.0,-0.0,-0.0938,-0.0958,"son: ateş %19, füzem 3 hazır %8, füzem 1 havada %8",tetik kilitli
+5.083333333333333,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+5.166666666666667,blue,AGENT,RECOMMIT,recommit sağ,0.1266,0.0909,0.1042,0.0875,0.0867,0.1021,0.0853,0.0877,0.0961,0.1329,0.0,0,0.753,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.15,0.02,0.0362,0.0,-0.0,-0.0,-0.0938,-0.0958,"son: ateş %19, füzem 3 hazır %8, füzem 1 havada %8",tetik kilitli
+5.166666666666667,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+5.25,blue,AGENT,RECOMMIT,recommit sağ,0.1266,0.0909,0.1042,0.0875,0.0867,0.1021,0.0853,0.0877,0.0961,0.1329,0.0,0,0.753,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.15,0.02,0.0362,0.0,-0.0,-0.0,-0.0938,-0.0958,"son: ateş %19, füzem 3 hazır %8, füzem 1 havada %8",tetik kilitli
+5.25,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+5.333333333333333,blue,AGENT,RECOMMIT,recommit sağ,0.1266,0.0909,0.1042,0.0875,0.0867,0.1021,0.0853,0.0877,0.0961,0.1329,0.0,0,0.753,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.15,0.02,0.0362,0.0,-0.0,-0.0,-0.0938,-0.0958,"son: ateş %19, füzem 3 hazır %8, füzem 1 havada %8",tetik kilitli
+5.333333333333333,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+5.416666666666667,blue,AGENT,RECOMMIT,recommit sağ,0.1266,0.0909,0.1042,0.0875,0.0867,0.1021,0.0853,0.0877,0.0961,0.1329,0.0,0,0.753,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.15,0.02,0.0362,0.0,-0.0,-0.0,-0.0938,-0.0958,"son: ateş %19, füzem 3 hazır %8, füzem 1 havada %8",tetik kilitli
+5.416666666666667,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+5.5,blue,AGENT,RECOMMIT,recommit sağ,0.1266,0.0909,0.1042,0.0875,0.0867,0.1021,0.0853,0.0877,0.0961,0.1329,0.0,0,0.753,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.15,0.02,0.0362,0.0,-0.0,-0.0,-0.0938,-0.0958,"son: ateş %19, füzem 3 hazır %8, füzem 1 havada %8",tetik kilitli
+5.5,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+5.583333333333333,blue,AGENT,RECOMMIT,recommit sağ,0.1266,0.0909,0.1042,0.0875,0.0867,0.1021,0.0853,0.0877,0.0961,0.1329,0.0,0,0.753,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.15,0.02,0.0362,0.0,-0.0,-0.0,-0.0938,-0.0958,"son: ateş %19, füzem 3 hazır %8, füzem 1 havada %8",tetik kilitli
+5.583333333333333,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+5.666666666666667,blue,AGENT,RECOMMIT,recommit sağ,0.1266,0.0909,0.1042,0.0875,0.0867,0.1021,0.0853,0.0877,0.0961,0.1329,0.0,0,0.753,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.15,0.02,0.0362,0.0,-0.0,-0.0,-0.0938,-0.0958,"son: ateş %19, füzem 3 hazır %8, füzem 1 havada %8",tetik kilitli
+5.666666666666667,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+5.75,blue,AGENT,RECOMMIT,recommit sağ,0.1266,0.0909,0.1042,0.0875,0.0867,0.1021,0.0853,0.0877,0.0961,0.1329,0.0,0,0.753,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.15,0.02,0.0362,0.0,-0.0,-0.0,-0.0938,-0.0958,"son: ateş %19, füzem 3 hazır %8, füzem 1 havada %8",tetik kilitli
+5.75,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+5.833333333333333,blue,AGENT,RECOMMIT,recommit sağ,0.1266,0.0909,0.1042,0.0875,0.0867,0.1021,0.0853,0.0877,0.0961,0.1329,0.0,0,0.753,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.15,0.02,0.0362,0.0,-0.0,-0.0,-0.0938,-0.0958,"son: ateş %19, füzem 3 hazır %8, füzem 1 havada %8",tetik kilitli
+5.833333333333333,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+5.916666666666667,blue,AGENT,RECOMMIT,recommit sağ,0.1266,0.0909,0.1042,0.0875,0.0867,0.1021,0.0853,0.0877,0.0961,0.1329,0.0,0,0.753,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.15,0.02,0.0362,0.0,-0.0,-0.0,-0.0938,-0.0958,"son: ateş %19, füzem 3 hazır %8, füzem 1 havada %8",tetik kilitli
+5.916666666666667,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+6.0,blue,AGENT,RECOMMIT,recommit sağ,0.1238,0.0848,0.1091,0.088,0.0865,0.0921,0.0865,0.0874,0.0937,0.1482,0.0,0,0.834,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0958,"füzem 1 havada %10, füzem 3 hazır %10, füzem 1 hedefe kapanma %8",tetik kilitli
+6.0,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+6.083333333333333,blue,AGENT,RECOMMIT,recommit sağ,0.1238,0.0848,0.1091,0.088,0.0865,0.0921,0.0865,0.0874,0.0937,0.1482,0.0,0,0.834,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0958,"füzem 1 havada %10, füzem 3 hazır %10, füzem 1 hedefe kapanma %8",tetik kilitli
+6.083333333333333,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+6.166666666666667,blue,AGENT,RECOMMIT,recommit sağ,0.1238,0.0848,0.1091,0.088,0.0865,0.0921,0.0865,0.0874,0.0937,0.1482,0.0,0,0.834,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0958,"füzem 1 havada %10, füzem 3 hazır %10, füzem 1 hedefe kapanma %8",tetik kilitli
+6.166666666666667,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+6.25,blue,AGENT,RECOMMIT,recommit sağ,0.1238,0.0848,0.1091,0.088,0.0865,0.0921,0.0865,0.0874,0.0937,0.1482,0.0,0,0.834,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0958,"füzem 1 havada %10, füzem 3 hazır %10, füzem 1 hedefe kapanma %8",tetik kilitli
+6.25,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+6.333333333333333,blue,AGENT,RECOMMIT,recommit sağ,0.1238,0.0848,0.1091,0.088,0.0865,0.0921,0.0865,0.0874,0.0937,0.1482,0.0,0,0.834,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0958,"füzem 1 havada %10, füzem 3 hazır %10, füzem 1 hedefe kapanma %8",tetik kilitli
+6.333333333333333,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+6.416666666666667,blue,AGENT,RECOMMIT,recommit sağ,0.1238,0.0848,0.1091,0.088,0.0865,0.0921,0.0865,0.0874,0.0937,0.1482,0.0,0,0.834,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0958,"füzem 1 havada %10, füzem 3 hazır %10, füzem 1 hedefe kapanma %8",tetik kilitli
+6.416666666666667,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+6.5,blue,AGENT,RECOMMIT,recommit sağ,0.1238,0.0848,0.1091,0.088,0.0865,0.0921,0.0865,0.0874,0.0937,0.1482,0.0,0,0.834,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0958,"füzem 1 havada %10, füzem 3 hazır %10, füzem 1 hedefe kapanma %8",tetik kilitli
+6.5,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+6.583333333333333,blue,AGENT,RECOMMIT,recommit sağ,0.1238,0.0848,0.1091,0.088,0.0865,0.0921,0.0865,0.0874,0.0937,0.1482,0.0,0,0.834,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0958,"füzem 1 havada %10, füzem 3 hazır %10, füzem 1 hedefe kapanma %8",tetik kilitli
+6.583333333333333,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+6.666666666666667,blue,AGENT,RECOMMIT,recommit sağ,0.1238,0.0848,0.1091,0.088,0.0865,0.0921,0.0865,0.0874,0.0937,0.1482,0.0,0,0.834,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0958,"füzem 1 havada %10, füzem 3 hazır %10, füzem 1 hedefe kapanma %8",tetik kilitli
+6.666666666666667,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+6.75,blue,AGENT,RECOMMIT,recommit sağ,0.1238,0.0848,0.1091,0.088,0.0865,0.0921,0.0865,0.0874,0.0937,0.1482,0.0,0,0.834,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0958,"füzem 1 havada %10, füzem 3 hazır %10, füzem 1 hedefe kapanma %8",tetik kilitli
+6.75,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+6.833333333333333,blue,AGENT,RECOMMIT,recommit sağ,0.1238,0.0848,0.1091,0.088,0.0865,0.0921,0.0865,0.0874,0.0937,0.1482,0.0,0,0.834,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0958,"füzem 1 havada %10, füzem 3 hazır %10, füzem 1 hedefe kapanma %8",tetik kilitli
+6.833333333333333,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+6.916666666666667,blue,AGENT,RECOMMIT,recommit sağ,0.1238,0.0848,0.1091,0.088,0.0865,0.0921,0.0865,0.0874,0.0937,0.1482,0.0,0,0.834,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0958,"füzem 1 havada %10, füzem 3 hazır %10, füzem 1 hedefe kapanma %8",tetik kilitli
+6.916666666666667,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+7.0,blue,AGENT,RECOMMIT,recommit sağ,0.1238,0.0848,0.1091,0.088,0.0865,0.0921,0.0865,0.0874,0.0937,0.1482,0.0,0,0.834,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0958,"füzem 1 havada %10, füzem 3 hazır %10, füzem 1 hedefe kapanma %8",tetik kilitli
+7.0,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+7.083333333333333,blue,AGENT,RECOMMIT,recommit sağ,0.1238,0.0848,0.1091,0.088,0.0865,0.0921,0.0865,0.0874,0.0937,0.1482,0.0,0,0.834,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0958,"füzem 1 havada %10, füzem 3 hazır %10, füzem 1 hedefe kapanma %8",tetik kilitli
+7.083333333333333,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+7.166666666666667,blue,AGENT,RECOMMIT,recommit sağ,0.1238,0.0848,0.1091,0.088,0.0865,0.0921,0.0865,0.0874,0.0937,0.1482,0.0,0,0.834,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0958,"füzem 1 havada %10, füzem 3 hazır %10, füzem 1 hedefe kapanma %8",tetik kilitli
+7.166666666666667,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+7.25,blue,AGENT,RECOMMIT,recommit sağ,0.1238,0.0848,0.1091,0.088,0.0865,0.0921,0.0865,0.0874,0.0937,0.1482,0.0,0,0.834,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0958,"füzem 1 havada %10, füzem 3 hazır %10, füzem 1 hedefe kapanma %8",tetik kilitli
+7.25,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+7.333333333333333,blue,AGENT,RECOMMIT,recommit sağ,0.1238,0.0848,0.1091,0.088,0.0865,0.0921,0.0865,0.0874,0.0937,0.1482,0.0,0,0.834,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0958,"füzem 1 havada %10, füzem 3 hazır %10, füzem 1 hedefe kapanma %8",tetik kilitli
+7.333333333333333,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+7.416666666666667,blue,AGENT,RECOMMIT,recommit sağ,0.1238,0.0848,0.1091,0.088,0.0865,0.0921,0.0865,0.0874,0.0937,0.1482,0.0,0,0.834,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0958,"füzem 1 havada %10, füzem 3 hazır %10, füzem 1 hedefe kapanma %8",tetik kilitli
+7.416666666666667,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+7.5,blue,AGENT,RECOMMIT,recommit sağ,0.1238,0.0848,0.1091,0.088,0.0865,0.0921,0.0865,0.0874,0.0937,0.1482,0.0,0,0.834,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0958,"füzem 1 havada %10, füzem 3 hazır %10, füzem 1 hedefe kapanma %8",tetik kilitli
+7.5,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+7.583333333333333,blue,AGENT,RECOMMIT,recommit sağ,0.1238,0.0848,0.1091,0.088,0.0865,0.0921,0.0865,0.0874,0.0937,0.1482,0.0,0,0.834,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0958,"füzem 1 havada %10, füzem 3 hazır %10, füzem 1 hedefe kapanma %8",tetik kilitli
+7.583333333333333,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+7.666666666666667,blue,AGENT,RECOMMIT,recommit sağ,0.1238,0.0848,0.1091,0.088,0.0865,0.0921,0.0865,0.0874,0.0937,0.1482,0.0,0,0.834,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0958,"füzem 1 havada %10, füzem 3 hazır %10, füzem 1 hedefe kapanma %8",tetik kilitli
+7.666666666666667,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+7.75,blue,AGENT,RECOMMIT,recommit sağ,0.1238,0.0848,0.1091,0.088,0.0865,0.0921,0.0865,0.0874,0.0937,0.1482,0.0,0,0.834,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0958,"füzem 1 havada %10, füzem 3 hazır %10, füzem 1 hedefe kapanma %8",tetik kilitli
+7.75,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+7.833333333333333,blue,AGENT,RECOMMIT,recommit sağ,0.1238,0.0848,0.1091,0.088,0.0865,0.0921,0.0865,0.0874,0.0937,0.1482,0.0,0,0.834,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0958,"füzem 1 havada %10, füzem 3 hazır %10, füzem 1 hedefe kapanma %8",tetik kilitli
+7.833333333333333,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+7.916666666666667,blue,AGENT,RECOMMIT,recommit sağ,0.1238,0.0848,0.1091,0.088,0.0865,0.0921,0.0865,0.0874,0.0937,0.1482,0.0,0,0.834,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0958,"füzem 1 havada %10, füzem 3 hazır %10, füzem 1 hedefe kapanma %8",tetik kilitli
+7.916666666666667,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+8.0,blue,AGENT,RECOMMIT,recommit sağ,0.1234,0.0855,0.1079,0.0888,0.0874,0.0924,0.0888,0.0894,0.0933,0.1432,0.0,0,0.8695,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0958,"füzem 1 hedefe kapanma %10, füzem 1 havada %10, füzem 3 hazır %10",tetik kilitli
+8.0,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+8.083333333333334,blue,AGENT,RECOMMIT,recommit sağ,0.1234,0.0855,0.1079,0.0888,0.0874,0.0924,0.0888,0.0894,0.0933,0.1432,0.0,0,0.8695,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0958,"füzem 1 hedefe kapanma %10, füzem 1 havada %10, füzem 3 hazır %10",tetik kilitli
+8.083333333333334,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+8.166666666666666,blue,AGENT,RECOMMIT,recommit sağ,0.1234,0.0855,0.1079,0.0888,0.0874,0.0924,0.0888,0.0894,0.0933,0.1432,0.0,0,0.8695,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0958,"füzem 1 hedefe kapanma %10, füzem 1 havada %10, füzem 3 hazır %10",tetik kilitli
+8.166666666666666,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+8.25,blue,AGENT,RECOMMIT,recommit sağ,0.1234,0.0855,0.1079,0.0888,0.0874,0.0924,0.0888,0.0894,0.0933,0.1432,0.0,0,0.8695,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0958,"füzem 1 hedefe kapanma %10, füzem 1 havada %10, füzem 3 hazır %10",tetik kilitli
+8.25,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+8.333333333333334,blue,AGENT,RECOMMIT,recommit sağ,0.1234,0.0855,0.1079,0.0888,0.0874,0.0924,0.0888,0.0894,0.0933,0.1432,0.0,0,0.8695,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0958,"füzem 1 hedefe kapanma %10, füzem 1 havada %10, füzem 3 hazır %10",tetik kilitli
+8.333333333333334,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+8.416666666666666,blue,AGENT,RECOMMIT,recommit sağ,0.1234,0.0855,0.1079,0.0888,0.0874,0.0924,0.0888,0.0894,0.0933,0.1432,0.0,0,0.8695,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0958,"füzem 1 hedefe kapanma %10, füzem 1 havada %10, füzem 3 hazır %10",tetik kilitli
+8.416666666666666,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+8.5,blue,AGENT,RECOMMIT,recommit sağ,0.1234,0.0855,0.1079,0.0888,0.0874,0.0924,0.0888,0.0894,0.0933,0.1432,0.0,0,0.8695,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0958,"füzem 1 hedefe kapanma %10, füzem 1 havada %10, füzem 3 hazır %10",tetik kilitli
+8.5,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+8.583333333333334,blue,AGENT,RECOMMIT,recommit sağ,0.1234,0.0855,0.1079,0.0888,0.0874,0.0924,0.0888,0.0894,0.0933,0.1432,0.0,0,0.8695,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0958,"füzem 1 hedefe kapanma %10, füzem 1 havada %10, füzem 3 hazır %10",tetik kilitli
+8.583333333333334,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+8.666666666666666,blue,AGENT,RECOMMIT,recommit sağ,0.1234,0.0855,0.1079,0.0888,0.0874,0.0924,0.0888,0.0894,0.0933,0.1432,0.0,0,0.8695,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0958,"füzem 1 hedefe kapanma %10, füzem 1 havada %10, füzem 3 hazır %10",tetik kilitli
+8.666666666666666,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+8.75,blue,AGENT,RECOMMIT,recommit sağ,0.1234,0.0855,0.1079,0.0888,0.0874,0.0924,0.0888,0.0894,0.0933,0.1432,0.0,0,0.8695,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0958,"füzem 1 hedefe kapanma %10, füzem 1 havada %10, füzem 3 hazır %10",tetik kilitli
+8.75,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+8.833333333333334,blue,AGENT,RECOMMIT,recommit sağ,0.1234,0.0855,0.1079,0.0888,0.0874,0.0924,0.0888,0.0894,0.0933,0.1432,0.0,0,0.8695,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0958,"füzem 1 hedefe kapanma %10, füzem 1 havada %10, füzem 3 hazır %10",tetik kilitli
+8.833333333333334,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+8.916666666666666,blue,AGENT,RECOMMIT,recommit sağ,0.1234,0.0855,0.1079,0.0888,0.0874,0.0924,0.0888,0.0894,0.0933,0.1432,0.0,0,0.8695,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0958,"füzem 1 hedefe kapanma %10, füzem 1 havada %10, füzem 3 hazır %10",tetik kilitli
+8.916666666666666,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+9.0,blue,AGENT,RECOMMIT,recommit sağ,0.1234,0.0855,0.1079,0.0888,0.0874,0.0924,0.0888,0.0894,0.0933,0.1432,0.0,0,0.8695,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0958,"füzem 1 hedefe kapanma %10, füzem 1 havada %10, füzem 3 hazır %10",tetik kilitli
+9.0,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+9.083333333333334,blue,AGENT,RECOMMIT,recommit sağ,0.1234,0.0855,0.1079,0.0888,0.0874,0.0924,0.0888,0.0894,0.0933,0.1432,0.0,0,0.8695,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0958,"füzem 1 hedefe kapanma %10, füzem 1 havada %10, füzem 3 hazır %10",tetik kilitli
+9.083333333333334,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+9.166666666666666,blue,AGENT,RECOMMIT,recommit sağ,0.1234,0.0855,0.1079,0.0888,0.0874,0.0924,0.0888,0.0894,0.0933,0.1432,0.0,0,0.8695,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0958,"füzem 1 hedefe kapanma %10, füzem 1 havada %10, füzem 3 hazır %10",tetik kilitli
+9.166666666666666,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+9.25,blue,AGENT,RECOMMIT,recommit sağ,0.1234,0.0855,0.1079,0.0888,0.0874,0.0924,0.0888,0.0894,0.0933,0.1432,0.0,0,0.8695,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0958,"füzem 1 hedefe kapanma %10, füzem 1 havada %10, füzem 3 hazır %10",tetik kilitli
+9.25,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+9.333333333333334,blue,AGENT,RECOMMIT,recommit sağ,0.1234,0.0855,0.1079,0.0888,0.0874,0.0924,0.0888,0.0894,0.0933,0.1432,0.0,0,0.8695,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0958,"füzem 1 hedefe kapanma %10, füzem 1 havada %10, füzem 3 hazır %10",tetik kilitli
+9.333333333333334,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+9.416666666666666,blue,AGENT,RECOMMIT,recommit sağ,0.1234,0.0855,0.1079,0.0888,0.0874,0.0924,0.0888,0.0894,0.0933,0.1432,0.0,0,0.8695,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0958,"füzem 1 hedefe kapanma %10, füzem 1 havada %10, füzem 3 hazır %10",tetik kilitli
+9.416666666666666,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+9.5,blue,AGENT,RECOMMIT,recommit sağ,0.1234,0.0855,0.1079,0.0888,0.0874,0.0924,0.0888,0.0894,0.0933,0.1432,0.0,0,0.8695,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0958,"füzem 1 hedefe kapanma %10, füzem 1 havada %10, füzem 3 hazır %10",tetik kilitli
+9.5,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+9.583333333333334,blue,AGENT,RECOMMIT,recommit sağ,0.1234,0.0855,0.1079,0.0888,0.0874,0.0924,0.0888,0.0894,0.0933,0.1432,0.0,0,0.8695,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0958,"füzem 1 hedefe kapanma %10, füzem 1 havada %10, füzem 3 hazır %10",tetik kilitli
+9.583333333333334,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+9.666666666666666,blue,AGENT,RECOMMIT,recommit sağ,0.1234,0.0855,0.1079,0.0888,0.0874,0.0924,0.0888,0.0894,0.0933,0.1432,0.0,0,0.8695,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0958,"füzem 1 hedefe kapanma %10, füzem 1 havada %10, füzem 3 hazır %10",tetik kilitli
+9.666666666666666,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+9.75,blue,AGENT,RECOMMIT,recommit sağ,0.1234,0.0855,0.1079,0.0888,0.0874,0.0924,0.0888,0.0894,0.0933,0.1432,0.0,0,0.8695,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0958,"füzem 1 hedefe kapanma %10, füzem 1 havada %10, füzem 3 hazır %10",tetik kilitli
+9.75,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+9.833333333333334,blue,AGENT,RECOMMIT,recommit sağ,0.1234,0.0855,0.1079,0.0888,0.0874,0.0924,0.0888,0.0894,0.0933,0.1432,0.0,0,0.8695,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0958,"füzem 1 hedefe kapanma %10, füzem 1 havada %10, füzem 3 hazır %10",tetik kilitli
+9.833333333333334,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+9.916666666666666,blue,AGENT,RECOMMIT,recommit sağ,0.1234,0.0855,0.1079,0.0888,0.0874,0.0924,0.0888,0.0894,0.0933,0.1432,0.0,0,0.8695,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0958,"füzem 1 hedefe kapanma %10, füzem 1 havada %10, füzem 3 hazır %10",tetik kilitli
+9.916666666666666,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+10.0,blue,AGENT,RECOMMIT,recommit sağ,0.1223,0.086,0.1075,0.0895,0.088,0.0926,0.0908,0.0911,0.0929,0.1392,0.0,0,0.8868,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0958,"füzem 1 hedefe kapanma %12, füzem 3 hazır %10, füzem 1 havada %10",tetik kilitli
+10.0,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+10.083333333333334,blue,AGENT,RECOMMIT,recommit sağ,0.1223,0.086,0.1075,0.0895,0.088,0.0926,0.0908,0.0911,0.0929,0.1392,0.0,0,0.8868,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0958,"füzem 1 hedefe kapanma %12, füzem 3 hazır %10, füzem 1 havada %10",tetik kilitli
+10.083333333333334,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+10.166666666666666,blue,AGENT,RECOMMIT,recommit sağ,0.1223,0.086,0.1075,0.0895,0.088,0.0926,0.0908,0.0911,0.0929,0.1392,0.0,0,0.8868,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0958,"füzem 1 hedefe kapanma %12, füzem 3 hazır %10, füzem 1 havada %10",tetik kilitli
+10.166666666666666,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+10.25,blue,AGENT,RECOMMIT,recommit sağ,0.1223,0.086,0.1075,0.0895,0.088,0.0926,0.0908,0.0911,0.0929,0.1392,0.0,0,0.8868,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0958,"füzem 1 hedefe kapanma %12, füzem 3 hazır %10, füzem 1 havada %10",tetik kilitli
+10.25,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+10.333333333333334,blue,AGENT,RECOMMIT,recommit sağ,0.1223,0.086,0.1075,0.0895,0.088,0.0926,0.0908,0.0911,0.0929,0.1392,0.0,0,0.8868,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0958,"füzem 1 hedefe kapanma %12, füzem 3 hazır %10, füzem 1 havada %10",tetik kilitli
+10.333333333333334,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+10.416666666666666,blue,AGENT,RECOMMIT,recommit sağ,0.1223,0.086,0.1075,0.0895,0.088,0.0926,0.0908,0.0911,0.0929,0.1392,0.0,0,0.8868,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0958,"füzem 1 hedefe kapanma %12, füzem 3 hazır %10, füzem 1 havada %10",tetik kilitli
+10.416666666666666,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+10.5,blue,AGENT,RECOMMIT,recommit sağ,0.1223,0.086,0.1075,0.0895,0.088,0.0926,0.0908,0.0911,0.0929,0.1392,0.0,0,0.8868,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0958,"füzem 1 hedefe kapanma %12, füzem 3 hazır %10, füzem 1 havada %10",tetik kilitli
+10.5,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+10.583333333333334,blue,AGENT,RECOMMIT,recommit sağ,0.1223,0.086,0.1075,0.0895,0.088,0.0926,0.0908,0.0911,0.0929,0.1392,0.0,0,0.8868,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0958,"füzem 1 hedefe kapanma %12, füzem 3 hazır %10, füzem 1 havada %10",tetik kilitli
+10.583333333333334,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+10.666666666666666,blue,AGENT,RECOMMIT,recommit sağ,0.1223,0.086,0.1075,0.0895,0.088,0.0926,0.0908,0.0911,0.0929,0.1392,0.0,0,0.8868,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0958,"füzem 1 hedefe kapanma %12, füzem 3 hazır %10, füzem 1 havada %10",tetik kilitli
+10.666666666666666,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+10.75,blue,AGENT,RECOMMIT,recommit sağ,0.1223,0.086,0.1075,0.0895,0.088,0.0926,0.0908,0.0911,0.0929,0.1392,0.0,0,0.8868,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0958,"füzem 1 hedefe kapanma %12, füzem 3 hazır %10, füzem 1 havada %10",tetik kilitli
+10.75,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+10.833333333333334,blue,AGENT,RECOMMIT,recommit sağ,0.1223,0.086,0.1075,0.0895,0.088,0.0926,0.0908,0.0911,0.0929,0.1392,0.0,0,0.8868,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0958,"füzem 1 hedefe kapanma %12, füzem 3 hazır %10, füzem 1 havada %10",tetik kilitli
+10.833333333333334,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+10.916666666666666,blue,AGENT,RECOMMIT,recommit sağ,0.1223,0.086,0.1075,0.0895,0.088,0.0926,0.0908,0.0911,0.0929,0.1392,0.0,0,0.8868,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0958,"füzem 1 hedefe kapanma %12, füzem 3 hazır %10, füzem 1 havada %10",tetik kilitli
+10.916666666666666,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+11.0,blue,AGENT,RECOMMIT,recommit sağ,0.1223,0.086,0.1075,0.0895,0.088,0.0926,0.0908,0.0911,0.0929,0.1392,0.0,0,0.8868,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0958,"füzem 1 hedefe kapanma %12, füzem 3 hazır %10, füzem 1 havada %10",tetik kilitli
+11.0,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+11.083333333333334,blue,AGENT,RECOMMIT,recommit sağ,0.1223,0.086,0.1075,0.0895,0.088,0.0926,0.0908,0.0911,0.0929,0.1392,0.0,0,0.8868,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0958,"füzem 1 hedefe kapanma %12, füzem 3 hazır %10, füzem 1 havada %10",tetik kilitli
+11.083333333333334,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+11.166666666666666,blue,AGENT,RECOMMIT,recommit sağ,0.1223,0.086,0.1075,0.0895,0.088,0.0926,0.0908,0.0911,0.0929,0.1392,0.0,0,0.8868,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0958,"füzem 1 hedefe kapanma %12, füzem 3 hazır %10, füzem 1 havada %10",tetik kilitli
+11.166666666666666,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+11.25,blue,AGENT,RECOMMIT,recommit sağ,0.1223,0.086,0.1075,0.0895,0.088,0.0926,0.0908,0.0911,0.0929,0.1392,0.0,0,0.8868,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0958,"füzem 1 hedefe kapanma %12, füzem 3 hazır %10, füzem 1 havada %10",tetik kilitli
+11.25,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+11.333333333333334,blue,AGENT,RECOMMIT,recommit sağ,0.1223,0.086,0.1075,0.0895,0.088,0.0926,0.0908,0.0911,0.0929,0.1392,0.0,0,0.8868,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0958,"füzem 1 hedefe kapanma %12, füzem 3 hazır %10, füzem 1 havada %10",tetik kilitli
+11.333333333333334,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+11.416666666666666,blue,AGENT,RECOMMIT,recommit sağ,0.1223,0.086,0.1075,0.0895,0.088,0.0926,0.0908,0.0911,0.0929,0.1392,0.0,0,0.8868,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0958,"füzem 1 hedefe kapanma %12, füzem 3 hazır %10, füzem 1 havada %10",tetik kilitli
+11.416666666666666,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+11.5,blue,AGENT,RECOMMIT,recommit sağ,0.1223,0.086,0.1075,0.0895,0.088,0.0926,0.0908,0.0911,0.0929,0.1392,0.0,0,0.8868,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0958,"füzem 1 hedefe kapanma %12, füzem 3 hazır %10, füzem 1 havada %10",tetik kilitli
+11.5,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+11.583333333333334,blue,AGENT,RECOMMIT,recommit sağ,0.1223,0.086,0.1075,0.0895,0.088,0.0926,0.0908,0.0911,0.0929,0.1392,0.0,0,0.8868,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0958,"füzem 1 hedefe kapanma %12, füzem 3 hazır %10, füzem 1 havada %10",tetik kilitli
+11.583333333333334,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+11.666666666666666,blue,AGENT,RECOMMIT,recommit sağ,0.1223,0.086,0.1075,0.0895,0.088,0.0926,0.0908,0.0911,0.0929,0.1392,0.0,0,0.8868,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0958,"füzem 1 hedefe kapanma %12, füzem 3 hazır %10, füzem 1 havada %10",tetik kilitli
+11.666666666666666,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+11.75,blue,AGENT,RECOMMIT,recommit sağ,0.1223,0.086,0.1075,0.0895,0.088,0.0926,0.0908,0.0911,0.0929,0.1392,0.0,0,0.8868,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0958,"füzem 1 hedefe kapanma %12, füzem 3 hazır %10, füzem 1 havada %10",tetik kilitli
+11.75,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+11.833333333333334,blue,AGENT,RECOMMIT,recommit sağ,0.1223,0.086,0.1075,0.0895,0.088,0.0926,0.0908,0.0911,0.0929,0.1392,0.0,0,0.8868,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0958,"füzem 1 hedefe kapanma %12, füzem 3 hazır %10, füzem 1 havada %10",tetik kilitli
+11.833333333333334,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+11.916666666666666,blue,AGENT,RECOMMIT,recommit sağ,0.1223,0.086,0.1075,0.0895,0.088,0.0926,0.0908,0.0911,0.0929,0.1392,0.0,0,0.8868,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0958,"füzem 1 hedefe kapanma %12, füzem 3 hazır %10, füzem 1 havada %10",tetik kilitli
+11.916666666666666,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+12.0,blue,AGENT,RECOMMIT,recommit sağ,0.1108,0.0876,0.1092,0.0925,0.0901,0.0902,0.0956,0.0961,0.0912,0.1367,0.6339,1,0.8681,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0958,"füzem 1 hedefe kapanma %12, füzem 3 hazır %11, füzem 1 havada %10","ben: manevra oturdu %18, füzem 2 hazır %12, düşman: WEZ'imde %8"
+12.0,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+12.083333333333334,blue,AGENT,RECOMMIT,recommit sağ,0.1108,0.0876,0.1092,0.0925,0.0901,0.0902,0.0956,0.0961,0.0912,0.1367,0.6339,1,0.8681,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0958,"füzem 1 hedefe kapanma %12, füzem 3 hazır %11, füzem 1 havada %10","ben: manevra oturdu %18, füzem 2 hazır %12, düşman: WEZ'imde %8"
+12.083333333333334,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+12.166666666666666,blue,AGENT,RECOMMIT,recommit sağ,0.1108,0.0876,0.1092,0.0925,0.0901,0.0902,0.0956,0.0961,0.0912,0.1367,0.6339,1,0.8681,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0958,"füzem 1 hedefe kapanma %12, füzem 3 hazır %11, füzem 1 havada %10","ben: manevra oturdu %18, füzem 2 hazır %12, düşman: WEZ'imde %8"
+12.166666666666666,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+12.25,blue,AGENT,RECOMMIT,recommit sağ,0.1108,0.0876,0.1092,0.0925,0.0901,0.0902,0.0956,0.0961,0.0912,0.1367,0.6339,1,0.8681,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0958,"füzem 1 hedefe kapanma %12, füzem 3 hazır %11, füzem 1 havada %10","ben: manevra oturdu %18, füzem 2 hazır %12, düşman: WEZ'imde %8"
+12.25,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+12.333333333333334,blue,AGENT,RECOMMIT,recommit sağ,0.1108,0.0876,0.1092,0.0925,0.0901,0.0902,0.0956,0.0961,0.0912,0.1367,0.6339,1,0.8681,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0958,"füzem 1 hedefe kapanma %12, füzem 3 hazır %11, füzem 1 havada %10","ben: manevra oturdu %18, füzem 2 hazır %12, düşman: WEZ'imde %8"
+12.333333333333334,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+12.416666666666666,blue,AGENT,RECOMMIT,recommit sağ,0.1108,0.0876,0.1092,0.0925,0.0901,0.0902,0.0956,0.0961,0.0912,0.1367,0.6339,1,0.8681,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0958,"füzem 1 hedefe kapanma %12, füzem 3 hazır %11, füzem 1 havada %10","ben: manevra oturdu %18, füzem 2 hazır %12, düşman: WEZ'imde %8"
+12.416666666666666,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+12.5,blue,AGENT,RECOMMIT,recommit sağ,0.1108,0.0876,0.1092,0.0925,0.0901,0.0902,0.0956,0.0961,0.0912,0.1367,0.6339,1,0.8681,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0958,"füzem 1 hedefe kapanma %12, füzem 3 hazır %11, füzem 1 havada %10","ben: manevra oturdu %18, füzem 2 hazır %12, düşman: WEZ'imde %8"
+12.5,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+12.583333333333334,blue,AGENT,RECOMMIT,recommit sağ,0.1108,0.0876,0.1092,0.0925,0.0901,0.0902,0.0956,0.0961,0.0912,0.1367,0.6339,1,0.8681,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0958,"füzem 1 hedefe kapanma %12, füzem 3 hazır %11, füzem 1 havada %10","ben: manevra oturdu %18, füzem 2 hazır %12, düşman: WEZ'imde %8"
+12.583333333333334,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+12.666666666666666,blue,AGENT,RECOMMIT,recommit sağ,0.1108,0.0876,0.1092,0.0925,0.0901,0.0902,0.0956,0.0961,0.0912,0.1367,0.6339,1,0.8681,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0958,"füzem 1 hedefe kapanma %12, füzem 3 hazır %11, füzem 1 havada %10","ben: manevra oturdu %18, füzem 2 hazır %12, düşman: WEZ'imde %8"
+12.666666666666666,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+12.75,blue,AGENT,RECOMMIT,recommit sağ,0.1108,0.0876,0.1092,0.0925,0.0901,0.0902,0.0956,0.0961,0.0912,0.1367,0.6339,1,0.8681,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0958,"füzem 1 hedefe kapanma %12, füzem 3 hazır %11, füzem 1 havada %10","ben: manevra oturdu %18, füzem 2 hazır %12, düşman: WEZ'imde %8"
+12.75,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+12.833333333333334,blue,AGENT,RECOMMIT,recommit sağ,0.1108,0.0876,0.1092,0.0925,0.0901,0.0902,0.0956,0.0961,0.0912,0.1367,0.6339,1,0.8681,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0958,"füzem 1 hedefe kapanma %12, füzem 3 hazır %11, füzem 1 havada %10","ben: manevra oturdu %18, füzem 2 hazır %12, düşman: WEZ'imde %8"
+12.833333333333334,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+12.916666666666666,blue,AGENT,RECOMMIT,recommit sağ,0.1108,0.0876,0.1092,0.0925,0.0901,0.0902,0.0956,0.0961,0.0912,0.1367,0.6339,1,0.8681,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0958,"füzem 1 hedefe kapanma %12, füzem 3 hazır %11, füzem 1 havada %10","ben: manevra oturdu %18, füzem 2 hazır %12, düşman: WEZ'imde %8"
+12.916666666666666,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+13.0,blue,AGENT,RECOMMIT,recommit sağ,0.1108,0.0876,0.1092,0.0925,0.0901,0.0902,0.0956,0.0961,0.0912,0.1367,0.6339,1,0.8681,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0958,"füzem 1 hedefe kapanma %12, füzem 3 hazır %11, füzem 1 havada %10","ben: manevra oturdu %18, füzem 2 hazır %12, düşman: WEZ'imde %8"
+13.0,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+13.083333333333334,blue,AGENT,RECOMMIT,recommit sağ,0.1108,0.0876,0.1092,0.0925,0.0901,0.0902,0.0956,0.0961,0.0912,0.1367,0.6339,1,0.8681,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0958,"füzem 1 hedefe kapanma %12, füzem 3 hazır %11, füzem 1 havada %10","ben: manevra oturdu %18, füzem 2 hazır %12, düşman: WEZ'imde %8"
+13.083333333333334,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+13.166666666666666,blue,AGENT,RECOMMIT,recommit sağ,0.1108,0.0876,0.1092,0.0925,0.0901,0.0902,0.0956,0.0961,0.0912,0.1367,0.6339,1,0.8681,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0958,"füzem 1 hedefe kapanma %12, füzem 3 hazır %11, füzem 1 havada %10","ben: manevra oturdu %18, füzem 2 hazır %12, düşman: WEZ'imde %8"
+13.166666666666666,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+13.25,blue,AGENT,RECOMMIT,recommit sağ,0.1108,0.0876,0.1092,0.0925,0.0901,0.0902,0.0956,0.0961,0.0912,0.1367,0.6339,1,0.8681,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0958,"füzem 1 hedefe kapanma %12, füzem 3 hazır %11, füzem 1 havada %10","ben: manevra oturdu %18, füzem 2 hazır %12, düşman: WEZ'imde %8"
+13.25,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+13.333333333333334,blue,AGENT,RECOMMIT,recommit sağ,0.1108,0.0876,0.1092,0.0925,0.0901,0.0902,0.0956,0.0961,0.0912,0.1367,0.6339,1,0.8681,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0958,"füzem 1 hedefe kapanma %12, füzem 3 hazır %11, füzem 1 havada %10","ben: manevra oturdu %18, füzem 2 hazır %12, düşman: WEZ'imde %8"
+13.333333333333334,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+13.416666666666666,blue,AGENT,RECOMMIT,recommit sağ,0.1108,0.0876,0.1092,0.0925,0.0901,0.0902,0.0956,0.0961,0.0912,0.1367,0.6339,1,0.8681,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0958,"füzem 1 hedefe kapanma %12, füzem 3 hazır %11, füzem 1 havada %10","ben: manevra oturdu %18, füzem 2 hazır %12, düşman: WEZ'imde %8"
+13.416666666666666,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+13.5,blue,AGENT,RECOMMIT,recommit sağ,0.1108,0.0876,0.1092,0.0925,0.0901,0.0902,0.0956,0.0961,0.0912,0.1367,0.6339,1,0.8681,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0958,"füzem 1 hedefe kapanma %12, füzem 3 hazır %11, füzem 1 havada %10","ben: manevra oturdu %18, füzem 2 hazır %12, düşman: WEZ'imde %8"
+13.5,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+13.583333333333334,blue,AGENT,RECOMMIT,recommit sağ,0.1108,0.0876,0.1092,0.0925,0.0901,0.0902,0.0956,0.0961,0.0912,0.1367,0.6339,1,0.8681,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0958,"füzem 1 hedefe kapanma %12, füzem 3 hazır %11, füzem 1 havada %10","ben: manevra oturdu %18, füzem 2 hazır %12, düşman: WEZ'imde %8"
+13.583333333333334,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+13.666666666666666,blue,AGENT,RECOMMIT,recommit sağ,0.1108,0.0876,0.1092,0.0925,0.0901,0.0902,0.0956,0.0961,0.0912,0.1367,0.6339,1,0.8681,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0958,"füzem 1 hedefe kapanma %12, füzem 3 hazır %11, füzem 1 havada %10","ben: manevra oturdu %18, füzem 2 hazır %12, düşman: WEZ'imde %8"
+13.666666666666666,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+13.75,blue,AGENT,RECOMMIT,recommit sağ,0.1108,0.0876,0.1092,0.0925,0.0901,0.0902,0.0956,0.0961,0.0912,0.1367,0.6339,1,0.8681,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0958,"füzem 1 hedefe kapanma %12, füzem 3 hazır %11, füzem 1 havada %10","ben: manevra oturdu %18, füzem 2 hazır %12, düşman: WEZ'imde %8"
+13.75,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+13.833333333333334,blue,AGENT,RECOMMIT,recommit sağ,0.1108,0.0876,0.1092,0.0925,0.0901,0.0902,0.0956,0.0961,0.0912,0.1367,0.6339,1,0.8681,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0958,"füzem 1 hedefe kapanma %12, füzem 3 hazır %11, füzem 1 havada %10","ben: manevra oturdu %18, füzem 2 hazır %12, düşman: WEZ'imde %8"
+13.833333333333334,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+13.916666666666666,blue,AGENT,RECOMMIT,recommit sağ,0.1108,0.0876,0.1092,0.0925,0.0901,0.0902,0.0956,0.0961,0.0912,0.1367,0.6339,1,0.8681,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0958,"füzem 1 hedefe kapanma %12, füzem 3 hazır %11, füzem 1 havada %10","ben: manevra oturdu %18, füzem 2 hazır %12, düşman: WEZ'imde %8"
+13.916666666666666,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+14.0,blue,AGENT,RECOMMIT,recommit sağ + FIRE (16.4 NM),0.114,0.0949,0.1008,0.0927,0.0921,0.1005,0.0967,0.0987,0.0927,0.117,0.6061,1,0.912,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0958,"son: ateş %19, füzem 3 hazır %9, füzem 1 hedefe kapanma %8","son: ateş %19, ben: manevra oturdu %16, füzem 2 hazır %10"
+14.0,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+14.083333333333334,blue,AGENT,RECOMMIT,recommit sağ,0.114,0.0949,0.1008,0.0927,0.0921,0.1005,0.0967,0.0987,0.0927,0.117,0.6061,1,0.912,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0958,"son: ateş %19, füzem 3 hazır %9, füzem 1 hedefe kapanma %8","son: ateş %19, ben: manevra oturdu %16, füzem 2 hazır %10"
+14.083333333333334,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+14.166666666666666,blue,AGENT,RECOMMIT,recommit sağ,0.114,0.0949,0.1008,0.0927,0.0921,0.1005,0.0967,0.0987,0.0927,0.117,0.6061,1,0.912,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0958,"son: ateş %19, füzem 3 hazır %9, füzem 1 hedefe kapanma %8","son: ateş %19, ben: manevra oturdu %16, füzem 2 hazır %10"
+14.166666666666666,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+14.25,blue,AGENT,RECOMMIT,recommit sağ,0.114,0.0949,0.1008,0.0927,0.0921,0.1005,0.0967,0.0987,0.0927,0.117,0.6061,1,0.912,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0958,"son: ateş %19, füzem 3 hazır %9, füzem 1 hedefe kapanma %8","son: ateş %19, ben: manevra oturdu %16, füzem 2 hazır %10"
+14.25,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+14.333333333333334,blue,AGENT,RECOMMIT,recommit sağ,0.114,0.0949,0.1008,0.0927,0.0921,0.1005,0.0967,0.0987,0.0927,0.117,0.6061,1,0.912,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0958,"son: ateş %19, füzem 3 hazır %9, füzem 1 hedefe kapanma %8","son: ateş %19, ben: manevra oturdu %16, füzem 2 hazır %10"
+14.333333333333334,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+14.416666666666666,blue,AGENT,RECOMMIT,recommit sağ,0.114,0.0949,0.1008,0.0927,0.0921,0.1005,0.0967,0.0987,0.0927,0.117,0.6061,1,0.912,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0958,"son: ateş %19, füzem 3 hazır %9, füzem 1 hedefe kapanma %8","son: ateş %19, ben: manevra oturdu %16, füzem 2 hazır %10"
+14.416666666666666,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+14.5,blue,AGENT,RECOMMIT,recommit sağ,0.114,0.0949,0.1008,0.0927,0.0921,0.1005,0.0967,0.0987,0.0927,0.117,0.6061,1,0.912,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0958,"son: ateş %19, füzem 3 hazır %9, füzem 1 hedefe kapanma %8","son: ateş %19, ben: manevra oturdu %16, füzem 2 hazır %10"
+14.5,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+14.583333333333334,blue,AGENT,RECOMMIT,recommit sağ,0.114,0.0949,0.1008,0.0927,0.0921,0.1005,0.0967,0.0987,0.0927,0.117,0.6061,1,0.912,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0958,"son: ateş %19, füzem 3 hazır %9, füzem 1 hedefe kapanma %8","son: ateş %19, ben: manevra oturdu %16, füzem 2 hazır %10"
+14.583333333333334,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+14.666666666666666,blue,AGENT,RECOMMIT,recommit sağ,0.114,0.0949,0.1008,0.0927,0.0921,0.1005,0.0967,0.0987,0.0927,0.117,0.6061,1,0.912,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0958,"son: ateş %19, füzem 3 hazır %9, füzem 1 hedefe kapanma %8","son: ateş %19, ben: manevra oturdu %16, füzem 2 hazır %10"
+14.666666666666666,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+14.75,blue,AGENT,RECOMMIT,recommit sağ,0.114,0.0949,0.1008,0.0927,0.0921,0.1005,0.0967,0.0987,0.0927,0.117,0.6061,1,0.912,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0958,"son: ateş %19, füzem 3 hazır %9, füzem 1 hedefe kapanma %8","son: ateş %19, ben: manevra oturdu %16, füzem 2 hazır %10"
+14.75,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+14.833333333333334,blue,AGENT,RECOMMIT,recommit sağ,0.114,0.0949,0.1008,0.0927,0.0921,0.1005,0.0967,0.0987,0.0927,0.117,0.6061,1,0.912,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0958,"son: ateş %19, füzem 3 hazır %9, füzem 1 hedefe kapanma %8","son: ateş %19, ben: manevra oturdu %16, füzem 2 hazır %10"
+14.833333333333334,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+14.916666666666666,blue,AGENT,RECOMMIT,recommit sağ,0.114,0.0949,0.1008,0.0927,0.0921,0.1005,0.0967,0.0987,0.0927,0.117,0.6061,1,0.912,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0958,"son: ateş %19, füzem 3 hazır %9, füzem 1 hedefe kapanma %8","son: ateş %19, ben: manevra oturdu %16, füzem 2 hazır %10"
+14.916666666666666,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+15.0,blue,AGENT,RECOMMIT,recommit sağ,0.114,0.0949,0.1008,0.0927,0.0921,0.1005,0.0967,0.0987,0.0927,0.117,0.6061,1,0.912,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0958,"son: ateş %19, füzem 3 hazır %9, füzem 1 hedefe kapanma %8","son: ateş %19, ben: manevra oturdu %16, füzem 2 hazır %10"
+15.0,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+15.083333333333334,blue,AGENT,RECOMMIT,recommit sağ,0.114,0.0949,0.1008,0.0927,0.0921,0.1005,0.0967,0.0987,0.0927,0.117,0.6061,1,0.912,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0958,"son: ateş %19, füzem 3 hazır %9, füzem 1 hedefe kapanma %8","son: ateş %19, ben: manevra oturdu %16, füzem 2 hazır %10"
+15.083333333333334,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+15.166666666666666,blue,AGENT,RECOMMIT,recommit sağ,0.114,0.0949,0.1008,0.0927,0.0921,0.1005,0.0967,0.0987,0.0927,0.117,0.6061,1,0.912,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0958,"son: ateş %19, füzem 3 hazır %9, füzem 1 hedefe kapanma %8","son: ateş %19, ben: manevra oturdu %16, füzem 2 hazır %10"
+15.166666666666666,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+15.25,blue,AGENT,RECOMMIT,recommit sağ,0.114,0.0949,0.1008,0.0927,0.0921,0.1005,0.0967,0.0987,0.0927,0.117,0.6061,1,0.912,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0958,"son: ateş %19, füzem 3 hazır %9, füzem 1 hedefe kapanma %8","son: ateş %19, ben: manevra oturdu %16, füzem 2 hazır %10"
+15.25,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+15.333333333333334,blue,AGENT,RECOMMIT,recommit sağ,0.114,0.0949,0.1008,0.0927,0.0921,0.1005,0.0967,0.0987,0.0927,0.117,0.6061,1,0.912,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0958,"son: ateş %19, füzem 3 hazır %9, füzem 1 hedefe kapanma %8","son: ateş %19, ben: manevra oturdu %16, füzem 2 hazır %10"
+15.333333333333334,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+15.416666666666666,blue,AGENT,RECOMMIT,recommit sağ,0.114,0.0949,0.1008,0.0927,0.0921,0.1005,0.0967,0.0987,0.0927,0.117,0.6061,1,0.912,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0958,"son: ateş %19, füzem 3 hazır %9, füzem 1 hedefe kapanma %8","son: ateş %19, ben: manevra oturdu %16, füzem 2 hazır %10"
+15.416666666666666,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+15.5,blue,AGENT,RECOMMIT,recommit sağ,0.114,0.0949,0.1008,0.0927,0.0921,0.1005,0.0967,0.0987,0.0927,0.117,0.6061,1,0.912,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0958,"son: ateş %19, füzem 3 hazır %9, füzem 1 hedefe kapanma %8","son: ateş %19, ben: manevra oturdu %16, füzem 2 hazır %10"
+15.5,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+15.583333333333334,blue,AGENT,RECOMMIT,recommit sağ,0.114,0.0949,0.1008,0.0927,0.0921,0.1005,0.0967,0.0987,0.0927,0.117,0.6061,1,0.912,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0958,"son: ateş %19, füzem 3 hazır %9, füzem 1 hedefe kapanma %8","son: ateş %19, ben: manevra oturdu %16, füzem 2 hazır %10"
+15.583333333333334,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+15.666666666666666,blue,AGENT,RECOMMIT,recommit sağ,0.114,0.0949,0.1008,0.0927,0.0921,0.1005,0.0967,0.0987,0.0927,0.117,0.6061,1,0.912,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0958,"son: ateş %19, füzem 3 hazır %9, füzem 1 hedefe kapanma %8","son: ateş %19, ben: manevra oturdu %16, füzem 2 hazır %10"
+15.666666666666666,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+15.75,blue,AGENT,RECOMMIT,recommit sağ,0.114,0.0949,0.1008,0.0927,0.0921,0.1005,0.0967,0.0987,0.0927,0.117,0.6061,1,0.912,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0958,"son: ateş %19, füzem 3 hazır %9, füzem 1 hedefe kapanma %8","son: ateş %19, ben: manevra oturdu %16, füzem 2 hazır %10"
+15.75,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+15.833333333333334,blue,AGENT,RECOMMIT,recommit sağ,0.114,0.0949,0.1008,0.0927,0.0921,0.1005,0.0967,0.0987,0.0927,0.117,0.6061,1,0.912,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0958,"son: ateş %19, füzem 3 hazır %9, füzem 1 hedefe kapanma %8","son: ateş %19, ben: manevra oturdu %16, füzem 2 hazır %10"
+15.833333333333334,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+15.916666666666666,blue,AGENT,RECOMMIT,recommit sağ,0.114,0.0949,0.1008,0.0927,0.0921,0.1005,0.0967,0.0987,0.0927,0.117,0.6061,1,0.912,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.0958,"son: ateş %19, füzem 3 hazır %9, füzem 1 hedefe kapanma %8","son: ateş %19, ben: manevra oturdu %16, füzem 2 hazır %10"
+15.916666666666666,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+16.0,blue,AGENT,NOTCH,notch sağ,0.1187,0.1016,0.0949,0.086,0.0954,0.1199,0.0873,0.088,0.1033,0.1047,0.0,0,1.1233,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.15,0.02,0.0409,0.0,-0.0,-0.0,-0.0891,-0.1848,"son: ateş %22, füzem 2 havada %9, düşman: ATA cos %7",tetik kilitli
+16.0,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+16.083333333333332,blue,AGENT,NOTCH,notch sağ,0.1187,0.1016,0.0949,0.086,0.0954,0.1199,0.0873,0.088,0.1033,0.1047,0.0,0,1.1233,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.15,0.02,0.0409,0.0,-0.0,-0.0,-0.0891,-0.1848,"son: ateş %22, füzem 2 havada %9, düşman: ATA cos %7",tetik kilitli
+16.083333333333332,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+16.166666666666668,blue,AGENT,NOTCH,notch sağ,0.1187,0.1016,0.0949,0.086,0.0954,0.1199,0.0873,0.088,0.1033,0.1047,0.0,0,1.1233,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.15,0.02,0.0409,0.0,-0.0,-0.0,-0.0891,-0.1848,"son: ateş %22, füzem 2 havada %9, düşman: ATA cos %7",tetik kilitli
+16.166666666666668,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+16.25,blue,AGENT,NOTCH,notch sağ,0.1187,0.1016,0.0949,0.086,0.0954,0.1199,0.0873,0.088,0.1033,0.1047,0.0,0,1.1233,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.15,0.02,0.0409,0.0,-0.0,-0.0,-0.0891,-0.1848,"son: ateş %22, füzem 2 havada %9, düşman: ATA cos %7",tetik kilitli
+16.25,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+16.333333333333332,blue,AGENT,NOTCH,notch sağ,0.1187,0.1016,0.0949,0.086,0.0954,0.1199,0.0873,0.088,0.1033,0.1047,0.0,0,1.1233,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.15,0.02,0.0409,0.0,-0.0,-0.0,-0.0891,-0.1848,"son: ateş %22, füzem 2 havada %9, düşman: ATA cos %7",tetik kilitli
+16.333333333333332,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+16.416666666666668,blue,AGENT,NOTCH,notch sağ,0.1187,0.1016,0.0949,0.086,0.0954,0.1199,0.0873,0.088,0.1033,0.1047,0.0,0,1.1233,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.15,0.02,0.0409,0.0,-0.0,-0.0,-0.0891,-0.1848,"son: ateş %22, füzem 2 havada %9, düşman: ATA cos %7",tetik kilitli
+16.416666666666668,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+16.5,blue,AGENT,NOTCH,notch sağ,0.1187,0.1016,0.0949,0.086,0.0954,0.1199,0.0873,0.088,0.1033,0.1047,0.0,0,1.1233,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.15,0.02,0.0409,0.0,-0.0,-0.0,-0.0891,-0.1848,"son: ateş %22, füzem 2 havada %9, düşman: ATA cos %7",tetik kilitli
+16.5,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+16.583333333333332,blue,AGENT,NOTCH,notch sağ,0.1187,0.1016,0.0949,0.086,0.0954,0.1199,0.0873,0.088,0.1033,0.1047,0.0,0,1.1233,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.15,0.02,0.0409,0.0,-0.0,-0.0,-0.0891,-0.1848,"son: ateş %22, füzem 2 havada %9, düşman: ATA cos %7",tetik kilitli
+16.583333333333332,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+16.666666666666668,blue,AGENT,NOTCH,notch sağ,0.1187,0.1016,0.0949,0.086,0.0954,0.1199,0.0873,0.088,0.1033,0.1047,0.0,0,1.1233,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.15,0.02,0.0409,0.0,-0.0,-0.0,-0.0891,-0.1848,"son: ateş %22, füzem 2 havada %9, düşman: ATA cos %7",tetik kilitli
+16.666666666666668,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+16.75,blue,AGENT,NOTCH,notch sağ,0.1187,0.1016,0.0949,0.086,0.0954,0.1199,0.0873,0.088,0.1033,0.1047,0.0,0,1.1233,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.15,0.02,0.0409,0.0,-0.0,-0.0,-0.0891,-0.1848,"son: ateş %22, füzem 2 havada %9, düşman: ATA cos %7",tetik kilitli
+16.75,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+16.833333333333332,blue,AGENT,NOTCH,notch sağ,0.1187,0.1016,0.0949,0.086,0.0954,0.1199,0.0873,0.088,0.1033,0.1047,0.0,0,1.1233,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.15,0.02,0.0409,0.0,-0.0,-0.0,-0.0891,-0.1848,"son: ateş %22, füzem 2 havada %9, düşman: ATA cos %7",tetik kilitli
+16.833333333333332,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+16.916666666666668,blue,AGENT,NOTCH,notch sağ,0.1187,0.1016,0.0949,0.086,0.0954,0.1199,0.0873,0.088,0.1033,0.1047,0.0,0,1.1233,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.15,0.02,0.0409,0.0,-0.0,-0.0,-0.0891,-0.1848,"son: ateş %22, füzem 2 havada %9, düşman: ATA cos %7",tetik kilitli
+16.916666666666668,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+17.0,blue,AGENT,NOTCH,notch sağ,0.1187,0.1016,0.0949,0.086,0.0954,0.1199,0.0873,0.088,0.1033,0.1047,0.0,0,1.1233,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.15,0.02,0.0409,0.0,-0.0,-0.0,-0.0891,-0.1848,"son: ateş %22, füzem 2 havada %9, düşman: ATA cos %7",tetik kilitli
+17.0,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+17.083333333333332,blue,AGENT,NOTCH,notch sağ,0.1187,0.1016,0.0949,0.086,0.0954,0.1199,0.0873,0.088,0.1033,0.1047,0.0,0,1.1233,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.15,0.02,0.0409,0.0,-0.0,-0.0,-0.0891,-0.1848,"son: ateş %22, füzem 2 havada %9, düşman: ATA cos %7",tetik kilitli
+17.083333333333332,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+17.166666666666668,blue,AGENT,NOTCH,notch sağ,0.1187,0.1016,0.0949,0.086,0.0954,0.1199,0.0873,0.088,0.1033,0.1047,0.0,0,1.1233,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.15,0.02,0.0409,0.0,-0.0,-0.0,-0.0891,-0.1848,"son: ateş %22, füzem 2 havada %9, düşman: ATA cos %7",tetik kilitli
+17.166666666666668,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+17.25,blue,AGENT,NOTCH,notch sağ,0.1187,0.1016,0.0949,0.086,0.0954,0.1199,0.0873,0.088,0.1033,0.1047,0.0,0,1.1233,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.15,0.02,0.0409,0.0,-0.0,-0.0,-0.0891,-0.1848,"son: ateş %22, füzem 2 havada %9, düşman: ATA cos %7",tetik kilitli
+17.25,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+17.333333333333332,blue,AGENT,NOTCH,notch sağ,0.1187,0.1016,0.0949,0.086,0.0954,0.1199,0.0873,0.088,0.1033,0.1047,0.0,0,1.1233,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.15,0.02,0.0409,0.0,-0.0,-0.0,-0.0891,-0.1848,"son: ateş %22, füzem 2 havada %9, düşman: ATA cos %7",tetik kilitli
+17.333333333333332,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+17.416666666666668,blue,AGENT,NOTCH,notch sağ,0.1187,0.1016,0.0949,0.086,0.0954,0.1199,0.0873,0.088,0.1033,0.1047,0.0,0,1.1233,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.15,0.02,0.0409,0.0,-0.0,-0.0,-0.0891,-0.1848,"son: ateş %22, füzem 2 havada %9, düşman: ATA cos %7",tetik kilitli
+17.416666666666668,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+17.5,blue,AGENT,NOTCH,notch sağ,0.1187,0.1016,0.0949,0.086,0.0954,0.1199,0.0873,0.088,0.1033,0.1047,0.0,0,1.1233,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.15,0.02,0.0409,0.0,-0.0,-0.0,-0.0891,-0.1848,"son: ateş %22, füzem 2 havada %9, düşman: ATA cos %7",tetik kilitli
+17.5,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+17.583333333333332,blue,AGENT,NOTCH,notch sağ,0.1187,0.1016,0.0949,0.086,0.0954,0.1199,0.0873,0.088,0.1033,0.1047,0.0,0,1.1233,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.15,0.02,0.0409,0.0,-0.0,-0.0,-0.0891,-0.1848,"son: ateş %22, füzem 2 havada %9, düşman: ATA cos %7",tetik kilitli
+17.583333333333332,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+17.666666666666668,blue,AGENT,NOTCH,notch sağ,0.1187,0.1016,0.0949,0.086,0.0954,0.1199,0.0873,0.088,0.1033,0.1047,0.0,0,1.1233,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.15,0.02,0.0409,0.0,-0.0,-0.0,-0.0891,-0.1848,"son: ateş %22, füzem 2 havada %9, düşman: ATA cos %7",tetik kilitli
+17.666666666666668,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+17.75,blue,AGENT,NOTCH,notch sağ,0.1187,0.1016,0.0949,0.086,0.0954,0.1199,0.0873,0.088,0.1033,0.1047,0.0,0,1.1233,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.15,0.02,0.0409,0.0,-0.0,-0.0,-0.0891,-0.1848,"son: ateş %22, füzem 2 havada %9, düşman: ATA cos %7",tetik kilitli
+17.75,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+17.833333333333332,blue,AGENT,NOTCH,notch sağ,0.1187,0.1016,0.0949,0.086,0.0954,0.1199,0.0873,0.088,0.1033,0.1047,0.0,0,1.1233,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.15,0.02,0.0409,0.0,-0.0,-0.0,-0.0891,-0.1848,"son: ateş %22, füzem 2 havada %9, düşman: ATA cos %7",tetik kilitli
+17.833333333333332,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+17.916666666666668,blue,AGENT,NOTCH,notch sağ,0.1187,0.1016,0.0949,0.086,0.0954,0.1199,0.0873,0.088,0.1033,0.1047,0.0,0,1.1233,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.15,0.02,0.0409,0.0,-0.0,-0.0,-0.0891,-0.1848,"son: ateş %22, füzem 2 havada %9, düşman: ATA cos %7",tetik kilitli
+17.916666666666668,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+18.0,blue,AGENT,RECOMMIT,recommit sol,0.1042,0.1122,0.0842,0.0883,0.1094,0.1077,0.0874,0.092,0.1147,0.1001,0.0,0,1.364,-0.0,0.0,-0.0,0.0,0.06,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.06,-0.1248,"füzem 1 güdümlü %14, düşman: ATA cos %10, son: notch sağ %7",tetik kilitli
+18.0,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+18.083333333333332,blue,AGENT,RECOMMIT,recommit sol,0.1042,0.1122,0.0842,0.0883,0.1094,0.1077,0.0874,0.092,0.1147,0.1001,0.0,0,1.364,-0.0,0.0,-0.0,0.0,0.06,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.06,-0.1248,"füzem 1 güdümlü %14, düşman: ATA cos %10, son: notch sağ %7",tetik kilitli
+18.083333333333332,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+18.166666666666668,blue,AGENT,RECOMMIT,recommit sol,0.1042,0.1122,0.0842,0.0883,0.1094,0.1077,0.0874,0.092,0.1147,0.1001,0.0,0,1.364,-0.0,0.0,-0.0,0.0,0.06,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.06,-0.1248,"füzem 1 güdümlü %14, düşman: ATA cos %10, son: notch sağ %7",tetik kilitli
+18.166666666666668,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+18.25,blue,AGENT,RECOMMIT,recommit sol,0.1042,0.1122,0.0842,0.0883,0.1094,0.1077,0.0874,0.092,0.1147,0.1001,0.0,0,1.364,-0.0,0.0,-0.0,0.0,0.06,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.06,-0.1248,"füzem 1 güdümlü %14, düşman: ATA cos %10, son: notch sağ %7",tetik kilitli
+18.25,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+18.333333333333332,blue,AGENT,RECOMMIT,recommit sol,0.1042,0.1122,0.0842,0.0883,0.1094,0.1077,0.0874,0.092,0.1147,0.1001,0.0,0,1.364,-0.0,0.0,-0.0,0.0,0.06,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.06,-0.1248,"füzem 1 güdümlü %14, düşman: ATA cos %10, son: notch sağ %7",tetik kilitli
+18.333333333333332,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+18.416666666666668,blue,AGENT,RECOMMIT,recommit sol,0.1042,0.1122,0.0842,0.0883,0.1094,0.1077,0.0874,0.092,0.1147,0.1001,0.0,0,1.364,-0.0,0.0,-0.0,0.0,0.06,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.06,-0.1248,"füzem 1 güdümlü %14, düşman: ATA cos %10, son: notch sağ %7",tetik kilitli
+18.416666666666668,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+18.5,blue,AGENT,RECOMMIT,recommit sol,0.1042,0.1122,0.0842,0.0883,0.1094,0.1077,0.0874,0.092,0.1147,0.1001,0.0,0,1.364,-0.0,0.0,-0.0,0.0,0.06,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.06,-0.1248,"füzem 1 güdümlü %14, düşman: ATA cos %10, son: notch sağ %7",tetik kilitli
+18.5,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+18.583333333333332,blue,AGENT,RECOMMIT,recommit sol,0.1042,0.1122,0.0842,0.0883,0.1094,0.1077,0.0874,0.092,0.1147,0.1001,0.0,0,1.364,-0.0,0.0,-0.0,0.0,0.06,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.06,-0.1248,"füzem 1 güdümlü %14, düşman: ATA cos %10, son: notch sağ %7",tetik kilitli
+18.583333333333332,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+18.666666666666668,blue,AGENT,RECOMMIT,recommit sol,0.1042,0.1122,0.0842,0.0883,0.1094,0.1077,0.0874,0.092,0.1147,0.1001,0.0,0,1.364,-0.0,0.0,-0.0,0.0,0.06,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.06,-0.1248,"füzem 1 güdümlü %14, düşman: ATA cos %10, son: notch sağ %7",tetik kilitli
+18.666666666666668,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+18.75,blue,AGENT,RECOMMIT,recommit sol,0.1042,0.1122,0.0842,0.0883,0.1094,0.1077,0.0874,0.092,0.1147,0.1001,0.0,0,1.364,-0.0,0.0,-0.0,0.0,0.06,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.06,-0.1248,"füzem 1 güdümlü %14, düşman: ATA cos %10, son: notch sağ %7",tetik kilitli
+18.75,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+18.833333333333332,blue,AGENT,RECOMMIT,recommit sol,0.1042,0.1122,0.0842,0.0883,0.1094,0.1077,0.0874,0.092,0.1147,0.1001,0.0,0,1.364,-0.0,0.0,-0.0,0.0,0.06,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.06,-0.1248,"füzem 1 güdümlü %14, düşman: ATA cos %10, son: notch sağ %7",tetik kilitli
+18.833333333333332,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+18.916666666666668,blue,AGENT,RECOMMIT,recommit sol,0.1042,0.1122,0.0842,0.0883,0.1094,0.1077,0.0874,0.092,0.1147,0.1001,0.0,0,1.364,-0.0,0.0,-0.0,0.0,0.06,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.06,-0.1248,"füzem 1 güdümlü %14, düşman: ATA cos %10, son: notch sağ %7",tetik kilitli
+18.916666666666668,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+19.0,blue,AGENT,RECOMMIT,recommit sol,0.1042,0.1122,0.0842,0.0883,0.1094,0.1077,0.0874,0.092,0.1147,0.1001,0.0,0,1.364,-0.0,0.0,-0.0,0.0,0.06,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.06,-0.1248,"füzem 1 güdümlü %14, düşman: ATA cos %10, son: notch sağ %7",tetik kilitli
+19.0,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+19.083333333333332,blue,AGENT,RECOMMIT,recommit sol,0.1042,0.1122,0.0842,0.0883,0.1094,0.1077,0.0874,0.092,0.1147,0.1001,0.0,0,1.364,-0.0,0.0,-0.0,0.0,0.06,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.06,-0.1248,"füzem 1 güdümlü %14, düşman: ATA cos %10, son: notch sağ %7",tetik kilitli
+19.083333333333332,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+19.166666666666668,blue,AGENT,RECOMMIT,recommit sol,0.1042,0.1122,0.0842,0.0883,0.1094,0.1077,0.0874,0.092,0.1147,0.1001,0.0,0,1.364,-0.0,0.0,-0.0,0.0,0.06,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.06,-0.1248,"füzem 1 güdümlü %14, düşman: ATA cos %10, son: notch sağ %7",tetik kilitli
+19.166666666666668,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+19.25,blue,AGENT,RECOMMIT,recommit sol,0.1042,0.1122,0.0842,0.0883,0.1094,0.1077,0.0874,0.092,0.1147,0.1001,0.0,0,1.364,-0.0,0.0,-0.0,0.0,0.06,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.06,-0.1248,"füzem 1 güdümlü %14, düşman: ATA cos %10, son: notch sağ %7",tetik kilitli
+19.25,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+19.333333333333332,blue,AGENT,RECOMMIT,recommit sol,0.1042,0.1122,0.0842,0.0883,0.1094,0.1077,0.0874,0.092,0.1147,0.1001,0.0,0,1.364,-0.0,0.0,-0.0,0.0,0.06,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.06,-0.1248,"füzem 1 güdümlü %14, düşman: ATA cos %10, son: notch sağ %7",tetik kilitli
+19.333333333333332,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+19.416666666666668,blue,AGENT,RECOMMIT,recommit sol,0.1042,0.1122,0.0842,0.0883,0.1094,0.1077,0.0874,0.092,0.1147,0.1001,0.0,0,1.364,-0.0,0.0,-0.0,0.0,0.06,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.06,-0.1248,"füzem 1 güdümlü %14, düşman: ATA cos %10, son: notch sağ %7",tetik kilitli
+19.416666666666668,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+19.5,blue,AGENT,RECOMMIT,recommit sol,0.1042,0.1122,0.0842,0.0883,0.1094,0.1077,0.0874,0.092,0.1147,0.1001,0.0,0,1.364,-0.0,0.0,-0.0,0.0,0.06,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.06,-0.1248,"füzem 1 güdümlü %14, düşman: ATA cos %10, son: notch sağ %7",tetik kilitli
+19.5,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+19.583333333333332,blue,AGENT,RECOMMIT,recommit sol,0.1042,0.1122,0.0842,0.0883,0.1094,0.1077,0.0874,0.092,0.1147,0.1001,0.0,0,1.364,-0.0,0.0,-0.0,0.0,0.06,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.06,-0.1248,"füzem 1 güdümlü %14, düşman: ATA cos %10, son: notch sağ %7",tetik kilitli
+19.583333333333332,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+19.666666666666668,blue,AGENT,RECOMMIT,recommit sol,0.1042,0.1122,0.0842,0.0883,0.1094,0.1077,0.0874,0.092,0.1147,0.1001,0.0,0,1.364,-0.0,0.0,-0.0,0.0,0.06,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.06,-0.1248,"füzem 1 güdümlü %14, düşman: ATA cos %10, son: notch sağ %7",tetik kilitli
+19.666666666666668,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+19.75,blue,AGENT,RECOMMIT,recommit sol,0.1042,0.1122,0.0842,0.0883,0.1094,0.1077,0.0874,0.092,0.1147,0.1001,0.0,0,1.364,-0.0,0.0,-0.0,0.0,0.06,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.06,-0.1248,"füzem 1 güdümlü %14, düşman: ATA cos %10, son: notch sağ %7",tetik kilitli
+19.75,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+19.833333333333332,blue,AGENT,RECOMMIT,recommit sol,0.1042,0.1122,0.0842,0.0883,0.1094,0.1077,0.0874,0.092,0.1147,0.1001,0.0,0,1.364,-0.0,0.0,-0.0,0.0,0.06,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.06,-0.1248,"füzem 1 güdümlü %14, düşman: ATA cos %10, son: notch sağ %7",tetik kilitli
+19.833333333333332,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+19.916666666666668,blue,AGENT,RECOMMIT,recommit sol,0.1042,0.1122,0.0842,0.0883,0.1094,0.1077,0.0874,0.092,0.1147,0.1001,0.0,0,1.364,-0.0,0.0,-0.0,0.0,0.06,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.06,-0.1248,"füzem 1 güdümlü %14, düşman: ATA cos %10, son: notch sağ %7",tetik kilitli
+19.916666666666668,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+20.0,blue,AGENT,CRANK,crank sol,0.0926,0.0944,0.1139,0.0912,0.0985,0.108,0.0905,0.0929,0.1065,0.1115,0.0,0,1.3694,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.1248,"ben: yatış sin %24, füzem 3 hazır %10, ben: manevra oturdu %6",tetik kilitli
+20.0,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+20.083333333333332,blue,AGENT,CRANK,crank sol,0.0926,0.0944,0.1139,0.0912,0.0985,0.108,0.0905,0.0929,0.1065,0.1115,0.0,0,1.3694,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.1248,"ben: yatış sin %24, füzem 3 hazır %10, ben: manevra oturdu %6",tetik kilitli
+20.083333333333332,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+20.166666666666668,blue,AGENT,CRANK,crank sol,0.0926,0.0944,0.1139,0.0912,0.0985,0.108,0.0905,0.0929,0.1065,0.1115,0.0,0,1.3694,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.1248,"ben: yatış sin %24, füzem 3 hazır %10, ben: manevra oturdu %6",tetik kilitli
+20.166666666666668,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+20.25,blue,AGENT,CRANK,crank sol,0.0926,0.0944,0.1139,0.0912,0.0985,0.108,0.0905,0.0929,0.1065,0.1115,0.0,0,1.3694,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.1248,"ben: yatış sin %24, füzem 3 hazır %10, ben: manevra oturdu %6",tetik kilitli
+20.25,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+20.333333333333332,blue,AGENT,CRANK,crank sol,0.0926,0.0944,0.1139,0.0912,0.0985,0.108,0.0905,0.0929,0.1065,0.1115,0.0,0,1.3694,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.1248,"ben: yatış sin %24, füzem 3 hazır %10, ben: manevra oturdu %6",tetik kilitli
+20.333333333333332,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+20.416666666666668,blue,AGENT,CRANK,crank sol,0.0926,0.0944,0.1139,0.0912,0.0985,0.108,0.0905,0.0929,0.1065,0.1115,0.0,0,1.3694,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.1248,"ben: yatış sin %24, füzem 3 hazır %10, ben: manevra oturdu %6",tetik kilitli
+20.416666666666668,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+20.5,blue,AGENT,CRANK,crank sol,0.0926,0.0944,0.1139,0.0912,0.0985,0.108,0.0905,0.0929,0.1065,0.1115,0.0,0,1.3694,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.1248,"ben: yatış sin %24, füzem 3 hazır %10, ben: manevra oturdu %6",tetik kilitli
+20.5,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+20.583333333333332,blue,AGENT,CRANK,crank sol,0.0926,0.0944,0.1139,0.0912,0.0985,0.108,0.0905,0.0929,0.1065,0.1115,0.0,0,1.3694,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.1248,"ben: yatış sin %24, füzem 3 hazır %10, ben: manevra oturdu %6",tetik kilitli
+20.583333333333332,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+20.666666666666668,blue,AGENT,CRANK,crank sol,0.0926,0.0944,0.1139,0.0912,0.0985,0.108,0.0905,0.0929,0.1065,0.1115,0.0,0,1.3694,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.1248,"ben: yatış sin %24, füzem 3 hazır %10, ben: manevra oturdu %6",tetik kilitli
+20.666666666666668,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+20.75,blue,AGENT,CRANK,crank sol,0.0926,0.0944,0.1139,0.0912,0.0985,0.108,0.0905,0.0929,0.1065,0.1115,0.0,0,1.3694,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.1248,"ben: yatış sin %24, füzem 3 hazır %10, ben: manevra oturdu %6",tetik kilitli
+20.75,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+20.833333333333332,blue,AGENT,CRANK,crank sol,0.0926,0.0944,0.1139,0.0912,0.0985,0.108,0.0905,0.0929,0.1065,0.1115,0.0,0,1.3694,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.1248,"ben: yatış sin %24, füzem 3 hazır %10, ben: manevra oturdu %6",tetik kilitli
+20.833333333333332,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+20.916666666666668,blue,AGENT,CRANK,crank sol,0.0926,0.0944,0.1139,0.0912,0.0985,0.108,0.0905,0.0929,0.1065,0.1115,0.0,0,1.3694,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.1248,"ben: yatış sin %24, füzem 3 hazır %10, ben: manevra oturdu %6",tetik kilitli
+20.916666666666668,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+21.0,blue,AGENT,CRANK,crank sol,0.0926,0.0944,0.1139,0.0912,0.0985,0.108,0.0905,0.0929,0.1065,0.1115,0.0,0,1.3694,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.1248,"ben: yatış sin %24, füzem 3 hazır %10, ben: manevra oturdu %6",tetik kilitli
+21.0,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+21.083333333333332,blue,AGENT,CRANK,crank sol,0.0926,0.0944,0.1139,0.0912,0.0985,0.108,0.0905,0.0929,0.1065,0.1115,0.0,0,1.3694,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.1248,"ben: yatış sin %24, füzem 3 hazır %10, ben: manevra oturdu %6",tetik kilitli
+21.083333333333332,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+21.166666666666668,blue,AGENT,CRANK,crank sol,0.0926,0.0944,0.1139,0.0912,0.0985,0.108,0.0905,0.0929,0.1065,0.1115,0.0,0,1.3694,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.1248,"ben: yatış sin %24, füzem 3 hazır %10, ben: manevra oturdu %6",tetik kilitli
+21.166666666666668,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+21.25,blue,AGENT,CRANK,crank sol,0.0926,0.0944,0.1139,0.0912,0.0985,0.108,0.0905,0.0929,0.1065,0.1115,0.0,0,1.3694,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.1248,"ben: yatış sin %24, füzem 3 hazır %10, ben: manevra oturdu %6",tetik kilitli
+21.25,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+21.333333333333332,blue,AGENT,CRANK,crank sol,0.0926,0.0944,0.1139,0.0912,0.0985,0.108,0.0905,0.0929,0.1065,0.1115,0.0,0,1.3694,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.1248,"ben: yatış sin %24, füzem 3 hazır %10, ben: manevra oturdu %6",tetik kilitli
+21.333333333333332,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+21.416666666666668,blue,AGENT,CRANK,crank sol,0.0926,0.0944,0.1139,0.0912,0.0985,0.108,0.0905,0.0929,0.1065,0.1115,0.0,0,1.3694,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.1248,"ben: yatış sin %24, füzem 3 hazır %10, ben: manevra oturdu %6",tetik kilitli
+21.416666666666668,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+21.5,blue,AGENT,CRANK,crank sol,0.0926,0.0944,0.1139,0.0912,0.0985,0.108,0.0905,0.0929,0.1065,0.1115,0.0,0,1.3694,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.1248,"ben: yatış sin %24, füzem 3 hazır %10, ben: manevra oturdu %6",tetik kilitli
+21.5,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+21.583333333333332,blue,AGENT,CRANK,crank sol,0.0926,0.0944,0.1139,0.0912,0.0985,0.108,0.0905,0.0929,0.1065,0.1115,0.0,0,1.3694,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.1248,"ben: yatış sin %24, füzem 3 hazır %10, ben: manevra oturdu %6",tetik kilitli
+21.583333333333332,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+21.666666666666668,blue,AGENT,CRANK,crank sol,0.0926,0.0944,0.1139,0.0912,0.0985,0.108,0.0905,0.0929,0.1065,0.1115,0.0,0,1.3694,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.1248,"ben: yatış sin %24, füzem 3 hazır %10, ben: manevra oturdu %6",tetik kilitli
+21.666666666666668,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+21.75,blue,AGENT,CRANK,crank sol,0.0926,0.0944,0.1139,0.0912,0.0985,0.108,0.0905,0.0929,0.1065,0.1115,0.0,0,1.3694,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.1248,"ben: yatış sin %24, füzem 3 hazır %10, ben: manevra oturdu %6",tetik kilitli
+21.75,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+21.833333333333332,blue,AGENT,CRANK,crank sol,0.0926,0.0944,0.1139,0.0912,0.0985,0.108,0.0905,0.0929,0.1065,0.1115,0.0,0,1.3694,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.1248,"ben: yatış sin %24, füzem 3 hazır %10, ben: manevra oturdu %6",tetik kilitli
+21.833333333333332,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+21.916666666666668,blue,AGENT,CRANK,crank sol,0.0926,0.0944,0.1139,0.0912,0.0985,0.108,0.0905,0.0929,0.1065,0.1115,0.0,0,1.3694,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.1248,"ben: yatış sin %24, füzem 3 hazır %10, ben: manevra oturdu %6",tetik kilitli
+21.916666666666668,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+22.0,blue,AGENT,RECOMMIT,recommit sol,0.105,0.0913,0.1121,0.0852,0.0895,0.1053,0.0893,0.0921,0.1168,0.1135,0.0,0,1.4186,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.1248,"füzem 1 güdümlü %17, düşman: ATA cos %11, son: crank sol %9",tetik kilitli
+22.0,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+22.083333333333332,blue,AGENT,RECOMMIT,recommit sol,0.105,0.0913,0.1121,0.0852,0.0895,0.1053,0.0893,0.0921,0.1168,0.1135,0.0,0,1.4186,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.1248,"füzem 1 güdümlü %17, düşman: ATA cos %11, son: crank sol %9",tetik kilitli
+22.083333333333332,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+22.166666666666668,blue,AGENT,RECOMMIT,recommit sol,0.105,0.0913,0.1121,0.0852,0.0895,0.1053,0.0893,0.0921,0.1168,0.1135,0.0,0,1.4186,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.1248,"füzem 1 güdümlü %17, düşman: ATA cos %11, son: crank sol %9",tetik kilitli
+22.166666666666668,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+22.25,blue,AGENT,RECOMMIT,recommit sol,0.105,0.0913,0.1121,0.0852,0.0895,0.1053,0.0893,0.0921,0.1168,0.1135,0.0,0,1.4186,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.1248,"füzem 1 güdümlü %17, düşman: ATA cos %11, son: crank sol %9",tetik kilitli
+22.25,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+22.333333333333332,blue,AGENT,RECOMMIT,recommit sol,0.105,0.0913,0.1121,0.0852,0.0895,0.1053,0.0893,0.0921,0.1168,0.1135,0.0,0,1.4186,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.1248,"füzem 1 güdümlü %17, düşman: ATA cos %11, son: crank sol %9",tetik kilitli
+22.333333333333332,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+22.416666666666668,blue,AGENT,RECOMMIT,recommit sol,0.105,0.0913,0.1121,0.0852,0.0895,0.1053,0.0893,0.0921,0.1168,0.1135,0.0,0,1.4186,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.1248,"füzem 1 güdümlü %17, düşman: ATA cos %11, son: crank sol %9",tetik kilitli
+22.416666666666668,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+22.5,blue,AGENT,RECOMMIT,recommit sol,0.105,0.0913,0.1121,0.0852,0.0895,0.1053,0.0893,0.0921,0.1168,0.1135,0.0,0,1.4186,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.1248,"füzem 1 güdümlü %17, düşman: ATA cos %11, son: crank sol %9",tetik kilitli
+22.5,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+22.583333333333332,blue,AGENT,RECOMMIT,recommit sol,0.105,0.0913,0.1121,0.0852,0.0895,0.1053,0.0893,0.0921,0.1168,0.1135,0.0,0,1.4186,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.1248,"füzem 1 güdümlü %17, düşman: ATA cos %11, son: crank sol %9",tetik kilitli
+22.583333333333332,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+22.666666666666668,blue,AGENT,RECOMMIT,recommit sol,0.105,0.0913,0.1121,0.0852,0.0895,0.1053,0.0893,0.0921,0.1168,0.1135,0.0,0,1.4186,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.1248,"füzem 1 güdümlü %17, düşman: ATA cos %11, son: crank sol %9",tetik kilitli
+22.666666666666668,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+22.75,blue,AGENT,RECOMMIT,recommit sol,0.105,0.0913,0.1121,0.0852,0.0895,0.1053,0.0893,0.0921,0.1168,0.1135,0.0,0,1.4186,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.1248,"füzem 1 güdümlü %17, düşman: ATA cos %11, son: crank sol %9",tetik kilitli
+22.75,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+22.833333333333332,blue,AGENT,RECOMMIT,recommit sol,0.105,0.0913,0.1121,0.0852,0.0895,0.1053,0.0893,0.0921,0.1168,0.1135,0.0,0,1.4186,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.1248,"füzem 1 güdümlü %17, düşman: ATA cos %11, son: crank sol %9",tetik kilitli
+22.833333333333332,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+22.916666666666668,blue,AGENT,RECOMMIT,recommit sol,0.105,0.0913,0.1121,0.0852,0.0895,0.1053,0.0893,0.0921,0.1168,0.1135,0.0,0,1.4186,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.1248,"füzem 1 güdümlü %17, düşman: ATA cos %11, son: crank sol %9",tetik kilitli
+22.916666666666668,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+23.0,blue,AGENT,RECOMMIT,recommit sol,0.105,0.0913,0.1121,0.0852,0.0895,0.1053,0.0893,0.0921,0.1168,0.1135,0.0,0,1.4186,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.1248,"füzem 1 güdümlü %17, düşman: ATA cos %11, son: crank sol %9",tetik kilitli
+23.0,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+23.083333333333332,blue,AGENT,RECOMMIT,recommit sol,0.105,0.0913,0.1121,0.0852,0.0895,0.1053,0.0893,0.0921,0.1168,0.1135,0.0,0,1.4186,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.1248,"füzem 1 güdümlü %17, düşman: ATA cos %11, son: crank sol %9",tetik kilitli
+23.083333333333332,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+23.166666666666668,blue,AGENT,RECOMMIT,recommit sol,0.105,0.0913,0.1121,0.0852,0.0895,0.1053,0.0893,0.0921,0.1168,0.1135,0.0,0,1.4186,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.1248,"füzem 1 güdümlü %17, düşman: ATA cos %11, son: crank sol %9",tetik kilitli
+23.166666666666668,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+23.25,blue,AGENT,RECOMMIT,recommit sol,0.105,0.0913,0.1121,0.0852,0.0895,0.1053,0.0893,0.0921,0.1168,0.1135,0.0,0,1.4186,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.1248,"füzem 1 güdümlü %17, düşman: ATA cos %11, son: crank sol %9",tetik kilitli
+23.25,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+23.333333333333332,blue,AGENT,RECOMMIT,recommit sol,0.105,0.0913,0.1121,0.0852,0.0895,0.1053,0.0893,0.0921,0.1168,0.1135,0.0,0,1.4186,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.1248,"füzem 1 güdümlü %17, düşman: ATA cos %11, son: crank sol %9",tetik kilitli
+23.333333333333332,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+23.416666666666668,blue,AGENT,RECOMMIT,recommit sol,0.105,0.0913,0.1121,0.0852,0.0895,0.1053,0.0893,0.0921,0.1168,0.1135,0.0,0,1.4186,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.1248,"füzem 1 güdümlü %17, düşman: ATA cos %11, son: crank sol %9",tetik kilitli
+23.416666666666668,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+23.5,blue,AGENT,RECOMMIT,recommit sol,0.105,0.0913,0.1121,0.0852,0.0895,0.1053,0.0893,0.0921,0.1168,0.1135,0.0,0,1.4186,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.1248,"füzem 1 güdümlü %17, düşman: ATA cos %11, son: crank sol %9",tetik kilitli
+23.5,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+23.583333333333332,blue,AGENT,RECOMMIT,recommit sol,0.105,0.0913,0.1121,0.0852,0.0895,0.1053,0.0893,0.0921,0.1168,0.1135,0.0,0,1.4186,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.1248,"füzem 1 güdümlü %17, düşman: ATA cos %11, son: crank sol %9",tetik kilitli
+23.583333333333332,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+23.666666666666668,blue,AGENT,RECOMMIT,recommit sol,0.105,0.0913,0.1121,0.0852,0.0895,0.1053,0.0893,0.0921,0.1168,0.1135,0.0,0,1.4186,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.1248,"füzem 1 güdümlü %17, düşman: ATA cos %11, son: crank sol %9",tetik kilitli
+23.666666666666668,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+23.75,blue,AGENT,RECOMMIT,recommit sol,0.105,0.0913,0.1121,0.0852,0.0895,0.1053,0.0893,0.0921,0.1168,0.1135,0.0,0,1.4186,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.1248,"füzem 1 güdümlü %17, düşman: ATA cos %11, son: crank sol %9",tetik kilitli
+23.75,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+23.833333333333332,blue,AGENT,RECOMMIT,recommit sol,0.105,0.0913,0.1121,0.0852,0.0895,0.1053,0.0893,0.0921,0.1168,0.1135,0.0,0,1.4186,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.1248,"füzem 1 güdümlü %17, düşman: ATA cos %11, son: crank sol %9",tetik kilitli
+23.833333333333332,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+23.916666666666668,blue,AGENT,RECOMMIT,recommit sol,0.105,0.0913,0.1121,0.0852,0.0895,0.1053,0.0893,0.0921,0.1168,0.1135,0.0,0,1.4186,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.1248,"füzem 1 güdümlü %17, düşman: ATA cos %11, son: crank sol %9",tetik kilitli
+23.916666666666668,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+24.0,blue,AGENT,NOTCH,notch sağ,0.0982,0.1018,0.0943,0.0945,0.1073,0.1078,0.0981,0.0976,0.0987,0.1018,0.6585,1,1.4394,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.1248,"füzem 2 hedefe kapanma %11, füzem 2 havada %10, ben: tetik açık %7","ben: manevra oturdu %15, ben: yatış sin %11, füzem 2 hedefe kapanma %8"
+24.0,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+24.083333333333332,blue,AGENT,NOTCH,notch sağ,0.0982,0.1018,0.0943,0.0945,0.1073,0.1078,0.0981,0.0976,0.0987,0.1018,0.6585,1,1.4394,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.1248,"füzem 2 hedefe kapanma %11, füzem 2 havada %10, ben: tetik açık %7","ben: manevra oturdu %15, ben: yatış sin %11, füzem 2 hedefe kapanma %8"
+24.083333333333332,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+24.166666666666668,blue,AGENT,NOTCH,notch sağ,0.0982,0.1018,0.0943,0.0945,0.1073,0.1078,0.0981,0.0976,0.0987,0.1018,0.6585,1,1.4394,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.1248,"füzem 2 hedefe kapanma %11, füzem 2 havada %10, ben: tetik açık %7","ben: manevra oturdu %15, ben: yatış sin %11, füzem 2 hedefe kapanma %8"
+24.166666666666668,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+24.25,blue,AGENT,NOTCH,notch sağ,0.0982,0.1018,0.0943,0.0945,0.1073,0.1078,0.0981,0.0976,0.0987,0.1018,0.6585,1,1.4394,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.1248,"füzem 2 hedefe kapanma %11, füzem 2 havada %10, ben: tetik açık %7","ben: manevra oturdu %15, ben: yatış sin %11, füzem 2 hedefe kapanma %8"
+24.25,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+24.333333333333332,blue,AGENT,NOTCH,notch sağ,0.0982,0.1018,0.0943,0.0945,0.1073,0.1078,0.0981,0.0976,0.0987,0.1018,0.6585,1,1.4394,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.1248,"füzem 2 hedefe kapanma %11, füzem 2 havada %10, ben: tetik açık %7","ben: manevra oturdu %15, ben: yatış sin %11, füzem 2 hedefe kapanma %8"
+24.333333333333332,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+24.416666666666668,blue,AGENT,NOTCH,notch sağ,0.0982,0.1018,0.0943,0.0945,0.1073,0.1078,0.0981,0.0976,0.0987,0.1018,0.6585,1,1.4394,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.1248,"füzem 2 hedefe kapanma %11, füzem 2 havada %10, ben: tetik açık %7","ben: manevra oturdu %15, ben: yatış sin %11, füzem 2 hedefe kapanma %8"
+24.416666666666668,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+24.5,blue,AGENT,NOTCH,notch sağ,0.0982,0.1018,0.0943,0.0945,0.1073,0.1078,0.0981,0.0976,0.0987,0.1018,0.6585,1,1.4394,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.1248,"füzem 2 hedefe kapanma %11, füzem 2 havada %10, ben: tetik açık %7","ben: manevra oturdu %15, ben: yatış sin %11, füzem 2 hedefe kapanma %8"
+24.5,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+24.583333333333332,blue,AGENT,NOTCH,notch sağ,0.0982,0.1018,0.0943,0.0945,0.1073,0.1078,0.0981,0.0976,0.0987,0.1018,0.6585,1,1.4394,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.1248,"füzem 2 hedefe kapanma %11, füzem 2 havada %10, ben: tetik açık %7","ben: manevra oturdu %15, ben: yatış sin %11, füzem 2 hedefe kapanma %8"
+24.583333333333332,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+24.666666666666668,blue,AGENT,NOTCH,notch sağ,0.0982,0.1018,0.0943,0.0945,0.1073,0.1078,0.0981,0.0976,0.0987,0.1018,0.6585,1,1.4394,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.1248,"füzem 2 hedefe kapanma %11, füzem 2 havada %10, ben: tetik açık %7","ben: manevra oturdu %15, ben: yatış sin %11, füzem 2 hedefe kapanma %8"
+24.666666666666668,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+24.75,blue,AGENT,NOTCH,notch sağ,0.0982,0.1018,0.0943,0.0945,0.1073,0.1078,0.0981,0.0976,0.0987,0.1018,0.6585,1,1.4394,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.1248,"füzem 2 hedefe kapanma %11, füzem 2 havada %10, ben: tetik açık %7","ben: manevra oturdu %15, ben: yatış sin %11, füzem 2 hedefe kapanma %8"
+24.75,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+24.833333333333332,blue,AGENT,NOTCH,notch sağ,0.0982,0.1018,0.0943,0.0945,0.1073,0.1078,0.0981,0.0976,0.0987,0.1018,0.6585,1,1.4394,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.1248,"füzem 2 hedefe kapanma %11, füzem 2 havada %10, ben: tetik açık %7","ben: manevra oturdu %15, ben: yatış sin %11, füzem 2 hedefe kapanma %8"
+24.833333333333332,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+24.916666666666668,blue,AGENT,NOTCH,notch sağ,0.0982,0.1018,0.0943,0.0945,0.1073,0.1078,0.0981,0.0976,0.0987,0.1018,0.6585,1,1.4394,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.1248,"füzem 2 hedefe kapanma %11, füzem 2 havada %10, ben: tetik açık %7","ben: manevra oturdu %15, ben: yatış sin %11, füzem 2 hedefe kapanma %8"
+24.916666666666668,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+25.0,blue,AGENT,NOTCH,notch sağ,0.0982,0.1018,0.0943,0.0945,0.1073,0.1078,0.0981,0.0976,0.0987,0.1018,0.6585,1,1.4394,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.1248,"füzem 2 hedefe kapanma %11, füzem 2 havada %10, ben: tetik açık %7","ben: manevra oturdu %15, ben: yatış sin %11, füzem 2 hedefe kapanma %8"
+25.0,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+25.083333333333332,blue,AGENT,NOTCH,notch sağ,0.0982,0.1018,0.0943,0.0945,0.1073,0.1078,0.0981,0.0976,0.0987,0.1018,0.6585,1,1.4394,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.1248,"füzem 2 hedefe kapanma %11, füzem 2 havada %10, ben: tetik açık %7","ben: manevra oturdu %15, ben: yatış sin %11, füzem 2 hedefe kapanma %8"
+25.083333333333332,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+25.166666666666668,blue,AGENT,NOTCH,notch sağ,0.0982,0.1018,0.0943,0.0945,0.1073,0.1078,0.0981,0.0976,0.0987,0.1018,0.6585,1,1.4394,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.1248,"füzem 2 hedefe kapanma %11, füzem 2 havada %10, ben: tetik açık %7","ben: manevra oturdu %15, ben: yatış sin %11, füzem 2 hedefe kapanma %8"
+25.166666666666668,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+25.25,blue,AGENT,NOTCH,notch sağ,0.0982,0.1018,0.0943,0.0945,0.1073,0.1078,0.0981,0.0976,0.0987,0.1018,0.6585,1,1.4394,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.1248,"füzem 2 hedefe kapanma %11, füzem 2 havada %10, ben: tetik açık %7","ben: manevra oturdu %15, ben: yatış sin %11, füzem 2 hedefe kapanma %8"
+25.25,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+25.333333333333332,blue,AGENT,NOTCH,notch sağ,0.0982,0.1018,0.0943,0.0945,0.1073,0.1078,0.0981,0.0976,0.0987,0.1018,0.6585,1,1.4394,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.1248,"füzem 2 hedefe kapanma %11, füzem 2 havada %10, ben: tetik açık %7","ben: manevra oturdu %15, ben: yatış sin %11, füzem 2 hedefe kapanma %8"
+25.333333333333332,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+25.416666666666668,blue,AGENT,NOTCH,notch sağ,0.0982,0.1018,0.0943,0.0945,0.1073,0.1078,0.0981,0.0976,0.0987,0.1018,0.6585,1,1.4394,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.1248,"füzem 2 hedefe kapanma %11, füzem 2 havada %10, ben: tetik açık %7","ben: manevra oturdu %15, ben: yatış sin %11, füzem 2 hedefe kapanma %8"
+25.416666666666668,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+25.5,blue,AGENT,NOTCH,notch sağ,0.0982,0.1018,0.0943,0.0945,0.1073,0.1078,0.0981,0.0976,0.0987,0.1018,0.6585,1,1.4394,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.1248,"füzem 2 hedefe kapanma %11, füzem 2 havada %10, ben: tetik açık %7","ben: manevra oturdu %15, ben: yatış sin %11, füzem 2 hedefe kapanma %8"
+25.5,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+25.583333333333332,blue,AGENT,NOTCH,notch sağ,0.0982,0.1018,0.0943,0.0945,0.1073,0.1078,0.0981,0.0976,0.0987,0.1018,0.6585,1,1.4394,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.1248,"füzem 2 hedefe kapanma %11, füzem 2 havada %10, ben: tetik açık %7","ben: manevra oturdu %15, ben: yatış sin %11, füzem 2 hedefe kapanma %8"
+25.583333333333332,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+25.666666666666668,blue,AGENT,NOTCH,notch sağ,0.0982,0.1018,0.0943,0.0945,0.1073,0.1078,0.0981,0.0976,0.0987,0.1018,0.6585,1,1.4394,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.1248,"füzem 2 hedefe kapanma %11, füzem 2 havada %10, ben: tetik açık %7","ben: manevra oturdu %15, ben: yatış sin %11, füzem 2 hedefe kapanma %8"
+25.666666666666668,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+25.75,blue,AGENT,NOTCH,notch sağ,0.0982,0.1018,0.0943,0.0945,0.1073,0.1078,0.0981,0.0976,0.0987,0.1018,0.6585,1,1.4394,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.1248,"füzem 2 hedefe kapanma %11, füzem 2 havada %10, ben: tetik açık %7","ben: manevra oturdu %15, ben: yatış sin %11, füzem 2 hedefe kapanma %8"
+25.75,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+25.833333333333332,blue,AGENT,NOTCH,notch sağ,0.0982,0.1018,0.0943,0.0945,0.1073,0.1078,0.0981,0.0976,0.0987,0.1018,0.6585,1,1.4394,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.1248,"füzem 2 hedefe kapanma %11, füzem 2 havada %10, ben: tetik açık %7","ben: manevra oturdu %15, ben: yatış sin %11, füzem 2 hedefe kapanma %8"
+25.833333333333332,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+25.916666666666668,blue,AGENT,NOTCH,notch sağ,0.0982,0.1018,0.0943,0.0945,0.1073,0.1078,0.0981,0.0976,0.0987,0.1018,0.6585,1,1.4394,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.1248,"füzem 2 hedefe kapanma %11, füzem 2 havada %10, ben: tetik açık %7","ben: manevra oturdu %15, ben: yatış sin %11, füzem 2 hedefe kapanma %8"
+25.916666666666668,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+26.0,blue,AGENT,PURE_PURSUIT,pure pursuit + FIRE (12.5 NM),0.0871,0.1236,0.0787,0.0927,0.1135,0.1143,0.0946,0.1008,0.1102,0.0845,0.6346,1,1.5547,-0.0,0.0,-0.0,0.0,0.06,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.06,-0.0648,"son: ateş %14, ben: yatış sin %10, füzem 2 güdümlü %8","son: ateş %16, füzem 2 pitbull %13, ben: yatış sin %11"
+26.0,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+26.083333333333332,blue,AGENT,PURE_PURSUIT,pure pursuit,0.0871,0.1236,0.0787,0.0927,0.1135,0.1143,0.0946,0.1008,0.1102,0.0845,0.6346,1,1.5547,-0.0,0.0,-0.0,0.0,0.06,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.06,-0.0648,"son: ateş %14, ben: yatış sin %10, füzem 2 güdümlü %8","son: ateş %16, füzem 2 pitbull %13, ben: yatış sin %11"
+26.083333333333332,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+26.166666666666668,blue,AGENT,PURE_PURSUIT,pure pursuit,0.0871,0.1236,0.0787,0.0927,0.1135,0.1143,0.0946,0.1008,0.1102,0.0845,0.6346,1,1.5547,-0.0,0.0,-0.0,0.0,0.06,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.06,-0.0648,"son: ateş %14, ben: yatış sin %10, füzem 2 güdümlü %8","son: ateş %16, füzem 2 pitbull %13, ben: yatış sin %11"
+26.166666666666668,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+26.25,blue,AGENT,PURE_PURSUIT,pure pursuit,0.0871,0.1236,0.0787,0.0927,0.1135,0.1143,0.0946,0.1008,0.1102,0.0845,0.6346,1,1.5547,-0.0,0.0,-0.0,0.0,0.06,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.06,-0.0648,"son: ateş %14, ben: yatış sin %10, füzem 2 güdümlü %8","son: ateş %16, füzem 2 pitbull %13, ben: yatış sin %11"
+26.25,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+26.333333333333332,blue,AGENT,PURE_PURSUIT,pure pursuit,0.0871,0.1236,0.0787,0.0927,0.1135,0.1143,0.0946,0.1008,0.1102,0.0845,0.6346,1,1.5547,-0.0,0.0,-0.0,0.0,0.06,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.06,-0.0648,"son: ateş %14, ben: yatış sin %10, füzem 2 güdümlü %8","son: ateş %16, füzem 2 pitbull %13, ben: yatış sin %11"
+26.333333333333332,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+26.416666666666668,blue,AGENT,PURE_PURSUIT,pure pursuit,0.0871,0.1236,0.0787,0.0927,0.1135,0.1143,0.0946,0.1008,0.1102,0.0845,0.6346,1,1.5547,-0.0,0.0,-0.0,0.0,0.06,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.06,-0.0648,"son: ateş %14, ben: yatış sin %10, füzem 2 güdümlü %8","son: ateş %16, füzem 2 pitbull %13, ben: yatış sin %11"
+26.416666666666668,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+26.5,blue,AGENT,PURE_PURSUIT,pure pursuit,0.0871,0.1236,0.0787,0.0927,0.1135,0.1143,0.0946,0.1008,0.1102,0.0845,0.6346,1,1.5547,-0.0,0.0,-0.0,0.0,0.06,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.06,-0.0648,"son: ateş %14, ben: yatış sin %10, füzem 2 güdümlü %8","son: ateş %16, füzem 2 pitbull %13, ben: yatış sin %11"
+26.5,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+26.583333333333332,blue,AGENT,PURE_PURSUIT,pure pursuit,0.0871,0.1236,0.0787,0.0927,0.1135,0.1143,0.0946,0.1008,0.1102,0.0845,0.6346,1,1.5547,-0.0,0.0,-0.0,0.0,0.06,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.06,-0.0648,"son: ateş %14, ben: yatış sin %10, füzem 2 güdümlü %8","son: ateş %16, füzem 2 pitbull %13, ben: yatış sin %11"
+26.583333333333332,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+26.666666666666668,blue,AGENT,PURE_PURSUIT,pure pursuit,0.0871,0.1236,0.0787,0.0927,0.1135,0.1143,0.0946,0.1008,0.1102,0.0845,0.6346,1,1.5547,-0.0,0.0,-0.0,0.0,0.06,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.06,-0.0648,"son: ateş %14, ben: yatış sin %10, füzem 2 güdümlü %8","son: ateş %16, füzem 2 pitbull %13, ben: yatış sin %11"
+26.666666666666668,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+26.75,blue,AGENT,PURE_PURSUIT,pure pursuit,0.0871,0.1236,0.0787,0.0927,0.1135,0.1143,0.0946,0.1008,0.1102,0.0845,0.6346,1,1.5547,-0.0,0.0,-0.0,0.0,0.06,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.06,-0.0648,"son: ateş %14, ben: yatış sin %10, füzem 2 güdümlü %8","son: ateş %16, füzem 2 pitbull %13, ben: yatış sin %11"
+26.75,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+26.833333333333332,blue,AGENT,PURE_PURSUIT,pure pursuit,0.0871,0.1236,0.0787,0.0927,0.1135,0.1143,0.0946,0.1008,0.1102,0.0845,0.6346,1,1.5547,-0.0,0.0,-0.0,0.0,0.06,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.06,-0.0648,"son: ateş %14, ben: yatış sin %10, füzem 2 güdümlü %8","son: ateş %16, füzem 2 pitbull %13, ben: yatış sin %11"
+26.833333333333332,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+26.916666666666668,blue,AGENT,PURE_PURSUIT,pure pursuit,0.0871,0.1236,0.0787,0.0927,0.1135,0.1143,0.0946,0.1008,0.1102,0.0845,0.6346,1,1.5547,-0.0,0.0,-0.0,0.0,0.06,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.06,-0.0648,"son: ateş %14, ben: yatış sin %10, füzem 2 güdümlü %8","son: ateş %16, füzem 2 pitbull %13, ben: yatış sin %11"
+26.916666666666668,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+27.0,blue,AGENT,PURE_PURSUIT,pure pursuit,0.0871,0.1236,0.0787,0.0927,0.1135,0.1143,0.0946,0.1008,0.1102,0.0845,0.6346,1,1.5547,-0.0,0.0,-0.0,0.0,0.06,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.06,-0.0648,"son: ateş %14, ben: yatış sin %10, füzem 2 güdümlü %8","son: ateş %16, füzem 2 pitbull %13, ben: yatış sin %11"
+27.0,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+27.083333333333332,blue,AGENT,PURE_PURSUIT,pure pursuit,0.0871,0.1236,0.0787,0.0927,0.1135,0.1143,0.0946,0.1008,0.1102,0.0845,0.6346,1,1.5547,-0.0,0.0,-0.0,0.0,0.06,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.06,-0.0648,"son: ateş %14, ben: yatış sin %10, füzem 2 güdümlü %8","son: ateş %16, füzem 2 pitbull %13, ben: yatış sin %11"
+27.083333333333332,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+27.166666666666668,blue,AGENT,PURE_PURSUIT,pure pursuit,0.0871,0.1236,0.0787,0.0927,0.1135,0.1143,0.0946,0.1008,0.1102,0.0845,0.6346,1,1.5547,-0.0,0.0,-0.0,0.0,0.06,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.06,-0.0648,"son: ateş %14, ben: yatış sin %10, füzem 2 güdümlü %8","son: ateş %16, füzem 2 pitbull %13, ben: yatış sin %11"
+27.166666666666668,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+27.25,blue,AGENT,PURE_PURSUIT,pure pursuit,0.0871,0.1236,0.0787,0.0927,0.1135,0.1143,0.0946,0.1008,0.1102,0.0845,0.6346,1,1.5547,-0.0,0.0,-0.0,0.0,0.06,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.06,-0.0648,"son: ateş %14, ben: yatış sin %10, füzem 2 güdümlü %8","son: ateş %16, füzem 2 pitbull %13, ben: yatış sin %11"
+27.25,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+27.333333333333332,blue,AGENT,PURE_PURSUIT,pure pursuit,0.0871,0.1236,0.0787,0.0927,0.1135,0.1143,0.0946,0.1008,0.1102,0.0845,0.6346,1,1.5547,-0.0,0.0,-0.0,0.0,0.06,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.06,-0.0648,"son: ateş %14, ben: yatış sin %10, füzem 2 güdümlü %8","son: ateş %16, füzem 2 pitbull %13, ben: yatış sin %11"
+27.333333333333332,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+27.416666666666668,blue,AGENT,PURE_PURSUIT,pure pursuit,0.0871,0.1236,0.0787,0.0927,0.1135,0.1143,0.0946,0.1008,0.1102,0.0845,0.6346,1,1.5547,-0.0,0.0,-0.0,0.0,0.06,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.06,-0.0648,"son: ateş %14, ben: yatış sin %10, füzem 2 güdümlü %8","son: ateş %16, füzem 2 pitbull %13, ben: yatış sin %11"
+27.416666666666668,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+27.5,blue,AGENT,PURE_PURSUIT,pure pursuit,0.0871,0.1236,0.0787,0.0927,0.1135,0.1143,0.0946,0.1008,0.1102,0.0845,0.6346,1,1.5547,-0.0,0.0,-0.0,0.0,0.06,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.06,-0.0648,"son: ateş %14, ben: yatış sin %10, füzem 2 güdümlü %8","son: ateş %16, füzem 2 pitbull %13, ben: yatış sin %11"
+27.5,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+27.583333333333332,blue,AGENT,PURE_PURSUIT,pure pursuit,0.0871,0.1236,0.0787,0.0927,0.1135,0.1143,0.0946,0.1008,0.1102,0.0845,0.6346,1,1.5547,-0.0,0.0,-0.0,0.0,0.06,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.06,-0.0648,"son: ateş %14, ben: yatış sin %10, füzem 2 güdümlü %8","son: ateş %16, füzem 2 pitbull %13, ben: yatış sin %11"
+27.583333333333332,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+27.666666666666668,blue,AGENT,PURE_PURSUIT,pure pursuit,0.0871,0.1236,0.0787,0.0927,0.1135,0.1143,0.0946,0.1008,0.1102,0.0845,0.6346,1,1.5547,-0.0,0.0,-0.0,0.0,0.06,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.06,-0.0648,"son: ateş %14, ben: yatış sin %10, füzem 2 güdümlü %8","son: ateş %16, füzem 2 pitbull %13, ben: yatış sin %11"
+27.666666666666668,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+27.75,blue,AGENT,PURE_PURSUIT,pure pursuit,0.0871,0.1236,0.0787,0.0927,0.1135,0.1143,0.0946,0.1008,0.1102,0.0845,0.6346,1,1.5547,-0.0,0.0,-0.0,0.0,0.06,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.06,-0.0648,"son: ateş %14, ben: yatış sin %10, füzem 2 güdümlü %8","son: ateş %16, füzem 2 pitbull %13, ben: yatış sin %11"
+27.75,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+27.833333333333332,blue,AGENT,PURE_PURSUIT,pure pursuit,0.0871,0.1236,0.0787,0.0927,0.1135,0.1143,0.0946,0.1008,0.1102,0.0845,0.6346,1,1.5547,-0.0,0.0,-0.0,0.0,0.06,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.06,-0.0648,"son: ateş %14, ben: yatış sin %10, füzem 2 güdümlü %8","son: ateş %16, füzem 2 pitbull %13, ben: yatış sin %11"
+27.833333333333332,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+27.916666666666668,blue,AGENT,PURE_PURSUIT,pure pursuit,0.0871,0.1236,0.0787,0.0927,0.1135,0.1143,0.0946,0.1008,0.1102,0.0845,0.6346,1,1.5547,-0.0,0.0,-0.0,0.0,0.06,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.06,-0.0648,"son: ateş %14, ben: yatış sin %10, füzem 2 güdümlü %8","son: ateş %16, füzem 2 pitbull %13, ben: yatış sin %11"
+27.916666666666668,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+28.0,blue,AGENT,NOTCH,notch sağ,0.0856,0.1039,0.1129,0.1025,0.098,0.1182,0.0885,0.0953,0.1128,0.0823,0.0,0,1.6341,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.15,0.02,0.0455,0.0,-0.0,-0.0,-0.0845,-0.1493,"son: ateş %17, son: pure pursuit %8, füzem 2 hedefe kapanma %8",tetik kilitli
+28.0,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+28.083333333333332,blue,AGENT,NOTCH,notch sağ,0.0856,0.1039,0.1129,0.1025,0.098,0.1182,0.0885,0.0953,0.1128,0.0823,0.0,0,1.6341,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.15,0.02,0.0455,0.0,-0.0,-0.0,-0.0845,-0.1493,"son: ateş %17, son: pure pursuit %8, füzem 2 hedefe kapanma %8",tetik kilitli
+28.083333333333332,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+28.166666666666668,blue,AGENT,NOTCH,notch sağ,0.0856,0.1039,0.1129,0.1025,0.098,0.1182,0.0885,0.0953,0.1128,0.0823,0.0,0,1.6341,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.15,0.02,0.0455,0.0,-0.0,-0.0,-0.0845,-0.1493,"son: ateş %17, son: pure pursuit %8, füzem 2 hedefe kapanma %8",tetik kilitli
+28.166666666666668,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+28.25,blue,AGENT,NOTCH,notch sağ,0.0856,0.1039,0.1129,0.1025,0.098,0.1182,0.0885,0.0953,0.1128,0.0823,0.0,0,1.6341,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.15,0.02,0.0455,0.0,-0.0,-0.0,-0.0845,-0.1493,"son: ateş %17, son: pure pursuit %8, füzem 2 hedefe kapanma %8",tetik kilitli
+28.25,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+28.333333333333332,blue,AGENT,NOTCH,notch sağ,0.0856,0.1039,0.1129,0.1025,0.098,0.1182,0.0885,0.0953,0.1128,0.0823,0.0,0,1.6341,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.15,0.02,0.0455,0.0,-0.0,-0.0,-0.0845,-0.1493,"son: ateş %17, son: pure pursuit %8, füzem 2 hedefe kapanma %8",tetik kilitli
+28.333333333333332,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+28.416666666666668,blue,AGENT,NOTCH,notch sağ,0.0856,0.1039,0.1129,0.1025,0.098,0.1182,0.0885,0.0953,0.1128,0.0823,0.0,0,1.6341,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.15,0.02,0.0455,0.0,-0.0,-0.0,-0.0845,-0.1493,"son: ateş %17, son: pure pursuit %8, füzem 2 hedefe kapanma %8",tetik kilitli
+28.416666666666668,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+28.5,blue,AGENT,NOTCH,notch sağ,0.0856,0.1039,0.1129,0.1025,0.098,0.1182,0.0885,0.0953,0.1128,0.0823,0.0,0,1.6341,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.15,0.02,0.0455,0.0,-0.0,-0.0,-0.0845,-0.1493,"son: ateş %17, son: pure pursuit %8, füzem 2 hedefe kapanma %8",tetik kilitli
+28.5,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+28.583333333333332,blue,AGENT,NOTCH,notch sağ,0.0856,0.1039,0.1129,0.1025,0.098,0.1182,0.0885,0.0953,0.1128,0.0823,0.0,0,1.6341,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.15,0.02,0.0455,0.0,-0.0,-0.0,-0.0845,-0.1493,"son: ateş %17, son: pure pursuit %8, füzem 2 hedefe kapanma %8",tetik kilitli
+28.583333333333332,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+28.666666666666668,blue,AGENT,NOTCH,notch sağ,0.0856,0.1039,0.1129,0.1025,0.098,0.1182,0.0885,0.0953,0.1128,0.0823,0.0,0,1.6341,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.15,0.02,0.0455,0.0,-0.0,-0.0,-0.0845,-0.1493,"son: ateş %17, son: pure pursuit %8, füzem 2 hedefe kapanma %8",tetik kilitli
+28.666666666666668,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+28.75,blue,AGENT,NOTCH,notch sağ,0.0856,0.1039,0.1129,0.1025,0.098,0.1182,0.0885,0.0953,0.1128,0.0823,0.0,0,1.6341,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.15,0.02,0.0455,0.0,-0.0,-0.0,-0.0845,-0.1493,"son: ateş %17, son: pure pursuit %8, füzem 2 hedefe kapanma %8",tetik kilitli
+28.75,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+28.833333333333332,blue,AGENT,NOTCH,notch sağ,0.0856,0.1039,0.1129,0.1025,0.098,0.1182,0.0885,0.0953,0.1128,0.0823,0.0,0,1.6341,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.15,0.02,0.0455,0.0,-0.0,-0.0,-0.0845,-0.1493,"son: ateş %17, son: pure pursuit %8, füzem 2 hedefe kapanma %8",tetik kilitli
+28.833333333333332,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+28.916666666666668,blue,AGENT,NOTCH,notch sağ,0.0856,0.1039,0.1129,0.1025,0.098,0.1182,0.0885,0.0953,0.1128,0.0823,0.0,0,1.6341,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.15,0.02,0.0455,0.0,-0.0,-0.0,-0.0845,-0.1493,"son: ateş %17, son: pure pursuit %8, füzem 2 hedefe kapanma %8",tetik kilitli
+28.916666666666668,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+29.0,blue,AGENT,NOTCH,notch sağ,0.0856,0.1039,0.1129,0.1025,0.098,0.1182,0.0885,0.0953,0.1128,0.0823,0.0,0,1.6341,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.15,0.02,0.0455,0.0,-0.0,-0.0,-0.0845,-0.1493,"son: ateş %17, son: pure pursuit %8, füzem 2 hedefe kapanma %8",tetik kilitli
+29.0,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+29.083333333333332,blue,AGENT,NOTCH,notch sağ,0.0856,0.1039,0.1129,0.1025,0.098,0.1182,0.0885,0.0953,0.1128,0.0823,0.0,0,1.6341,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.15,0.02,0.0455,0.0,-0.0,-0.0,-0.0845,-0.1493,"son: ateş %17, son: pure pursuit %8, füzem 2 hedefe kapanma %8",tetik kilitli
+29.083333333333332,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+29.166666666666668,blue,AGENT,NOTCH,notch sağ,0.0856,0.1039,0.1129,0.1025,0.098,0.1182,0.0885,0.0953,0.1128,0.0823,0.0,0,1.6341,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.15,0.02,0.0455,0.0,-0.0,-0.0,-0.0845,-0.1493,"son: ateş %17, son: pure pursuit %8, füzem 2 hedefe kapanma %8",tetik kilitli
+29.166666666666668,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+29.25,blue,AGENT,NOTCH,notch sağ,0.0856,0.1039,0.1129,0.1025,0.098,0.1182,0.0885,0.0953,0.1128,0.0823,0.0,0,1.6341,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.15,0.02,0.0455,0.0,-0.0,-0.0,-0.0845,-0.1493,"son: ateş %17, son: pure pursuit %8, füzem 2 hedefe kapanma %8",tetik kilitli
+29.25,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+29.333333333333332,blue,AGENT,NOTCH,notch sağ,0.0856,0.1039,0.1129,0.1025,0.098,0.1182,0.0885,0.0953,0.1128,0.0823,0.0,0,1.6341,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.15,0.02,0.0455,0.0,-0.0,-0.0,-0.0845,-0.1493,"son: ateş %17, son: pure pursuit %8, füzem 2 hedefe kapanma %8",tetik kilitli
+29.333333333333332,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+29.416666666666668,blue,AGENT,NOTCH,notch sağ,0.0856,0.1039,0.1129,0.1025,0.098,0.1182,0.0885,0.0953,0.1128,0.0823,0.0,0,1.6341,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.15,0.02,0.0455,0.0,-0.0,-0.0,-0.0845,-0.1493,"son: ateş %17, son: pure pursuit %8, füzem 2 hedefe kapanma %8",tetik kilitli
+29.416666666666668,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+29.5,blue,AGENT,NOTCH,notch sağ,0.0856,0.1039,0.1129,0.1025,0.098,0.1182,0.0885,0.0953,0.1128,0.0823,0.0,0,1.6341,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.15,0.02,0.0455,0.0,-0.0,-0.0,-0.0845,-0.1493,"son: ateş %17, son: pure pursuit %8, füzem 2 hedefe kapanma %8",tetik kilitli
+29.5,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+29.583333333333332,blue,AGENT,NOTCH,notch sağ,0.0856,0.1039,0.1129,0.1025,0.098,0.1182,0.0885,0.0953,0.1128,0.0823,0.0,0,1.6341,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.15,0.02,0.0455,0.0,-0.0,-0.0,-0.0845,-0.1493,"son: ateş %17, son: pure pursuit %8, füzem 2 hedefe kapanma %8",tetik kilitli
+29.583333333333332,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+29.666666666666668,blue,AGENT,NOTCH,notch sağ,0.0856,0.1039,0.1129,0.1025,0.098,0.1182,0.0885,0.0953,0.1128,0.0823,0.0,0,1.6341,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.15,0.02,0.0455,0.0,-0.0,-0.0,-0.0845,-0.1493,"son: ateş %17, son: pure pursuit %8, füzem 2 hedefe kapanma %8",tetik kilitli
+29.666666666666668,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+29.75,blue,AGENT,NOTCH,notch sağ,0.0856,0.1039,0.1129,0.1025,0.098,0.1182,0.0885,0.0953,0.1128,0.0823,0.0,0,1.6341,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.15,0.02,0.0455,0.0,-0.0,-0.0,-0.0845,-0.1493,"son: ateş %17, son: pure pursuit %8, füzem 2 hedefe kapanma %8",tetik kilitli
+29.75,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+29.833333333333332,blue,AGENT,NOTCH,notch sağ,0.0856,0.1039,0.1129,0.1025,0.098,0.1182,0.0885,0.0953,0.1128,0.0823,0.0,0,1.6341,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.15,0.02,0.0455,0.0,-0.0,-0.0,-0.0845,-0.1493,"son: ateş %17, son: pure pursuit %8, füzem 2 hedefe kapanma %8",tetik kilitli
+29.833333333333332,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+29.916666666666668,blue,AGENT,NOTCH,notch sağ,0.0856,0.1039,0.1129,0.1025,0.098,0.1182,0.0885,0.0953,0.1128,0.0823,0.0,0,1.6341,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.15,0.02,0.0455,0.0,-0.0,-0.0,-0.0845,-0.1493,"son: ateş %17, son: pure pursuit %8, füzem 2 hedefe kapanma %8",tetik kilitli
+29.916666666666668,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+30.0,blue,AGENT,PURE_PURSUIT,pure pursuit,0.0777,0.1195,0.0927,0.1079,0.1146,0.1038,0.0893,0.094,0.1128,0.0876,0.0,0,1.7505,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.1493,"ben: yatış sin %11, füzem 2 güdümlü %9, füzem 1 güdümlü %7",tetik kilitli
+30.0,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+30.083333333333332,blue,AGENT,PURE_PURSUIT,pure pursuit,0.0777,0.1195,0.0927,0.1079,0.1146,0.1038,0.0893,0.094,0.1128,0.0876,0.0,0,1.7505,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.1493,"ben: yatış sin %11, füzem 2 güdümlü %9, füzem 1 güdümlü %7",tetik kilitli
+30.083333333333332,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+30.166666666666668,blue,AGENT,PURE_PURSUIT,pure pursuit,0.0777,0.1195,0.0927,0.1079,0.1146,0.1038,0.0893,0.094,0.1128,0.0876,0.0,0,1.7505,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.1493,"ben: yatış sin %11, füzem 2 güdümlü %9, füzem 1 güdümlü %7",tetik kilitli
+30.166666666666668,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+30.25,blue,AGENT,PURE_PURSUIT,pure pursuit,0.0777,0.1195,0.0927,0.1079,0.1146,0.1038,0.0893,0.094,0.1128,0.0876,0.0,0,1.7505,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.1493,"ben: yatış sin %11, füzem 2 güdümlü %9, füzem 1 güdümlü %7",tetik kilitli
+30.25,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+30.333333333333332,blue,AGENT,PURE_PURSUIT,pure pursuit,0.0777,0.1195,0.0927,0.1079,0.1146,0.1038,0.0893,0.094,0.1128,0.0876,0.0,0,1.7505,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.1493,"ben: yatış sin %11, füzem 2 güdümlü %9, füzem 1 güdümlü %7",tetik kilitli
+30.333333333333332,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+30.416666666666668,blue,AGENT,PURE_PURSUIT,pure pursuit,0.0777,0.1195,0.0927,0.1079,0.1146,0.1038,0.0893,0.094,0.1128,0.0876,0.0,0,1.7505,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.1493,"ben: yatış sin %11, füzem 2 güdümlü %9, füzem 1 güdümlü %7",tetik kilitli
+30.416666666666668,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+30.5,blue,AGENT,PURE_PURSUIT,pure pursuit,0.0777,0.1195,0.0927,0.1079,0.1146,0.1038,0.0893,0.094,0.1128,0.0876,0.0,0,1.7505,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.1493,"ben: yatış sin %11, füzem 2 güdümlü %9, füzem 1 güdümlü %7",tetik kilitli
+30.5,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+30.583333333333332,blue,AGENT,PURE_PURSUIT,pure pursuit,0.0777,0.1195,0.0927,0.1079,0.1146,0.1038,0.0893,0.094,0.1128,0.0876,0.0,0,1.7505,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.1493,"ben: yatış sin %11, füzem 2 güdümlü %9, füzem 1 güdümlü %7",tetik kilitli
+30.583333333333332,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+30.666666666666668,blue,AGENT,PURE_PURSUIT,pure pursuit,0.0777,0.1195,0.0927,0.1079,0.1146,0.1038,0.0893,0.094,0.1128,0.0876,0.0,0,1.7505,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.1493,"ben: yatış sin %11, füzem 2 güdümlü %9, füzem 1 güdümlü %7",tetik kilitli
+30.666666666666668,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+30.75,blue,AGENT,PURE_PURSUIT,pure pursuit,0.0777,0.1195,0.0927,0.1079,0.1146,0.1038,0.0893,0.094,0.1128,0.0876,0.0,0,1.7505,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.1493,"ben: yatış sin %11, füzem 2 güdümlü %9, füzem 1 güdümlü %7",tetik kilitli
+30.75,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+30.833333333333332,blue,AGENT,PURE_PURSUIT,pure pursuit,0.0777,0.1195,0.0927,0.1079,0.1146,0.1038,0.0893,0.094,0.1128,0.0876,0.0,0,1.7505,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.1493,"ben: yatış sin %11, füzem 2 güdümlü %9, füzem 1 güdümlü %7",tetik kilitli
+30.833333333333332,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+30.916666666666668,blue,AGENT,PURE_PURSUIT,pure pursuit,0.0777,0.1195,0.0927,0.1079,0.1146,0.1038,0.0893,0.094,0.1128,0.0876,0.0,0,1.7505,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.1493,"ben: yatış sin %11, füzem 2 güdümlü %9, füzem 1 güdümlü %7",tetik kilitli
+30.916666666666668,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+31.0,blue,AGENT,PURE_PURSUIT,pure pursuit,0.0777,0.1195,0.0927,0.1079,0.1146,0.1038,0.0893,0.094,0.1128,0.0876,0.0,0,1.7505,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.1493,"ben: yatış sin %11, füzem 2 güdümlü %9, füzem 1 güdümlü %7",tetik kilitli
+31.0,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+31.083333333333332,blue,AGENT,PURE_PURSUIT,pure pursuit,0.0777,0.1195,0.0927,0.1079,0.1146,0.1038,0.0893,0.094,0.1128,0.0876,0.0,0,1.7505,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.1493,"ben: yatış sin %11, füzem 2 güdümlü %9, füzem 1 güdümlü %7",tetik kilitli
+31.083333333333332,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+31.166666666666668,blue,AGENT,PURE_PURSUIT,pure pursuit,0.0777,0.1195,0.0927,0.1079,0.1146,0.1038,0.0893,0.094,0.1128,0.0876,0.0,0,1.7505,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.1493,"ben: yatış sin %11, füzem 2 güdümlü %9, füzem 1 güdümlü %7",tetik kilitli
+31.166666666666668,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+31.25,blue,AGENT,PURE_PURSUIT,pure pursuit,0.0777,0.1195,0.0927,0.1079,0.1146,0.1038,0.0893,0.094,0.1128,0.0876,0.0,0,1.7505,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.1493,"ben: yatış sin %11, füzem 2 güdümlü %9, füzem 1 güdümlü %7",tetik kilitli
+31.25,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+31.333333333333332,blue,AGENT,PURE_PURSUIT,pure pursuit,0.0777,0.1195,0.0927,0.1079,0.1146,0.1038,0.0893,0.094,0.1128,0.0876,0.0,0,1.7505,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.1493,"ben: yatış sin %11, füzem 2 güdümlü %9, füzem 1 güdümlü %7",tetik kilitli
+31.333333333333332,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+31.416666666666668,blue,AGENT,PURE_PURSUIT,pure pursuit,0.0777,0.1195,0.0927,0.1079,0.1146,0.1038,0.0893,0.094,0.1128,0.0876,0.0,0,1.7505,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.1493,"ben: yatış sin %11, füzem 2 güdümlü %9, füzem 1 güdümlü %7",tetik kilitli
+31.416666666666668,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+31.5,blue,AGENT,PURE_PURSUIT,pure pursuit,0.0777,0.1195,0.0927,0.1079,0.1146,0.1038,0.0893,0.094,0.1128,0.0876,0.0,0,1.7505,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.1493,"ben: yatış sin %11, füzem 2 güdümlü %9, füzem 1 güdümlü %7",tetik kilitli
+31.5,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+31.583333333333332,blue,AGENT,PURE_PURSUIT,pure pursuit,0.0777,0.1195,0.0927,0.1079,0.1146,0.1038,0.0893,0.094,0.1128,0.0876,0.0,0,1.7505,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.1493,"ben: yatış sin %11, füzem 2 güdümlü %9, füzem 1 güdümlü %7",tetik kilitli
+31.583333333333332,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+31.666666666666668,blue,AGENT,PURE_PURSUIT,pure pursuit,0.0777,0.1195,0.0927,0.1079,0.1146,0.1038,0.0893,0.094,0.1128,0.0876,0.0,0,1.7505,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.1493,"ben: yatış sin %11, füzem 2 güdümlü %9, füzem 1 güdümlü %7",tetik kilitli
+31.666666666666668,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+31.75,blue,AGENT,PURE_PURSUIT,pure pursuit,0.0777,0.1195,0.0927,0.1079,0.1146,0.1038,0.0893,0.094,0.1128,0.0876,0.0,0,1.7505,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.1493,"ben: yatış sin %11, füzem 2 güdümlü %9, füzem 1 güdümlü %7",tetik kilitli
+31.75,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+31.833333333333332,blue,AGENT,PURE_PURSUIT,pure pursuit,0.0777,0.1195,0.0927,0.1079,0.1146,0.1038,0.0893,0.094,0.1128,0.0876,0.0,0,1.7505,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.1493,"ben: yatış sin %11, füzem 2 güdümlü %9, füzem 1 güdümlü %7",tetik kilitli
+31.833333333333332,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+31.916666666666668,blue,AGENT,PURE_PURSUIT,pure pursuit,0.0777,0.1195,0.0927,0.1079,0.1146,0.1038,0.0893,0.094,0.1128,0.0876,0.0,0,1.7505,-0.0,0.0,-0.0,0.0,0.0,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.0,-0.1493,"ben: yatış sin %11, füzem 2 güdümlü %9, füzem 1 güdümlü %7",tetik kilitli
+31.916666666666668,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+32.0,blue,AGENT,CRANK,crank sol,0.0741,0.0983,0.1273,0.1065,0.0978,0.1079,0.0887,0.0934,0.1113,0.0946,0.0,0,1.8857,-0.0,0.0,-0.0,0.0,0.06,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.06,-0.0893,"ben: yatış sin %20, ben: dönüş hızı %10, füzem 3 hedefe kapanma %7",tetik kilitli
+32.0,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+32.083333333333336,blue,AGENT,CRANK,crank sol,0.0741,0.0983,0.1273,0.1065,0.0978,0.1079,0.0887,0.0934,0.1113,0.0946,0.0,0,1.8857,-0.0,0.0,-0.0,0.0,0.06,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.06,-0.0893,"ben: yatış sin %20, ben: dönüş hızı %10, füzem 3 hedefe kapanma %7",tetik kilitli
+32.083333333333336,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+32.166666666666664,blue,AGENT,CRANK,crank sol,0.0741,0.0983,0.1273,0.1065,0.0978,0.1079,0.0887,0.0934,0.1113,0.0946,0.0,0,1.8857,-0.0,0.0,-0.0,0.0,0.06,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.06,-0.0893,"ben: yatış sin %20, ben: dönüş hızı %10, füzem 3 hedefe kapanma %7",tetik kilitli
+32.166666666666664,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+32.25,blue,AGENT,CRANK,crank sol,0.0741,0.0983,0.1273,0.1065,0.0978,0.1079,0.0887,0.0934,0.1113,0.0946,0.0,0,1.8857,-0.0,0.0,-0.0,0.0,0.06,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.06,-0.0893,"ben: yatış sin %20, ben: dönüş hızı %10, füzem 3 hedefe kapanma %7",tetik kilitli
+32.25,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+32.333333333333336,blue,AGENT,CRANK,crank sol,0.0741,0.0983,0.1273,0.1065,0.0978,0.1079,0.0887,0.0934,0.1113,0.0946,0.0,0,1.8857,-0.0,0.0,-0.0,0.0,0.06,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.06,-0.0893,"ben: yatış sin %20, ben: dönüş hızı %10, füzem 3 hedefe kapanma %7",tetik kilitli
+32.333333333333336,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+32.416666666666664,blue,AGENT,CRANK,crank sol,0.0741,0.0983,0.1273,0.1065,0.0978,0.1079,0.0887,0.0934,0.1113,0.0946,0.0,0,1.8857,-0.0,0.0,-0.0,0.0,0.06,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.06,-0.0893,"ben: yatış sin %20, ben: dönüş hızı %10, füzem 3 hedefe kapanma %7",tetik kilitli
+32.416666666666664,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+32.5,blue,AGENT,CRANK,crank sol,0.0741,0.0983,0.1273,0.1065,0.0978,0.1079,0.0887,0.0934,0.1113,0.0946,0.0,0,1.8857,-0.0,0.0,-0.0,0.0,0.06,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.06,-0.0893,"ben: yatış sin %20, ben: dönüş hızı %10, füzem 3 hedefe kapanma %7",tetik kilitli
+32.5,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+32.583333333333336,blue,AGENT,CRANK,crank sol,0.0741,0.0983,0.1273,0.1065,0.0978,0.1079,0.0887,0.0934,0.1113,0.0946,0.0,0,1.8857,-0.0,0.0,-0.0,0.0,0.06,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.06,-0.0893,"ben: yatış sin %20, ben: dönüş hızı %10, füzem 3 hedefe kapanma %7",tetik kilitli
+32.583333333333336,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+32.666666666666664,blue,AGENT,CRANK,crank sol,0.0741,0.0983,0.1273,0.1065,0.0978,0.1079,0.0887,0.0934,0.1113,0.0946,0.0,0,1.8857,-0.0,0.0,-0.0,0.0,0.06,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.06,-0.0893,"ben: yatış sin %20, ben: dönüş hızı %10, füzem 3 hedefe kapanma %7",tetik kilitli
+32.666666666666664,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+32.75,blue,AGENT,CRANK,crank sol,0.0741,0.0983,0.1273,0.1065,0.0978,0.1079,0.0887,0.0934,0.1113,0.0946,0.0,0,1.8857,-0.0,0.0,-0.0,0.0,0.06,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.06,-0.0893,"ben: yatış sin %20, ben: dönüş hızı %10, füzem 3 hedefe kapanma %7",tetik kilitli
+32.75,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+32.833333333333336,blue,AGENT,CRANK,crank sol,0.0741,0.0983,0.1273,0.1065,0.0978,0.1079,0.0887,0.0934,0.1113,0.0946,0.0,0,1.8857,-0.0,0.0,-0.0,0.0,0.06,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.06,-0.0893,"ben: yatış sin %20, ben: dönüş hızı %10, füzem 3 hedefe kapanma %7",tetik kilitli
+32.833333333333336,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+32.916666666666664,blue,AGENT,CRANK,crank sol,0.0741,0.0983,0.1273,0.1065,0.0978,0.1079,0.0887,0.0934,0.1113,0.0946,0.0,0,1.8857,-0.0,0.0,-0.0,0.0,0.06,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.06,-0.0893,"ben: yatış sin %20, ben: dönüş hızı %10, füzem 3 hedefe kapanma %7",tetik kilitli
+32.916666666666664,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+33.0,blue,AGENT,CRANK,crank sol,0.0741,0.0983,0.1273,0.1065,0.0978,0.1079,0.0887,0.0934,0.1113,0.0946,0.0,0,1.8857,-0.0,0.0,-0.0,0.0,0.06,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.06,-0.0893,"ben: yatış sin %20, ben: dönüş hızı %10, füzem 3 hedefe kapanma %7",tetik kilitli
+33.0,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+33.083333333333336,blue,AGENT,CRANK,crank sol,0.0741,0.0983,0.1273,0.1065,0.0978,0.1079,0.0887,0.0934,0.1113,0.0946,0.0,0,1.8857,-0.0,0.0,-0.0,0.0,0.06,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.06,-0.0893,"ben: yatış sin %20, ben: dönüş hızı %10, füzem 3 hedefe kapanma %7",tetik kilitli
+33.083333333333336,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+33.166666666666664,blue,AGENT,CRANK,crank sol,0.0741,0.0983,0.1273,0.1065,0.0978,0.1079,0.0887,0.0934,0.1113,0.0946,0.0,0,1.8857,-0.0,0.0,-0.0,0.0,0.06,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.06,-0.0893,"ben: yatış sin %20, ben: dönüş hızı %10, füzem 3 hedefe kapanma %7",tetik kilitli
+33.166666666666664,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+33.25,blue,AGENT,CRANK,crank sol,0.0741,0.0983,0.1273,0.1065,0.0978,0.1079,0.0887,0.0934,0.1113,0.0946,0.0,0,1.8857,-0.0,0.0,-0.0,0.0,0.06,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.06,-0.0893,"ben: yatış sin %20, ben: dönüş hızı %10, füzem 3 hedefe kapanma %7",tetik kilitli
+33.25,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+33.333333333333336,blue,AGENT,CRANK,crank sol,0.0741,0.0983,0.1273,0.1065,0.0978,0.1079,0.0887,0.0934,0.1113,0.0946,0.0,0,1.8857,-0.0,0.0,-0.0,0.0,0.06,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.06,-0.0893,"ben: yatış sin %20, ben: dönüş hızı %10, füzem 3 hedefe kapanma %7",tetik kilitli
+33.333333333333336,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+33.416666666666664,blue,AGENT,CRANK,crank sol,0.0741,0.0983,0.1273,0.1065,0.0978,0.1079,0.0887,0.0934,0.1113,0.0946,0.0,0,1.8857,-0.0,0.0,-0.0,0.0,0.06,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.06,-0.0893,"ben: yatış sin %20, ben: dönüş hızı %10, füzem 3 hedefe kapanma %7",tetik kilitli
+33.416666666666664,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+33.5,blue,AGENT,CRANK,crank sol,0.0741,0.0983,0.1273,0.1065,0.0978,0.1079,0.0887,0.0934,0.1113,0.0946,0.0,0,1.8857,-0.0,0.0,-0.0,0.0,0.06,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.06,-0.0893,"ben: yatış sin %20, ben: dönüş hızı %10, füzem 3 hedefe kapanma %7",tetik kilitli
+33.5,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+33.583333333333336,blue,AGENT,CRANK,crank sol,0.0741,0.0983,0.1273,0.1065,0.0978,0.1079,0.0887,0.0934,0.1113,0.0946,0.0,0,1.8857,-0.0,0.0,-0.0,0.0,0.06,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.06,-0.0893,"ben: yatış sin %20, ben: dönüş hızı %10, füzem 3 hedefe kapanma %7",tetik kilitli
+33.583333333333336,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+33.666666666666664,blue,AGENT,CRANK,crank sol,0.0741,0.0983,0.1273,0.1065,0.0978,0.1079,0.0887,0.0934,0.1113,0.0946,0.0,0,1.8857,-0.0,0.0,-0.0,0.0,0.06,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.06,-0.0893,"ben: yatış sin %20, ben: dönüş hızı %10, füzem 3 hedefe kapanma %7",tetik kilitli
+33.666666666666664,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+33.75,blue,AGENT,CRANK,crank sol,0.0741,0.0983,0.1273,0.1065,0.0978,0.1079,0.0887,0.0934,0.1113,0.0946,0.0,0,1.8857,-0.0,0.0,-0.0,0.0,0.06,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.06,-0.0893,"ben: yatış sin %20, ben: dönüş hızı %10, füzem 3 hedefe kapanma %7",tetik kilitli
+33.75,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+33.833333333333336,blue,AGENT,CRANK,crank sol,0.0741,0.0983,0.1273,0.1065,0.0978,0.1079,0.0887,0.0934,0.1113,0.0946,0.0,0,1.8857,-0.0,0.0,-0.0,0.0,0.06,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.06,-0.0893,"ben: yatış sin %20, ben: dönüş hızı %10, füzem 3 hedefe kapanma %7",tetik kilitli
+33.833333333333336,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+33.916666666666664,blue,AGENT,CRANK,crank sol,0.0741,0.0983,0.1273,0.1065,0.0978,0.1079,0.0887,0.0934,0.1113,0.0946,0.0,0,1.8857,-0.0,0.0,-0.0,0.0,0.06,-0.0,-0.0,0,0,0.0,-0.0,-0.0,0.06,-0.0893,"ben: yatış sin %20, ben: dönüş hızı %10, füzem 3 hedefe kapanma %7",tetik kilitli
+33.916666666666664,red,MANEUVER,PURE_PURSUIT,PURE_PURSUIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,

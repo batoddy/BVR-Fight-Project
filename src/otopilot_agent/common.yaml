@@ -1,22 +1,47 @@
-# Aşamalar arası sabit ayarlar. Bunlardan biri değişirse önceki aşamaların modelleri bu ayarla çalışmaz:
-# gözlem ve eylem boyu, karar aralığı ya da ödülün anlamı değişir.
+# Ortak ayarlar:
+#   üst blok ve reward : gözlem/eylem boyunu ve ödülün anlamını belirler (değişirse eski modeller uyumsuz olur)
+#   episode_defaults ve training_defaults : tüm aşamaların ortak varsayılanları; bir aşamanın kendi episode.yaml /
+#                                           train.yaml dosyasında aynı alan yazılırsa o aşama için üstüne yazar.
 
 agent_id: blue                       # ajan (mavi)
 enemy_id: red                        # rakip (kırmızı); pilotu aşamanın pilot.py'sinden gelir
-missile_slots: 4                     # gözlemde her tarafın füze yuvası sayısı
+missile_slots: 6                     # gözlemde her tarafın füze yuvası sayısı (kırmızı en çok 6 füze)
 decision_ticks: 24                   # karar aralığı: 24 × 1/12 s = 2 s
 fire_cooldown_s: 10.0                # iki atış arası en az bekleme süresi, s (salvo kilidi)
+fire_confirm_steps: 2               # ardışık onay: füze, art arda bu kadar karar "at" denince çıkar (1: onay yok)
+                                     # ılık olasılık (%26 gibi) art arda nadiren tutar; ajan atmak için P(at)'yi yükseltmek zorunda
 gamma: 0.995                         # gelecekteki ödülün indirimi
 target_stage: 7_normal_dusman_genel  # hedef sınavı bu aşamanın düşmanına karşı uçulur (her sınavda)
-target_exam_flights: 6               # hedef sınavının uçuş sayısı
+target_exam_flights: 12              # hedef sınavının uçuş sayısı
+
+# Aşamaların episode.yaml dosyaları için ortak varsayılanlar (aşamada yazılırsa ezilir).
+episode_defaults:
+  exam_flights: 12                   # aşama sınavının uçuş sayısı
+
+# Aşamaların train.yaml dosyaları için ortak varsayılanlar (aşamada yazılırsa ezilir).
+training_defaults:
+  n_envs: 16                         # paralel eğitim ortamı = kullanılan çekirdek
+  seed: 0                            # aynı tohum aynı eğitim
+  learning_rate: 0.0003
+  n_steps: 512                       # güncelleme başına n_envs × n_steps karar
+  batch_size: 256
+  n_epochs: 10
+  ent_coef: 0.004                    # keşif teşviki
+  fire_entropy_scale: 0.05           # ateş kararının entropi teşviki, manevranınkine göre (küçük taban: keskinleşir ama sıfıra çökmez)
+  early_stop_success: 1.0            # aşama sınavında bu başarı oranı ve üstü geçer sayılır
+  early_stop_exams: 2                # arka arkaya bu kadar geçen sınav (0. karar hariç) → aşama biter
+  checkpoint_interval_steps: 50000   # bu kadar kararda bir model modeller/ara/ altına saklanır
+  record_exam_flights: true          # aşama sınavının uçuşları ucuslar/ altına kaydedilir (görüntüleyici)
 
 # Ödül: doğru davranışa ödül, yanlışa ceza. Hesap: env/reward.py.
 reward:
   hit: -2.0                          # mavi vuruldu (bölüm biter)
   enemy_down: 2.0                    # kırmızı düştü
-  no_kill: -0.5                      # bölüm bittiğinde mavi sağ ama kırmızı düşmedi (süre ya da mühimmat bitti)
-  enemy_missile_missed: 0.1          # kırmızının füzesi ıskaladı
-  launch: -0.1                       # her atış (pitbull + açı toplamından büyük: boşa atış kâr bırakmaz)
+  no_kill: -1.0                      # bölüm bittiğinde mavi sağ ama kırmızı düşmedi (600 sn kaçmak vurulmaktan kârlı olmasın)
+  enemy_missile_missed: 0.05         # kırmızının füzesi ıskaladı (çok füzeli kırmızıya uyum)
+  miss: -0.4                         # füzem ıskaladı (kırmızı hayattayken "ıska" sonucuyla bitti), füze bittiği anda
+                                     # kötü atışı cezalandırır ama savunan düşmana karşı ajanı tamamen susturmaz (kârlı eşik Pk ≈ %16)
+  launch: -0.15                      # her atış (en yakın mesafede bile boşa atış net kâr bırakmaz)
   aligned_launch: 0.02               # |ATA| ≤ aligned_launch_ata_deg iken atış
   misaligned_launch: -0.05           # |ATA| > aligned_launch_ata_deg iken atış
   aligned_launch_ata_deg: 15.0

@@ -1,0 +1,10 @@
+{
+ "stage": "2_atis_menzili",
+ "timestep": 100002,
+ "total_timesteps": 100000,
+ "success_rate": 1.0,
+ "target_success_rate": 0.0,
+ "baseline_success_rate": 0.08333333333333333,
+ "mean_reward": 1.8788618540510351,
+ "exam_count": 5
+}

@@ -438,7 +438,7 @@ function relativePanel(){
 }
 // RL ajanının kararı: kayıttaki agent_* hesap sütunlarından (otopilot_agent sınav kayıtları). Ajan sütunu yoksa
 // (C++ kaydı, kırmızı uçak, ilk karardan önce) bölüm gizli. Yalnız uçak ya da ölçüm anı değişince yeniden çizilir.
-const AGENT_PROB='agent_prob_',AGENT_REWARD='agent_reward_';
+const AGENT_PROB='agent_prob_',AGENT_FIRE_CHOICE='agent_fire_choice_',AGENT_REWARD='agent_reward_';
 let agentSignature='',agentChart={key:'',startTime:0,endTime:1};
 function agentPanel(){
   const id=perspectiveId(),track=buffer.tracks.get(id),first=track?.samples[0];
@@ -452,7 +452,15 @@ function agentPanel(){
     const probabilities=maneuverKeys.map(key=>[key.slice(AGENT_PROB.length),calc[key]]);
     const best=Math.max(...probabilities.map(([,probability])=>probability));
     renderAgentBars(el('agent-maneuvers'),probabilities,best);
-    renderAgentBars(el('agent-fire'),[['at',calc.agent_fire_prob]],calc.agent_fire_prob>0.5?calc.agent_fire_prob:null);
+    const fireChoiceKeys=Object.keys(calc).filter(key=>key.startsWith(AGENT_FIRE_CHOICE));
+    if(fireChoiceKeys.length>0){
+      const fireChoices=fireChoiceKeys.map(key=>[key.slice(AGENT_FIRE_CHOICE.length),calc[key]]);
+      const chosenIndex=Number.isFinite(calc.agent_fire_request)?Math.round(calc.agent_fire_request):-1;
+      const chosenName=(chosenIndex>=0&&chosenIndex<fireChoices.length)?fireChoices[chosenIndex][0]:null;
+      renderAgentBars(el('agent-fire'),fireChoices,null,chosenName);
+    }else{
+      renderAgentBars(el('agent-fire'),[['at',calc.agent_fire_prob]],calc.agent_fire_prob>0.5?calc.agent_fire_prob:null);
+    }
     el('agent-value').textContent=Number.isFinite(calc.agent_value)?number(calc.agent_value,2):'—';
     el('agent-reward').textContent='adım '+signedNumber(calc.agent_step_reward)+' · toplam '+signedNumber(calc.agent_return);
     const parts=Object.keys(calc).filter(key=>key.startsWith(AGENT_REWARD)&&Number.isFinite(calc[key])&&calc[key]!==0);
@@ -466,13 +474,14 @@ function agentPanel(){
   }
   agentSignature=signature;
 }
-// Olasılık çubukları: ad · çubuk · yüzde. chosen değerine eşit olan (en olası manevra, %50'yi geçen ateş) vurgulanır.
-function renderAgentBars(container,items,chosen){
+// Olasılık çubukları: ad · çubuk · yüzde. chosenName verilirse o ad, yoksa chosen değerine eşit olan vurgulanır.
+function renderAgentBars(container,items,chosen,chosenName=null){
   container.replaceChildren(...items.map(([name,probability])=>{
     const row=document.createElement('div'),label=document.createElement('span'),bar=document.createElement('div'),
       fill=document.createElement('i'),value=document.createElement('output');
     const share=Number.isFinite(probability)?Math.max(0,Math.min(1,probability)):0;
-    row.className=(probability===chosen)?'chosen':'';row.title=name+' %'+number(share*100,1);
+    const isChosen=(chosenName!==null)?(name===chosenName):(probability===chosen);
+    row.className=isChosen?'chosen':'';row.title=name+' %'+number(share*100,1);
     label.textContent=name;bar.className='agent-bar';fill.style.width=(share*100).toFixed(1)+'%';bar.append(fill);
     value.textContent='%'+number(share*100);row.append(label,bar,value);return row;}));
 }

@@ -24,7 +24,7 @@ from stable_baselines3.common.callbacks import CheckpointCallback
 from stable_baselines3.common.env_util import make_vec_env
 from stable_baselines3.common.vec_env import SubprocVecEnv
 
-from otopilot_agent.env.actions import ACTION_COUNT
+from otopilot_agent.env.actions import ACTION_COUNT, FIRE_INDEX
 from otopilot_agent.env.combat_env import CombatEnv
 from otopilot_agent.recording.episode_recorder import RECORDINGS_DIRECTORY
 from otopilot_agent.settings import COMMON_PATH, STAGE_FILES, load_common, load_stage
@@ -33,7 +33,8 @@ from otopilot_agent.training.monitor import (ExamCallback, TrainingStatsCallback
 from otopilot_agent.training.policy import MaskedActorCriticPolicy
 
 EXPERIMENTS_DIRECTORY = RECORDINGS_DIRECTORY / "agent"
-FIRE_START_PROBABILITY = 0.35   # tetik açıkken başlangıç ateş olasılığı: 0. karar sınavında kör ateş etmez, eğitimde WEZ'i keşfeder
+FIRE_START_PROBABILITY = 0.45   # tetik açıkken başlangıç "at" olasılığı: 0. karar sınavında kör atışla erken bitirmez (< %50),
+                                # eğitimde 2'li onayla ortalama ~7 kararda (~14 s) atıp vuruş ödülünü ilk güncellemede görür
 POLICY_NET_ARCH = dict(pi=[128, 128], vf=[128, 128])
 EXAM_SEED = 0
 
@@ -121,14 +122,15 @@ def create_model(envs, common, training, stage_directory, start_model_path):
         model = PPO.load(Path(start_model_path), env=envs, device="cpu", custom_objects=ppo_settings,
                          tensorboard_log=tensorboard_directory, verbose=1)
         model.set_random_seed(training.seed)
+    model.policy.fire_entropy_scale = training.fire_entropy_scale
     return model
 
 
 # Ağın ateş çıkışını düşük olasılıkla başlatır: SB3 son katmanı sıfıra yakın kurduğu için başta P(at) = %50 olur.
 # "At" puanına ln(p / (1 − p)) eklenince P(at) = p. Çıkış sırası: manevra puanları, sonra [atma, at].
-# Yalnız başlangıç: ağ eğitimde bu puanı değiştirebilir.
+# Yalnız başlangıçtır, ağ eğitimde değiştirir.
 def lower_fire_start_probability(model):
-    fire_logit_index = ACTION_COUNT + 1
+    fire_logit_index = ACTION_COUNT + FIRE_INDEX
     fire_bias = math.log(FIRE_START_PROBABILITY / (1.0 - FIRE_START_PROBABILITY))
     with torch.no_grad():
         model.policy.action_net.bias[fire_logit_index] += fire_bias

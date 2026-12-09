@@ -1,9 +1,10 @@
 """Ödül: doğru davranışa ödül, yanlış davranışa ceza. Bir adımın ödülü üç parçanın toplamı:
   olaylar : bu adımda olanlar (adımdan önceki ve sonraki sayımların farkı)
-              mavi vuruldu −, kırmızı düştü +, kırmızının füzesi ıskaladı +,
+              mavi vuruldu −, kırmızı düştü +, kırmızının füzesi ıskaladı +, füzem ıskaladı − (kırmızı hayattayken),
               füzem pitbull'a girdi +, füzemin datalink'i pitbull'dan önce koptu −
   atışlar : bu adımda atılan her füze: atış cezası + açı (ATA) ödülü ya da cezası + yakınlık ödülü.
             Füze atmak cezalı başlar; boşa giden atış pitbull'a girse bile net kâr bırakmaz, asıl kazanç vuruştan gelir.
+            Iska cezası (olaylarda) yalnız kötü atışı cezalandırır: ajan atmaktan değil ıskalamaktan çekinir.
             WEZ, radar gimbal ve salvo bekleme süresi tetik maskesiyle korunur (training/policy.py).
   adım    : havada hiç füze yokken adım başı pasiflik cezası (uzakta oyalanmak) ve kırmızı radarımın dışındaysa ek −;
             bölüm mavi sağ ama kırmızı düşmeden bittiyse vuramama cezası −. Kırmızının füzesi havadayken
@@ -15,10 +16,10 @@ from dataclasses import dataclass
 
 from otopilot_agent.env import conditions
 
-REWARD_PARTS = ("vurulma", "vurma", "vuramama", "düşman ıskası", "pitbull", "datalink kopması", "atış", "atış açısı",
+REWARD_PARTS = ("vurulma", "vurma", "vuramama", "düşman ıskası", "ıska", "pitbull", "datalink kopması", "atış", "atış açısı",
                 "yakın atış", "datalink", "radar", "pasif")
 REWARD_GROUPS = {"sonuç": ("vurulma", "vurma", "vuramama", "düşman ıskası"),       # raporun grafiği için kalemlerin grupları
-                 "atış": ("atış", "atış açısı", "yakın atış"),
+                 "atış": ("atış", "ıska", "atış açısı", "yakın atış"),
                  "pitbull": ("pitbull",),
                  "datalink": ("datalink", "datalink kopması"),
                  "radar": ("radar", "pasif")}
@@ -30,6 +31,7 @@ class EventCounts:
     is_agent_down: bool
     is_enemy_down: bool
     enemy_missed_count: int
+    own_missed_count: int
     pitbull_count: int
     datalink_lost_count: int
 
@@ -39,17 +41,23 @@ def event_counts(runner, common):
     counts = EventCounts(is_agent_down=conditions.is_agent_down(runner, common),
                          is_enemy_down=conditions.is_enemy_down(runner, common),
                          enemy_missed_count=conditions.enemy_missed_count(picture),
+                         own_missed_count=conditions.own_missed_count(picture),
                          pitbull_count=conditions.pitbull_count(picture),
                          datalink_lost_count=conditions.datalink_lost_count(picture))
     return counts
 
 
 # Bu adımdaki olayların ödülü, kalemleriyle.
+# Iska: bu adımda "ıska" sonucuyla biten füzelerim, kırmızı adım sonunda hâlâ hayattaysa (kırmızı düştüğü adımda biten
+# füze cezalanmaz: hedefi kalmadığı için biter, kötü atış değildir).
 def event_reward(counts_before, counts_after, reward_settings):
+    new_misses = counts_after.own_missed_count - counts_before.own_missed_count
+    is_enemy_alive = (not counts_after.is_enemy_down)
     parts = {"vurulma": (counts_after.is_agent_down and not counts_before.is_agent_down) * reward_settings.hit,
              "vurma": (counts_after.is_enemy_down and not counts_before.is_enemy_down) * reward_settings.enemy_down,
              "düşman ıskası": ((counts_after.enemy_missed_count - counts_before.enemy_missed_count)
                                * reward_settings.enemy_missile_missed),
+             "ıska": (is_enemy_alive * new_misses) * reward_settings.miss,
              "pitbull": (counts_after.pitbull_count - counts_before.pitbull_count) * reward_settings.pitbull,
              "datalink kopması": ((counts_after.datalink_lost_count - counts_before.datalink_lost_count)
                                   * reward_settings.datalink_lost)}

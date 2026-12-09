@@ -1,0 +1,10 @@
+{
+ "stage": "6_normal_dusman",
+ "timestep": 8192,
+ "total_timesteps": 8192,
+ "success_rate": 0.0,
+ "target_success_rate": 0.0,
+ "baseline_success_rate": 0.0,
+ "mean_reward": -2.1243333333333334,
+ "exam_count": 2
+}

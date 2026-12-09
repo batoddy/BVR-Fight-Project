@@ -139,6 +139,11 @@ class Missile:
         burned_out = self.time_s >= self.profile.burn_s + self.profile.sustain_s
         if (self.time_s >= self.profile.self_destruct_s or alt <= 0.0
                 or (burned_out and mach < self.profile.min_guide_mach)):
+            if (target.is_alive and self.time_s > self.profile.arming_s
+                    and norm3(self.target_relative) < self.profile.fuze_radius_m):
+                self.state, self.outcome = "ended", "hit"
+                target.health = max(0, target.health - 1)
+                return
             self.state, self.outcome = "ended", "lost"
 
     # =========================================================================

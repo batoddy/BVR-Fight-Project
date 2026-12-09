@@ -27,7 +27,7 @@ agents:
     type: F16
     team: Red
     ammo:
-      aim120c5: 1
+      aim120c5: 6                # episode.yaml enemy_missiles her bölümde ezer
     throttle: 0.45
     spawn:
       lat: 59.5                # örnekleyici ezer: mavinin start_range_nm kadar kuzeyi

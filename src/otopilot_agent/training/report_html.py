@@ -67,16 +67,18 @@ def write_stage_html(path, stage, common, exam_rows, baseline_summary, best_mode
                     ("hedef sınavı", [row["target"]["success_rate"] for row in exam_rows])],
                    0.0, 1.0, "percent",
                    references=[(baseline_summary["success_rate"], "karşılaştırma pilotu (hedef sınavı)")],
-                   note="kaçtı + düşürdü / uçuş. Kesikli çizgi: kurallı pilotun hedef sınavındaki başarısı (çıta)."),
+                   note="episode.yaml success_outcomes'taki sonuçlar / uçuş (çoğu aşamada düşürdü, savunmada kaçtı da). Kesikli çizgi: kurallı pilotun hedef sınavındaki başarısı (çıta)."),
         line_chart("Ortalama ödül", timesteps, [("uçuş başına toplam ödül", [s["mean_reward"] for s in stage_summaries])],
                    None, None, "number", note="aşama sınavı; en iyi model bu değere göre seçilir"),
         line_chart("Ateş olasılığı", timesteps,
                    [("WEZ'de (tetik açık)", [row["wez_fire_probability"] for row in exam_rows]),
                     ("iyi geometri", [row["good_fire_probability"] for row in exam_rows]),
-                    ("erken / hizasız", [row["early_fire_probability"] for row in exam_rows])], 0.0, 1.0, "percent",
+                    ("erken / hizasız", [row["early_fire_probability"] for row in exam_rows]),
+                    ("tepe (keskinlik)", [row["peak_fire_probability"] for row in exam_rows])], 0.0, 1.0, "percent",
                    references=[(0.5, "atış eşiği (%50)")],
                    note="tetik açıkken (WEZ + gimbal + 10 s bekleme dolmuş) P(at). iyi: |ATA| ≤ 15°, menzil/Rmax ≤ 0.7;"
-                        " erken: menzil/Rmax > 0.85 ya da |ATA| > 15°. Sınav deterministiktir: P(at) > %50 ise atar."),
+                        " erken: menzil/Rmax > 0.85 ya da |ATA| > 15°. Sınav deterministiktir: P(at) > %50 ise 'at' der, art arda onaylanınca atar."
+                        " tepe: uçuştaki en yüksek P(at), uçuşların ortalaması; %90 üstü karar verilmiş, %50 civarı kararsız."),
         line_chart("Atılan füzeler", timesteps,
                    [("pitbull oranı", [s["pitbull_rate"] for s in stage_summaries]),
                     ("vuruş oranı", [s["hit_rate"] for s in stage_summaries])], 0.0, 1.0, "percent",
@@ -312,13 +314,14 @@ def reward_parts_table(summary):
 def exam_table(exam_rows):
     header = ("<tr><th>karar</th><th>kaçtı</th><th>düşürdü</th><th>vuruldu</th><th>atış yok</th><th>başarı</th>"
               "<th>ödül</th><th>atış</th><th>Rmax oranı</th><th>pitbull</th><th>vuruş</th><th>P(at) WEZ</th>"
-              "<th>P(at) iyi</th><th>P(at) erken</th>"
+              "<th>P(at) iyi</th><th>P(at) erken</th><th>P(at) tepe</th>"
               "<th>süre s</th><th>hedef</th><th class='text'>en çok seçilen</th></tr>")
     rows = "".join(f"<tr><td>{row['timestep']}</td><td>{s['escaped']}</td><td>{s['shot_down']}</td><td>{s['hit']}</td>"
                    f"<td>{s['no_fire']}</td><td>{percent(s['success_rate'])}</td><td>{number(s['mean_reward'])}</td>"
                    f"<td>{s['launch_count']}</td><td>{number(s['mean_launch_ratio'])}</td><td>{percent(s['pitbull_rate'])}</td>"
                    f"<td>{percent(s['hit_rate'])}</td><td>{percent(row['wez_fire_probability'], 1)}</td>"
                    f"<td>{percent(row['good_fire_probability'], 1)}</td><td>{percent(row['early_fire_probability'], 1)}</td>"
+                   f"<td>{percent(row['peak_fire_probability'], 1)}</td>"
                    f"<td>{s['mean_duration_s']:.0f}</td><td>{percent(row['target']['success_rate'])}</td>"
                    f"<td class='text'>{escape(s['top_maneuvers'])}</td></tr>"
                    for row in exam_rows for s in [row["stage"]])

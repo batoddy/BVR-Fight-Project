@@ -54,6 +54,7 @@ class Picture:
         self.events = []                   # son step'in olayları
         self.enemy_id = None
         self.enemy = None                  # Kinematics; görülmüyorsa None
+        self.enemy_tracked = False         # hedef şu an izleniyor ve hayatta mı (contacts → tracked)
         self.enemy_profile = None          # AircraftProfile: düşmanın tipinden
         self.range_2d_nm = 0.0             # aşağıdaki alanlar world.cpp compute_picture ile aynı
         self.range_3d_nm = 0.0
@@ -98,11 +99,13 @@ class Picture:
         self._update_enemy_missiles(packet["warnings"], previous_time_s)
 
     def _update_enemy(self, contacts):
-        """1v1: ilk iz düşmandır. Sensörsüz kipte iz gerçek konumdur."""
+        """1v1: ilk iz düşmandır. Sensörsüz kipte iz gerçek konumdur; hedef ölünce tracked=False olur."""
         self.enemy = None
+        self.enemy_tracked = False
         if (contacts):
             contact = contacts[0]
             self.enemy_id = contact["id"]
+            self.enemy_tracked = bool(contact.get("tracked", True))
             self.enemy_profile = aircraft_profile(self.aircraft_types[self.enemy_id])
             self.enemy = Kinematics.from_packet(contact["kinematics"])
             self.range_2d_nm = geometry.range_2d_nm(self.own, self.enemy)

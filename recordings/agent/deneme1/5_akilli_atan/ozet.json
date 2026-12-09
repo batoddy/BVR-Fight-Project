@@ -1,0 +1,10 @@
+{
+ "stage": "5_akilli_atan",
+ "timestep": 150010,
+ "total_timesteps": 300000,
+ "success_rate": 1.0,
+ "target_success_rate": 1.0,
+ "baseline_success_rate": 0.8333333333333334,
+ "mean_reward": 1.9370621816869271,
+ "exam_count": 4
+}
