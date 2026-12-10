@@ -229,7 +229,7 @@ def missile_attack_features(target, missile):
 
 
 # Son eylem: manevra one-hot'u (son seçilenin yeri 1) + son adımda ateş etti mi (0/1).
-# Ajan şu an ne uçtuğunu ve son adımda ateş emri verip vermediğini böyle bilir.
+# Ajan şu an ne uçtuğunu ve hangi atış kuralını seçtiğini böyle bilir.
 def last_action_features(last_action, last_fire, action_count):
     features = [0.0] * action_count
     if (last_action is not None):

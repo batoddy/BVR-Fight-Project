@@ -10,7 +10,7 @@ Ajan ile ortam nasıl konuşur:
     gözlem = env.reset()
     döngü:
         eylem = ağ(gözlem)                                   # ağ iki sayı seçer: [manevra 0..9, ateş 0 bekle / 1 şimdi at]
-        gözlem, ödül, bitti, kesildi, _ = env.step(eylem)    # ortam o manevrayı 2 s uçar, ateş emri varsa atar
+        gözlem, ödül, bitti, kesildi, _ = env.step(eylem)    # ortam o manevrayı 2 s uçar, atış kuralı tutarsa atar
         kütüphane bunları biriktirir, belli aralıklarla ağı günceller (öğrenme)
         bitti ya da kesildiyse: gözlem = env.reset()
 
@@ -160,7 +160,7 @@ class CombatEnv(gym.Env):
         self.wez_fire_requests = 0
         self.decision_insight = None
 
-    # Ağın eylemi [manevra, ateş] mavinin pilotuna verilir; ateş adımın ilk tick'inde bir kez denenir.
+    # Ağın eylemi [manevra, atış kuralı] mavinin pilotuna verilir; kural adım boyunca her tick denetlenir.
     # Tetik açıkken (hazır füze, WEZ, gimbal, cooldown dolmuş) ajanın "at" deyip demediği sayılır (eğitimde WEZ ateş oranı).
     # Karşılaştırma pilotu eylemi kullanmaz.
     def apply_action(self, action):

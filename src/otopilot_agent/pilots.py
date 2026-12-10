@@ -53,7 +53,7 @@ class ManeuverPilot(Pilot):
 
 class AgentPilot(Pilot):
     """Ortamın seçtiği eylemi uçar: bir manevra ve bir ateş kararı (bekle / şimdi at). Ortam her karar adımında
-    select() çağırır; aynı manevra yeniden seçilirse manevra sürer. Ateş emri adımın ilk tick'inde bir kez denenir."""
+    select() çağırır; aynı manevra yeniden seçilirse manevra sürer. Atış kuralı adım boyunca denetlenir, adımda en çok bir atış."""
 
     def __init__(self, actions, fire_cooldown_s=0.0):
         self.actions = actions                     # [(eylem adı, manevra)]: env/actions.py build_actions()
