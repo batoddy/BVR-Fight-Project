@@ -1,0 +1,443 @@
+{
+  "schema_version": 4,
+  "kind": "simulator-bvr-recording",
+  "created_at": "2026-12-10T04:35:51",
+  "snapshots": 3201,
+  "events": 11,
+  "coordinates": {
+    "latitude_reference": "WGS84 geodetic",
+    "longitude_reference": "WGS84",
+    "altitude_reference": "WGS84 ellipsoid height",
+    "note": "Başlangıç enlemi ic/lat-geod-deg'e yazılır; lat_deg ile senaryo enlemi aynı referanstadır."
+  },
+  "conversions": "irtifa ft; hız kt; C++ mesafeleri NM; NED hızları ft/s → kt; komut irtifası m → ft",
+  "columns": {
+    "time_s": {
+      "source": "uçağın JSBSim saati",
+      "unit": "s"
+    },
+    "lat_deg": {
+      "source": "position/lat-geod-deg",
+      "unit": "deg",
+      "scale": 1.0,
+      "missile_source": "füze ECEF → WGS84 jeodezik"
+    },
+    "lon_deg": {
+      "source": "position/long-gc-deg",
+      "unit": "deg",
+      "scale": 1.0,
+      "missile_source": "aynı"
+    },
+    "alt_ft": {
+      "source": "position/h-sl-ft",
+      "unit": "ft",
+      "scale": 1.0,
+      "missile_source": "elipsoid yüksekliği"
+    },
+    "roll_deg": {
+      "source": "attitude/phi-deg",
+      "unit": "deg",
+      "scale": 1.0,
+      "missile_source": "nokta kütle: 0"
+    },
+    "pitch_deg": {
+      "source": "attitude/theta-deg",
+      "unit": "deg",
+      "scale": 1.0,
+      "missile_source": "uçuş yolu açısı"
+    },
+    "yaw_deg": {
+      "source": "attitude/psi-deg",
+      "unit": "deg",
+      "scale": 1.0,
+      "missile_source": "iz açısı"
+    },
+    "mach": {
+      "source": "velocities/mach",
+      "unit": "-",
+      "scale": 1.0,
+      "missile_source": "ISA ses hızına göre"
+    },
+    "tas_kt": {
+      "source": "velocities/vtrue-kts",
+      "unit": "kt",
+      "scale": 1.0,
+      "missile_source": "hız (hava durgun)"
+    },
+    "vel_north_kt": {
+      "source": "velocities/v-north-fps",
+      "unit": "kt",
+      "scale": 0.5924838012958963,
+      "missile_source": "NED hız"
+    },
+    "vel_east_kt": {
+      "source": "velocities/v-east-fps",
+      "unit": "kt",
+      "scale": 0.5924838012958963,
+      "missile_source": "NED hız"
+    },
+    "vel_down_kt": {
+      "source": "velocities/v-down-fps",
+      "unit": "kt",
+      "scale": 0.5924838012958963,
+      "missile_source": "NED hız"
+    },
+    "load_factor_g": {
+      "source": "forces/load-factor",
+      "unit": "-",
+      "scale": 1.0,
+      "missile_source": "güdüm yükü (hıza dik)"
+    },
+    "fuel_lb": {
+      "source": "propulsion/total-fuel-lbs",
+      "unit": "lb",
+      "scale": 1.0
+    },
+    "cmd_heading_deg": {
+      "source": "dış uçuş komutu",
+      "unit": "deg"
+    },
+    "cmd_alt_ft": {
+      "source": "dış uçuş komutu",
+      "unit": "ft"
+    },
+    "cmd_throttle_norm": {
+      "source": "dış uçuş komutu",
+      "unit": "-"
+    },
+    "cmd_g_limit": {
+      "source": "dış uçuş komutu",
+      "unit": "g"
+    },
+    "cmd_mode": {
+      "source": "dış uçuş komutu",
+      "unit": "-"
+    },
+    "cmd_bank_deg": {
+      "source": "dış uçuş komutu",
+      "unit": "deg"
+    },
+    "cmd_g": {
+      "source": "dış uçuş komutu",
+      "unit": "g"
+    },
+    "missile_time_s": {
+      "unit": "s",
+      "missile_source": "füzenin uçuş süresi; atışta 0"
+    },
+    "guidance_mode": {
+      "unit": "-",
+      "missile_source": "none / datalink / inertial / seeker"
+    },
+    "is_locked": {
+      "unit": "-",
+      "missile_source": "hedefe kilitli mi (1/0): datalink ya da seeker"
+    },
+    "is_pitbull": {
+      "unit": "-",
+      "missile_source": "kendi arayıcısına geçti mi (1/0); bir kez 1 olunca kalır"
+    }
+  },
+  "simulation": {
+    "engine": "JSBSim",
+    "physics_dt_s": 0.008333333333333333,
+    "aircraft_control_time_step": 10
+  },
+  "scenario": {
+    "world": {
+      "duration_s": 900,
+      "sleep_s": 0.0,
+      "physics_steps_per_tick": 10,
+      "sensors": false
+    },
+    "agents": {
+      "blue": {
+        "name": "KZL",
+        "type": "F16",
+        "team": "Blue",
+        "ammo": {
+          "aim120c5": 4
+        },
+        "throttle": 0.45,
+        "spawn": {
+          "lat": 59.0,
+          "long": 18.0,
+          "alt": 10000,
+          "vel": 300,
+          "heading": 0.0
+        }
+      },
+      "red": {
+        "name": "Hostile",
+        "type": "F16",
+        "team": "Red",
+        "ammo": {
+          "aim120c5": 2
+        },
+        "throttle": 0.45,
+        "spawn": {
+          "lat": 60.33243489132919,
+          "long": 18.0,
+          "alt": 10000,
+          "vel": 300,
+          "heading": 180.0
+        }
+      }
+    }
+  },
+  "live": null,
+  "objects": [
+    {
+      "file": "F-16 (KZL--blue) [Blue].csv",
+      "kind": "aircraft",
+      "key": "blue",
+      "name": "KZL",
+      "team": "Blue",
+      "model": "F-16",
+      "ammo": 4,
+      "columns": [
+        "time_s",
+        "lat_deg",
+        "lon_deg",
+        "alt_ft",
+        "roll_deg",
+        "pitch_deg",
+        "yaw_deg",
+        "mach",
+        "tas_kt",
+        "vel_north_kt",
+        "vel_east_kt",
+        "vel_down_kt",
+        "load_factor_g",
+        "fuel_lb",
+        "cmd_heading_deg",
+        "cmd_alt_ft",
+        "cmd_throttle_norm",
+        "cmd_g_limit",
+        "cmd_mode",
+        "cmd_bank_deg",
+        "cmd_g"
+      ]
+    },
+    {
+      "file": "AIM-120 AMRAAM (KZL--blue--0) [Blue].csv",
+      "kind": "missile",
+      "key": "blue",
+      "carrier": "blue",
+      "ammo_id": 0,
+      "name": "KZL",
+      "team": "Blue",
+      "model": "AIM-120 AMRAAM",
+      "columns": [
+        "time_s",
+        "lat_deg",
+        "lon_deg",
+        "alt_ft",
+        "roll_deg",
+        "pitch_deg",
+        "yaw_deg",
+        "mach",
+        "tas_kt",
+        "vel_north_kt",
+        "vel_east_kt",
+        "vel_down_kt",
+        "load_factor_g",
+        "missile_time_s",
+        "guidance_mode",
+        "is_locked",
+        "is_pitbull"
+      ]
+    },
+    {
+      "file": "AIM-120 AMRAAM (KZL--blue--1) [Blue].csv",
+      "kind": "missile",
+      "key": "blue",
+      "carrier": "blue",
+      "ammo_id": 1,
+      "name": "KZL",
+      "team": "Blue",
+      "model": "AIM-120 AMRAAM",
+      "columns": [
+        "time_s",
+        "lat_deg",
+        "lon_deg",
+        "alt_ft",
+        "roll_deg",
+        "pitch_deg",
+        "yaw_deg",
+        "mach",
+        "tas_kt",
+        "vel_north_kt",
+        "vel_east_kt",
+        "vel_down_kt",
+        "load_factor_g",
+        "missile_time_s",
+        "guidance_mode",
+        "is_locked",
+        "is_pitbull"
+      ]
+    },
+    {
+      "file": "AIM-120 AMRAAM (KZL--blue--2) [Blue].csv",
+      "kind": "missile",
+      "key": "blue",
+      "carrier": "blue",
+      "ammo_id": 2,
+      "name": "KZL",
+      "team": "Blue",
+      "model": "AIM-120 AMRAAM",
+      "columns": [
+        "time_s",
+        "lat_deg",
+        "lon_deg",
+        "alt_ft",
+        "roll_deg",
+        "pitch_deg",
+        "yaw_deg",
+        "mach",
+        "tas_kt",
+        "vel_north_kt",
+        "vel_east_kt",
+        "vel_down_kt",
+        "load_factor_g",
+        "missile_time_s",
+        "guidance_mode",
+        "is_locked",
+        "is_pitbull"
+      ]
+    },
+    {
+      "file": "AIM-120 AMRAAM (KZL--blue--3) [Blue].csv",
+      "kind": "missile",
+      "key": "blue",
+      "carrier": "blue",
+      "ammo_id": 3,
+      "name": "KZL",
+      "team": "Blue",
+      "model": "AIM-120 AMRAAM",
+      "columns": [
+        "time_s",
+        "lat_deg",
+        "lon_deg",
+        "alt_ft",
+        "roll_deg",
+        "pitch_deg",
+        "yaw_deg",
+        "mach",
+        "tas_kt",
+        "vel_north_kt",
+        "vel_east_kt",
+        "vel_down_kt",
+        "load_factor_g",
+        "missile_time_s",
+        "guidance_mode",
+        "is_locked",
+        "is_pitbull"
+      ]
+    },
+    {
+      "file": "F-16 (Hostile--red) [Red].csv",
+      "kind": "aircraft",
+      "key": "red",
+      "name": "Hostile",
+      "team": "Red",
+      "model": "F-16",
+      "ammo": 2,
+      "columns": [
+        "time_s",
+        "lat_deg",
+        "lon_deg",
+        "alt_ft",
+        "roll_deg",
+        "pitch_deg",
+        "yaw_deg",
+        "mach",
+        "tas_kt",
+        "vel_north_kt",
+        "vel_east_kt",
+        "vel_down_kt",
+        "load_factor_g",
+        "fuel_lb",
+        "cmd_heading_deg",
+        "cmd_alt_ft",
+        "cmd_throttle_norm",
+        "cmd_g_limit",
+        "cmd_mode",
+        "cmd_bank_deg",
+        "cmd_g"
+      ]
+    },
+    {
+      "file": "AIM-120 AMRAAM (Hostile--red--0) [Red].csv",
+      "kind": "missile",
+      "key": "red",
+      "carrier": "red",
+      "ammo_id": 0,
+      "name": "Hostile",
+      "team": "Red",
+      "model": "AIM-120 AMRAAM",
+      "columns": [
+        "time_s",
+        "lat_deg",
+        "lon_deg",
+        "alt_ft",
+        "roll_deg",
+        "pitch_deg",
+        "yaw_deg",
+        "mach",
+        "tas_kt",
+        "vel_north_kt",
+        "vel_east_kt",
+        "vel_down_kt",
+        "load_factor_g",
+        "missile_time_s",
+        "guidance_mode",
+        "is_locked",
+        "is_pitbull"
+      ]
+    },
+    {
+      "file": "AIM-120 AMRAAM (Hostile--red--1) [Red].csv",
+      "kind": "missile",
+      "key": "red",
+      "carrier": "red",
+      "ammo_id": 1,
+      "name": "Hostile",
+      "team": "Red",
+      "model": "AIM-120 AMRAAM",
+      "columns": [
+        "time_s",
+        "lat_deg",
+        "lon_deg",
+        "alt_ft",
+        "roll_deg",
+        "pitch_deg",
+        "yaw_deg",
+        "mach",
+        "tas_kt",
+        "vel_north_kt",
+        "vel_east_kt",
+        "vel_down_kt",
+        "load_factor_g",
+        "missile_time_s",
+        "guidance_mode",
+        "is_locked",
+        "is_pitbull"
+      ]
+    }
+  ],
+  "files": {
+    "events": "events.jsonl",
+    "calculations": "calculations.csv"
+  },
+  "calculations": {
+    "rows": 6401,
+    "source": "RL ajanı (otopilot_agent: state, phase = manevra, decision = karar)",
+    "units": {
+      "distance": "NM",
+      "speed": "kt",
+      "angle": "deg",
+      "time": "s"
+    }
+  }
+}

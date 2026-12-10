@@ -1,0 +1,10 @@
+{
+ "stage": "7_normal_dusman_genel",
+ "timestep": 150000,
+ "total_timesteps": 500000,
+ "success_rate": 0.9166666666666666,
+ "target_success_rate": 0.9166666666666666,
+ "baseline_success_rate": 0.08333333333333333,
+ "mean_reward": 1.4362604364141063,
+ "exam_count": 7
+}
