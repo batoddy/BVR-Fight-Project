@@ -1,0 +1,9 @@
+{"seq": 1, "sim_time_s": 62.083333333333336, "agent": "blue", "type": "launch_accepted", "request_id": null, "slot": 0, "target_id": "red", "ammo": 0}
+{"seq": 2, "sim_time_s": 62.083333333333336, "agent": "red", "type": "missile_launch_warning", "missile_id": "blue/missile/0", "owner_id": "blue"}
+{"seq": 3, "sim_time_s": 119.25, "agent": "blue", "type": "missile_pitbull", "slot": 0, "ammo": 0}
+{"seq": 4, "sim_time_s": 119.25, "agent": "red", "type": "missile_active_warning", "missile_id": "blue/missile/0"}
+{"seq": 5, "sim_time_s": 167.91666666666666, "agent": "blue", "type": "missile_lock_lost", "slot": 0, "guidance_mode": "none", "ammo": 0}
+{"seq": 6, "sim_time_s": 171.91666666666666, "agent": "blue", "type": "missile_lock_regained", "slot": 0, "guidance_mode": "seeker", "ammo": 0}
+{"seq": 7, "sim_time_s": 176.5, "agent": "blue", "type": "missile_lock_lost", "slot": 0, "guidance_mode": "none", "ammo": 0}
+{"seq": 8, "sim_time_s": 179.5, "agent": "blue", "type": "missile_lock_regained", "slot": 0, "guidance_mode": "seeker", "ammo": 0}
+{"seq": 9, "sim_time_s": 183.25, "agent": "blue", "type": "missile_lost", "slot": 0, "target_id": "red", "ammo": 0}
