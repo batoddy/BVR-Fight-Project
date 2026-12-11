@@ -55,5 +55,5 @@ recordings/
 
 # Yerel sunum ve not dosyaları (rl_test dalında da izlenmiyor)
 *.pptx
-src/otopilot_agent/SUNUM_OZETI.md
-src/otopilot_agent/sunum yazılacaklar.txt
+projects/bvr-rl/otopilot_agent/SUNUM_OZETI.md
+projects/bvr-rl/otopilot_agent/sunum yazılacaklar.txt

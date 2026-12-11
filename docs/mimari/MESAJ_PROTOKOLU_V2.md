@@ -1,6 +1,6 @@
 # Sim ↔ C++ mesaj protokolü v2 (taslak, tartışma için)
 
-Durum: **uygulandı** (2026-11-12): Python sim (`src/simulator/`), C++ io (`src/otopilot/io/`), görüntüleyici. Uçtan uca doğrulandı. Örnek mesajlar: `docs/mimari/mesaj_sablonlari/tcp/`.
+Durum: **uygulandı** (2026-11-12): Python sim (`packages/bvr-sim/simulator/`), C++ io (`projects/otopilot-cpp/io/`), görüntüleyici. Uçtan uca doğrulandı. Örnek mesajlar: `docs/mimari/mesaj_sablonlari/tcp/`.
 
 ## Kullanıcı kararları (2026-11-12)
 
@@ -251,7 +251,7 @@ C++ tarafında yalnız altyapı: `FlightCommand` doğrudan modu taşıyabilir, y
 
 Red'i insan yönetir, blue FSM'de kalır. Normal koşu değişmez; yalnız `--live` kipinde açılır.
 
-**Çalıştırma.** `python src/simulator/main.py --live` (sim gerçek zamanlı, duraklatılmış başlar) ve
+**Çalıştırma.** `python packages/bvr-sim/simulator/main.py --live` (sim gerçek zamanlı, duraklatılmış başlar) ve
 `main.exe --operator red` (C++ red'i FSM yerine operatör emriyle uçurur). Biri olmadan öteki çalışır:
 `--live` var `--operator` yoksa emirler yok sayılır; `--operator` var `--live` yoksa red Hold'da kalır.
 

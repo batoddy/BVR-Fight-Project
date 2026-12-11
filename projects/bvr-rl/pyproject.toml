@@ -1,0 +1,17 @@
+[project]
+name = "bvr-rl"
+version = "0.1.0"
+description = "BVR RL görevi: ortam, gözlem, ödül, kırmızı pilotlar, müfredat aşamaları (rl-kit ile eğitim)"
+requires-python = ">=3.11"
+dependencies = ["bvr-protocol", "bvr-sim", "bvr-pilots", "rl-kit", "gymnasium", "stable-baselines3", "torch", "numpy",
+                "PyYAML", "tensorboard"]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["otopilot_agent*"]
+
+[tool.setuptools.package-data]
+otopilot_agent = ["*.yaml", "*.md", "stages/**/*"]

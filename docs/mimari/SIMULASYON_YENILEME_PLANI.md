@@ -1,6 +1,6 @@
 # Simülasyon yenileme planı
 
-Durum (2026-11-12): **Faz 0 tamam** (`docs/veri_info/FUZE_VERI_TABLOSU.md`). **Faz 1 tamam:** `src/simulator/` iskeleti + NASA AML uçuş kontrolü (`src/simulator/flight_control/TASARIM.md`); C++ ile uçtan uca çalışıyor. **Faz 2–3 (füze):** altyapı ve fizik tamam. Güdüm, arayıcı ve tapa fonksiyonlarını kullanıcı yazacak (`src/simulator/weapons/TASARIM.md`).
+Durum (2026-11-12): **Faz 0 tamam** (`docs/veri_info/FUZE_VERI_TABLOSU.md`). **Faz 1 tamam:** `packages/bvr-sim/simulator/` iskeleti + NASA AML uçuş kontrolü (`packages/bvr-sim/simulator/flight_control/TASARIM.md`); C++ ile uçtan uca çalışıyor. **Faz 2–3 (füze):** altyapı ve fizik tamam. Güdüm, arayıcı ve tapa fonksiyonlarını kullanıcı yazacak (`packages/bvr-sim/simulator/weapons/TASARIM.md`).
 
 Bu plan BVRGym bağımlılığını kaldırıp kendi simülasyon katmanımızı kurmayı anlatır. JSBSim uçağı uçurmaya devam eder. Füze, sensör, isabet ve uçuş kontrolü bizim kodumuz olur. Her parçanın verisi ve formülü nereden geldiği yazılı biçimde gelir.
 
@@ -11,7 +11,7 @@ Bu plan BVRGym bağımlılığını kaldırıp kendi simülasyon katmanımızı 
 >
 > Her değer kaynağıyla birlikte yazılır (§5).
 
-> **Kapsam:** Bu plan sürerken C++ otopilot (`src/otopilot`) **değişmez**. Komut ve durum sözleşmesi bugünkü haliyle kalır. C++ değişikliği gerektiren eklemeler (hız komutu, doğrudan mod, görülen resim) sim doğrulandıktan sonraki aşamaya bırakılır.
+> **Kapsam:** Bu plan sürerken C++ otopilot (`projects/otopilot-cpp`) **değişmez**. Komut ve durum sözleşmesi bugünkü haliyle kalır. C++ değişikliği gerektiren eklemeler (hız komutu, doğrudan mod, görülen resim) sim doğrulandıktan sonraki aşamaya bırakılır.
 
 ## 1. Sonunda ortaya ne çıkacak
 

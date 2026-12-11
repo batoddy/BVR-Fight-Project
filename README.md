@@ -1,76 +1,90 @@
 # BVR Fight Project
 
-[HTML teknik rehber](docs/PROJE_REHBERI.html): mimariyi, UML diyagramlarını, kullanım kılavuzlarını ve veri alanlarını tarayıcıda incele.
-
-BVR Fight Project, iki uçağın görüş ötesi hava muharebesini JSBSim üzerinde çalıştıran bir simülasyon ve kayıt inceleme projesidir. Python fizik nesnelerini oluşturur ve ilerletir; C++ uçakların taktik kararlarını verir. Ayrı görüntüleyici, uçuş kayıtlarını tarayıcıda 2D ve 3D olarak oynatır.
+İki uçağın görüş ötesi (BVR) hava muharebesi için bir simülatör, ona bağlanan kontrolcüler (C++ kurallı otopilot, Python
+pilotları, RL ajanı, insan operatör), bir RL eğitim çerçevesi ve uçuş kayıtlarını 2D/3D oynatan bir görüntüleyici.
+Parçalar birbirinin kodunu değil yalnız ortak sözleşmeyi bilir: mesaj protokolü v3 ve kayıt spesifikasyonu v1
+(`packages/bvr-protocol`). Böylece simülatör başka bir istemciyle, görüntüleyici başka bir projenin kaydıyla, RL çerçevesi
+başka bir görevle kullanılabilir.
 
 ```mermaid
 flowchart LR
-    Y[scenario.yaml] --> P[Python simülasyonu]
-    P -->|state: ölçümler| C[C++ Sim ve iki otopilot]
-    C -->|command: uçuş, atış, hesaplar| P
-    P --> R[CSV, olaylar ve manifest]
-    R --> V[Kayıt görüntüleyicisi]
+    subgraph Kontrolcüler
+        CPP[C++ otopilot<br/>TCP]
+        PY[Python pilotu<br/>aynı süreç]
+        RL[RL modeli / eğitim<br/>aynı süreç]
+        OP[Operatör<br/>görüntüleyiciden]
+    end
+    Kontrolcüler -- "protokol v3: uçak paketi → uçuş komutu, atış, kanallar" --> SIM[bvr-sim<br/>JSBSim, füze, oturum]
+    SIM -- "kayıt spesifikasyonu v1" --> REC[(recordings/)]
+    REC --> VIEW[bvr-viewer]
 ```
 
-## Projenin parçaları
+## Depo düzeni
 
-| Konum | Sorumluluk |
-|---|---|
-| [src/simulator](src/simulator/README.md) | Simülasyon: senaryo, JSBSim F-16, uçuş kontrolü, füze, TCP sunucusu ve kayıt |
-| [src/sim](src/sim/README.md) | Eski BVRGym tabanlı simülasyon; kıyas ve WEZ taraması için duruyor |
-| [src/otopilot](src/otopilot/README.md) | Ortak dünya bilgisi, geometri ve angajman hesapları, otopilot durum makinesi |
-| [BVR-Goruntuleyici](BVR-Goruntuleyici/README.md) | Kayıt kütüphanesi, zaman çizelgesi, 2D/3D sahne ve analiz katmanları |
-| `BVRGym/` | Eski simülasyonun alt modülü |
-| `recordings/` | Çalıştırma sırasında üretilen kayıtlar; Git dışında tutulur |
-| [docs](docs/README.md) | Kurulum, mimari ve veri sözleşmesinin konuya göre ayrılmış belgeleri |
-| `BVR-Terminoloji.ods` | Hava muharebesi terimleri için yardımcı çalışma tablosu |
+| Klasör | Ne | Bağımlı olduğu |
+|---|---|---|
+| [packages/bvr-protocol](packages/bvr-protocol/README.md) | Sözleşme: v3 mesaj şeması, kayıt spesifikasyonu v1, kanal şeması, manevra kataloğu, kontrolcü tipleri | — |
+| [packages/bvr-sim](packages/bvr-sim/simulator/README.md) | Simülatör: JSBSim F-16, uçuş kontrolü, füze ve güdüm, oturum döngüsü, TCP kontrolcüleri, kaydedici | bvr-protocol |
+| [packages/bvr-viewer](packages/bvr-viewer/README.md) | Görüntüleyici: kayıt kütüphanesi, 2D/3D sahne, kanallardan paneller, canlı izleme, operatör paneli, eski kayıt dönüştürücüsü | bvr-protocol |
+| [packages/bvr-pilots](packages/bvr-pilots/README.md) | Python pilotları: Picture, geometri, NEZ/MAR/DOR, manevralar, kurallı pilotlar, operatör | bvr-protocol |
+| [packages/rl-kit](packages/rl-kit/README.md) | Müfredatlı PPO eğitim çerçevesi (Stable-Baselines3), eylem maskeli politika | — |
+| [projects/bvr-rl](projects/bvr-rl/otopilot_agent/AJAN_REFERANS.md) | Bu projenin RL görevi: ortam, gözlem, ödül, kırmızı pilotlar, aşamalar (`run.py`) | hepsi |
+| [projects/otopilot-cpp](projects/otopilot-cpp/README.md) | C++ kurallı otopilot (FSM); TCP'den protokol v3 konuşur | yalnız şema |
+| [docs/mimari](docs/mimari/MODULER_MIMARI_TASLAK.md) | Mimari belgesi (tasarım, geçiş planı) | |
+| [tests/karakterizasyon](tests/karakterizasyon/uretim.py) | Bütün sistemin davranışını sabitleyen testler (C++ koşusu + RL bölümleri) | |
+| `recordings/` | Uçuş ve deney kayıtları (git dışı; `BVR_RECORDINGS` ile değiştirilebilir) | |
+
+## Kurulum (Windows, Python 3.11)
+
+```powershell
+python -m venv .venv
+.venv\Scripts\python.exe -m pip install -r requirements-lock.txt
+foreach ($p in "packages\bvr-protocol","packages\bvr-pilots","packages\rl-kit","packages\bvr-sim","projects\bvr-rl") {
+    .venv\Scripts\python.exe -m pip install --no-deps -e $p
+}
+```
+
+C++ otopilot (CMake + MinGW; kullanıcı klasörünün yolunda boşluk varsa kısa yol gerekir, ayrıntı
+[projects/otopilot-cpp/KULLANIM.md](projects/otopilot-cpp/KULLANIM.md)):
+
+```powershell
+cmake -S projects\otopilot-cpp -B projects\otopilot-cpp\build -G "MinGW Makefiles"
+cmake --build projects\otopilot-cpp\build          # çıktı: projects\otopilot-cpp\main.exe
+```
 
 ## Çalıştırma
 
-Windows, Python ortamı ve MinGW/CMake kurulu olmalıdır. İlk kurulum için [çalıştırma kılavuzunu](docs/CALISTIRMA_KILAVUZU.md) kullan. Aşağıdaki komutlar proje kökünden, Python ortamı etkin halde çalıştırılır.
+Her uçağı bir kontrolcü yönetir: `--controller <uçak>=tcp | operator | stage:<aşama> | model:<yol.zip> | python:<modül:fonksiyon>`
+(verilmezse ikisi de `tcp`).
 
 ```powershell
-cmake --build src/otopilot/build
+# C++'a karşı C++: sim + iki C++ süreci (bir süreç bir uçak)
+.venv\Scripts\python.exe packages\bvr-sim\simulator\main.py --name deneme --range 30
+projects\otopilot-cpp\main.exe --aircraft blue
+projects\otopilot-cpp\main.exe --aircraft red
+
+# C++'a karşı RL modeli ya da kurallı Python pilotu
+.venv\Scripts\python.exe packages\bvr-sim\simulator\main.py --controller red=model:recordings\agent\<deney>\<aşama>\modeller\best_model.zip
+.venv\Scripts\python.exe packages\bvr-sim\simulator\main.py --controller red=stage:6_normal_dusman
+
+# Operatör olarak uç (görüntüleyici kontrol kipinde)
+.venv\Scripts\python.exe packages\bvr-viewer\viewer.py --mode control
+.venv\Scripts\python.exe packages\bvr-sim\simulator\main.py --live --controller red=operator
+
+# Kayıtları izle
+.venv\Scripts\python.exe packages\bvr-viewer\viewer.py --recording recordings      # http://127.0.0.1:8765
+
+# RL eğitimi (aşamalar ve başlangıç modeli run.py'de)
+.venv\Scripts\python.exe projects\bvr-rl\otopilot_agent\run.py <deney adı>      # → recordings\agent\<deney adı>\
 ```
 
-`build/` yoksa ilk kurulum komutu [otopilot KULLANIM.md](src/otopilot/KULLANIM.md#doğrulama)'dedir.
+Eski biçimdeki kayıtlar bir kez çevrilir: `python packages\bvr-viewer\kayit_donustur.py <eski kayıt ya da kök> <hedef>`.
 
-Birinci terminal Python sunucusunu açar:
+## Testler
 
 ```powershell
-python .\src\simulator\main.py
+.venv\Scripts\python.exe -m pytest packages\bvr-protocol\tests packages\bvr-viewer\tests packages\bvr-sim\simulator\tests tests\karakterizasyon -q
 ```
 
-İkinci terminal C++ istemcisini başlatır:
-
-```powershell
-.\src\otopilot\main.exe
-```
-
-Kayıtları incelemek için:
-
-```powershell
-python .\BVR-Goruntuleyici\viewer.py --recording .\recordings
-```
-
-Tarayıcıda `http://127.0.0.1:8765` adresini aç ve **Kayıt aç** menüsünden bir oturum seç. Görüntüleyici uçuş komutu üretmez; kayıt menüsündeki silme işlemi seçilen kaydın dosyalarını diskten kaldırabilir.
-
-## Nasıl çalışır?
-
-Python her dış adımın başında iki uçağın ve mühimmatın ölçümlerini gönderir. C++ aynı adım için iki uçuş komutu ve varsa atış emirlerini döndürür. Komut gelene kadar fizik bekler. Python hesapları mevcut ölçümün zamanıyla kaydeder, atışları uygular, ajanları ilerletir ve yeni ölçümü kaydeder.
-
-C++ tarafında `Sim` bu adımı yönetir. `World`, iki uçağın ölçümlerini ve birbirlerine göre hesapları tutar. İki uçak da aynı `Otopilot` durum makinesini kendi görev konseptiyle kullanır; her biri kendi karar durumuna ve manevra nesnelerine sahiptir.
-
-## Okuma yolları
-
-- Sistemi anlamak: [sistem mimarisi](docs/mimari/BVR_SISTEM_MIMARISI.md).
-- Uçak davranışını değiştirmek: [otopilot kullanım rehberi](src/otopilot/KULLANIM.md).
-- C++ sınıflarını anlamak: [otopilot mimarisi](docs/mimari/OTOPILOT_MIMARISI.md).
-- Mesajları ve kayıt alanlarını öğrenmek: [veri referansı](docs/veri_info/SIMULASYON_VERI_REFERANSI.md).
-- Arayüzü kullanmak: [görüntüleyici rehberi](BVR-Goruntuleyici/README.md).
-- Doğrulamayı tekrarlamak: [test rehberi](BVR-Goruntuleyici/Dogrulama.md).
-
-## Modelin kapsamı
-
-Mevcut C++ dünya modeli `blue` ve `red` kimliklerine sahip iki uçakla çalışır. Uçak ve füze profil etiketleri C++ hesaplarını değiştirir; Python tarafında fizik modeli F-16 ve AIM-120 altyapısıdır. WEZ'in dış sınırı (Rmax), R_cold, NEZ, MAR ve DOR BVRGym füzesiyle yapılan taramalardan çıkarılmış uyumlardır; başka füze ya da fizik ayarında tekrar ölçülmelidir. Decision Range (DR), R_cold + notch beklemesi boyunca düşmanın anlık yaklaşması + out payı olarak hesaplanır (varsayılan 15 s ve 0,5 NM); gelecekteki düşman dönüşünü öngörmez. A/F-pole ve TR, atış öncesi bilgi olarak ölçülmüş füze uçuş tablosundan hesaplanır; C++ tablo modeli hâlâ Mach 1'de kesilir. Radar çizimi ve pitbull hesabı, gerçek bir radar/sensör simülasyonu anlamına gelmez. Ayrıntılı sınırlar ilgili mimari belgelerinde açıklanır.
+Karakterizasyon testi C++'ı da koşar (`projects\otopilot-cpp\main.exe` derlenmiş olmalı; MinGW `bin` klasörü PATH'te).
+Bilerek davranış değiştirildiğinde başvuru `tests\karakterizasyon\kaydet.py` ile yenilenir.

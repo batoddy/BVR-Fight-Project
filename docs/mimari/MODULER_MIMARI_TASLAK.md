@@ -121,8 +121,8 @@ flowchart LR
 
 ## 1. Bugünkü durum (bulgular)
 
-İncelenen: bu daldaki (`rl_test`) simülatör, RL (`src/otopilot_agent`), görüntüleyici (`BVR-Goruntuleyici`);
-`main` dalındaki C++ alıcı/verici dosyaları (`src/otopilot/io/`); protokol belgesi `docs/mimari/MESAJ_PROTOKOLU_V2.md`.
+İncelenen: bu daldaki (`rl_test`) simülatör, RL (`projects/bvr-rl/otopilot_agent`), görüntüleyici (`packages/bvr-viewer`);
+`main` dalındaki C++ alıcı/verici dosyaları (`projects/otopilot-cpp/io/`); protokol belgesi `docs/mimari/MESAJ_PROTOKOLU_V2.md`.
 C++'ın algoritmasına bakılmadı.
 
 ### İyi olanlar
@@ -166,7 +166,7 @@ C++'ın algoritmasına bakılmadı.
 ## 3. Önerilen yapı
 
 ```
-paketler/
+packages/
   bvr-protocol/   SÖZLEŞME: JSON Schema'lar (mesajlar, kayıt manifest'i, kanal tanımı), örnek mesajlar,
                   uyum testleri. Mantık yok. Python için ince doğrulayıcı/veri sınıfları (isteğe bağlı kullanım).
   bvr-sim/        SİMÜLATÖR: çekirdek (Simulation), oturum döngüsü (Session), kontrolcü bağlantıları
@@ -181,7 +181,7 @@ paketler/
 projeler/
   bvr-rl/         Bu projenin RL görevi: ortam, gözlem, ödül, kırmızı pilotlar, manevralar, aşamalar.
                   bvr-sim + rl-kit + bvr-protocol'ü birleştirir. Tek dosyalık örnek eğitim betiği burada.
-  otopilot-cpp/   C++ kurallı otopilot (bugünkü src/otopilot): bvr-protocol'ün mesajlarını TCP'den konuşur.
+  otopilot-cpp/   C++ kurallı otopilot (bugünkü projects/otopilot-cpp): bvr-protocol'ün mesajlarını TCP'den konuşur.
 docs/             Rehberler: "simülatörü kendi kontrolcünle kullan", "kaydını görüntüleyicide aç", "RL görevi yaz".
 ```
 
@@ -514,10 +514,10 @@ adımda geçer. v2'nin tek kalıntısı eski kayıtları çeviren dönüştürü
 | 3 | **Session + kontrolcü arayüzü + protokol v3 birlikte**: tek oturum döngüsü (sim `main.py` ve RL `EpisodeRunner` buna geçer); `hello`/`hello_ack`, kontrolcü başına uçak, `flight`/`launch`/`annotations`, `end.outcome`; C++'ta yalnız alıcı/verici, `main.cpp --aircraft`, `World::update` düşman ataması (algoritmaya dokunulmaz) | **yapıldı**: iki C++ süreci v3'le eski tek süreçli koşuyla bit düzeyinde aynı uçuşu, RL aynı gözlem/ödülü üretir. C++ `--operator` kipi 5. adıma kadar devre dışı |
 | 4 | Görüntüleyici: Görünüm sekmesi, paneller kanal türlerinden; koddaki sabit anahtar adları kalkar | **yapıldı**: Ayarlar → Görünüm · kanallar, genel Kanallar paneli, ajan kartı ve haritadaki halka/koni kanal türünden; "Hedefe göre" ve karar günlüğü önerilen adlarla (yoksa gizli) |
 | 5 | Operatör kontrolcüsü Python'da (S7) | **yapıldı**: `otopilot_agent/operator_pilot.py` (offset, fly_heading eklendi); sim `--controller uçak=tcp|operator|stage:<aşama>|python:<modül:fonksiyon>`; operatör C++'a ya da kurallı pilota karşı uçar |
-| 6 | `bvr-pilots` / `rl-kit` / `bvr-rl` ayrımı; eylem uyarlayıcıları (manevra, yön + itki) | 6a **yapıldı**: `paketler/bvr-pilots` (Picture, geometri, engagement, profiller, manevralar, kurallı pilotlar, operatör, PilotController); kontrolcü tipleri `bvr_protocol.controller`; RL'de `agent_pilots.py`. 6b **yapıldı**: `common.yaml action_set: maneuvers | turn_throttle` (düz / sol-sağ × 1,5-3-4 g × seyir/askeri, irtifa sabit; manevralar varsayılan). 6c **yapıldı**: `paketler/rl-kit` (Task arayüzü, run_curriculum, maskeli politika, süre/ilerleme, konsol kaydı); BVR görevi `otopilot_agent/task.py` (sınav, rapor, karşılaştırma pilotu, bağımsız test, self-play havuzu kancalarda); eski modeller aynı çıktıyla açılır. Kalan: sınav/rapor kodunun (monitor.py, report_html.py) genelleşmesi |
+| 6 | `bvr-pilots` / `rl-kit` / `bvr-rl` ayrımı; eylem uyarlayıcıları (manevra, yön + itki) | 6a **yapıldı**: `packages/bvr-pilots` (Picture, geometri, engagement, profiller, manevralar, kurallı pilotlar, operatör, PilotController); kontrolcü tipleri `bvr_protocol.controller`; RL'de `agent_pilots.py`. 6b **yapıldı**: `common.yaml action_set: maneuvers | turn_throttle` (düz / sol-sağ × 1,5-3-4 g × seyir/askeri, irtifa sabit; manevralar varsayılan). 6c **yapıldı**: `packages/rl-kit` (Task arayüzü, run_curriculum, maskeli politika, süre/ilerleme, konsol kaydı); BVR görevi `otopilot_agent/task.py` (sınav, rapor, karşılaştırma pilotu, bağımsız test, self-play havuzu kancalarda); eski modeller aynı çıktıyla açılır. Kalan: sınav/rapor kodunun (monitor.py, report_html.py) genelleşmesi |
 | 7a | Model kontrolcüsü: `--controller uçak=model:<yol.zip>` (donmuş RL modeli bir uçağı uçurur; kayıtta ajanın olasılıkları) | **yapıldı**: `otopilot_agent/bridge/controllers.py:model_controller`; modelin gözlem/eylem boyu action_set ile denetlenir; C++'a, kurallı pilota ve operatöre karşı uçar |
 | 7a2 | Gözlem sürümleri: `env/observation.py` OBSERVATION_VERSION (bugün `bvr-gozlem-1`, 114 girdi); eğitim `modeller/model_bilgisi.json` yazar (gözlem sürümü, boyu, action_set, eylem adları); `env/observation_versions/` sürüm kaydı; model kontrolcüsü gözlemi, eylem listesini ve tetik maskesini modelin sürümüyle kurar | **yapıldı** (kullanıcı kararı 2026-12-11) |
-| 7b | Simülatör ve görüntüleyici kurulabilir paket (`pyproject`), kökte README | |
+| 7b | Simülatör ve görüntüleyici kurulabilir paket (`pyproject`), kökte README | **yapıldı**: düzen `packages/` (bvr-protocol, bvr-sim, bvr-viewer, bvr-pilots, rl-kit) + `projects/` (bvr-rl, otopilot-cpp); bvr-sim ve bvr-rl pyproject; içe aktarma adları aynı (`simulator`, `otopilot_agent`: modeller bu yola bağlı); kayıt kökü `recordings/` ya da `BVR_RECORDINGS`; görüntüleyici uygulama klasörü (pip paketi değil) |
 | 7c | Rehberler ve tek dosyalık örnekler: simülatörü kendi kontrolcünle kullan, kaydını görüntüleyicide aç, RL görevi yaz | |
 | 7d | Eski belgelerin temizliği (`MESAJ_PROTOKOLU_V2.md`, `mesaj_sablonlari/`) | |
 | sonra | İsteğe bağlı: sınav/rapor genelleşmesi, C++ uyum testi, operatör manevra listesinin katalogdan gelmesi. Lisans kontrolünü kullanıcı ayrıca yapar | |
@@ -528,7 +528,7 @@ Kapsam dışı (sonraki etaplar): sensörler (radar, RWR; protokolde alanlar haz
 
 ## 11. Bugünden ne değişecek (dosya düzeyinde)
 
-### RL (`src/otopilot_agent`)
+### RL (`projects/bvr-rl/otopilot_agent`)
 
 | Bugün | Değişince |
 |---|---|
@@ -543,7 +543,7 @@ Kapsam dışı (sonraki etaplar): sensörler (radar, RWR; protokolde alanlar haz
 Aynı kalan: gözlem, ödül, eylemler, manevralar, aşamalar, eğitim, sınav, rapor, `run.py` kullanımı. `rl-kit` ayrımı ayrı adım (§10/7).
 Etkilenen: `calculations.csv` okuyan analiz betikleri (kayıt biçimine uyarlanır). `degerlendirme.csv` / `rapor.txt` eğitimden üretildiği için değişmez.
 
-### Görüntüleyici (`BVR-Goruntuleyici`)
+### Görüntüleyici (`packages/bvr-viewer`)
 
 | Dosya | Bugün | Değişince |
 |---|---|---|

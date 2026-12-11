@@ -1,7 +1,7 @@
 """Karakterizasyon (davranış sabitleme) çıktılarını üretir ve karşılaştırır. Modüler geçişin 0. adımı.
 
 İki koşu sabittir, rastgelesi tohumludur; aynı kod her seferinde birebir aynı çıktıyı verir:
-  cpp : sim (src/simulator/main.py) + iki C++ otopilot süreci (main.exe --aircraft blue / red, protokol v3).
+  cpp : sim (packages/bvr-sim/simulator/main.py) + iki C++ otopilot süreci (main.exe --aircraft blue / red, protokol v3).
         Çıktı: sim kaydı (kayit/).
   rl  : RL ortamı (CombatEnv). Tohumlu rastgele eylemlerle birkaç aşamada bölüm + kayıtlı karşılaştırma pilotu uçuşu.
         Çıktı: her bölümün adım adım gözlem/ödül/bitiş satırları + kayıtlı uçuşların sim kaydı.
@@ -17,9 +17,9 @@ import sys
 from pathlib import Path
 
 WORKSPACE = Path(__file__).resolve().parents[2]
-SRC_DIRECTORY = WORKSPACE / "src"
+SIM_MAIN = WORKSPACE / "packages" / "bvr-sim" / "simulator" / "main.py"
 PYTHON = Path(sys.executable)
-CPP_EXECUTABLE = SRC_DIRECTORY / "otopilot" / "main.exe"
+CPP_EXECUTABLE = WORKSPACE / "projects" / "otopilot-cpp" / "main.exe"
 GOLDEN_DIRECTORY = Path(__file__).resolve().parent / "altin"
 
 CPP_RANGE_NM = 30.0                 # başlangıç menzili: 150 s içinde atış, füze uçuşu ve savunma görülsün
@@ -56,7 +56,7 @@ def produce_cpp_run(target_directory):
     sim_recording = WORKSPACE / "recordings" / CPP_RECORDING_NAME
     if (sim_recording.exists()):
         shutil.rmtree(sim_recording)                                        # önceki yarım koşunun artığı
-    sim_command = [str(PYTHON), "-u", str(SRC_DIRECTORY / "simulator" / "main.py"), "--name", CPP_RECORDING_NAME,
+    sim_command = [str(PYTHON), "-u", str(SIM_MAIN), "--name", CPP_RECORDING_NAME,
                    "--range", str(CPP_RANGE_NM), "--duration", str(CPP_DURATION_S), "--port", str(SIM_PORT)]
     sim_process = subprocess.Popen(sim_command, cwd=WORKSPACE, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
     sim_output = wait_for_line(sim_process, b"Kontrolc")                   # sim dinlemeye başladı
@@ -101,7 +101,6 @@ def copy_recording(source_directory, target_directory):
 
 # Rastgele eylemli bölümler ve kayıtlı sınav uçuşları. Torch kullanılmaz: eylemler tohumlu numpy üretecinden.
 def produce_rl_runs(target_directory):
-    sys.path.insert(0, str(SRC_DIRECTORY))
     import numpy as np
     from otopilot_agent.env.actions import ACTION_COUNT, FIRE_CHOICE_COUNT
     from otopilot_agent.env.combat_env import CombatEnv, ExamFlight

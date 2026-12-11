@@ -1,6 +1,6 @@
 # BVR angajman sisteminin mimarisi
 
-Sistem, fizik durumu üretme, taktik karar verme ve kayıt inceleme görevlerini ayrı bileşenlerde yürütür. Python (`src/simulator`) JSBSim nesnelerinin sahibidir. C++ ölçümlerden karar ve uçuş hedefi üretir. Görüntüleyici kayıt dosyalarını okuyarak aynı karşılaşmayı ortak bir zaman çizelgesinde gösterir.
+Sistem, fizik durumu üretme, taktik karar verme ve kayıt inceleme görevlerini ayrı bileşenlerde yürütür. Python (`packages/bvr-sim/simulator`) JSBSim nesnelerinin sahibidir. C++ ölçümlerden karar ve uçuş hedefi üretir. Görüntüleyici kayıt dosyalarını okuyarak aynı karşılaşmayı ortak bir zaman çizelgesinde gösterir.
 
 ## Süreçler ve bağlantılar
 
@@ -65,7 +65,7 @@ dış adım süresi ≈ physics_dt × Control_time_step × sim_time_step
 
 ## Python tarafındaki iş bölümü
 
-Simülasyon `src/simulator`'dır; modüller ve bağlantıları [simülatör README](../../src/simulator/README.md)'dedir. Kısaca: `scenario.py` senaryoyu okur ve doğrular. `Simulation` saati, uçakları ve füzeleri tutar: ölçüm okur (`read_state`), atış emrini uygular (`fire`: ilk hazır füze), fizik adımını yürütür (`step`). Her `Aircraft` bir JSBSim modeli ve uçuş kontrolcüsü taşır; kontrolcü yön/irtifa/gaz hedefini kumandaya çevirir. Taktik kararlar C++ tarafındadır.
+Simülasyon `packages/bvr-sim/simulator`'dır; modüller ve bağlantıları [simülatör README](../../packages/bvr-sim/simulator/README.md)'dedir. Kısaca: `scenario.py` senaryoyu okur ve doğrular. `Simulation` saati, uçakları ve füzeleri tutar: ölçüm okur (`read_state`), atış emrini uygular (`fire`: ilk hazır füze), fizik adımını yürütür (`step`). Her `Aircraft` bir JSBSim modeli ve uçuş kontrolcüsü taşır; kontrolcü yön/irtifa/gaz hedefini kumandaya çevirir. Taktik kararlar C++ tarafındadır.
 
 `main.py` ağ, simülasyon ve kaydı bir araya getirir. `Recorder` ham ölçümü, uygulanan hedefleri ve olayları yazar; C++ geometrisini yeniden hesaplamaz. Mesaj biçimi: [protokol v2](MESAJ_PROTOKOLU_V2.md).
 
@@ -77,7 +77,7 @@ Eski BVRGym tabanlı `src/sim` kıyas ve WEZ taraması için duruyor; bu belge o
 
 `World` iki uçağın karşılıklı geometrisini, angajman bilgilerini ve havadaki füzelerin hedefe göre durumunu doldurur. `Geometry` kinematikten hesap yapar, `Engagement` profil ile geometriyi birleştirir, `MissileGeometry` füze–hedef hesabını yürütür. Manevralar bu veriden yön hedefi üretir.
 
-Sınıfların ayrıntıları [otopilot mimarisinde](OTOPILOT_MIMARISI.md), geliştirme örnekleri [kullanım rehberinde](../../src/otopilot/KULLANIM.md) bulunur.
+Sınıfların ayrıntıları [otopilot mimarisinde](OTOPILOT_MIMARISI.md), geliştirme örnekleri [kullanım rehberinde](../../projects/otopilot-cpp/KULLANIM.md) bulunur.
 
 ## Kayıt ve görüntüleme
 

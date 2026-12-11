@@ -1,0 +1,16 @@
+[project]
+name = "bvr-sim"
+version = "0.1.0"
+description = "BVR simülatörü: JSBSim uçak, füze ve güdüm, oturum döngüsü, protokol v3 TCP kontrolcüleri, kayıt spesifikasyonu v1 kaydedici"
+requires-python = ">=3.11"
+dependencies = ["bvr-protocol", "jsbsim", "numpy", "PyYAML"]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["simulator*"]
+
+[tool.setuptools.package-data]
+simulator = ["*.yaml", "*.md", "jsbsim_data/**/*", "data/**/*"]
