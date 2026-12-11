@@ -34,6 +34,14 @@ flowchart LR
 | [tests/karakterizasyon](tests/karakterizasyon/uretim.py) | Bütün sistemin davranışını sabitleyen testler (C++ koşusu + RL bölümleri) | |
 | `recordings/` | Uçuş ve deney kayıtları (git dışı; `BVR_RECORDINGS` ile değiştirilebilir) | |
 
+## Rehberler
+
+| Rehber | Örnek |
+|---|---|
+| [Simülatörü kendi kontrolcünle kullan](docs/rehberler/01_kendi_kontrolcun.md) (Python, aynı süreç ya da başka bir dilden TCP) | [kendi_kontrolcum.py](examples/kendi_kontrolcum.py), [tcp_istemci.py](examples/tcp_istemci.py) |
+| [Kaydını görüntüleyicide aç](docs/rehberler/02_kayit_ve_goruntuleyici.md) (kayıt spesifikasyonu v1, kanallar) | [kendi_kaydim.py](examples/kendi_kaydim.py) |
+| [RL görevi yaz](docs/rehberler/03_rl_gorevi.md) (rl-kit, eylem maskesi, BVR aşaması eklemek) | [rl_kit_ornek.py](examples/rl_kit_ornek.py) |
+
 ## Kurulum (Windows, Python 3.11)
 
 ```powershell
