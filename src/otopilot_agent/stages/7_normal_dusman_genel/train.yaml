@@ -1,0 +1,5 @@
+# 7. aşama, normal düşman, rastgele geometri: aşamaya özgü eğitim ayarları (ortak PPO/izleme varsayılanları common.yaml → training_defaults).
+total_timesteps: 500000          # üst sınır; sınav early_stop_exams kez arka arkaya geçerse daha önce biter
+eval_interval_steps: 25000       # bu kadar kararda bir aşama + hedef sınavı
+ent_coef: 0.008
+fire_entropy_scale: 0.15

@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "bvr-protocol/recording-v1/channel.schema.json",
+  "title": "Kanal tanımı",
+  "description": "Kontrolcünün kayda yazdığı bir bilgi. Görüntüleyici paneli kanalın türünden kurar; anahtar adına bakmaz. Bilinmeyen tür ham değer olarak gösterilir.",
+  "type": "object",
+  "required": ["key", "type", "label", "group"],
+  "properties": {
+    "key": {"type": "string", "minLength": 1, "description": "annotations/<uçak>.csv'deki sütun adı."},
+    "type": {"type": "string", "description": "Bilinen türler: text, number, percent, flag, maneuver, distribution, ring, cone, line, json."},
+    "label": {"type": "string", "description": "Görünen ad."},
+    "group": {"type": "string", "description": "Görünüm sekmesindeki grup, ör. karar, geometri, ajan."},
+    "unit": {"type": "string", "description": "number ve ring için birim: NM, kt, deg, s, m ..."},
+    "description": {"type": "string"},
+    "catalog": {"type": "string", "description": "maneuver: değerlerin geldiği katalog, ör. bvr-maneuvers-1."},
+    "options": {"type": "array", "items": {"type": "string"}, "description": "distribution: seçenekler; CSV'de her seçenek '<key>.<seçenek>' sütunu."},
+    "center": {"type": "string", "description": "ring/cone: merkez. self = kanalın uçağı; target = kanalın uçağının hedefi (target_id kanalı)."},
+    "range_key": {"type": "string", "description": "cone: menzili taşıyan number kanalı."},
+    "half_angle_key": {"type": "string", "description": "cone: yarım açıyı taşıyan number kanalı."},
+    "style": {"type": "string", "description": "Çizim ipucu, ör. wez, nez, mar."}
+  },
+  "allOf": [
+    {"if": {"properties": {"type": {"const": "distribution"}}}, "then": {"required": ["options"]}},
+    {"if": {"properties": {"type": {"const": "cone"}}}, "then": {"required": ["range_key", "half_angle_key"]}},
+    {"if": {"properties": {"type": {"const": "maneuver"}}}, "then": {"required": ["catalog"]}}
+  ]
+}

@@ -1,0 +1,1304 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Otopilot FSM — Algoritma Çalışma Şeması</title>
+<style>
+  :root {
+    --bg: #f8f9fa;
+    --surface: #ffffff;
+    --surface-hover: #f1f3f4;
+    --border: #dadce0;
+    --border-light: #e8eaed;
+    --text: #202124;
+    --text-2: #3c4043;
+    --muted: #5f6368;
+    --blue: #1a73e8;
+    --blue-bg: #e8f0fe;
+    --green: #1e8e3e;
+    --green-bg: #e6f4ea;
+    --orange: #e8710a;
+    --orange-bg: #feefe3;
+    --yellow: #f29900;
+    --yellow-bg: #fef7e0;
+    --purple: #8430ce;
+    --purple-bg: #f3e8fd;
+    --red: #d93025;
+    --red-bg: #fce8e6;
+    --gray: #5f6368;
+    --gray-bg: #f1f3f4;
+    --sans: "Google Sans", "Roboto", "Segoe UI", Arial, sans-serif;
+    --mono: "Roboto Mono", ui-monospace, Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    font-size: 14px;
+    line-height: 1.55;
+  }
+
+  /* ÜST BAR (Google App Bar) */
+  .topbar {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    height: 64px;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 0 24px;
+    z-index: 40;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 236px;
+  }
+  .brand-dots {
+    display: grid;
+    grid-template-columns: 8px 8px;
+    gap: 3px;
+  }
+  .brand-dots i { width: 8px; height: 8px; border-radius: 50%; display: block; }
+  .brand-title {
+    font-size: 18px;
+    font-weight: 500;
+    color: var(--text);
+    letter-spacing: -0.01em;
+  }
+  .search-box {
+    flex: 1;
+    max-width: 560px;
+    position: relative;
+  }
+  .search-box input {
+    width: 100%;
+    height: 44px;
+    background: #f1f3f4;
+    border: 1px solid transparent;
+    border-radius: 24px;
+    padding: 0 18px 0 42px;
+    font-size: 14px;
+    color: var(--text);
+    outline: none;
+    transition: background 0.15s, box-shadow 0.15s, border-color 0.15s;
+  }
+  .search-box input:focus {
+    background: #ffffff;
+    border-color: var(--border);
+    box-shadow: 0 1px 6px rgba(32, 33, 36, 0.18);
+  }
+  .search-icon {
+    position: absolute;
+    left: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--muted);
+    pointer-events: none;
+    font-size: 15px;
+  }
+  .tabs {
+    margin-left: auto;
+    display: flex;
+    height: 64px;
+    gap: 4px;
+  }
+  .tab {
+    background: none;
+    border: none;
+    border-bottom: 3px solid transparent;
+    padding: 0 16px;
+    font-family: var(--sans);
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--muted);
+    cursor: pointer;
+    transition: color 0.15s, background 0.15s;
+  }
+  .tab:hover { color: var(--text); background: #f8f9fa; }
+  .tab.active {
+    color: var(--blue);
+    border-bottom-color: var(--blue);
+  }
+
+  /* YAN MENÜ (Google Navigation Drawer) */
+  .layout {
+    display: flex;
+    padding-top: 64px;
+    min-height: 100vh;
+  }
+  .sidebar {
+    position: fixed;
+    top: 64px;
+    left: 0;
+    bottom: 0;
+    width: 260px;
+    background: var(--surface);
+    border-right: 1px solid var(--border);
+    overflow-y: auto;
+    padding: 12px 10px 32px;
+    z-index: 30;
+  }
+  .nav-group {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+    padding: 14px 14px 6px;
+  }
+  .nav-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    color: var(--text-2);
+    padding: 8px 14px;
+    border-radius: 0 24px 24px 0;
+    font-size: 13.5px;
+    font-weight: 500;
+    transition: background 0.12s, color 0.12s;
+    margin-right: 8px;
+  }
+  .nav-item:hover { background: var(--surface-hover); }
+  .nav-item.active { background: var(--blue-bg); color: var(--blue); }
+  .dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  /* ANA İÇERİK */
+  .content {
+    margin-left: 260px;
+    flex: 1;
+    padding: 24px 28px 64px;
+    max-width: calc(100% - 260px);
+  }
+  .section-title {
+    font-size: 18px;
+    font-weight: 500;
+    color: var(--text);
+    margin: 0 0 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  /* GRAF KARTI */
+  .panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    margin-bottom: 24px;
+    overflow: hidden;
+  }
+  .panel-head {
+    padding: 14px 20px;
+    border-bottom: 1px solid var(--border-light);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .panel-head h2 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--text);
+  }
+  .panel-sub {
+    font-size: 12.5px;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px;
+    font-size: 12.5px;
+    color: var(--text-2);
+  }
+  .legend span { display: inline-flex; align-items: center; gap: 6px; }
+  .btn {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--blue);
+    font-family: var(--sans);
+    font-size: 13px;
+    font-weight: 500;
+    padding: 6px 14px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+  .btn:hover { background: var(--blue-bg); border-color: #d2e3fc; }
+  .btn-primary {
+    background: var(--blue);
+    border-color: var(--blue);
+    color: #ffffff;
+  }
+  .btn-primary:hover { background: #1765cc; }
+
+  .graph-wrap {
+    overflow: auto;
+    padding: 12px;
+    background: #f5f5f5;
+    text-align: center;
+  }
+  #fsm-svg {
+    display: block;
+    margin: 0 auto;
+    width: 100%;
+    max-width: 1620px;
+    height: auto;
+    user-select: none;
+  }
+  .g-node { cursor: pointer; transition: opacity 0.18s; }
+  .g-node rect, .g-node polygon {
+    stroke: #2c2f33;
+    stroke-width: 1.7;
+    transition: stroke-width 0.15s, filter 0.15s;
+  }
+  .g-node:hover rect, .g-node:hover polygon,
+  .g-node.selected rect, .g-node.selected polygon {
+    stroke: #111827;
+    stroke-width: 2.8;
+    filter: drop-shadow(0 3px 8px rgba(0, 0, 0, 0.16));
+  }
+  .g-edge { fill: none; stroke: #374151; stroke-width: 1.7; transition: opacity 0.18s, stroke-width 0.18s, stroke 0.18s; }
+  .g-edge.dashed { stroke-dasharray: 7 5; }
+  .g-edge-label { font-size: 13px; font-weight: 500; transition: opacity 0.18s; pointer-events: none; }
+  .g-dim { opacity: 0.12 !important; }
+  .g-active { opacity: 1 !important; stroke: #1a73e8 !important; stroke-width: 2.8 !important; }
+
+  .inspector {
+    padding: 12px 20px;
+    background: #f8f9fa;
+    border-top: 1px solid var(--border-light);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 13.5px;
+    color: var(--text-2);
+  }
+
+  /* KATEGORİ FİLTRE ÇİPLERİ */
+  .filter-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+  .chip-btn {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--text-2);
+    border-radius: 8px;
+    padding: 6px 14px;
+    font-family: var(--sans);
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+  .chip-btn:hover { background: var(--surface-hover); }
+  .chip-btn.active {
+    background: var(--blue-bg);
+    border-color: #d2e3fc;
+    color: var(--blue);
+  }
+
+  /* STATE KARTLARI */
+  .state-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    margin-bottom: 18px;
+    overflow: hidden;
+    scroll-margin-top: 84px;
+    transition: box-shadow 0.25s, border-color 0.25s;
+  }
+  .state-card.flash {
+    border-color: var(--blue);
+    box-shadow: 0 0 0 3px rgba(26, 115, 232, 0.22);
+  }
+  .state-head {
+    padding: 14px 20px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    border-bottom: 1px solid var(--border-light);
+  }
+  .state-head-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .state-badge {
+    font-family: var(--mono);
+    font-size: 14px;
+    font-weight: 600;
+    color: #ffffff;
+    padding: 4px 12px;
+    border-radius: 6px;
+  }
+  .bg-attack   { background: var(--blue); }
+  .bg-threat   { background: var(--orange); }
+  .bg-escape   { background: var(--yellow); }
+  .bg-reassess { background: var(--purple); }
+  .bg-abort    { background: var(--red); }
+  .bg-todo     { background: var(--gray); }
+
+  .state-cat {
+    font-size: 12.5px;
+    color: var(--muted);
+    font-weight: 500;
+  }
+  .state-maneuver {
+    font-size: 12.5px;
+    color: var(--text-2);
+    background: #f1f3f4;
+    padding: 4px 11px;
+    border-radius: 16px;
+  }
+  .state-summary {
+    padding: 12px 20px;
+    background: #f8f9fa;
+    border-bottom: 1px solid var(--border-light);
+    color: var(--text-2);
+    font-size: 13.5px;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13.5px;
+  }
+  th {
+    text-align: left;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--muted);
+    padding: 10px 16px;
+    border-bottom: 1px solid var(--border);
+    background: #ffffff;
+  }
+  td {
+    padding: 11px 16px;
+    border-bottom: 1px solid var(--border-light);
+    vertical-align: top;
+  }
+  tr:last-child td { border-bottom: none; }
+  tr:hover td { background: #f8f9fa; }
+  .c-no   { width: 42px; text-align: center; color: var(--muted); font-weight: 500; font-family: var(--mono); }
+  .c-when { width: 35%; color: var(--text); font-weight: 500; }
+  .c-go   { width: 24%; }
+  .c-why  { width: 35%; color: var(--text-2); }
+
+  .go-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    text-decoration: none;
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 6px;
+    white-space: nowrap;
+  }
+  .p-stay   { background: var(--gray-bg); color: var(--text-2); }
+  .p-fire   { background: var(--green-bg); color: #137333; }
+  .p-move   { background: var(--blue-bg); color: #1967d2; }
+  .p-threat { background: var(--orange-bg); color: #c26401; }
+  .p-escape { background: var(--yellow-bg); color: #b06000; }
+  .p-abort  { background: var(--red-bg); color: #c5221f; }
+  a.go-pill:hover { filter: brightness(0.95); }
+
+  .fire-tag {
+    display: inline-block;
+    margin-left: 5px;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 2px 7px;
+    border-radius: 4px;
+    background: var(--green);
+    color: #ffffff;
+  }
+
+  /* SÖZLÜK */
+  .glossary-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 14px;
+  }
+  .gloss-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 16px;
+  }
+  .gloss-term {
+    font-family: var(--mono);
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--blue);
+    margin-bottom: 4px;
+  }
+  .gloss-desc {
+    font-size: 13.5px;
+    color: var(--text-2);
+  }
+
+  .hidden { display: none !important; }
+  .empty { text-align: center; padding: 48px; color: var(--muted); }
+
+  @media (max-width: 960px) {
+    .sidebar { display: none; }
+    .content { margin-left: 0; max-width: 100%; padding: 16px; }
+    .brand { min-width: auto; }
+  }
+  @media print {
+    .topbar, .sidebar, .filter-row, .inspector { display: none !important; }
+    .layout { padding-top: 0; }
+    .content { margin-left: 0; max-width: 100%; padding: 0; }
+    .state-card, .panel { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-dots" aria-hidden="true">
+      <i style="background:#1a73e8"></i><i style="background:#d93025"></i>
+      <i style="background:#f29900"></i><i style="background:#1e8e3e"></i>
+    </span>
+    <span class="brand-title">Otopilot FSM Şeması</span>
+  </div>
+
+  <div class="search-box">
+    <span class="search-icon">&#128269;</span>
+    <input id="search" type="search" placeholder="State, durum veya geçiş ara...">
+  </div>
+
+  <nav class="tabs">
+    <button class="tab active" data-view="all">Tümü</button>
+    <button class="tab" data-view="graph">Geçiş Grafı</button>
+    <button class="tab" data-view="tables">Karar Tabloları</button>
+    <button class="tab" data-view="glossary">Sözlük</button>
+  </nav>
+</header>
+
+<div class="layout">
+  <aside class="sidebar">
+    <div class="nav-group">Genel</div>
+    <a class="nav-item" href="#view-graph"><i class="dot" style="background:#1a73e8"></i>State Geçiş Grafı</a>
+    <a class="nav-item" href="#st-INTERRUPTS"><i class="dot" style="background:#d93025"></i>Üst Kurallar</a>
+
+    <div class="nav-group">Saldırı</div>
+    <a class="nav-item" href="#st-COMMIT"><i class="dot" style="background:#1a73e8"></i>COMMIT</a>
+    <a class="nav-item" href="#st-SUPPORT"><i class="dot" style="background:#1a73e8"></i>SUPPORT</a>
+
+    <div class="nav-group">Tehdit Altında</div>
+    <a class="nav-item" href="#st-TRADE"><i class="dot" style="background:#e8710a"></i>TRADE</a>
+    <a class="nav-item" href="#st-SUPPORT_W_THREAT"><i class="dot" style="background:#e8710a"></i>SUPPORT_W_THREAT</a>
+
+    <div class="nav-group">Kaçış ve Dönüş</div>
+    <a class="nav-item" href="#st-OUT"><i class="dot" style="background:#f29900"></i>OUT</a>
+    <a class="nav-item" href="#st-COLD_DEFEND"><i class="dot" style="background:#f29900"></i>COLD_DEFEND</a>
+    <a class="nav-item" href="#st-RECOMMIT"><i class="dot" style="background:#f29900"></i>RECOMMIT</a>
+
+    <div class="nav-group">Değerlendirme</div>
+    <a class="nav-item" href="#st-REASSESS_MID_ENGAGEMENT"><i class="dot" style="background:#8430ce"></i>REASSESS_MID</a>
+    <a class="nav-item" href="#st-REASSESS_AFTER_OUT"><i class="dot" style="background:#8430ce"></i>REASSESS_AFTER_OUT</a>
+    <a class="nav-item" href="#st-REASSESS_AFTER_DEFENCE"><i class="dot" style="background:#8430ce"></i>REASSESS_DEFENCE</a>
+
+    <div class="nav-group">Diğer</div>
+    <a class="nav-item" href="#st-ABORT"><i class="dot" style="background:#d93025"></i>ABORT</a>
+    <a class="nav-item" href="#st-REASSESS_ENEMY_COLD"><i class="dot" style="background:#5f6368"></i>REASSESS_COLD (TODO)</a>
+    <a class="nav-item" href="#st-CHASE"><i class="dot" style="background:#5f6368"></i>CHASE (TODO)</a>
+  </aside>
+
+  <main class="content">
+
+    <!-- 1. GRAF GÖRÜNÜMÜ -->
+    <section id="view-graph" class="panel">
+      <div class="panel-head">
+        <div>
+          <h2>State Geçiş Grafı</h2>
+          <div class="panel-sub">Bir düğüme tıkla: yalnız onun giriş/çıkışlarını vurgular. Çift tıkla: karar tablosuna gider.</div>
+        </div>
+        <div class="legend">
+          <span><i class="dot" style="background:#a5b4fc;border:1px solid #374151"></i>Saldırı</span>
+          <span><i class="dot" style="background:#fdba74;border:1px solid #374151"></i>Tehdit</span>
+          <span><i class="dot" style="background:#fde047;border:1px solid #374151"></i>Kaçış / Dönüş</span>
+          <span><i class="dot" style="background:#7dd3fc;border:1px solid #374151"></i>Değerlendirme (Karar)</span>
+          <span><i class="dot" style="background:#fca5a5;border:1px solid #374151"></i>İptal / Son</span>
+          <button id="btn-zoom-out" class="btn" title="Küçült">−</button>
+          <button id="btn-zoom-fit" class="btn" title="Ekrana Sığdır">Sığdır</button>
+          <button id="btn-zoom-in" class="btn" title="Büyüt">+</button>
+          <button id="btn-reset" class="btn">Seçimi Temizle</button>
+        </div>
+      </div>
+      <div class="graph-wrap">
+        <svg id="fsm-svg" viewBox="0 0 1960 1360" xmlns="http://www.w3.org/2000/svg"></svg>
+      </div>
+      <div id="inspector" class="inspector">
+        <span>Tüm geçişler gösteriliyor. Üst kurallar: <b>MAR ihlali → ABORT</b> (her yerden), <b>Düşman füze ateşledi → TRADE / SUPPORT_W_THREAT / COLD_DEFEND</b>.</span>
+      </div>
+    </section>
+
+    <!-- 2. KARAR TABLOLARI -->
+    <section id="view-tables">
+      <div class="section-title">
+        <span>Karar ve Geçiş Tabloları</span>
+        <div class="filter-row" style="margin:0">
+          <button class="chip-btn active" data-cat="all">Tümü</button>
+          <button class="chip-btn" data-cat="interrupt">Üst Kurallar</button>
+          <button class="chip-btn" data-cat="attack">Saldırı</button>
+          <button class="chip-btn" data-cat="threat">Tehdit</button>
+          <button class="chip-btn" data-cat="escape">Kaçış / Dönüş</button>
+          <button class="chip-btn" data-cat="reassess">Değerlendirme</button>
+        </div>
+      </div>
+
+      <!-- ÜST KURALLAR -->
+      <article class="state-card" id="st-INTERRUPTS" data-cat="interrupt">
+        <div class="state-head">
+          <div class="state-head-left">
+            <span class="state-badge bg-abort">ÜST KURALLAR</span>
+            <span class="state-cat">Her adımda aktif state'ten önce kontrol edilir</span>
+          </div>
+          <span class="state-maneuver">Sıra: 1. MAR İhlali → 2. Gelen Füze → 3. Aktif State</span>
+        </div>
+        <div class="state-summary">
+          Otopilot her adımda mevcut state'in kararını vermeden önce iki hayati güvenlik kuralına bakar: "MAR'ı ihlal ettim mi?" ve "Bana yetişebilecek yeni bir düşman füzesi var mı?". Tehdit kesintisi zaten kaçış veya tehdit state'lerindeyken tekrar devreye girmez.
+        </div>
+        <table>
+          <thead><tr><th>#</th><th>Ne Zaman?</th><th>Nereye Geçer?</th><th>Açıklama</th></tr></thead>
+          <tbody>
+            <tr><td class="c-no">1</td><td class="c-when">Düşmanla aram MAR'ın içine girdiyse</td><td class="c-go"><a class="go-pill p-abort" href="#st-ABORT">→ ABORT</a></td><td class="c-why">Güvenli kaçış sınırı aşılmıştır; angajman derhal bırakılır.</td></tr>
+            <tr><td class="c-no">2</td><td class="c-when">Düşman füze ateşledi, crank kurtarmıyor ve kaçış anı geçtiyse</td><td class="c-go"><a class="go-pill p-escape" href="#st-COLD_DEFEND">→ COLD_DEFEND</a></td><td class="c-why">Karşı atış veya destek için vakit kalmadı; hemen kaçışa geçilir.</td></tr>
+            <tr><td class="c-no">3</td><td class="c-when">Düşman füze ateşledi ve havada desteklediğim füzem varsa</td><td class="c-go"><a class="go-pill p-threat" href="#st-SUPPORT_W_THREAT">→ SUPPORT_W_THREAT</a></td><td class="c-why">Kendi füzemi boşa düşürmeden tehdit altında destek değerlendirilir.</td></tr>
+            <tr><td class="c-no">4</td><td class="c-when">Düşman füze ateşledi ve desteklediğim füzem yoksa</td><td class="c-go"><a class="go-pill p-threat" href="#st-TRADE">→ TRADE</a></td><td class="c-why">Karşı atış yapıp yapamayacağı veya crank ile sönümleyip sönümleyemeyeceği hesaplanır.</td></tr>
+          </tbody>
+        </table>
+      </article>
+
+      <!-- COMMIT -->
+      <article class="state-card" id="st-COMMIT" data-cat="attack">
+        <div class="state-head">
+          <div class="state-head-left">
+            <span class="state-badge bg-attack">COMMIT</span>
+            <span class="state-cat">Saldırı · Yaklaşma ve Atış</span>
+          </div>
+          <span class="state-maneuver">Manevra: Düz yaklaşma</span>
+        </div>
+        <div class="state-summary">Tehdit yokken düşmana doğru yaklaşıp uygun atış penceresini beklediğim ana saldırı durumu. Mesafeye göre DOR destekli mi yoksa daha yakın MAR destekli mi ateş edeceğine karar verir.</div>
+        <table>
+          <thead><tr><th>#</th><th>Ne Zaman?</th><th>Nereye Geçer / Ne Yapar?</th><th>Açıklama</th></tr></thead>
+          <tbody>
+            <tr><td class="c-no">1</td><td class="c-when">Atacak hiç füzem kalmadıysa</td><td class="c-go"><a class="go-pill p-move" href="#st-REASSESS_MID_ENGAGEMENT">→ REASSESS_MID</a></td><td class="c-why">Yaklaşmanın anlamı kalmadı; çıkış kararı verilir.</td></tr>
+            <tr><td class="c-no">2</td><td class="c-when">Düşman kaçmıyor ve MSR'nin içine girdiysem</td><td class="c-go"><a class="go-pill p-escape" href="#st-OUT">→ OUT</a></td><td class="c-why">Bu mesafeden atsam bile füzem MAR'dan önce pitbull olamaz; önce mesafe açılır.</td></tr>
+            <tr><td class="c-no">3</td><td class="c-when">Düşman TR–MSR bandında, WEZ içinde ve burnum ≤ 25° ise</td><td class="c-go"><a class="go-pill p-fire" href="#st-SUPPORT">→ SUPPORT (MAR)</a><span class="fire-tag">ATEŞ</span></td><td class="c-why">Ateş edilir ve MAR + emniyet sınırına kadar crank ile desteklenir.</td></tr>
+            <tr><td class="c-no">4</td><td class="c-when">Düşman TR + 1 NM bandında (veya Cold iken tail WEZ'de) ve burnum ≤ 25° ise</td><td class="c-go"><a class="go-pill p-fire" href="#st-SUPPORT">→ SUPPORT (DOR)</a><span class="fire-tag">ATEŞ</span></td><td class="c-why">İdeal konforlu atış noktası; ateş edilip DOR sınırına kadar desteklenir.</td></tr>
+            <tr><td class="c-no">5</td><td class="c-when">Henüz atış menziline girmediysem veya burnum dönmediyse</td><td class="c-go"><span class="go-pill p-stay">COMMIT'te kal</span></td><td class="c-why">Düşmana doğru yaklaşmaya devam edilir.</td></tr>
+          </tbody>
+        </table>
+      </article>
+
+      <!-- SUPPORT -->
+      <article class="state-card" id="st-SUPPORT" data-cat="attack">
+        <div class="state-head">
+          <div class="state-head-left">
+            <span class="state-badge bg-attack">SUPPORT</span>
+            <span class="state-cat">Saldırı · Füze Desteği</span>
+          </div>
+          <span class="state-maneuver">Manevra: Crank</span>
+        </div>
+        <div class="state-summary">Füzemi attım ve bana gelen tehlikeli bir füze yok. Füzem pitbull olana kadar radar kilidini korumak için crank yaparım; çıkış sınırını (DOR veya MAR + 1 NM) geçmeden Out'a dönerim.</div>
+        <table>
+          <thead><tr><th>#</th><th>Ne Zaman?</th><th>Nereye Geçer / Ne Yapar?</th><th>Açıklama</th></tr></thead>
+          <tbody>
+            <tr><td class="c-no">1</td><td class="c-when">Düşmanla aram çıkış sınırına (DOR ya da MAR + 1 NM) indiyse</td><td class="c-go"><a class="go-pill p-escape" href="#st-OUT">→ OUT</a></td><td class="c-why">Güvenli destek sınırı doldu; daha fazla yaklaşmadan çıkılır.</td></tr>
+            <tr><td class="c-no">2</td><td class="c-when">Füze henüz uçaktan ayrılmadıysa</td><td class="c-go"><span class="go-pill p-stay">SUPPORT'ta kal</span></td><td class="c-why">Füzenin havalanması beklenir.</td></tr>
+            <tr><td class="c-no">3</td><td class="c-when">Füzem bitti, pitbull oldu veya düşmana yetişemeyeceği anlaşıldıysa</td><td class="c-go"><a class="go-pill p-move" href="#st-REASSESS_MID_ENGAGEMENT">→ REASSESS_MID</a></td><td class="c-why">Radar desteği sona erdi; sıradaki hamleye karar verilir.</td></tr>
+            <tr><td class="c-no">4</td><td class="c-when">Crank ile çıkış sınırına varmadan (5 s pay dahil) pitbull olamayacaksa</td><td class="c-go"><a class="go-pill p-escape" href="#st-OUT">→ OUT</a></td><td class="c-why">Pitbull olmadan sınıra çarpacağım için erkenden çıkılır.</td></tr>
+            <tr><td class="c-no">5</td><td class="c-when">Diğer tüm durumlarda</td><td class="c-go"><span class="go-pill p-stay">SUPPORT'ta kal</span></td><td class="c-why">Crank ile füze desteği sürdürülür.</td></tr>
+          </tbody>
+        </table>
+      </article>
+
+      <!-- TRADE -->
+      <article class="state-card" id="st-TRADE" data-cat="threat">
+        <div class="state-head">
+          <div class="state-head-left">
+            <span class="state-badge bg-threat">TRADE</span>
+            <span class="state-cat">Tehdit Altında Karşı Atış</span>
+          </div>
+          <span class="state-maneuver">Manevra: Crank / Düz yaklaşma / Atışa dönüş</span>
+        </div>
+        <div class="state-summary">Bana tehlikeli bir füze geliyor ve desteklediğim füzem yok. Önce kaçış zorunlu mu diye bakar; vakit varsa karşı atış yapmaya, istediğim menzile yaklaşmaya veya crank ile füzeyi sönümlemeye çalışır.</div>
+        <table>
+          <thead><tr><th>#</th><th>Ne Zaman?</th><th>Nereye Geçer / Ne Yapar?</th><th>Açıklama</th></tr></thead>
+          <tbody>
+            <tr><td class="c-no">1</td><td class="c-when">Düşman füzesi artık burnum dönükken bile bana yetişemiyorsa</td><td class="c-go"><a class="go-pill p-move" href="#st-REASSESS_MID_ENGAGEMENT">→ REASSESS_MID</a></td><td class="c-why">Tehdit etkisiz kaldı; normal angajmana dönülür.</td></tr>
+            <tr><td class="c-no">2</td><td class="c-when">Crank kurtarmıyor ve tehdit pitbull olduysa ya da kaçış anı geldiyse</td><td class="c-go"><a class="go-pill p-escape" href="#st-COLD_DEFEND">→ COLD_DEFEND</a></td><td class="c-why">Karşı atış vakti bitti; hemen savunma kaçışına geçilir.</td></tr>
+            <tr><td class="c-no">3</td><td class="c-when">Zaten düşmana yetişen bir pitbull füzem varsa</td><td class="c-go"><span class="go-pill p-stay">Crank</span> / <a class="go-pill p-escape" href="#st-COLD_DEFEND">→ COLD_DEFEND</a></td><td class="c-why">İkinci füze harcanmaz: crank savunuyorsa crank, yoksa kaçış.</td></tr>
+            <tr><td class="c-no">4</td><td class="c-when">İstediğim atış menzilindeyim, destekleyebiliyorum ve burnum ≤ 25° ise</td><td class="c-go"><a class="go-pill p-fire" href="#st-SUPPORT_W_THREAT">→ SUPPORT_W_THREAT</a><span class="fire-tag">ATEŞ</span></td><td class="c-why">Karşı atış yapılır ve tehdit altında destek başlar.</td></tr>
+            <tr><td class="c-no">5</td><td class="c-when">İstediğim menzildeyim ama burnum henüz hedefe dönmediyse</td><td class="c-go"><span class="go-pill p-stay">TRADE (Atışa Dön)</span></td><td class="c-why">Ateş etmek için burun düşmana çevrilir.</td></tr>
+            <tr><td class="c-no">6</td><td class="c-when">Düşman WEZ içinde, uzaktayım ama kaçışa 3 saniyeden fazla pay varsa</td><td class="c-go"><span class="go-pill p-stay">TRADE (Yaklaş)</span></td><td class="c-why">Daha etkili menzilden atmak için yaklaşılır.</td></tr>
+            <tr><td class="c-no">7</td><td class="c-when">Uzaktayım ve crank düşman füzesini sönümlüyorsa</td><td class="c-go"><span class="go-pill p-stay">TRADE (Crank)</span></td><td class="c-why">Crank ile düşman füzesinin enerjisi tüketilir.</td></tr>
+            <tr><td class="c-no">8</td><td class="c-when">Son güvenli atış penceresindeyim (WEZ içinde ve desteklenebilir)</td><td class="c-go"><a class="go-pill p-fire" href="#st-SUPPORT_W_THREAT">→ SUPPORT_W_THREAT</a><span class="fire-tag">ATEŞ</span></td><td class="c-why">Burun uygunsa ateş edilir, değilse burun çevrilir.</td></tr>
+            <tr><td class="c-no">9</td><td class="c-when">Atış penceresi yok ama crank beni güvende tutuyorsa</td><td class="c-go"><span class="go-pill p-stay">TRADE (Crank)</span></td><td class="c-why">Tehdit bitene kadar crank'te beklenir.</td></tr>
+            <tr><td class="c-no">10</td><td class="c-when">Hiçbir karşı atış veya crank savunması mümkün değilse</td><td class="c-go"><a class="go-pill p-escape" href="#st-COLD_DEFEND">→ COLD_DEFEND</a></td><td class="c-why">Savunma kaçışına geçilir.</td></tr>
+          </tbody>
+        </table>
+      </article>
+
+      <!-- SUPPORT_W_THREAT -->
+      <article class="state-card" id="st-SUPPORT_W_THREAT" data-cat="threat">
+        <div class="state-head">
+          <div class="state-head-left">
+            <span class="state-badge bg-threat">SUPPORT_W_THREAT</span>
+            <span class="state-cat">Tehdit Altında Füze Desteği</span>
+          </div>
+          <span class="state-maneuver">Manevra: Crank</span>
+        </div>
+        <div class="state-summary">Hem kendi füzem havada hem de bana gelen düşman füzesi var. Güvenli kaçış anından önce füzemi pitbull yapabiliyorsam desteklerim; yetişmiyorsa kaçışa geçerim.</div>
+        <table>
+          <thead><tr><th>#</th><th>Ne Zaman?</th><th>Nereye Geçer / Ne Yapar?</th><th>Açıklama</th></tr></thead>
+          <tbody>
+            <tr><td class="c-no">1</td><td class="c-when">Füzem henüz uçaktan ayrılmadıysa</td><td class="c-go"><span class="go-pill p-stay">SUPPORT_W_THREAT'te kal</span></td><td class="c-why">Atışın gerçekleşmesi beklenir.</td></tr>
+            <tr><td class="c-no">2</td><td class="c-when">Füzem bitti, pitbull oldu veya düşmana yetişemeyecek durumdaysa</td><td class="c-go"><a class="go-pill p-move" href="#st-REASSESS_MID_ENGAGEMENT">→ REASSESS_MID</a></td><td class="c-why">Destek bitti; yeni duruma göre karar alınır.</td></tr>
+            <tr><td class="c-no">3</td><td class="c-when">Düşman füzesi crank açısında artık yetişemeyecek hale geldiyse</td><td class="c-go"><a class="go-pill p-move" href="#st-SUPPORT">→ SUPPORT</a></td><td class="c-why">Tehdit kalmadı; normal desteğe geçilir.</td></tr>
+            <tr><td class="c-no">4</td><td class="c-when">Crank tek başına beni 1 NM emniyetle koruyorsa</td><td class="c-go"><span class="go-pill p-stay">SUPPORT_W_THREAT'te kal</span></td><td class="c-why">Crank savunurken füzemi desteklemeye devam ederim.</td></tr>
+            <tr><td class="c-no">5</td><td class="c-when">Tehdit pitbull olduysa ya da son kaçış anı geçtiyse</td><td class="c-go"><a class="go-pill p-escape" href="#st-COLD_DEFEND">→ COLD_DEFEND</a></td><td class="c-why">Desteği bırakıp hemen kaçışa geçilir.</td></tr>
+            <tr><td class="c-no">6</td><td class="c-when">Füzem tehditten ya da kaçış anımdan önce pitbull olacaksa</td><td class="c-go"><span class="go-pill p-stay">SUPPORT_W_THREAT'te kal</span></td><td class="c-why">Pitbull'a kadar güvenle desteklenip sonra kaçılabilir.</td></tr>
+            <tr><td class="c-no">7</td><td class="c-when">Füzem vaktinde pitbull olamayacaksa</td><td class="c-go"><a class="go-pill p-escape" href="#st-COLD_DEFEND">→ COLD_DEFEND</a></td><td class="c-why">Boşa risk almadan kaçışa geçilir.</td></tr>
+          </tbody>
+        </table>
+      </article>
+
+      <!-- OUT -->
+      <article class="state-card" id="st-OUT" data-cat="escape">
+        <div class="state-head">
+          <div class="state-head-left">
+            <span class="state-badge bg-escape">OUT</span>
+            <span class="state-cat">Kaçış Dönüşü</span>
+          </div>
+          <span class="state-maneuver">Manevra: Kuyruk dönme + alçalma (yaklaşma varsa art yakıcı)</span>
+        </div>
+        <div class="state-summary">Düşmana sırt dönme manevrası. Düşman tam arkada (177°+) kalana kadar dönüş sürer; dönüş bitince tehdit durumuna göre sonraki state'e geçilir.</div>
+        <table>
+          <thead><tr><th>#</th><th>Ne Zaman?</th><th>Nereye Geçer / Ne Yapar?</th><th>Açıklama</th></tr></thead>
+          <tbody>
+            <tr><td class="c-no">1</td><td class="c-when">Kuyruk dönüşü bitti ve hâlâ tehlikeli düşman füzesi varsa</td><td class="c-go"><a class="go-pill p-escape" href="#st-COLD_DEFEND">→ COLD_DEFEND</a></td><td class="c-why">Tehdit bitene kadar savunma kaçışına devam edilir.</td></tr>
+            <tr><td class="c-no">2</td><td class="c-when">Kuyruk dönüşü bitti ve tehdit yoksa</td><td class="c-go"><a class="go-pill p-move" href="#st-REASSESS_AFTER_OUT">→ REASSESS_AFTER_OUT</a></td><td class="c-why">Uzaklaşıp tekrar dönüş (recommit) anı beklenir.</td></tr>
+            <tr><td class="c-no">3</td><td class="c-when">Dönüş henüz bitmediyse</td><td class="c-go"><span class="go-pill p-stay">OUT'ta kal</span></td><td class="c-why">Kuyruk dönme sürdürülür.</td></tr>
+          </tbody>
+        </table>
+      </article>
+
+      <!-- COLD_DEFEND -->
+      <article class="state-card" id="st-COLD_DEFEND" data-cat="escape">
+        <div class="state-head">
+          <div class="state-head-left">
+            <span class="state-badge bg-escape">COLD_DEFEND</span>
+            <span class="state-cat">Füzeden Kaçış</span>
+          </div>
+          <span class="state-maneuver">Manevra: İlk dönüş Out → sonra füzeye sırt dönme (Drag)</span>
+        </div>
+        <div class="state-summary">Gelen düşman füzesinden kaçış durumu. Henüz dönülmediyse önce Out ile sert kuyruk döner, ardından Drag ile doğrudan füzeyi 6 hizasında tutarak enerjisini bitirir.</div>
+        <table>
+          <thead><tr><th>#</th><th>Ne Zaman?</th><th>Nereye Geçer / Ne Yapar?</th><th>Açıklama</th></tr></thead>
+          <tbody>
+            <tr><td class="c-no">1</td><td class="c-when">Düşman füzesi artık crank açısında bile bana yetişemiyorsa</td><td class="c-go"><a class="go-pill p-move" href="#st-REASSESS_AFTER_DEFENCE">→ REASSESS_DEFENCE</a></td><td class="c-why">Füze savuşturuldu; ne zaman geri dönüleceğine karar verilir.</td></tr>
+            <tr><td class="c-no">2</td><td class="c-when">İlk kaçış dönüşü henüz tamamlanmadıysa</td><td class="c-go"><span class="go-pill p-stay">COLD_DEFEND (Out)</span></td><td class="c-why">Tam art yakıcı ve alçalmayla hızla kuyruk dönülür.</td></tr>
+            <tr><td class="c-no">3</td><td class="c-when">Dönüş tamamlandı ve tehdit sürüyorsa</td><td class="c-go"><span class="go-pill p-stay">COLD_DEFEND (Drag)</span></td><td class="c-why">Füze 6 hizasında tutularak kaçışa devam edilir.</td></tr>
+          </tbody>
+        </table>
+      </article>
+
+      <!-- RECOMMIT -->
+      <article class="state-card" id="st-RECOMMIT" data-cat="escape">
+        <div class="state-head">
+          <div class="state-head-left">
+            <span class="state-badge bg-escape">RECOMMIT</span>
+            <span class="state-cat">Tekrar Angajman Dönüşü</span>
+          </div>
+          <span class="state-maneuver">Manevra: Kısa taraftan düşmana sert dönüş</span>
+        </div>
+        <div class="state-summary">Güvenli mesafe açıldıktan sonra tekrar saldırmak için düşmana geri dönme manevrası. Burnu 30° atış açısına getirir.</div>
+        <table>
+          <thead><tr><th>#</th><th>Ne Zaman?</th><th>Nereye Geçer / Ne Yapar?</th><th>Açıklama</th></tr></thead>
+          <tbody>
+            <tr><td class="c-no">1</td><td class="c-when">Burnum düşmana göre 30° içine döndüyse</td><td class="c-go"><a class="go-pill p-move" href="#st-COMMIT">→ COMMIT</a></td><td class="c-why">Dönüş tamamlandı; tekrar saldırıya geçilir.</td></tr>
+            <tr><td class="c-no">2</td><td class="c-when">Dönüş sürüyorsa</td><td class="c-go"><span class="go-pill p-stay">RECOMMIT'te kal</span></td><td class="c-why">Sert dönüş sürdürülür.</td></tr>
+          </tbody>
+        </table>
+      </article>
+
+      <!-- REASSESS_MID -->
+      <article class="state-card" id="st-REASSESS_MID_ENGAGEMENT" data-cat="reassess">
+        <div class="state-head">
+          <div class="state-head-left">
+            <span class="state-badge bg-reassess">REASSESS_MID</span>
+            <span class="state-cat">Değerlendirme · Angajman Ortası</span>
+          </div>
+          <span class="state-maneuver">Manevra: İzlerken Crank, geçişte Hold</span>
+        </div>
+        <div class="state-summary">Füzem pitbull olduğunda, bittiğinde veya Trade'de tehdit etkisiz kaldığında uğranan karar kavşağı.</div>
+        <table>
+          <thead><tr><th>#</th><th>Ne Zaman?</th><th>Nereye Geçer / Ne Yapar?</th><th>Açıklama</th></tr></thead>
+          <tbody>
+            <tr><td class="c-no">1</td><td class="c-when">Düşman vurulduysa</td><td class="c-go"><a class="go-pill p-abort" href="#st-ABORT">→ ABORT</a></td><td class="c-why">Hedef imha edildi; bölgeden çıkılır.</td></tr>
+            <tr><td class="c-no">2</td><td class="c-when">Pitbull füzem yetişiyor, çift atış açık, füzem var, düşman Hot ve MSR dışındaysam</td><td class="c-go"><a class="go-pill p-move" href="#st-COMMIT">→ COMMIT</a></td><td class="c-why">İkinci füzeyi atmak için tekrar saldırıya geçilir.</td></tr>
+            <tr><td class="c-no">3</td><td class="c-when">Pitbull füzem yetişiyor ve DOR dışındaysam</td><td class="c-go"><span class="go-pill p-stay">REASSESS_MID (Crank)</span></td><td class="c-why">Güvenli mesafede kalarak füzenin sonucunu izler.</td></tr>
+            <tr><td class="c-no">4</td><td class="c-when">Pitbull füzem yetişiyor ama DOR içine girdiysem</td><td class="c-go"><a class="go-pill p-escape" href="#st-OUT">→ OUT</a></td><td class="c-why">Daha fazla yaklaşmadan çıkılır.</td></tr>
+            <tr><td class="c-no">5</td><td class="c-when">Atacak füzem kalmadıysa</td><td class="c-go"><a class="go-pill p-abort" href="#st-ABORT">→ ABORT</a></td><td class="c-why">Mühimmat bitti; angajman sonlandırılır.</td></tr>
+            <tr><td class="c-no">6</td><td class="c-when">Düşman kaçıyorsa (Cold) veya Hot iken MSR dışındaysam</td><td class="c-go"><a class="go-pill p-move" href="#st-COMMIT">→ COMMIT</a></td><td class="c-why">Baskıyı sürdürmek için tekrar saldırıya geçilir.</td></tr>
+            <tr><td class="c-no">7</td><td class="c-when">Düşman Hot ve MSR içindeysem</td><td class="c-go"><a class="go-pill p-escape" href="#st-OUT">→ OUT</a></td><td class="c-why">Fazla yakınım; önce uzaklaşılır.</td></tr>
+          </tbody>
+        </table>
+      </article>
+
+      <!-- REASSESS_AFTER_OUT -->
+      <article class="state-card" id="st-REASSESS_AFTER_OUT" data-cat="reassess">
+        <div class="state-head">
+          <div class="state-head-left">
+            <span class="state-badge bg-reassess">REASSESS_AFTER_OUT</span>
+            <span class="state-cat">Değerlendirme · Out Sonrası</span>
+          </div>
+          <span class="state-maneuver">Manevra: Out (açılmaya devam)</span>
+        </div>
+        <div class="state-summary">Out sonrası uzaklaşırken ne zaman tekrar dönüleceğine karar verir. Düşman Cold ise MRR'ye, Hot ise önce DRR'ye açılmaya çalışır; 45 saniye boyunca DRR'ye ulaşamazsa MRR'de döner.</div>
+        <table>
+          <thead><tr><th>#</th><th>Ne Zaman?</th><th>Nereye Geçer / Ne Yapar?</th><th>Açıklama</th></tr></thead>
+          <tbody>
+            <tr><td class="c-no">1</td><td class="c-when">Atacak füzem kalmadıysa veya düşman radar menzilinden çıktıysa</td><td class="c-go"><a class="go-pill p-abort" href="#st-ABORT">→ ABORT</a></td><td class="c-why">Mühimmat bitti veya temas koptu; angajman bitirilir.</td></tr>
+            <tr><td class="c-no">2</td><td class="c-when">Şimdi dönersem (hot, 1 NM pay) bana yetişebilecek füze varsa</td><td class="c-go"><span class="go-pill p-stay">Bekle (Out)</span></td><td class="c-why">Tehdit geçene kadar uzaklaşmaya devam edilir.</td></tr>
+            <tr><td class="c-no">3</td><td class="c-when">Hedef dönüş mesafesine (Hot: DRR / 45 s sonra MRR; Cold: MRR) ulaşmadıysam</td><td class="c-go"><span class="go-pill p-stay">Bekle (Out)</span></td><td class="c-why">Yeterli mesafe açılana kadar uzaklaşılır.</td></tr>
+            <tr><td class="c-no">4</td><td class="c-when">Hedef dönüş mesafesinin dışına çıktıysam</td><td class="c-go"><a class="go-pill p-escape" href="#st-RECOMMIT">→ RECOMMIT</a></td><td class="c-why">Tekrar saldırmak için düşmana dönülür.</td></tr>
+          </tbody>
+        </table>
+      </article>
+
+      <!-- REASSESS_AFTER_DEFENCE -->
+      <article class="state-card" id="st-REASSESS_AFTER_DEFENCE" data-cat="reassess">
+        <div class="state-head">
+          <div class="state-head-left">
+            <span class="state-badge bg-reassess">REASSESS_DEFENCE</span>
+            <span class="state-cat">Değerlendirme · Savunma Sonrası</span>
+          </div>
+          <span class="state-maneuver">Manevra: Out (normal gaz, yaklaşma varsa art yakıcı)</span>
+        </div>
+        <div class="state-summary">Füze savunması bittikten sonra düşman vuruldu mu, yetişen pitbull füzem var mı ve güvenli dönüş mesafesine (DRR / 45 s sonra MRR) ulaştım mı diye bakar.</div>
+        <table>
+          <thead><tr><th>#</th><th>Ne Zaman?</th><th>Nereye Geçer / Ne Yapar?</th><th>Açıklama</th></tr></thead>
+          <tbody>
+            <tr><td class="c-no">1</td><td class="c-when">Düşman vurulduysa veya atacak füzem kalmadıysa</td><td class="c-go"><a class="go-pill p-abort" href="#st-ABORT">→ ABORT</a></td><td class="c-why">Angajman sonlandırılır.</td></tr>
+            <tr><td class="c-no">2</td><td class="c-when">Düşmana yetişen bir pitbull füzem hâlâ havadaysa</td><td class="c-go"><span class="go-pill p-stay">Açılmaya devam</span></td><td class="c-why">Dönmeden önce kendi füzemin sonucu beklenir.</td></tr>
+            <tr><td class="c-no">3</td><td class="c-when">Hedef mesafeye (DRR / 45 s sonra MRR) ulaşmadıysam veya hot'ta tehdit sürüyorsa</td><td class="c-go"><span class="go-pill p-stay">Açılmaya devam</span></td><td class="c-why">Güvenli dönüş şartları oluşana kadar uzaklaşılır.</td></tr>
+            <tr><td class="c-no">4</td><td class="c-when">Tüm şartlar güvenli ve mesafe dışındaysam</td><td class="c-go"><a class="go-pill p-escape" href="#st-RECOMMIT">→ RECOMMIT</a></td><td class="c-why">Tekrar saldırmak için düşmana dönülür.</td></tr>
+          </tbody>
+        </table>
+      </article>
+
+      <!-- ABORT -->
+      <article class="state-card" id="st-ABORT" data-cat="escape">
+        <div class="state-head">
+          <div class="state-head-left">
+            <span class="state-badge bg-abort">ABORT</span>
+            <span class="state-cat">Son State (Çıkış Yok)</span>
+          </div>
+          <span class="state-maneuver">Manevra: Out</span>
+        </div>
+        <div class="state-summary">Angajmanın bittiği son durum. MAR ihlali, düşmanın vurulması, mühimmatın bitmesi veya temasın kopmasıyla buraya gelinir; uçak sürekli Out ile bölgeden uzaklaşır.</div>
+      </article>
+
+      <!-- TODO: REASSESS_COLD & CHASE -->
+      <article class="state-card" id="st-REASSESS_ENEMY_COLD" data-cat="reassess">
+        <div class="state-head">
+          <div class="state-head-left">
+            <span class="state-badge bg-todo">REASSESS_COLD</span>
+            <span class="state-cat">Geliştirme Aşamasında (TODO)</span>
+          </div>
+          <span class="state-maneuver">Manevra: Hold</span>
+        </div>
+        <div class="state-summary">Kaçan düşmanı kovalamaya değip değmeyeceğine karar vermek için ayrılmış durum; şimdilik geçici olarak CHASE'e geçer.</div>
+      </article>
+
+      <article class="state-card" id="st-CHASE" data-cat="attack">
+        <div class="state-head">
+          <div class="state-head-left">
+            <span class="state-badge bg-todo">CHASE</span>
+            <span class="state-cat">Geliştirme Aşamasında (TODO)</span>
+          </div>
+          <span class="state-maneuver">Manevra: Yaklaşma</span>
+        </div>
+        <div class="state-summary">Kaçan düşmanı kovalayıp arkadan vurmak için ayrılmış durum; karar henüz yazılmadığı için şimdilik geçici olarak ABORT'a geçer.</div>
+      </article>
+
+      <div id="empty" class="empty hidden">Aramayla eşleşen state ya da karar bulunamadı.</div>
+    </section>
+
+    <!-- 3. SÖZLÜK -->
+    <section id="view-glossary" style="margin-top: 28px;">
+      <div class="section-title"><span>Kısaltmalar ve Kavramlar Sözlüğü</span></div>
+      <div class="glossary-grid">
+        <div class="gloss-card"><div class="gloss-term">MAR</div><div class="gloss-desc">Düşman şu an ateş etse kaçabileceğim en son güvenli mesafe. İçine girilirse angajman bırakılır.</div></div>
+        <div class="gloss-card"><div class="gloss-term">DOR</div><div class="gloss-desc">Konforlu çıkış mesafesi (MAR + dönüş payı). Normal atıştan sonra buraya gelmeden Out yapılır.</div></div>
+        <div class="gloss-card"><div class="gloss-term">MSR</div><div class="gloss-desc">MAR + 1 NM sınırına varmadan füzemin pitbull olabileceği en yakın atış mesafesi.</div></div>
+        <div class="gloss-card"><div class="gloss-term">TR</div><div class="gloss-desc">DOR sınırına varmadan füzemin pitbull olabileceği konforlu atış mesafesi.</div></div>
+        <div class="gloss-card"><div class="gloss-term">MRR</div><div class="gloss-desc">Out sonrası tekrar dönüp (recommit) MSR dışından ateş edebileceğim en yakın mesafe.</div></div>
+        <div class="gloss-card"><div class="gloss-term">DRR</div><div class="gloss-desc">Out sonrası tekrar dönüp TR dışından (DOR destekli) ateş edebileceğim konforlu mesafe.</div></div>
+        <div class="gloss-card"><div class="gloss-term">WEZ</div><div class="gloss-desc">Füzemin düşmana enerjisi bitmeden erişebileceği etkin menzil aralığı.</div></div>
+        <div class="gloss-card"><div class="gloss-term">Pitbull</div><div class="gloss-desc">Füzenin kendi radarını açıp hedefe kilitlendiği an; artık benim radar desteğime ihtiyacı kalmaz.</div></div>
+        <div class="gloss-card"><div class="gloss-term">Crank</div><div class="gloss-desc">Düşmanı radar sınırında tutarak yana açılma; hem füzemi destekler hem yaklaşma hızını azaltır.</div></div>
+        <div class="gloss-card"><div class="gloss-term">Out / Drag</div><div class="gloss-desc">Out: düşmana kuyruk dönüp uzaklaşma. Drag: doğrudan gelen füzeyi 6 hizasında tutarak kaçış.</div></div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<script>
+  const search = document.getElementById("search");
+  const tabs = document.querySelectorAll(".tab");
+  const catBtns = document.querySelectorAll(".chip-btn");
+  const cards = document.querySelectorAll(".state-card");
+  const empty = document.getElementById("empty");
+  const secGraph = document.getElementById("view-graph");
+  const secTables = document.getElementById("view-tables");
+  const secGlossary = document.getElementById("view-glossary");
+
+  let activeView = "all";
+  let activeCat = "all";
+
+  function applyView() {
+    secGraph.classList.toggle("hidden", activeView !== "all" && activeView !== "graph");
+    secTables.classList.toggle("hidden", activeView !== "all" && activeView !== "tables");
+    secGlossary.classList.toggle("hidden", activeView !== "all" && activeView !== "glossary");
+  }
+
+  function applyFilters() {
+    const q = search.value.trim().toLowerCase();
+    let visible = 0;
+    cards.forEach(card => {
+      const catOk = activeCat === "all" || card.dataset.cat === activeCat;
+      const textOk = !q || card.innerText.toLowerCase().includes(q);
+      const show = catOk && textOk;
+      card.classList.toggle("hidden", !show);
+      if (show) visible++;
+    });
+    empty.classList.toggle("hidden", visible > 0);
+  }
+
+  tabs.forEach(t => {
+    t.addEventListener("click", () => {
+      tabs.forEach(x => x.classList.remove("active"));
+      t.classList.add("active");
+      activeView = t.dataset.view;
+      applyView();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  });
+
+  catBtns.forEach(b => {
+    b.addEventListener("click", () => {
+      catBtns.forEach(x => x.classList.remove("active"));
+      b.classList.add("active");
+      activeCat = b.dataset.cat;
+      applyFilters();
+    });
+  });
+
+  search.addEventListener("input", () => {
+    if (activeView === "graph" || activeView === "glossary") {
+      activeView = "all";
+      tabs.forEach(x => x.classList.toggle("active", x.dataset.view === "all"));
+      applyView();
+    }
+    applyFilters();
+  });
+
+  function jumpToCard(id) {
+    const el = document.getElementById(id.startsWith("st-") ? id : "st-" + id);
+    if (!el) return;
+    if (activeView !== "all" && activeView !== "tables") {
+      activeView = "all";
+      tabs.forEach(x => x.classList.toggle("active", x.dataset.view === "all"));
+      applyView();
+    }
+    if (el.classList.contains("hidden")) {
+      activeCat = "all";
+      search.value = "";
+      catBtns.forEach(x => x.classList.toggle("active", x.dataset.cat === "all"));
+      applyFilters();
+    }
+    el.scrollIntoView({ behavior: "smooth", block: "start" });
+    el.classList.remove("flash");
+    void el.offsetWidth;
+    el.classList.add("flash");
+    setTimeout(() => el.classList.remove("flash"), 1200);
+  }
+
+  document.querySelectorAll('a[href^="#st-"]').forEach(a => {
+    a.addEventListener("click", e => {
+      e.preventDefault();
+      jumpToCard(a.getAttribute("href").slice(1));
+    });
+  });
+
+  // =========================================================================
+  // ORTOGONAL AKIŞ DİYAGRAMI (Miro / FigJam tarzı: 90° yuvarlatılmış oklar, elmas kararlar)
+  // =========================================================================
+  (function buildGraph() {
+    const NS = "http://www.w3.org/2000/svg";
+    const svg = document.getElementById("fsm-svg");
+    const inspector = document.getElementById("inspector");
+    const resetBtn = document.getElementById("btn-reset");
+
+    const styles = {
+      attack:   { fill: "#a5b4fc", text: "#1e1b4b", sub: "#312e81" },   // lila-mavi
+      threat:   { fill: "#fdba74", text: "#431407", sub: "#7c2d12" },   // turuncu
+      escape:   { fill: "#fde047", text: "#422006", sub: "#713f12" },   // sarı
+      reassess: { fill: "#7dd3fc", text: "#0c4a6e", sub: "#0369a1" },   // gök mavisi elmas
+      abort:    { fill: "#fca5a5", text: "#450a0a", sub: "#7f1d1d" },   // kırmızı
+      todo:     { fill: "#e5e7eb", text: "#1f2937", sub: "#4b5563" }    // gri
+    };
+
+    const nodes = [
+      // Üst satır: Ana saldırı akışı
+      { id: "COMMIT",                  label: "COMMIT",            sub: "Yaklaşma ve Atış",   x: 340,  y: 210, w: 220, h: 78, type: "attack",   shape: "rect" },
+      { id: "SUPPORT",                 label: "SUPPORT",           sub: "Crank Füze Desteği", x: 840,  y: 210, w: 230, h: 78, type: "attack",   shape: "rect" },
+      { id: "REASSESS_MID_ENGAGEMENT", label: "REASSESS_MID",      sub: "Angajman Ortası",    x: 1360, y: 210, w: 250, h: 150,type: "reassess", shape: "diamond" },
+
+      // Orta satır: Tehdit & Out
+      { id: "TRADE",                   label: "TRADE",             sub: "Karşı Atış / Crank", x: 340,  y: 560, w: 220, h: 78, type: "threat",   shape: "rect" },
+      { id: "SUPPORT_W_THREAT",        label: "SUPPORT_W_THREAT",  sub: "Tehditli Destek",    x: 840,  y: 560, w: 250, h: 78, type: "threat",   shape: "rect" },
+      { id: "OUT",                     label: "OUT",               sub: "Kuyruk Dönme",       x: 1360, y: 560, w: 200, h: 78, type: "escape",   shape: "rect" },
+
+      // 3. satır: Füzeden kaçış & Son state
+      { id: "COLD_DEFEND",             label: "COLD_DEFEND",       sub: "İlk Out → Drag",     x: 840,  y: 830, w: 230, h: 78, type: "escape",   shape: "rect" },
+      { id: "ABORT",                   label: "ABORT",             sub: "Son State (Çıkış)",  x: 1790, y: 720, w: 210, h: 78, type: "abort",    shape: "rect" },
+
+      // 4. satır: Kaçış / savunma sonrası değerlendirme elmasları
+      { id: "REASSESS_AFTER_DEFENCE",  label: "REASSESS_DEFENCE",  sub: "Savunma Sonrası",    x: 840,  y: 1110,w: 260, h: 150,type: "reassess", shape: "diamond" },
+      { id: "REASSESS_AFTER_OUT",      label: "REASSESS_AFTER_OUT",sub: "Out Sonrası",        x: 1360, y: 1020,w: 260, h: 150,type: "reassess", shape: "diamond" },
+
+      // Alt sol: Tekrar angajman dönüşü
+      { id: "RECOMMIT",                label: "RECOMMIT",          sub: "Tekrar Angajman",    x: 340,  y: 1110,w: 220, h: 78, type: "escape",   shape: "rect" }
+    ];
+
+    // Her ok için temiz 90° köşeli yollar (pts: [[x,y], ...], lx/ly: etiket konumu)
+    const edges = [
+      // COMMIT çıkışları
+      { from: "COMMIT", to: "SUPPORT", label: "Atış menzilinde ateş (TR-MSR bandı)",
+        pts: [[450, 210], [725, 210]], lx: 587, ly: 192 },
+      { from: "COMMIT", to: "TRADE", label: "Düşman füze ateşledi", dashed: true,
+        pts: [[340, 249], [340, 521]], lx: 340, ly: 385 },
+      { from: "COMMIT", to: "OUT", label: "Son atış sınırı MSR geçildi: mesafe aç",
+        pts: [[410, 249], [410, 350], [1220, 350], [1220, 535], [1260, 535]], lx: 590, ly: 350 },
+
+      // SUPPORT çıkışları
+      { from: "SUPPORT", to: "REASSESS_MID_ENGAGEMENT", label: "Füzem pitbull oldu / bitti",
+        pts: [[955, 210], [1235, 210]], lx: 1095, ly: 192 },
+      { from: "SUPPORT", to: "SUPPORT_W_THREAT", label: "Desteklerken düşman füze ateşledi", dashed: true,
+        pts: [[805, 249], [805, 521]], lx: 690, ly: 405 },
+      { from: "SUPPORT", to: "OUT", label: "DOR / MAR sınırına ulaşıldı",
+        pts: [[915, 249], [915, 420], [1310, 420], [1310, 521]], lx: 1115, ly: 420 },
+
+      // REASSESS_MID çıkışları
+      { from: "REASSESS_MID_ENGAGEMENT", to: "COMMIT", label: "MSR dışı / çift atış: tekrar saldır",
+        pts: [[1360, 135], [1360, 62], [340, 62], [340, 171]], lx: 850, ly: 62 },
+      { from: "REASSESS_MID_ENGAGEMENT", to: "OUT", label: "DOR içindeyim: çık",
+        pts: [[1360, 285], [1360, 521]], lx: 1455, ly: 405 },
+      { from: "REASSESS_MID_ENGAGEMENT", to: "ABORT", label: "Düşman vuruldu / füze bitti",
+        pts: [[1485, 210], [1790, 210], [1790, 681]], lx: 1650, ly: 210 },
+
+      // TRADE çıkışları
+      { from: "TRADE", to: "SUPPORT_W_THREAT", label: "Karşı ateş edildi",
+        pts: [[450, 560], [715, 560]], lx: 582, ly: 542 },
+      { from: "TRADE", to: "COLD_DEFEND", label: "Kaçış anı geldi / tehdit pitbull",
+        pts: [[340, 599], [340, 830], [725, 830]], lx: 530, ly: 830 },
+      { from: "TRADE", to: "REASSESS_MID_ENGAGEMENT", label: "Düşman füzesi etkisiz kaldı",
+        pts: [[410, 521], [410, 465], [1160, 465], [1160, 245], [1265, 245]], lx: 1030, ly: 465 },
+
+      // SUPPORT_W_THREAT çıkışları
+      { from: "SUPPORT_W_THREAT", to: "SUPPORT", label: "Düşman füzesi etkisiz kaldı",
+        pts: [[875, 521], [875, 249]], lx: 990, ly: 325 },
+      { from: "SUPPORT_W_THREAT", to: "COLD_DEFEND", label: "Kaçış anı geldi / yetişmiyor",
+        pts: [[840, 599], [840, 791]], lx: 840, ly: 695 },
+      { from: "SUPPORT_W_THREAT", to: "REASSESS_MID_ENGAGEMENT", label: "Füzem pitbull oldu / bitti",
+        pts: [[965, 540], [1190, 540], [1190, 275], [1295, 275]], lx: 1080, ly: 540 },
+
+      // OUT çıkışları
+      { from: "OUT", to: "REASSESS_AFTER_OUT", label: "Kuyruk dönüşü bitti",
+        pts: [[1360, 599], [1360, 945]], lx: 1360, ly: 765 },
+      { from: "OUT", to: "COLD_DEFEND", label: "Dönüş bitti, düşman füzesi sürüyor",
+        pts: [[1260, 585], [1070, 585], [1070, 830], [955, 830]], lx: 1125, ly: 685 },
+
+      // COLD_DEFEND çıkışları
+      { from: "COLD_DEFEND", to: "REASSESS_AFTER_DEFENCE", label: "Düşman füzesi savuşturuldu",
+        pts: [[840, 869], [840, 1035]], lx: 840, ly: 952 },
+
+      // REASSESS_AFTER_DEFENCE çıkışları
+      { from: "REASSESS_AFTER_DEFENCE", to: "RECOMMIT", label: "DRR / MRR dışına çıkıldı",
+        pts: [[710, 1110], [450, 1110]], lx: 580, ly: 1092 },
+      { from: "REASSESS_AFTER_DEFENCE", to: "ABORT", label: "Düşman vuruldu / füze bitti",
+        pts: [[840, 1185], [840, 1290], [1835, 1290], [1835, 759]], lx: 1360, ly: 1290 },
+
+      // REASSESS_AFTER_OUT çıkışları
+      { from: "REASSESS_AFTER_OUT", to: "RECOMMIT", label: "DRR / MRR dışına çıkıldı",
+        pts: [[1360, 1095], [1360, 1225], [340, 1225], [340, 1149]], lx: 1120, ly: 1225 },
+      { from: "REASSESS_AFTER_OUT", to: "ABORT", label: "Füze bitti / radar teması koptu",
+        pts: [[1490, 1020], [1755, 1020], [1755, 759]], lx: 1625, ly: 1020 },
+
+      // RECOMMIT -> COMMIT (sol dış dönüş koridoru)
+      { from: "RECOMMIT", to: "COMMIT", label: "Düşmana dönüş bitti (≤ 30°)",
+        pts: [[230, 1110], [95, 1110], [95, 210], [230, 210]], lx: 95, ly: 660 }
+    ];
+
+    function el(tag, attrs = {}) {
+      const e = document.createElementNS(NS, tag);
+      for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v);
+      return e;
+    }
+
+    // Yuvarlatılmış köşeli ortogonal SVG yolu
+    function roundedOrthogonalPath(pts, r = 18) {
+      if (pts.length < 2) return "";
+      let d = `M ${pts[0][0]} ${pts[0][1]}`;
+      for (let i = 1; i < pts.length - 1; i++) {
+        const [x0, y0] = pts[i - 1];
+        const [x1, y1] = pts[i];
+        const [x2, y2] = pts[i + 1];
+        const d1 = Math.hypot(x1 - x0, y1 - y0);
+        const d2 = Math.hypot(x2 - x1, y2 - y1);
+        const cr = Math.min(r, d1 / 2, d2 / 2);
+        const ax = x1 - ((x1 - x0) / d1) * cr;
+        const ay = y1 - ((y1 - y0) / d1) * cr;
+        const bx = x1 + ((x2 - x1) / d2) * cr;
+        const by = y1 + ((y2 - y1) / d2) * cr;
+        d += ` L ${ax.toFixed(1)} ${ay.toFixed(1)} Q ${x1} ${y1} ${bx.toFixed(1)} ${by.toFixed(1)}`;
+      }
+      const last = pts[pts.length - 1];
+      d += ` L ${last[0]} ${last[1]}`;
+      return d;
+    }
+
+    const defs = el("defs");
+    const mDefault = el("marker", {
+      id: "arr-std", viewBox: "0 0 10 10", refX: "9", refY: "5",
+      markerWidth: "7", markerHeight: "7", orient: "auto"
+    });
+    mDefault.appendChild(el("path", { d: "M 0 1.2 L 9.5 5 L 0 8.8 z", fill: "#374151" }));
+    defs.appendChild(mDefault);
+
+    const mActive = el("marker", {
+      id: "arr-act", viewBox: "0 0 10 10", refX: "9", refY: "5",
+      markerWidth: "7", markerHeight: "7", orient: "auto"
+    });
+    mActive.appendChild(el("path", { d: "M 0 1.2 L 9.5 5 L 0 8.8 z", fill: "#1a73e8" }));
+    defs.appendChild(mActive);
+    svg.appendChild(defs);
+
+    const edgeLayer = el("g");
+    const labelLayer = el("g");
+    const nodeLayer = el("g");
+    const calloutLayer = el("g");
+    svg.appendChild(edgeLayer);
+    svg.appendChild(labelLayer);
+    svg.appendChild(nodeLayer);
+    svg.appendChild(calloutLayer);
+
+    // Referans görseldeki gibi üst kural not balonu
+    const badgeG = el("g");
+    badgeG.appendChild(el("rect", {
+      x: "1570", y: "44", width: "340", height: "42", rx: "21",
+      fill: "#fecaca", stroke: "#2c2f33", "stroke-width": "1.5"
+    }));
+    const badgeTxt = el("text", {
+      x: "1740", y: "70", "text-anchor": "middle",
+      "font-size": "13.5", "font-weight": "600", fill: "#450a0a"
+    });
+    badgeTxt.textContent = "Üst Kural: MAR ihlali → Her yerden ABORT";
+    badgeG.appendChild(badgeTxt);
+    calloutLayer.appendChild(badgeG);
+
+    const edgeEls = [];
+    edges.forEach(ed => {
+      const path = el("path", {
+        d: roundedOrthogonalPath(ed.pts, 20),
+        class: "g-edge" + (ed.dashed ? " dashed" : ""),
+        "marker-end": "url(#arr-std)"
+      });
+      edgeLayer.appendChild(path);
+
+      const lblGroup = el("g", { class: "g-edge-label" });
+      const textW = ed.label.length * 7.2 + 16;
+      lblGroup.appendChild(el("rect", {
+        x: (ed.lx - textW / 2).toFixed(1),
+        y: (ed.ly - 11).toFixed(1),
+        width: textW.toFixed(1),
+        height: "22",
+        rx: "5",
+        fill: "#f5f5f5",
+        "fill-opacity": "0.96"
+      }));
+      const txt = el("text", {
+        x: ed.lx.toFixed(1),
+        y: (ed.ly + 4.5).toFixed(1),
+        "text-anchor": "middle",
+        fill: "#202124"
+      });
+      txt.textContent = ed.label;
+      lblGroup.appendChild(txt);
+      labelLayer.appendChild(lblGroup);
+
+      edgeEls.push({ ed, path, lblGroup });
+    });
+
+    const nodeEls = {};
+    nodes.forEach(n => {
+      const st = styles[n.type];
+      const g = el("g", { class: "g-node", "data-id": n.id });
+
+      if (n.shape === "diamond") {
+        const hw = n.w / 2;
+        const hh = n.h / 2;
+        const pts = `${n.x},${n.y - hh} ${n.x + hw},${n.y} ${n.x},${n.y + hh} ${n.x - hw},${n.y}`;
+        g.appendChild(el("polygon", { points: pts, fill: st.fill }));
+      } else {
+        g.appendChild(el("rect", {
+          x: n.x - n.w / 2,
+          y: n.y - n.h / 2,
+          width: n.w,
+          height: n.h,
+          rx: "12",
+          fill: st.fill
+        }));
+      }
+
+      const t1 = el("text", {
+        x: n.x,
+        y: n.y - 4,
+        "text-anchor": "middle",
+        "font-family": "Roboto Mono, ui-monospace, Consolas, monospace",
+        "font-size": "14",
+        "font-weight": "700",
+        fill: st.text
+      });
+      t1.textContent = n.label;
+      const t2 = el("text", {
+        x: n.x,
+        y: n.y + 18,
+        "text-anchor": "middle",
+        "font-size": "12.5",
+        "font-weight": "500",
+        fill: st.sub
+      });
+      t2.textContent = n.sub;
+      g.appendChild(t1);
+      g.appendChild(t2);
+
+      g.addEventListener("click", () => selectNode(n.id));
+      g.addEventListener("dblclick", () => jumpToCard(n.id));
+      nodeLayer.appendChild(g);
+      nodeEls[n.id] = g;
+    });
+
+    let selectedId = null;
+
+    function clearSelection() {
+      selectedId = null;
+      Object.values(nodeEls).forEach(g => g.classList.remove("g-dim", "selected"));
+      edgeEls.forEach(({ path, lblGroup }) => {
+        path.classList.remove("g-dim", "g-active");
+        path.setAttribute("marker-end", "url(#arr-std)");
+        lblGroup.classList.remove("g-dim");
+      });
+      inspector.innerHTML = `<span>Tüm geçişler gösteriliyor. Üst kurallar: <b>MAR ihlali → ABORT</b> (her yerden), <b>Düşman füze ateşledi → TRADE / SUPPORT_W_THREAT / COLD_DEFEND</b>.</span>`;
+    }
+
+    function selectNode(id) {
+      if (selectedId === id) { clearSelection(); return; }
+      selectedId = id;
+      const connected = new Set([id]);
+      const outgoing = [];
+
+      edgeEls.forEach(({ ed, path, lblGroup }) => {
+        const isOut = ed.from === id;
+        const isIn = ed.to === id;
+        if (isOut || isIn) {
+          connected.add(ed.from);
+          connected.add(ed.to);
+          path.classList.remove("g-dim");
+          path.classList.add("g-active");
+          path.setAttribute("marker-end", "url(#arr-act)");
+          lblGroup.classList.remove("g-dim");
+          if (isOut) outgoing.push(ed);
+        } else {
+          path.classList.add("g-dim");
+          path.classList.remove("g-active");
+          path.setAttribute("marker-end", "url(#arr-std)");
+          lblGroup.classList.add("g-dim");
+        }
+      });
+
+      Object.entries(nodeEls).forEach(([nid, g]) => {
+        g.classList.toggle("selected", nid === id);
+        g.classList.toggle("g-dim", !connected.has(nid));
+      });
+
+      const outText = outgoing.length
+        ? outgoing.map(e => `<b>${e.to}</b> (${e.label})`).join(" · ")
+        : "Yok (son state)";
+      inspector.innerHTML = `
+        <div><b>${id}</b> çıkışları: ${outText}</div>
+        <button class="btn btn-primary" id="btn-go-card">Karar Tablosunu Gör</button>
+      `;
+      document.getElementById("btn-go-card").addEventListener("click", () => jumpToCard(id));
+    }
+
+    resetBtn.addEventListener("click", clearSelection);
+
+    // Yakınlaştırma / ekrana sığdırma
+    let zoomPct = 100;
+    function applyZoom() {
+      if (zoomPct === 100) {
+        svg.style.width = "100%";
+        svg.style.maxWidth = "1120px";
+      } else {
+        svg.style.maxWidth = "none";
+        svg.style.width = Math.round(11.2 * zoomPct) + "px";
+      }
+    }
+    document.getElementById("btn-zoom-out").addEventListener("click", () => { zoomPct = Math.max(60, zoomPct - 15); applyZoom(); });
+    document.getElementById("btn-zoom-in").addEventListener("click", () => { zoomPct = Math.min(180, zoomPct + 15); applyZoom(); });
+    document.getElementById("btn-zoom-fit").addEventListener("click", () => { zoomPct = 100; applyZoom(); });
+  })();
+</script>
+</body>
+</html>

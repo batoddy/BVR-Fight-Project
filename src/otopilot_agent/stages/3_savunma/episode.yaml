@@ -1,0 +1,8 @@
+# 3. aşama, savunma: kırmızı bölümün ilk tick'inde atar, pitbull'a kadar crank'le güdümler, sonra recommit ile döner.
+# Öğretilen: gelen füzeye notch / drag / out; crank + karşı atışla düşürme.
+# 25-55 NM: 15-25 NM'deki kaçışı imkânsız bant çıkarıldı; 25 NM zor, 55 NM kolay savunma.
+start_range_nm: [25, 55]
+fire_time_limit_s: 180
+success_outcomes: [kaçtı, düşürdü] # başarı sayılan sonuçlar (sınav, rapor, TensorBoard)
+mix:                             # atışı unutmamaya karşı %10 1_atis (2_atis_menzili kaldırıldı)
+  1_atis: 0.10

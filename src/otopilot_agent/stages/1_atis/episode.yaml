@@ -1,0 +1,8 @@
+# 1. aşama, atış: kırmızı maviyi kovalar; füzesi yok, mavinin füzesinden kaçmaz.
+# Öğretilen: burnu çevir, WEZ'de at, crank'le datalink'i pitbull'a kadar sür, vur.
+# Mavinin burnu kırmızıdan sapık başlar: atıştan önce dönmek (ATA ±15° ödülü) gerekir.
+start_range_nm: [15, 45]
+agent_heading_offset_deg: [-40, 40]
+fire_time_limit_s: 120
+success_outcomes: [düşürdü]      # başarı sayılan sonuçlar (sınav, rapor, TensorBoard)
+mix: {}

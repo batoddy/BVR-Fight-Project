@@ -1,0 +1,5 @@
+# 4. aşama, BVR temel: köprü aşama eğitim ayarları.
+total_timesteps: 125000                  # main_test_5: en iyi model 75 bininci kararda, sonrası geriledi
+eval_interval_steps: 25000
+ent_coef: 0.008
+fire_entropy_scale: 0.15

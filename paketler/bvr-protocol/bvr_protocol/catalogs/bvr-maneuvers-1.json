@@ -1,0 +1,20 @@
+{
+  "catalog": "bvr-maneuvers-1",
+  "description": "BVR manevra adları. C++ otopilot, Python pilotları, RL ajanı ve görüntüleyici aynı adları kullanır. Kayıtta maneuver türündeki kanal bu adlardan birini taşır; parametreler (side, mode, angle_deg) yanında ayrı kanallarla verilir. Yeni bir proje kendi kataloğunu bildirebilir.",
+  "maneuvers": [
+    {"name": "hold", "label": "Hold", "description": "Mevcut yön ve irtifada düz uçuş.", "parameters": {}},
+    {"name": "commit", "label": "Commit", "description": "Hedefe doğru angajmana giriş.", "parameters": {}},
+    {"name": "pursuit", "label": "Takip", "description": "Hedefe yönelme.", "parameters": {"mode": ["pure", "lag", "lead", "collision"]}},
+    {"name": "crank", "label": "Crank", "description": "Füze desteklerken hedefi radar açısı sınırında tutarak yanal uzaklaşma.", "parameters": {"side": ["left", "right"]}},
+    {"name": "beam", "label": "Beam", "description": "Tehdide dik uçuş.", "parameters": {"side": ["left", "right"]}},
+    {"name": "notch", "label": "Notch", "description": "Tehdidin radarına dik uçarak Doppler çentiğine girme.", "parameters": {"side": ["left", "right"]}},
+    {"name": "drag", "label": "Drag", "description": "Tehditten uzağa düz kaçış.", "parameters": {}},
+    {"name": "out", "label": "Out", "description": "Angajmandan çıkış, tam kaçış.", "parameters": {}},
+    {"name": "recommit", "label": "Recommit", "description": "Kaçıştan sonra hedefe yeniden dönüş.", "parameters": {"side": ["left", "right"]}},
+    {"name": "flank", "label": "Flank", "description": "Hedefe göre verilen açıda yanlama.", "parameters": {"angle_deg": "number"}},
+    {"name": "offset", "label": "Offset", "description": "Hedef doğrultusundan verilen açı kadar sapma.", "parameters": {"angle_deg": "number", "side": ["left", "right"]}},
+    {"name": "fly_heading", "label": "Yön uç", "description": "Verilen mutlak yöne uçma.", "parameters": {"heading_deg": "number"}},
+    {"name": "turn", "label": "Dön", "description": "Bir yöne sürekli dönüş.", "parameters": {"side": ["left", "right"]}},
+    {"name": "withdraw", "label": "Geri çekil", "description": "Mühimmat bitince sakin gazla uzaklaşma.", "parameters": {}}
+  ]
+}

@@ -1,0 +1,40 @@
+﻿=== Rmax (hot, 14 nokta): (a + b·ln h)·(1 + k·(Vatan_kt − 583)) + V·(c + d·ln h)/3600 ===
+a = -3.856  b = 15.443  c = -10.21  d = 57.09  k = 0.000380   (eski: a -29.595 b 39.193 c -48.62 d 95.66 k 0.000417)
+   4000 m hot  hedef 220 m/s atan 300 m/s: ölçülen  27.34 NM  model  25.74 NM  hata  -1.59 NM ( -5.8 %)
+   4000 m hot  hedef 300 m/s atan 300 m/s: ölçülen  30.54 NM  model  28.72 NM  hata  -1.82 NM ( -6.0 %)
+   4000 m hot  hedef 380 m/s atan 300 m/s: ölçülen  33.59 NM  model  31.70 NM  hata  -1.90 NM ( -5.6 %)
+   6000 m hot  hedef 220 m/s atan 300 m/s: ölçülen  32.87 NM  model  34.75 NM  hata  +1.89 NM ( +5.7 %)
+   6000 m hot  hedef 300 m/s atan 300 m/s: ölçülen  36.65 NM  model  38.73 NM  hata  +2.08 NM ( +5.7 %)
+   6000 m hot  hedef 380 m/s atan 300 m/s: ölçülen  40.43 NM  model  42.71 NM  hata  +2.28 NM ( +5.6 %)
+   8000 m hot  hedef 220 m/s atan 300 m/s: ölçülen  39.85 NM  model  41.15 NM  hata  +1.30 NM ( +3.3 %)
+   8000 m hot  hedef 300 m/s atan 300 m/s: ölçülen  44.36 NM  model  45.83 NM  hata  +1.47 NM ( +3.3 %)
+   8000 m hot  hedef 380 m/s atan 300 m/s: ölçülen  48.87 NM  model  50.52 NM  hata  +1.65 NM ( +3.4 %)
+   8000 m hot  hedef 300 m/s atan 220 m/s: ölçülen  42.62 NM  model  44.16 NM  hata  +1.55 NM ( +3.6 %)
+   8000 m hot  hedef 300 m/s atan 380 m/s: ölçülen  45.96 NM  model  47.50 NM  hata  +1.54 NM ( +3.4 %)
+  10000 m hot  hedef 220 m/s atan 300 m/s: ölçülen  48.73 NM  model  46.11 NM  hata  -2.62 NM ( -5.4 %)
+  10000 m hot  hedef 300 m/s atan 300 m/s: ölçülen  54.11 NM  model  51.34 NM  hata  -2.77 NM ( -5.1 %)
+  10000 m hot  hedef 380 m/s atan 300 m/s: ölçülen  59.64 NM  model  56.58 NM  hata  -3.06 NM ( -5.1 %)
+  ortalama |hata| 1.97 NM, en büyük +2.28 / -3.06 NM
+
+=== R_cold (cold, atan 300 m/s, 12 nokta): exp(a + b·x + c·y + d·x·y), x = h_km − 10, y = V_kt − 700 ===
+a = 2.514  b = 0.1109  c = -0.00158  d = 0.00002   (eski: 2.646 0.1523 -0.00201 -0.00008)
+   4000 m cold hedef 220 m/s atan 300 m/s: ölçülen  10.17 NM  model  10.16 NM  hata  -0.01 NM ( -0.1 %)
+   4000 m cold hedef 300 m/s atan 300 m/s: ölçülen   7.84 NM  model   7.77 NM  hata  -0.07 NM ( -0.9 %)
+   4000 m cold hedef 380 m/s atan 300 m/s: ölçülen   5.95 NM  model   5.94 NM  hata  -0.01 NM ( -0.1 %)
+   6000 m cold hedef 220 m/s atan 300 m/s: ölçülen  12.49 NM  model  12.52 NM  hata  +0.03 NM ( +0.2 %)
+   6000 m cold hedef 300 m/s atan 300 m/s: ölçülen   9.59 NM  model   9.65 NM  hata  +0.06 NM ( +0.6 %)
+   6000 m cold hedef 380 m/s atan 300 m/s: ölçülen   7.40 NM  model   7.43 NM  hata  +0.03 NM ( +0.4 %)
+   8000 m cold hedef 220 m/s atan 300 m/s: ölçülen  15.40 NM  model  15.43 NM  hata  +0.03 NM ( +0.2 %)
+   8000 m cold hedef 300 m/s atan 300 m/s: ölçülen  11.91 NM  model  11.97 NM  hata  +0.06 NM ( +0.5 %)
+   8000 m cold hedef 380 m/s atan 300 m/s: ölçülen   9.29 NM  model   9.29 NM  hata  -0.00 NM ( -0.0 %)
+  10000 m cold hedef 220 m/s atan 300 m/s: ölçülen  19.04 NM  model  19.02 NM  hata  -0.02 NM ( -0.1 %)
+  10000 m cold hedef 300 m/s atan 300 m/s: ölçülen  14.97 NM  model  14.87 NM  hata  -0.10 NM ( -0.7 %)
+  10000 m cold hedef 380 m/s atan 300 m/s: ölçülen  11.62 NM  model  11.62 NM  hata  -0.00 NM ( -0.0 %)
+  ortalama |hata| 0.03 NM, ölçülen/model 0.994–1.009
+
+=== Hız modeli: v = v0 + a·t, t ≥ 7.75 s (yanma sonrası); C++ şimdiki: v0 2700 kt, a −18 kt/s ===
+   4000 m: v0 =  1828.1 kt  a = -23.56 kt/s  rms 169.9 kt  en büyük 514.4 kt  (t 8.0–72.5 s, v 2154→379 kt)
+   6000 m: v0 =  1859.7 kt  a = -20.39 kt/s  rms 171.0 kt  en büyük 520.3 kt  (t 8.0–86.0 s, v 2217→372 kt)
+   8000 m: v0 =  1887.4 kt  a = -17.36 kt/s  rms 171.2 kt  en büyük 524.0 kt  (t 8.0–103.5 s, v 2272→361 kt)
+  10000 m: v0 =  1920.0 kt  a = -14.72 kt/s  rms 169.1 kt  en büyük 518.7 kt  (t 8.0–125.0 s, v 2321→351 kt)
+  hepsi : v0 =  1725.0 kt  a = -14.84 kt/s  rms 258.7 kt  en büyük 714.6 kt

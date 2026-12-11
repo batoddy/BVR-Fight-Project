@@ -1,0 +1,8 @@
+# 4. aşama, BVR temel (köprü): 2-3 füzeli, geç savunan (6-11 s) ve havada tek füze tutan orta seviye NormalPilot.
+# Amaç: 1 füzeli ezberine düşmeden "önce at + crank'le güdümle + savun + 2. füzeyle bitir" BVR döngüsünü öğretmek.
+start_range_nm: [60, 80]
+fire_time_limit_s: 600
+enemy_missiles: [2, 3]           # tek füzeyi atlatıp dibine yürüme açığını kapatır
+success_outcomes: [düşürdü]
+mix:
+  3_savunma: 0.10

@@ -1,0 +1,1091 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "bvr-protocol/v3/message.schema.json",
+  "title": "BVR protokol v3 mesajı",
+  "description": "TCP üzerinden satır başına bir JSON: {kind, tick, data}. Sim sunucu, kontrolcü istemci. Akış: hello → hello_ack → [state → command] × N → end. Bir istemci bir ya da birkaç uçak yönetir.",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/hello"
+    },
+    {
+      "$ref": "#/$defs/hello_ack"
+    },
+    {
+      "$ref": "#/$defs/state"
+    },
+    {
+      "$ref": "#/$defs/command"
+    },
+    {
+      "$ref": "#/$defs/end"
+    }
+  ],
+  "$defs": {
+    "tick": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "aircraft_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "nullable_number": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "kinematics": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "lat_deg",
+        "lon_deg",
+        "alt_m",
+        "yaw_deg",
+        "pitch_deg",
+        "roll_deg",
+        "tas_mps",
+        "mach",
+        "velocity_ned_mps"
+      ],
+      "description": "Uçak ve füze için ortak. Füzede roll_deg = 0. Konum WGS84, irtifa elipsoit yüksekliği, m.",
+      "properties": {
+        "lat_deg": {
+          "type": "number",
+          "minimum": -90,
+          "maximum": 90
+        },
+        "lon_deg": {
+          "type": "number",
+          "minimum": -180,
+          "maximum": 180
+        },
+        "alt_m": {
+          "type": "number"
+        },
+        "yaw_deg": {
+          "type": "number"
+        },
+        "pitch_deg": {
+          "type": "number"
+        },
+        "roll_deg": {
+          "type": "number"
+        },
+        "tas_mps": {
+          "type": "number",
+          "minimum": 0
+        },
+        "mach": {
+          "type": "number",
+          "minimum": 0
+        },
+        "velocity_ned_mps": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 3,
+          "maxItems": 3
+        }
+      }
+    },
+    "hello": {
+      "type": "object",
+      "required": [
+        "kind",
+        "tick",
+        "data"
+      ],
+      "properties": {
+        "kind": {
+          "const": "hello"
+        },
+        "tick": {
+          "$ref": "#/$defs/tick"
+        },
+        "data": {
+          "type": "object",
+          "required": [
+            "protocol",
+            "physics_dt_s",
+            "tick_s",
+            "aircraft",
+            "available"
+          ],
+          "properties": {
+            "protocol": {
+              "const": "3.0"
+            },
+            "physics_dt_s": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "tick_s": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "aircraft": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "required": [
+                  "id",
+                  "name",
+                  "type",
+                  "team",
+                  "weapons"
+                ],
+                "properties": {
+                  "id": {
+                    "$ref": "#/$defs/aircraft_id"
+                  },
+                  "name": {
+                    "type": "string"
+                  },
+                  "type": {
+                    "type": "string",
+                    "description": "Hesap profili etiketi, ör. F16."
+                  },
+                  "team": {
+                    "type": "string"
+                  },
+                  "weapons": {
+                    "type": "array",
+                    "description": "Slot sırası senaryodaki ammo sırası.",
+                    "items": {
+                      "type": "object",
+                      "required": [
+                        "slot",
+                        "profile",
+                        "designation"
+                      ],
+                      "properties": {
+                        "slot": {
+                          "type": "integer",
+                          "minimum": 0
+                        },
+                        "profile": {
+                          "type": "string",
+                          "description": "Sim füze profili, ör. aim120c5."
+                        },
+                        "designation": {
+                          "type": "string",
+                          "description": "Kontrolcünün füze tablosundaki ad, ör. AIM-120C."
+                        }
+                      },
+                      "additionalProperties": false
+                    }
+                  }
+                },
+                "additionalProperties": false
+              }
+            },
+            "available": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/aircraft_id"
+              },
+              "description": "Bu istemcinin sahiplenebileceği (henüz kontrolcüsü olmayan) uçaklar."
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false,
+      "description": "Sim → istemci, bağlanınca bir kez."
+    },
+    "hello_ack": {
+      "type": "object",
+      "required": [
+        "kind",
+        "tick",
+        "data"
+      ],
+      "properties": {
+        "kind": {
+          "const": "hello_ack"
+        },
+        "tick": {
+          "$ref": "#/$defs/tick"
+        },
+        "data": {
+          "type": "object",
+          "required": [
+            "protocol",
+            "controller",
+            "aircraft"
+          ],
+          "properties": {
+            "protocol": {
+              "const": "3.0"
+            },
+            "controller": {
+              "type": "object",
+              "required": [
+                "name",
+                "kind"
+              ],
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "kind": {
+                  "type": "string",
+                  "description": "cpp, python, rl, operator ..."
+                },
+                "version": {
+                  "type": "string"
+                }
+              },
+              "additionalProperties": false
+            },
+            "aircraft": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/aircraft_id"
+              },
+              "description": "Yönetilecek uçaklar (available'dan). Boş: kalanların hepsi."
+            },
+            "decision_every_ticks": {
+              "type": "integer",
+              "minimum": 1,
+              "description": "Karar sıklığı; aradaki tick'lerde son uçuş komutu sürer. Varsayılan 1."
+            },
+            "truth": {
+              "enum": [
+                "all",
+                "own"
+              ],
+              "description": "all: bütün uçakların paketi gelir; own: yalnız yönettiklerininki. Varsayılan all."
+            },
+            "annotations": {
+              "type": "object",
+              "description": "Uçak id → {channels: [kanal]} (kayıt spesifikasyonu v1 kanal şeması).",
+              "additionalProperties": {
+                "type": "object",
+                "required": [
+                  "channels"
+                ],
+                "properties": {
+                  "channels": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "required": [
+                        "key",
+                        "type"
+                      ]
+                    }
+                  }
+                },
+                "additionalProperties": false
+              }
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false,
+      "description": "İstemci → sim, hello'ya cevap, aynı tick."
+    },
+    "state": {
+      "type": "object",
+      "required": [
+        "kind",
+        "tick",
+        "data"
+      ],
+      "properties": {
+        "kind": {
+          "const": "state"
+        },
+        "tick": {
+          "$ref": "#/$defs/tick"
+        },
+        "data": {
+          "type": "object",
+          "required": [
+            "time_s",
+            "aircraft"
+          ],
+          "properties": {
+            "time_s": {
+              "type": "number"
+            },
+            "aircraft": {
+              "type": "object",
+              "minProperties": 1,
+              "additionalProperties": {
+                "$ref": "#/$defs/packet"
+              },
+              "description": "Uçak id → paket. truth own ise yalnız istemcinin uçakları."
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false,
+      "description": "Sim → istemci, karar anında (decision_every_ticks'te bir). İstemci aynı tick'le command döner."
+    },
+    "packet": {
+      "type": "object",
+      "required": [
+        "own",
+        "rwr",
+        "weapons",
+        "contacts",
+        "warnings",
+        "events"
+      ],
+      "properties": {
+        "own": {
+          "$ref": "#/$defs/own"
+        },
+        "rwr": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "emitter_id",
+              "bearing_deg"
+            ],
+            "properties": {
+              "emitter_id": {
+                "$ref": "#/$defs/aircraft_id"
+              },
+              "bearing_deg": {
+                "type": "number"
+              }
+            },
+            "additionalProperties": false
+          },
+          "description": "Beni gören düşman radarları; sensörler kapalıyken ya da uçak ölüyken boş."
+        },
+        "weapons": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/weapon"
+          }
+        },
+        "contacts": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/contact"
+          }
+        },
+        "warnings": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/warning"
+          }
+        },
+        "events": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/event"
+          }
+        }
+      },
+      "additionalProperties": false,
+      "description": "Bir uçağın bildikleri: kendisi, füzeleri, gördükleri, uyarılar, bu adımın olayları."
+    },
+    "own": {
+      "type": "object",
+      "required": [
+        "id",
+        "name",
+        "type",
+        "team",
+        "health",
+        "kinematics",
+        "load_factor_g",
+        "turn_rate_dps",
+        "longitudinal_accel_g",
+        "fuel_kg",
+        "applied_command"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/aircraft_id"
+        },
+        "name": {
+          "type": "string"
+        },
+        "type": {
+          "type": "string"
+        },
+        "team": {
+          "type": "string"
+        },
+        "health": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "kinematics": {
+          "$ref": "#/$defs/kinematics"
+        },
+        "load_factor_g": {
+          "type": "number"
+        },
+        "turn_rate_dps": {
+          "type": "number"
+        },
+        "longitudinal_accel_g": {
+          "type": "number"
+        },
+        "fuel_kg": {
+          "type": "number",
+          "minimum": 0
+        },
+        "applied_command": {
+          "type": "object",
+          "required": [
+            "mode",
+            "heading_deg",
+            "altitude_m",
+            "throttle",
+            "g_limit",
+            "bank_deg",
+            "g"
+          ],
+          "properties": {
+            "mode": {
+              "enum": [
+                "target",
+                "direct"
+              ]
+            },
+            "heading_deg": {
+              "type": "number"
+            },
+            "altitude_m": {
+              "type": "number"
+            },
+            "throttle": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "g_limit": {
+              "$ref": "#/$defs/nullable_number"
+            },
+            "bank_deg": {
+              "$ref": "#/$defs/nullable_number"
+            },
+            "g": {
+              "$ref": "#/$defs/nullable_number"
+            }
+          },
+          "additionalProperties": false,
+          "description": "Sim'in bu adımda uyguladığı komut."
+        }
+      },
+      "additionalProperties": false
+    },
+    "weapon": {
+      "type": "object",
+      "required": [
+        "slot",
+        "id",
+        "designation",
+        "state",
+        "request_id",
+        "target_id",
+        "flight_time_s",
+        "kinematics",
+        "guidance_mode",
+        "is_locked",
+        "is_pitbull",
+        "outcome"
+      ],
+      "properties": {
+        "slot": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "id": {
+          "type": "string",
+          "description": "<uçak id>/missile/<slot>"
+        },
+        "designation": {
+          "type": "string"
+        },
+        "state": {
+          "enum": [
+            "ready",
+            "in_flight",
+            "ended"
+          ]
+        },
+        "request_id": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "target_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "flight_time_s": {
+          "$ref": "#/$defs/nullable_number"
+        },
+        "kinematics": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/kinematics"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "guidance_mode": {
+          "enum": [
+            "none",
+            "datalink",
+            "inertial",
+            "seeker"
+          ]
+        },
+        "is_locked": {
+          "type": "boolean"
+        },
+        "is_pitbull": {
+          "type": "boolean",
+          "description": "Bir kez true olunca kalır."
+        },
+        "outcome": {
+          "enum": [
+            null,
+            "hit",
+            "lost"
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "description": "Uçağın bütün slotları, her adım. ready slotta zaman, hedef ve kinematik null."
+    },
+    "contact": {
+      "type": "object",
+      "required": [
+        "id",
+        "team",
+        "tracked",
+        "source",
+        "age_s",
+        "kinematics"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/aircraft_id"
+        },
+        "team": {
+          "type": "string"
+        },
+        "tracked": {
+          "type": "boolean"
+        },
+        "source": {
+          "enum": [
+            "truth",
+            "radar"
+          ]
+        },
+        "age_s": {
+          "type": "number",
+          "minimum": 0
+        },
+        "kinematics": {
+          "$ref": "#/$defs/kinematics"
+        }
+      },
+      "additionalProperties": false
+    },
+    "warning": {
+      "type": "object",
+      "required": [
+        "missile_id",
+        "owner_id",
+        "designation",
+        "source",
+        "flight_time_s",
+        "is_active",
+        "kinematics"
+      ],
+      "properties": {
+        "missile_id": {
+          "type": "string"
+        },
+        "owner_id": {
+          "$ref": "#/$defs/aircraft_id"
+        },
+        "designation": {
+          "type": "string"
+        },
+        "source": {
+          "enum": [
+            "truth"
+          ]
+        },
+        "flight_time_s": {
+          "type": "number",
+          "minimum": 0
+        },
+        "is_active": {
+          "type": "boolean"
+        },
+        "kinematics": {
+          "$ref": "#/$defs/kinematics"
+        }
+      },
+      "additionalProperties": false,
+      "description": "Hedefi bu uçak olan, havadaki düşman füzeleri. is_active: füze kendi arayıcısıyla güdülüyor."
+    },
+    "event": {
+      "oneOf": [
+        {
+          "type": "object",
+          "required": [
+            "type",
+            "request_id",
+            "slot",
+            "target_id"
+          ],
+          "properties": {
+            "type": {
+              "enum": [
+                "launch_accepted"
+              ]
+            },
+            "request_id": {
+              "type": [
+                "integer",
+                "null"
+              ]
+            },
+            "slot": {
+              "type": "integer"
+            },
+            "target_id": {
+              "$ref": "#/$defs/aircraft_id"
+            }
+          },
+          "additionalProperties": false,
+          "description": "Atanın paketinde."
+        },
+        {
+          "type": "object",
+          "required": [
+            "type",
+            "request_id",
+            "reason"
+          ],
+          "properties": {
+            "type": {
+              "enum": [
+                "launch_rejected"
+              ]
+            },
+            "request_id": {
+              "type": [
+                "integer",
+                "null"
+              ]
+            },
+            "reason": {
+              "enum": [
+                "invalid_target",
+                "shooter_dead",
+                "target_dead",
+                "no_ready_missile"
+              ]
+            }
+          },
+          "additionalProperties": false,
+          "description": "Atanın paketinde."
+        },
+        {
+          "type": "object",
+          "required": [
+            "type",
+            "slot"
+          ],
+          "properties": {
+            "type": {
+              "enum": [
+                "missile_pitbull"
+              ]
+            },
+            "slot": {
+              "type": "integer"
+            }
+          },
+          "additionalProperties": false,
+          "description": "Atanın paketinde."
+        },
+        {
+          "type": "object",
+          "required": [
+            "type",
+            "slot",
+            "guidance_mode"
+          ],
+          "properties": {
+            "type": {
+              "enum": [
+                "missile_lock_lost",
+                "missile_lock_regained"
+              ]
+            },
+            "slot": {
+              "type": "integer"
+            },
+            "guidance_mode": {
+              "enum": [
+                "none",
+                "datalink",
+                "inertial",
+                "seeker"
+              ]
+            }
+          },
+          "additionalProperties": false,
+          "description": "Atanın paketinde."
+        },
+        {
+          "type": "object",
+          "required": [
+            "type",
+            "slot",
+            "target_id"
+          ],
+          "properties": {
+            "type": {
+              "enum": [
+                "missile_hit",
+                "missile_lost"
+              ]
+            },
+            "slot": {
+              "type": "integer"
+            },
+            "target_id": {
+              "$ref": "#/$defs/aircraft_id"
+            }
+          },
+          "additionalProperties": false,
+          "description": "Atanın paketinde."
+        },
+        {
+          "type": "object",
+          "required": [
+            "type",
+            "missile_id",
+            "owner_id"
+          ],
+          "properties": {
+            "type": {
+              "enum": [
+                "missile_launch_warning"
+              ]
+            },
+            "missile_id": {
+              "type": "string"
+            },
+            "owner_id": {
+              "$ref": "#/$defs/aircraft_id"
+            }
+          },
+          "additionalProperties": false,
+          "description": "Hedefin paketinde."
+        },
+        {
+          "type": "object",
+          "required": [
+            "type",
+            "missile_id"
+          ],
+          "properties": {
+            "type": {
+              "enum": [
+                "missile_active_warning"
+              ]
+            },
+            "missile_id": {
+              "type": "string"
+            }
+          },
+          "additionalProperties": false,
+          "description": "Hedefin paketinde."
+        },
+        {
+          "type": "object",
+          "required": [
+            "type",
+            "missile_id",
+            "health"
+          ],
+          "properties": {
+            "type": {
+              "enum": [
+                "hit_received"
+              ]
+            },
+            "missile_id": {
+              "type": "string"
+            },
+            "health": {
+              "type": "number"
+            }
+          },
+          "additionalProperties": false,
+          "description": "Vurulanın paketinde."
+        },
+        {
+          "type": "object",
+          "required": [
+            "type",
+            "health"
+          ],
+          "properties": {
+            "type": {
+              "enum": [
+                "ground_impact"
+              ]
+            },
+            "health": {
+              "type": "number"
+            }
+          },
+          "additionalProperties": false,
+          "description": "Yere çarpanın paketinde."
+        },
+        {
+          "type": "object",
+          "required": [
+            "type",
+            "target_id"
+          ],
+          "properties": {
+            "type": {
+              "enum": [
+                "radar_contact",
+                "radar_contact_lost"
+              ]
+            },
+            "target_id": {
+              "$ref": "#/$defs/aircraft_id"
+            }
+          },
+          "additionalProperties": false,
+          "description": "Yalnız sensörler açıkken."
+        }
+      ]
+    },
+    "command": {
+      "type": "object",
+      "required": [
+        "kind",
+        "tick",
+        "data"
+      ],
+      "properties": {
+        "kind": {
+          "const": "command"
+        },
+        "tick": {
+          "$ref": "#/$defs/tick"
+        },
+        "data": {
+          "type": "object",
+          "required": [
+            "aircraft"
+          ],
+          "properties": {
+            "aircraft": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "id",
+                  "flight"
+                ],
+                "properties": {
+                  "id": {
+                    "$ref": "#/$defs/aircraft_id"
+                  },
+                  "flight": {
+                    "$ref": "#/$defs/flight"
+                  },
+                  "launch": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "required": [
+                        "target_id"
+                      ],
+                      "properties": {
+                        "target_id": {
+                          "$ref": "#/$defs/aircraft_id"
+                        },
+                        "request_id": {
+                          "type": [
+                            "integer",
+                            "null"
+                          ]
+                        }
+                      },
+                      "additionalProperties": false
+                    },
+                    "description": "Atış emirleri; sim ilk hazır füzeyi atar, sonuç sonraki state'te launch_accepted / launch_rejected."
+                  },
+                  "annotations": {
+                    "type": "object",
+                    "description": "Kanal değerleri {anahtar: değer}; kanallar hello_ack'te bildirilir. Sim uygulamaz, kayda yazar."
+                  }
+                },
+                "additionalProperties": false
+              }
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false,
+      "description": "İstemci → sim, her state'e bir tane, aynı tick. İstemcinin bütün uçakları için."
+    },
+    "flight": {
+      "oneOf": [
+        {
+          "type": "object",
+          "required": [
+            "mode",
+            "heading_deg",
+            "altitude_m",
+            "throttle"
+          ],
+          "properties": {
+            "mode": {
+              "const": "target"
+            },
+            "heading_deg": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 360
+            },
+            "altitude_m": {
+              "type": "number",
+              "minimum": 0
+            },
+            "throttle": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1,
+              "description": "0..0.5 normal güç, 0.5..1 art yakıcı."
+            },
+            "g_limit": {
+              "oneOf": [
+                {
+                  "type": "number",
+                  "minimum": 1.5,
+                  "maximum": 9.0
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "additionalProperties": false,
+          "description": "Hedef modu: yön, irtifa, gaz."
+        },
+        {
+          "type": "object",
+          "required": [
+            "mode",
+            "bank_deg",
+            "g",
+            "throttle"
+          ],
+          "properties": {
+            "mode": {
+              "const": "direct"
+            },
+            "bank_deg": {
+              "type": "number",
+              "minimum": -180,
+              "maximum": 180
+            },
+            "g": {
+              "type": "number",
+              "minimum": -4.0,
+              "maximum": 9.0
+            },
+            "throttle": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            }
+          },
+          "additionalProperties": false,
+          "description": "Doğrudan mod: yatış, yük, gaz (f16.xml FBW +9/-4 g)."
+        }
+      ]
+    },
+    "end": {
+      "type": "object",
+      "required": [
+        "kind",
+        "tick",
+        "data"
+      ],
+      "properties": {
+        "kind": {
+          "const": "end"
+        },
+        "tick": {
+          "$ref": "#/$defs/tick"
+        },
+        "data": {
+          "type": "object",
+          "required": [
+            "outcome",
+            "reason"
+          ],
+          "properties": {
+            "outcome": {
+              "type": "object",
+              "required": [
+                "alive"
+              ],
+              "properties": {
+                "alive": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "type": "boolean"
+                  }
+                }
+              }
+            },
+            "reason": {
+              "enum": [
+                "time",
+                "team_down"
+              ]
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false,
+      "description": "Sim → istemci, bir kez, son."
+    }
+  }
+}

@@ -1,0 +1,59 @@
+# Python environments and caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+
+# Node dependencies and build outputs
+node_modules/
+build/
+dist/
+*.egg-info/
+
+# Local secrets
+.env
+.env.*
+!.env.example
+!.env.sample
+
+# Simulation recordings and runtime logs
+logs/
+*.log
+
+# Local backups and generated document history
+*.bak
+*.tmp
+*.swp
+*~
+/docs/mimari/history/
+
+# Operating system files
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Generated C++ executable
+/src/otopilot/main.exe
+
+# Scratch, editor locks, screen recordings, stray executables
+/tmp/
+.~lock.*
+*.mkv
+*.exe
+
+# Düzenleyici ayarları
+.vscode/
+
+# Uçuş kayıtları (yerel deneyler; örnek kayıtlar da dahil)
+recordings/
+
+# Yerel sunum ve not dosyaları (rl_test dalında da izlenmiyor)
+*.pptx
+src/otopilot_agent/SUNUM_OZETI.md
+src/otopilot_agent/sunum yazılacaklar.txt

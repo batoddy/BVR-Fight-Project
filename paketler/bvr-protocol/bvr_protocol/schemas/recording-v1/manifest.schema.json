@@ -1,0 +1,96 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "bvr-protocol/recording-v1/manifest.schema.json",
+  "title": "BVR kayıt spesifikasyonu v1: manifest.json",
+  "description": "Kayıt klasörünün kendini anlatan dosyası. Görüntüleyici neyin kayıtta olduğunu ve nasıl çizileceğini yalnız buradan öğrenir; dosya adlarından ya da sütun adlarından tahmin yürütmez.",
+  "type": "object",
+  "required": ["format", "format_version", "created_at", "snapshots", "events", "coordinates", "columns", "objects",
+               "controllers", "annotations", "files"],
+  "properties": {
+    "format": {"const": "bvr-recording"},
+    "format_version": {"const": "1.0"},
+    "protocol": {"type": ["string", "null"], "description": "Kaydı üreten koşunun mesaj protokolü sürümü; RL gibi süreç içi koşularda null."},
+    "producer": {"type": "object", "description": "Kaydı yazan program.", "properties": {"name": {"type": "string"}, "version": {"type": "string"}}},
+    "created_at": {"type": "string"},
+    "snapshots": {"type": "integer", "minimum": 0},
+    "events": {"type": "integer", "minimum": 0, "description": "events.jsonl satır sayısı."},
+    "coordinates": {
+      "type": "object",
+      "required": ["latitude_reference", "longitude_reference", "altitude_reference"],
+      "properties": {
+        "latitude_reference": {"enum": ["WGS84 geodetic"]},
+        "longitude_reference": {"enum": ["WGS84"]},
+        "altitude_reference": {"enum": ["WGS84 ellipsoid height"]},
+        "note": {"type": "string"}
+      }
+    },
+    "conversions": {"type": "string"},
+    "columns": {
+      "type": "object",
+      "description": "Nesne dosyalarındaki sütunların birimi ve kaynağı.",
+      "additionalProperties": {"type": "object", "properties": {"unit": {"type": "string"}}}
+    },
+    "simulation": {"type": "object"},
+    "scenario": {"type": ["object", "null"]},
+    "live": {"type": ["object", "null"]},
+    "objects": {"type": "array", "items": {"$ref": "#/$defs/object"}},
+    "controllers": {
+      "type": "object",
+      "description": "Uçak id → onu yöneten kontrolcü.",
+      "additionalProperties": {"$ref": "#/$defs/controller"}
+    },
+    "annotations": {
+      "type": "object",
+      "description": "Uçak id → o uçağın kontrolcüsünün kayda yazdığı kanallar.",
+      "additionalProperties": {"$ref": "#/$defs/annotation_file"}
+    },
+    "files": {
+      "type": "object",
+      "required": ["events"],
+      "properties": {"events": {"const": "events.jsonl"}, "console": {"type": "string"}}
+    }
+  },
+  "$defs": {
+    "object": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "kind", "name", "team", "type", "model", "model_hint", "file", "columns"],
+      "properties": {
+        "id": {"type": "string", "description": "Protokoldeki id: uçak 'blue', füze 'blue/missile/0'."},
+        "kind": {"enum": ["aircraft", "missile"]},
+        "name": {"type": "string", "description": "Görünen ad."},
+        "team": {"type": "string"},
+        "type": {"type": "string", "description": "Uçakta hesap profili (F16), füzede sim profili (aim120c5)."},
+        "model": {"type": "string", "description": "Görünen model adı, ör. F-16, AIM-120 AMRAAM."},
+        "model_hint": {"type": "string", "description": "3B model seçimi: f16, aim120; bilinmiyorsa generic."},
+        "carrier": {"type": "string", "description": "Füzede taşıyan uçağın id'si."},
+        "slot": {"type": "integer", "minimum": 0, "description": "Füzede silah slotu."},
+        "ammo": {"type": "integer", "minimum": 0, "description": "Uçakta başlangıçtaki füze sayısı."},
+        "file": {"type": "string", "pattern": "^objects/[^/]+\\.csv$"},
+        "columns": {"type": "array", "items": {"type": "string"}}
+      },
+      "allOf": [
+        {"if": {"properties": {"kind": {"const": "missile"}}}, "then": {"required": ["carrier", "slot"]}}
+      ]
+    },
+    "controller": {
+      "type": "object",
+      "required": ["name", "kind"],
+      "properties": {
+        "name": {"type": "string"},
+        "kind": {"type": "string", "description": "cpp, python, rl, operator ..."},
+        "version": {"type": "string"}
+      }
+    },
+    "annotation_file": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["file", "rows", "channels"],
+      "properties": {
+        "file": {"type": "string", "pattern": "^annotations/[^/]+\\.csv$"},
+        "rows": {"type": "integer", "minimum": 0},
+        "channels": {"type": "array", "items": {"$ref": "channel.schema.json"}}
+      }
+    }
+  }
+}

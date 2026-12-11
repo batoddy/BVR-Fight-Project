@@ -1,0 +1,10 @@
+# 6. aşama, normal düşman (KIRMIZI_PILOT.md): yaklaşır, Rmax'ının %f'sinde atar (f her atışta yeniden), pitbull'a kadar
+# crank, sonra pump (%30 baskı), mavinin füzesine notch/drag, sonra recommit ve yeniden atış. 2-3 füze.
+# Öğretilen: tam angajman.
+start_range_nm: [80, 80]
+fire_time_limit_s: 600
+enemy_missiles: [2, 5]           # kırmızının füze sayısı, bölüm başına bu aralıktan (tam sayı; 3_savunma'dan yumuşak geçiş)
+exam_flights: 24                 # sınav: sabırlı/baskıcı dönüşümlü 12/12 (best_model bu sınavla seçilir)
+success_outcomes: [düşürdü]      # başarı sayılan sonuçlar (sınav, rapor, TensorBoard)
+mix:                             # yakın savunmayı unutmamak için yalnız %5 3_savunma (0/1 füzeli aşamalar temizlendi)
+  3_savunma: 0.05

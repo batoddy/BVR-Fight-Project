@@ -1,0 +1,31 @@
+/* Karar günlüğü (decision-log.js): sol panelin alt bölümü ve isteğe bağlı olarak sahnenin solundaki son kararlar. */
+.objects-content{height:100%;display:flex;flex-direction:column;min-height:0}
+#aircraft-pane{flex:0 1 auto;height:auto;max-height:50%;min-height:0}#aircraft-pane.sized{flex-grow:0;flex-shrink:0;max-height:calc(100% - 128px)}
+#decision-splitter{flex:none;border-top:1px solid var(--line)}
+.decision-log{flex:1 1 0;min-height:0;display:flex;flex-direction:column;padding:2px 0 8px 14px}
+.decision-log header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px;padding-right:14px}
+.decision-log h3{margin:0;font-size:14px;display:flex;align-items:baseline;gap:6px}
+.decision-tabs{display:flex;flex-wrap:wrap;gap:4px}.decision-tabs button{min-height:26px;padding:2px 10px;font-size:12px}
+.decision-tabs button[data-team=blue][aria-pressed=true]{color:var(--blue);border-color:var(--blue)}.decision-tabs button[data-team=red][aria-pressed=true]{color:var(--red);border-color:var(--red)}
+.decision-tools{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:8px 14px 6px 0}.decision-tools button{min-height:28px;padding:2px 6px;font-size:12px}
+.decision-options{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12px}.decision-options label{display:flex;align-items:center;gap:5px;font-size:12px}
+.decision-log .decision-options input{width:14px;height:14px;min-height:0;margin:0}
+.decision-log ol{flex:1 1 0;min-height:0;list-style:none;margin:8px 0 0;padding:0 8px 0 0;display:grid;grid-template-columns:minmax(0,1fr);align-content:start;gap:2px;overflow:auto}
+
+.decision-row{white-space:normal;display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px;align-items:baseline;font-size:12px;line-height:1.35;text-align:left;font-variant-numeric:tabular-nums}
+.decision-row span{display:grid;min-width:0;overflow-wrap:anywhere}.decision-row b{font-weight:600}.decision-row small{font-size:11px;color:var(--muted)}.decision-row time{color:var(--muted)}
+.decision-row.keep b{font-weight:400;color:var(--muted)}
+.decision-row.maneuver small{font-style:italic}
+.decision-row.fire b{color:var(--red)}
+.decision-row.loop small.now{color:var(--text);font-weight:600}
+.decision-row.loop b{color:var(--missile)}
+.decision-log .decision-row{width:100%;min-height:26px;padding:3px 6px;border:1px solid transparent;border-left:4px solid transparent;background:transparent;border-radius:4px}
+.decision-log .decision-row.loop{border-left:4px dashed var(--muted)}
+.decision-log .decision-row.member{margin-left:12px;width:calc(100% - 12px)}
+.decision-log .decision-row:hover,.decision-log .decision-row.current{background:var(--tint)}
+
+.decision-toasts{position:absolute;left:14px;top:92px;z-index:3;width:330px;max-width:calc(100% - 28px);display:grid;gap:3px;pointer-events:none}
+.decision-toasts[hidden]{display:none}
+.decision-toasts>strong{font-size:12px;text-shadow:0 1px 4px var(--bg)}
+.decision-toasts .decision-row{padding:4px 8px;background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--line);border-radius:4px}
+.decision-toasts .decision-row.loop{border-left:4px dashed var(--muted)}

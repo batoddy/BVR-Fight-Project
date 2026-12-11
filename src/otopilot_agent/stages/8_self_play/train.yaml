@@ -1,0 +1,6 @@
+# 8. aşama, self-play: havuz büyüdükçe rakip de güçlenir, erken durdurma kapalı.
+total_timesteps: 300000
+eval_interval_steps: 25000
+early_stop_exams: 999
+ent_coef: 0.008
+fire_entropy_scale: 0.15

@@ -1,0 +1,13 @@
+# 8. aşama, self-play: rastgele geometri, 4v4 eşit füze; %70 kendi önceki modellerine, %30 NormalPilot v2'ye karşı.
+start_range_nm: [40, 90]
+agent_heading_offset_deg: [-60, 60]
+enemy_heading_offset_deg: [-60, 60]
+agent_altitude_ft: [15000, 40000]
+enemy_altitude_ft: [15000, 40000]
+agent_speed_kt: [470, 700]
+enemy_speed_kt: [470, 700]
+fire_time_limit_s: 600
+enemy_missiles: [4, 4]
+exam_flights: 24                 # sınav: sabırlı/baskıcı dönüşümlü 12/12 (best_model bu sınavla seçilir)
+success_outcomes: [düşürdü]
+mix: {}
