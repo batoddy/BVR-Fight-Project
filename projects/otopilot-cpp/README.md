@@ -100,7 +100,7 @@ projects/otopilot-cpp/build/maneuver_test.exe
 
 CMake C++17 ve Windows Winsock kullanır. Çıktı `projects/otopilot-cpp/main.exe` dosyasıdır. Proje içi include yolları köke göredir: `#include "model/world.hpp"` gibi. `.hpp` ve `.cpp` aynı görev klasöründe tutulur.
 
-Kurulum, Python'u önce başlatma ve adres ayarları [çalıştırma kılavuzundadır](../../docs/CALISTIRMA_KILAVUZU.md).
+Kurulum, Python'u önce başlatma ve adres ayarları çalıştırma kılavuzundadır (bu depoda yok: `CALISTIRMA_KILAVUZU.md`).
 
 ## Birim sözleşmesi
 
@@ -130,6 +130,6 @@ Dönüşüm yardımcıları `common/units.hpp` içindedir.
 
 - [Otopilot mimarisi](../../docs/mimari/OTOPILOT_MIMARISI.md): nesne sahipliği, hesap sırası, füze yaşam döngüsü ve model sınırları.
 - [Kullanım örnekleri](KULLANIM.md): aşama, manevra, profil ve kayıt alanı ekleme.
-- [Veri referansı](../../docs/veri_info/SIMULASYON_VERI_REFERANSI.md): JSON/CSV alanları, birimler ve kimlikler.
+- Veri referansı (bu depoda yok: `SIMULASYON_VERI_REFERANSI.md`): JSON/CSV alanları, birimler ve kimlikler.
 
 Uçuş hedefleri `own.command` (`FlightCommand`) içinde setter'larla yazılır. JSON ayrıntıları `io` katmanındadır. Taktik durum her uçağın kendi otopilotunda, ortak ölçüm ve hesaplar `World` içindedir.

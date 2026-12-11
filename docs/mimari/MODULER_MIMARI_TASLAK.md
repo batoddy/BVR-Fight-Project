@@ -519,7 +519,7 @@ adımda geçer. v2'nin tek kalıntısı eski kayıtları çeviren dönüştürü
 | 7a2 | Gözlem sürümleri: `env/observation.py` OBSERVATION_VERSION (bugün `bvr-gozlem-1`, 114 girdi); eğitim `modeller/model_bilgisi.json` yazar (gözlem sürümü, boyu, action_set, eylem adları); `env/observation_versions/` sürüm kaydı; model kontrolcüsü gözlemi, eylem listesini ve tetik maskesini modelin sürümüyle kurar | **yapıldı** (kullanıcı kararı 2026-12-11) |
 | 7b | Simülatör ve görüntüleyici kurulabilir paket (`pyproject`), kökte README | **yapıldı**: düzen `packages/` (bvr-protocol, bvr-sim, bvr-viewer, bvr-pilots, rl-kit) + `projects/` (bvr-rl, otopilot-cpp); bvr-sim ve bvr-rl pyproject; içe aktarma adları aynı (`simulator`, `otopilot_agent`: modeller bu yola bağlı); kayıt kökü `recordings/` ya da `BVR_RECORDINGS`; görüntüleyici uygulama klasörü (pip paketi değil) |
 | 7c | Rehberler ve tek dosyalık örnekler: simülatörü kendi kontrolcünle kullan, kaydını görüntüleyicide aç, RL görevi yaz | **yapıldı**: `docs/rehberler/01-03`, `examples/` (kendi_kontrolcum, tcp_istemci, kendi_kaydim, rl_kit_ornek; dördü de çalıştırılarak doğrulandı) |
-| 7d | Eski belgelerin temizliği (`MESAJ_PROTOKOLU_V2.md`, `mesaj_sablonlari/`) | |
+| 7d | Eski belgelerin temizliği (`MESAJ_PROTOKOLU_V2.md`, `mesaj_sablonlari/`) | **yapıldı**: eski mimari belgelerine "tarihsel" notu, `mesaj_sablonlari/` ve BVRGym örnek betiği kaldırıldı, görüntüleyici belgeleri v1'e göre, kırık bağlantılar düz metin |
 | sonra | İsteğe bağlı: sınav/rapor genelleşmesi, C++ uyum testi, operatör manevra listesinin katalogdan gelmesi. Lisans kontrolünü kullanıcı ayrıca yapar | |
 
 Kapsam dışı (sonraki etaplar): sensörler (radar, RWR; protokolde alanlar hazır), 2v2 ve üstü.

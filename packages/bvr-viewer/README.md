@@ -18,7 +18,7 @@ Tarayıcıda `http://127.0.0.1:8765` adresini aç. Görüntüleyici için Python
 
 **Kayıt aç** menüsünde dizindeki kayıtlar ve bir alt seviyedeki oturum klasörleri listelenir. **Kayıt klasörü değiştir**, Windows'un klasör seçme penceresini açar. Dizin değişikliği açık uçuşu değiştirmez; listeden bir kayıt seçilince yükleme başlar. **Yenile** yeni oturumları listeler. Arama alanı kayıt adlarını filtreler ve listede en son değiştirilmiş kayıtlar üstte görünür.
 
-Her kaydın yanındaki **×**, onay sonrasında o oturumdaki nesne CSV'lerini, `events.jsonl`, `manifest.json` ve `calculations.csv` dosyalarını siler. Başka dosyalar korunur; alt kayıt klasörü tamamen boş kalırsa kaldırılır. Bu, diskten silmedir ve geri alınamaz.
+Her kaydın yanındaki **×**, onay sonrasında o oturumdaki nesne CSV'lerini, `events.jsonl`, `manifest.json`, `objects/` ve `annotations/` dosyalarını siler. Başka dosyalar korunur; alt kayıt klasörü tamamen boş kalırsa kaldırılır. Bu, diskten silmedir ve geri alınamaz.
 
 Seçilen dizinin yolu tarayıcıda hatırlanır; CSV içerikleri tarayıcı deposuna kopyalanmaz. Kayıt açıldığında dosyalar iki saniye sakinleştikten sonra doğrulanarak yüklenir. Kayıt tamamlandıktan sonra açmak en güvenilir kullanımdır; klasör izleme canlı telemetri protokolü değildir.
 
@@ -81,16 +81,15 @@ Sahnede çizilecekler değerlerin yanındaki kutularla seçilir; kutunun yanınd
 
 ## Birimler ve coğrafi referans
 
-Yeni kayıtlar irtifayı ft, hızı kt, C++ hesap mesafelerini NM olarak saklar.
-Görüntüleyici bu dosyaları, eski metre/ft-s kayıtlarını ve BVRGym native
-CSV'lerini birlikte destekler. Okuma sırasında yapılan birim dönüşümü kaynak
-dosyaları değiştirmez.
+Kayıtlar irtifayı ft, hızı kt saklar; kanalların birimi manifest'te bildirilir (ör. NM, km). Görüntüleyici yalnız
+kayıt spesifikasyonu v1'i okur; eski biçimdeki kayıtlar `kayit_donustur.py` ile bir kez çevrilir. Okuma sırasında yapılan
+birim dönüşümü kaynak dosyaları değiştirmez.
 
-Sağ üstteki üçgen simgesi **Uyarılar** listesini açar: kayıtta olmayan ya da okunamayan veriler (ör. `calculations.csv`, `events.jsonl`) madde madde yazılır; sayı rozeti uyarı adedini gösterir. `calculations.csv` okunamasa da kayıt açılır, yalnız otopilot hesapları gösterilmez.
+Sağ üstteki üçgen simgesi **Uyarılar** listesini açar: kayıtta olmayan ya da okunamayan veriler (ör. `annotations/`, `events.jsonl`) madde madde yazılır; sayı rozeti uyarı adedini gösterir. Kontrolcü kanalları okunamasa da kayıt açılır, yalnız onlar gösterilmez.
 
 Varsayılan gösterim hız için m/s, irtifa için ft, mesafe için NM'dir. Dişli simgesindeki ayarlarda hız `m/s`, `km/s`, `km/sa`, `kt`, `Mach`; irtifa `ft/m`; mesafe `NM/km` olarak seçilir. Birim seçimi kaynak dosyaları veya dünya koordinatlarını değiştirmez.
 
-İrtifa referansı manifestten okunur. WGS84 elipsoid yüksekliği MSL gibi etiketlenmez; jeoit dönüşümü uygulanmaz. Zemin 0 m çizim referansıdır, arazi modeli değildir. Ayrıntılı koordinat ve kayıt sözleşmesi [veri referansındadır](../../docs/veri_info/SIMULASYON_VERI_REFERANSI.md).
+İrtifa referansı manifestten okunur. WGS84 elipsoid yüksekliği MSL gibi etiketlenmez; jeoit dönüşümü uygulanmaz. Zemin 0 m çizim referansıdır, arazi modeli değildir. Ayrıntılı koordinat ve kayıt sözleşmesi veri referansındadır (bu depoda yok: `SIMULASYON_VERI_REFERANSI.md`).
 
 ## Harita
 

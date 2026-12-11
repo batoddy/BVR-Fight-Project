@@ -1,5 +1,7 @@
 # Simülasyon yenileme planı
 
+> **Tarihsel belge.** Modüler mimari öncesini anlatır; güncel tasarım [MODULER_MIMARI_TASLAK.md](MODULER_MIMARI_TASLAK.md), güncel sözleşme [bvr-protocol](../../packages/bvr-protocol/README.md) (protokol v3, kayıt spesifikasyonu v1).
+
 Durum (2026-11-12): **Faz 0 tamam** (`docs/veri_info/FUZE_VERI_TABLOSU.md`). **Faz 1 tamam:** `packages/bvr-sim/simulator/` iskeleti + NASA AML uçuş kontrolü (`packages/bvr-sim/simulator/flight_control/TASARIM.md`); C++ ile uçtan uca çalışıyor. **Faz 2–3 (füze):** altyapı ve fizik tamam. Güdüm, arayıcı ve tapa fonksiyonlarını kullanıcı yazacak (`packages/bvr-sim/simulator/weapons/TASARIM.md`).
 
 Bu plan BVRGym bağımlılığını kaldırıp kendi simülasyon katmanımızı kurmayı anlatır. JSBSim uçağı uçurmaya devam eder. Füze, sensör, isabet ve uçuş kontrolü bizim kodumuz olur. Her parçanın verisi ve formülü nereden geldiği yazılı biçimde gelir.

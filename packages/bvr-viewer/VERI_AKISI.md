@@ -40,7 +40,7 @@ Zaman ve ilk konum zorunludur. Sonlu olmayan değer, geriye giden zaman, geçers
 
 `assemble()`, bütün örnekleri ortak zamana göre sıralar ve WGS84 ECEF'ten yerel doğu/kuzey koordinatları üretir. Referans ilk uygun uçak örneğidir. 3D sahne `x=doğu`, `y=irtifa`, `z=-kuzey` kullanır. İrtifa kayıttaki referansta korunur; yerel ECEF up bileşeniyle değiştirilmez.
 
-Ölçülen TAS ve Mach önceliklidir. TAS yoksa `telemetry.py` son yaklaşık bir saniyedeki ECEF hareketinden konum hızı türetir. Mach yoksa mevcut hız ve standart atmosfer sıcaklığından tahmin üretir. Kaynak, birim ve referans ayrıntıları [ortak veri sözleşmesindedir](../../docs/veri_info/SIMULASYON_VERI_REFERANSI.md).
+Ölçülen TAS ve Mach önceliklidir. TAS yoksa `telemetry.py` son yaklaşık bir saniyedeki ECEF hareketinden konum hızı türetir. Mach yoksa mevcut hız ve standart atmosfer sıcaklığından tahmin üretir. Kaynak, birim ve referans ayrıntıları ortak veri sözleşmesindedir (bu depoda yok: `SIMULASYON_VERI_REFERANSI.md`).
 
 ## Sahiplik, olay ve hesap bağlama
 
@@ -48,7 +48,7 @@ Zaman ve ilk konum zorunludur. Sonlu olmayan değer, geriye giden zaman, geçers
 
 `events.jsonl`, olayları zaman ve sıra numarasına göre sıralar; ilk 5000 olay tutulur. `missile_hit`/`missile_lost`, ajan ve slot üzerinden envantere bağlanır. Kayıt aralığının bitişi sonuç yerine kullanılmaz.
 
-`calculations.csv`, uçak anahtarı ve tam eşit ölçüm zamanı ile örneğe bağlanır. Hedef kimliği görüntüleyici nesne kimliğine çözülür. Eşleşmeyen satır gösterilmez ve uyarılır. Bir hesabı arayüzün kendi geometrisiyle yeniden üretmek veya en yakın zamana başlamak yerine kaydedilmiş değer korunur.
+Kontrolcü kanalları (`annotations/<uçak>.csv`, türleri manifest'te), uçak anahtarı ve tam eşit ölçüm zamanı ile örneğe bağlanır. Hedef kimliği görüntüleyici nesne kimliğine çözülür. Eşleşmeyen satır gösterilmez ve uyarılır. Bir hesabı arayüzün kendi geometrisiyle yeniden üretmek veya en yakın zamana başlamak yerine kaydedilmiş değer korunur.
 
 Yeni `_nm`/`_kt` hesap alanları korunur; çizim katmanları için metre/m-s
 karşılıkları okuma sırasında eklenir. Eski `_m`/`_mps` hesap dosyaları da okunur.

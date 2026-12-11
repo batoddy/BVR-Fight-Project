@@ -1,7 +1,6 @@
 # Simülatör (yeni sim)
 
 BVRGym'den bağımsız Python simülasyonu. Plan ve gerekçeler: [docs/mimari/SIMULASYON_YENILEME_PLANI.md](../../../docs/mimari/SIMULASYON_YENILEME_PLANI.md).
-Eski `src/sim/` BVRGym'le çalışmaya devam eder; kıyas için korunur.
 
 **Kurallar**
 - Her sayı kaynaklıdır (plan §5). Kaynak yoksa uydurulmaz, raporlanır. Kaynak satırın yanına yorum olarak yazılır.

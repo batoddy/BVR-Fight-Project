@@ -1,5 +1,7 @@
 # Sim ↔ C++ mesaj protokolü v2 (taslak, tartışma için)
 
+> **Tarihsel belge.** Modüler mimari öncesini anlatır; güncel tasarım [MODULER_MIMARI_TASLAK.md](MODULER_MIMARI_TASLAK.md), güncel sözleşme [bvr-protocol](../../packages/bvr-protocol/README.md) (protokol v3, kayıt spesifikasyonu v1).
+
 Durum: **uygulandı** (2026-11-12): Python sim (`packages/bvr-sim/simulator/`), C++ io (`projects/otopilot-cpp/io/`), görüntüleyici. Uçtan uca doğrulandı. Örnek mesajlar: `docs/mimari/mesaj_sablonlari/tcp/`.
 
 ## Kullanıcı kararları (2026-11-12)

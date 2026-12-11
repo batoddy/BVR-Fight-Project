@@ -1,5 +1,7 @@
 # C++ otopilot mimarisi
 
+> **Tarihsel belge.** Modüler mimari öncesini anlatır; güncel tasarım [MODULER_MIMARI_TASLAK.md](MODULER_MIMARI_TASLAK.md), güncel sözleşme [bvr-protocol](../../packages/bvr-protocol/README.md) (protokol v3, kayıt spesifikasyonu v1).
+
 C++ uygulaması ölçümden komuta giden dış kontrol adımını yürütür. Fizik modelini ilerletmez; yön, irtifa, gaz ve g sınırı hedefleri ile tek adımlık atış emirleri üretir. İki uçağın kararları ayrı otopilot nesnelerinde yaşar, ama aynı `World` verisini kullanır.
 
 Kod kuralları (katmanlar, isimlendirme, birimler, "değer yok" durumu): [KOD_STANDARTLARI.md](../../projects/otopilot-cpp/KOD_STANDARTLARI.md). Pratik örnekler: [KULLANIM.md](../../projects/otopilot-cpp/KULLANIM.md).
@@ -147,7 +149,7 @@ Manevra yaşam döngüsü: her otopilotun `Maneuvers` nesnesi son uçurulan mane
 
 `Otopilot` bir durum makinesidir; fighter ve hostile aynı sınıfı kendi görev konseptiyle (`Mission`: hedef, risk, L&L) kullanır. Her step önce kesintiler çalışır (ABORT; ardından bana gelen güdümlü füze → karşı atış, TRADE ya da DEFEND), sonra o fazın `step_*` fonksiyonu manevrasını `maneuvers_.fly` ile uçar ve `decide::` kararına göre geçiş yapar. Geçiş yalnız `go_to` ile yapılır. Kesinti geçişinde yeni faz aynı step uçulur; fazın kendi geçişinde sonraki step. Taahhüt bitince (savunma, destek, kovalama) anlık `reassess` yeni fazı seçer. Geçiş koşulları `control/conditions.hpp`, karar kuralları ve eşikleri `control/decisions.cpp` içindedir.
 
-Fazlar: Commit, Shot (atış emri), Support, Trade, Defend, Out, Cold, Recommit, Chase, Abort. Kurallar, metrikler (TRADE süreleri, kaçış payı) ve geçiş şeması [KARAR_TASARIMI.md](../../projects/otopilot-cpp/control/legacy/KARAR_TASARIMI.md)'de; şemalı hali [KARAR_AKISI.html](../KARAR_AKISI.html).
+Fazlar: Commit, Shot (atış emri), Support, Trade, Defend, Out, Cold, Recommit, Chase, Abort. Kurallar, metrikler (TRADE süreleri, kaçış payı) ve geçiş şeması [KARAR_TASARIMI.md](../../projects/otopilot-cpp/control/legacy/KARAR_TASARIMI.md)'de; şemalı hali KARAR_AKISI.html (bu depoda yok: `KARAR_AKISI.html`).
 
 Destek kuralı: pitbull olmamış füze, atan uçak hedefi radar gimbal'ı içinde tuttukça güdümlüdür (`MissileTargetInfo::is_guided`, bir kez kopunca dönmez). Güdümünü kaybetmiş füze tehdit sayılmaz. BVRGym'de bu kural yoktur; C++ kararları kural varmış gibi verir.
 
@@ -166,7 +168,7 @@ Aynı komutla alınan son uçuşun akışı (`recordings/show_wez`; bu kayıt WE
 Bu eski kayıtta fighter'ın atış kuralı yalnız "düşman WEZ'imde" idi; mevcut durum makinesini temsil etmez.
 
 Bilinmesi gerekenler:
-- BVRGym füzesi 6 km'de burun buruna, manevra yapmayan hedefi yalnız ~12 NM'ye kadar vurur; daha uzakta tırmanıp dalma (loft) sonrası 0.3–1.9 km ile ıskalar. Dönen hedefi daha yakından da ıskalayabilir. WEZ'in dış sınırı (Rmax) "erişim" sınırıdır, isabet menzili değil ([wez_grafikler/wez_sonuc.txt](../../projects/otopilot-cpp/calculations/wez_grafikler/wez_sonuc.txt)); WEZ'e girer girmez atmak isabet getirmez.
+- BVRGym füzesi 6 km'de burun buruna, manevra yapmayan hedefi yalnız ~12 NM'ye kadar vurur; daha uzakta tırmanıp dalma (loft) sonrası 0.3–1.9 km ile ıskalar. Dönen hedefi daha yakından da ıskalayabilir. WEZ'in dış sınırı (Rmax) "erişim" sınırıdır, isabet menzili değil (wez_grafikler/wez_sonuc.txt (bu depoda yok: `wez_sonuc.txt`)); WEZ'e girer girmez atmak isabet getirmez.
 - Gelen füzeye karşı "kalan süre" (mesafe / kapanma) füze yavaşladıkça ve biz döndükçe zıpladığı için savunma tipi seçiminde kullanılmaz. Yerine kaçış payı (`missile_geometry::escape_margin_nm`, `picture.threat_escape_margin_nm`) kullanılır; kalan süre yalnız TRADE kıyaslarında ve notch anında.
 
 ## Füze slotları ve atış yaşam döngüsü
@@ -189,7 +191,7 @@ Bilinmesi gerekenler:
 ## Hesapların sınırları
 
 - **Geometri:** Ortalama Dünya yarıçaplı yerel düz dünya yaklaşımı kullanılır.
-- **WEZ:** Uçak profilindeki ana silahtan hesaplanır (füze slotlarına bakılmaz). İç sınır füzenin en kısa menzilidir. Dış sınır Rmax, BVRGym taramasından çıkmış bir uyumdur ve düşmanın bana doğru hız bileşeniyle uzar ([wez_grafikler/wez_sonuc.txt](../../projects/otopilot-cpp/calculations/wez_grafikler/wez_sonuc.txt)):
+- **WEZ:** Uçak profilindeki ana silahtan hesaplanır (füze slotlarına bakılmaz). İç sınır füzenin en kısa menzilidir. Dış sınır Rmax, BVRGym taramasından çıkmış bir uyumdur ve düşmanın bana doğru hız bileşeniyle uzar (wez_grafikler/wez_sonuc.txt (bu depoda yok: `wez_sonuc.txt`)):
 
 ```text
 Rmax = füzenin kendi yolu + düşmanın füze uçarken bana doğru aldığı yol
@@ -203,4 +205,4 @@ Rmax = füzenin kendi yolu + düşmanın füze uçarken bana doğru aldığı yo
 - **DR:** `engagement::dr_nm(own, enemy)` = R_cold + notch beklemesi boyunca düşmanın yaklaşması + out payı. Süre `dr_notch_time_s` (varsayılan 15 s), pay mevcut `out_offset_nm` (0,5 NM). Hız, düşmanın anlık LOS yaklaşma bileşenidir; gelecekteki dönüşü öngörülmez. `Picture::dr_nm` ve hesap kaydındaki `dr_nm` alanına yazılır. Ayrıntı: [engagement.cpp](../../projects/otopilot-cpp/calculations/engagement.cpp) `dr_nm`.
 - **DOR:** DR + anlık `enemy_closure_kt` ile 180° In dönüşünde yaklaşma + `out_offset_nm` (0,5 NM). In süresi mevcut TAS ve `out_g` ile hesaplanır. İlk Out süresi eklenmez; ileri simülasyon veya sayısal mesafe araması yapılmaz. MAR hesabı ve state geçişleri aynı kalır.
 - **Havadaki düşman füzesi:** `picture.threat` bana gelen en yakın füzeyi verir, ama taktikler onu kullanmaz; karar yalnız MAR'a dayanır. MAR "füze henüz atılmadı" varsayımıyla hesaplandığı için önceden atılmış bir füzeye karşı yeterli değildir. Kaçış payı (`escape_margin_nm`) bunun için planlandı.
-- **Profiller:** Profil seçimi Python fiziğini değiştirmez. Birim ve koordinat ayrıntıları [veri referansındadır](../veri_info/SIMULASYON_VERI_REFERANSI.md).
+- **Profiller:** Profil seçimi Python fiziğini değiştirmez. Birim ve koordinat ayrıntıları veri referansındadır (bu depoda yok: `SIMULASYON_VERI_REFERANSI.md`).

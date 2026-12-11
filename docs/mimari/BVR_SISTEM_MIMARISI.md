@@ -1,5 +1,7 @@
 # BVR angajman sisteminin mimarisi
 
+> **Tarihsel belge.** Modüler mimari öncesini anlatır; güncel tasarım [MODULER_MIMARI_TASLAK.md](MODULER_MIMARI_TASLAK.md), güncel sözleşme [bvr-protocol](../../packages/bvr-protocol/README.md) (protokol v3, kayıt spesifikasyonu v1).
+
 Sistem, fizik durumu üretme, taktik karar verme ve kayıt inceleme görevlerini ayrı bileşenlerde yürütür. Python (`packages/bvr-sim/simulator`) JSBSim nesnelerinin sahibidir. C++ ölçümlerden karar ve uçuş hedefi üretir. Görüntüleyici kayıt dosyalarını okuyarak aynı karşılaşmayı ortak bir zaman çizelgesinde gösterir.
 
 ## Süreçler ve bağlantılar
@@ -89,7 +91,7 @@ Radar/WEZ ve hedefe göre değerler C++ hesaplarından gelir. Sahnedeki katmanla
 
 ## Kimlikler, birimler ve referanslar
 
-Kimlik, görünen ad, takım ve fizik modeli farklı kavramlardır. `blue`/`red` mevcut C++ rolleridir; YAML'daki `type` hesap profilini seçer. Sayısal sözleşmeler ve koordinat ayrıntıları [veri referansında](../veri_info/SIMULASYON_VERI_REFERANSI.md) tanımlanır.
+Kimlik, görünen ad, takım ve fizik modeli farklı kavramlardır. `blue`/`red` mevcut C++ rolleridir; YAML'daki `type` hesap profilini seçer. Sayısal sözleşmeler ve koordinat ayrıntıları veri referansında (bu depoda yok: `SIMULASYON_VERI_REFERANSI.md`) tanımlanır.
 
 Ölçüm, hesap ve komut ayrı tutulur. Örneğin TAS ölçümdür, WEZ hesaplanır, throttle ise istenen gaz komutudur. Görüntüleyici eksik TAS için konumdan hız tahmini üretebilir; bunu ölçülmüş hava hızı olarak sunmaz.
 

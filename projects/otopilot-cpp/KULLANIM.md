@@ -1,6 +1,6 @@
 # Otopilot geliştirme rehberi
 
-İki uçak da aynı durum makinesini, [otopilot.cpp](control/legacy/otopilot_legacy.cpp)'deki `Otopilot` sınıfını kendi görev konseptiyle (`Mission`, [sim.hpp](control/sim.hpp)) kullanır. Her durumun ne yapacağını [decisions.cpp](control/legacy/decisions_legacy.cpp)'deki karar fonksiyonları seçer; kurallar [KARAR_TASARIMI.md](control/KARAR_TASARIMI.md)'de. Kod kuralları için: [KOD_STANDARTLARI.md](KOD_STANDARTLARI.md).
+İki uçak da aynı durum makinesini, [otopilot.cpp](control/legacy/otopilot_legacy.cpp)'deki `Otopilot` sınıfını kendi görev konseptiyle (`Mission`, [sim.hpp](control/sim.hpp)) kullanır. Her durumun ne yapacağını [decisions.cpp](control/legacy/decisions_legacy.cpp)'deki karar fonksiyonları seçer; kurallar KARAR_TASARIMI.md (bu depoda yok: `KARAR_TASARIMI.md`)'de. Kod kuralları için: [KOD_STANDARTLARI.md](KOD_STANDARTLARI.md).
 
 Bir step'te sıra şöyledir (`Sim::step`):
 
@@ -230,7 +230,7 @@ Uçak profilindeki `main_weapon` WEZ, NEZ, F-pole ve karşı tarafın R_cold/MAR
 1. Alanı `Picture`'a ya da `Weapons`'a ekle ve `World::update()` içinde doldur.
 2. `io/calculation_writer.cpp` içindeki `to_json()` çıktısına birimi adında olan bir anahtar ekle. `optional` değer için tel biçimine karar ver (şu an `value_or(0)`).
 3. Aynı oturum boyunca aynı hesap alan kümesini gönder; `Recorder` değişen kolonları reddeder.
-4. Alanı [veri referansında](../../docs/veri_info/SIMULASYON_VERI_REFERANSI.md) tanımla.
+4. Alanı veri referansında (bu depoda yok: `SIMULASYON_VERI_REFERANSI.md`) tanımla.
 5. Görüntüleyicide göstermek istiyorsan `packages/bvr-viewer/web/app.js` panelini ya da sahne katmanını ayrıca düzenle.
 
 ## Derleme, test ve gözlem
