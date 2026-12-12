@@ -2,7 +2,7 @@
 
 Neyin kayıtta olduğu yalnız manifest.json'dan öğrenilir: nesnelerin türü, takımı, modeli ve sahibi manifest'in objects
 listesinde, kontrolcü kanalları ve türleri annotations alanında. Dosya ya da sütun adından tahmin yürütülmez.
-Eski biçimdeki kayıtlar (schema_version 3/4) açılmaz; kayit_donustur.py ile bir kez v1'e çevrilir.
+Eski biçimdeki kayıtlar (schema_version 3/4) açılırken kayit_donustur.py ile geçici klasörde v1'e çevrilip okunur.
 """
 import csv
 import hashlib
@@ -10,11 +10,13 @@ import json
 import math
 import os   # alt klasör: os.path.commonpath
 from pathlib import Path
+import tempfile   # eski kayıt: geçici çeviri klasörü
 import threading
 import time
 import uuid
 
 from bvr_protocol import recording as spec
+from kayit_donustur import OLD_CALCULATIONS, convert_recording   # eski kayıt
 from telemetry import estimate_motion, add_velocity_vectors
 from operator_control.live_link import LIVE_POLL_S, LiveTail, new_rows, safe_horizon, send_control   # operatör kontrolü
 
@@ -24,12 +26,11 @@ class EmptyRecording(ValueError):
 
 
 class OldRecording(ValueError):
-    """Kayıt eski biçimde; dönüştürülmeden açılmaz."""
+    """Kayıt eski biçimde; read_recording onu v1'e çevirip okur."""
 
 
 EVENT_LIMIT = 5000
-OLD_FORMAT_MESSAGE = ('Bu kayıt eski biçimde (kayıt spesifikasyonu v1 öncesi). Çevirmek için: '
-                      'python packages/bvr-viewer/kayit_donustur.py <kayıt> <hedef klasör>')
+OLD_FORMAT_MESSAGE = 'Bu kayıt eski biçimde (kayıt spesifikasyonu v1 öncesi)'
 
 
 def object_files(directory):
@@ -374,6 +375,27 @@ def declared_channels(manifest):
 
 
 def read_recording(directory):
+    """Kaydı okur; eski biçimdeyse önce v1'e çevirir."""
+    try:
+        result = read_v1_recording(directory)
+    except OldRecording:
+        result = read_old_recording(directory)
+    return result
+
+
+def read_old_recording(directory):
+    """Eski kayıt sistemin geçici klasöründe v1'e çevrilip okunur; kaynak klasöre hiçbir şey yazılmaz."""
+    with tempfile.TemporaryDirectory(prefix='bvr-eski-kayit-') as temporary:
+        converted = Path(temporary) / 'kayit'
+        try:
+            convert_recording(Path(directory), converted)
+        except (AttributeError, KeyError, TypeError, ValueError) as exc:   # eksik ya da bozuk eski manifest
+            raise ValueError(f'{OLD_FORMAT_MESSAGE} ve çevrilemedi: {type(exc).__name__}: {exc}') from exc
+        result = read_v1_recording(converted)
+    return result
+
+
+def read_v1_recording(directory):
     directory = Path(directory)
     manifest, warnings = read_manifest(directory)
     infos = [object_info(entry) for entry in manifest.get('objects', [])]
@@ -523,7 +545,7 @@ class RecordingStore:
         except EmptyRecording:
             with self.lock:
                 self.phase, self.error = 'waiting', None
-        except (OSError, ValueError, csv.Error) as exc:   # OldRecording da burada: mesajı dönüştürücüyü söyler
+        except (OSError, ValueError, csv.Error) as exc:   # çevrilemeyen eski kayıt da burada
             with self.lock:
                 self.phase, self.error = 'error', str(exc)
 
@@ -550,7 +572,7 @@ class RecordingStore:
         for directory in sorted(directories):
             try:
                 files = recording_files(directory)
-                count = len(object_files(directory))
+                count = len(object_files(directory) or [p for p in legacy_files(directory) if p.name != OLD_CALCULATIONS])   # eski kayıt: nesneler üst düzeyde
                 if is_flight_directory(directory):   # alt klasör: degerlendirme.csv gibi uçuş dışı CSV klasörü uçuş yapmaz
                     key = hashlib.sha256(str(directory).encode()).hexdigest()[:24]
                     modified = max(p.stat().st_mtime for p in files)
@@ -754,7 +776,7 @@ FOLDER_SCAN_DEPTH = 5   # kökün çocuğundan en fazla bu kadar seviye aşağı
 
 def is_flight_directory(directory):
     """Uçuş klasörü: manifest.json ve nesne dosyası var (v1: objects/*.csv; eski biçim: üst düzey *.csv, açılınca
-    dönüştürme mesajı verilir). Eğitim koşusu klasörlerindeki degerlendirme.csv gibi tablolar klasörü uçuş yapmaz."""
+    v1'e çevrilir). Eğitim koşusu klasörlerindeki degerlendirme.csv gibi tablolar klasörü uçuş yapmaz."""
     has_objects = bool(object_files(directory)) or bool(legacy_files(directory))
     is_flight = (has_objects and (directory / spec.MANIFEST_FILE).is_file())
     return is_flight

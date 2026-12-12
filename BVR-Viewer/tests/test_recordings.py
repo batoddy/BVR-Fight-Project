@@ -14,10 +14,10 @@ from urllib.error import HTTPError
 from urllib.request import Request, urlopen
 
 VIEWER_DIRECTORY = Path(__file__).resolve().parents[1]
-WORKSPACE = VIEWER_DIRECTORY.parents[1]   # depo kökü
+WORKSPACE = VIEWER_DIRECTORY.parent   # depo kökü
 sys.path.insert(0, str(VIEWER_DIRECTORY))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from recordings import OldRecording, RecordingStore, read_recording
+from recordings import RecordingStore, read_recording
 from server import make_server
 from operator_control.live_link import LiveTail
 from v1_ornek import aircraft, missile, write_recording
@@ -151,17 +151,34 @@ class RecordingChecks(unittest.TestCase):
         self.assertEqual(last['agent_value'], 0.25)
         self.assertNotIn('radar', first)
 
-    def test_old_format_is_refused_with_conversion_message(self):
+    def write_old(self, manifest):
         old = self.directory / 'eski'
         old.mkdir()
-        (old / 'manifest.json').write_text(json.dumps(dict(schema_version=4)), encoding='utf-8')
-        (old / 'F-16 (KZL--blue) [Blue].csv').write_text('time_s,lon_deg,lat_deg,alt_ft\n0,18,59,1000\n', encoding='utf-8')
-        with self.assertRaisesRegex(OldRecording, 'kayit_donustur'):
-            read_recording(old)
+        (old / 'manifest.json').write_text(json.dumps(manifest), encoding='utf-8')
+        (old / 'F-16 (KZL--blue) [Blue].csv').write_text(
+            'time_s,lon_deg,lat_deg,alt_ft\n0,18,59,1000\n1,18.1,59,1000\n', encoding='utf-8')
+        (old / 'calculations.csv').write_text('time_s,id,state,nez_nm\n0,blue,COMMIT,10\n', encoding='utf-8')
+        return old
+
+    def test_old_format_opens_without_touching_the_source(self):
+        old = self.write_old(dict(schema_version=4, coordinates={}))
+        before = {path.name: path.read_bytes() for path in old.iterdir()}
         store = RecordingStore(old, settle_seconds=0)
         store.refresh()
+        self.assertEqual(store.phase, 'ready', store.error)
+        packet = store.packet()
+        self.assertEqual([row['sim_time_s'] for row in packet['samples']], [0.0, 1.0])
+        self.assertEqual(packet['samples'][0]['calc']['state'], 'COMMIT')
+        self.assertEqual(packet['samples'][0]['calc']['nez_nm'], 10.0)
+        self.assertEqual(packet['recording_name'], 'eski')
+        self.assertEqual(store.catalog()[0]['files'], 1)
+        self.assertEqual({path.name: path.read_bytes() for path in old.iterdir()}, before)
+
+    def test_broken_old_format_reports_an_error(self):
+        store = RecordingStore(self.write_old(dict(schema_version=4)), settle_seconds=0)   # coordinates yok
+        store.refresh()
         self.assertEqual(store.phase, 'error')
-        self.assertIn('kayit_donustur', store.error)
+        self.assertIn('çevrilemedi', store.error)
 
     # ---- dönüştürücü ve uçtan uca ----
 

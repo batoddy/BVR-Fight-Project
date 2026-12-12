@@ -1,6 +1,6 @@
 """Eski kayıtları (simülatörün schema_version 3/4 biçimi) kayıt spesifikasyonu v1'e çevirir. Kaynak klasöre dokunmaz.
 
-  python packages/bvr-viewer/kayit_donustur.py <eski kayıt ya da kayıt kökü> <hedef kök>
+  python BVR-Viewer/kayit_donustur.py <eski kayıt ya da kayıt kökü> <hedef kök>
 
 Kaynak bir kayıt klasörüyse tek kayıt, değilse altındaki bütün kayıtlar (klasör yapısı korunarak) çevrilir.
 Eski biçim:  "<model> (<ad>--<uçak>[--<slot>]) [<Takım>].csv" nesne dosyaları, calculations.csv (bütün uçaklar tek dosyada)

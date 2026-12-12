@@ -11,7 +11,7 @@ def main():
     if hasattr(sys.stdout, 'reconfigure'):
         sys.stdout.reconfigure(encoding='utf-8')
     parser = argparse.ArgumentParser(description='BVR kayıt görüntüleyici')
-    workspace = Path(__file__).resolve().parents[2]   # depo kökü (recordings/)
+    workspace = Path(__file__).resolve().parents[1]   # depo kökü (recordings/)
     parser.add_argument('--recording', type=Path, default=workspace / 'recordings',
                         help='Kayıt klasörü ya da kayıt kökü; oluşacak kayıtlar da otomatik açılır')
     parser.add_argument('--port', type=int, default=8765, help='Tarayıcı arayüzü portu')

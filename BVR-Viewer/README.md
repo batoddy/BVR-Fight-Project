@@ -1,22 +1,24 @@
 # BVR uçuş kayıt görüntüleyicisi
 
-Görüntüleyici, kayıt spesifikasyonu v1'e ([packages/bvr-protocol/KAYIT_SPESIFIKASYONU_V1.md](../bvr-protocol/KAYIT_SPESIFIKASYONU_V1.md)) uyan uçuş kayıtlarını ortak zaman üzerinde 2D/3D oynatır. Neyi göstereceğini kaydın manifest'inden öğrenir; eski kayıtlar `kayit_donustur.py` ile bir kez çevrilir. Uçuş simülasyonundan bağımsızdır. Oynatma kayıt verisini okur; kayıt menüsündeki silme işlemi seçilen oturumun dosyalarını diskten kaldırır.
+Değiştirme ve yapılandırma: [GELISTIRME.md](GELISTIRME.md)
+
+Görüntüleyici, kayıt spesifikasyonu v1'e ([packages/bvr-protocol/KAYIT_SPESIFIKASYONU_V1.md](../packages/bvr-protocol/KAYIT_SPESIFIKASYONU_V1.md)) uyan uçuş kayıtlarını ortak zaman üzerinde 2D/3D oynatır. Neyi göstereceğini kaydın manifest'inden öğrenir; eski kayıtlar açılırken arka planda çevrilir (kaynak dosyalar değişmez). Uçuş simülasyonundan bağımsızdır. Oynatma kayıt verisini okur; kayıt menüsündeki silme işlemi seçilen oturumun dosyalarını diskten kaldırır.
 
 ## Başlat
 
 Proje kökünden:
 
 ```powershell
-python .\packages\bvr-viewer\viewer.py --recording .\recordings
+.venv\Scripts\python.exe .\BVR-Viewer\viewer.py --recording .\recordings
 ```
 
-Tarayıcıda `http://127.0.0.1:8765` adresini aç. Görüntüleyici için Python standart kütüphanesi yeterlidir. Three.js modülleri lisanslarıyla birlikte yerel `web/vendor` klasöründe bulunur; normal oynatma CDN gerektirmez.
+Tarayıcıda `http://127.0.0.1:8765` adresini aç. Görüntüleyici Python standart kütüphanesine ek olarak kayıt sözleşmesi paketini (`bvr_protocol`) kullanır; `packages/bvr-protocol` kurulu olmalıdır (`pip install -e packages/bvr-protocol`). Depo kökündeki [README](../README.md#kurulum-windows-python-311) kurulum adımı bunu zaten yapar. Three.js modülleri lisanslarıyla birlikte yerel `web/vendor` klasöründe bulunur; normal oynatma CDN gerektirmez.
 
 `--recording`, doğrudan bir oturum klasörü veya kütüphane dizini olabilir. Parametre verilmezse proje `recordings/` dizini açılır. Başka port için `--port 8766` kullanılabilir. Ctrl+C görüntüleyiciyi kapatır; ayrı çalışan simülasyona komut göndermez.
 
 ## Kayıt kütüphanesi
 
-**Kayıt aç** menüsünde dizindeki kayıtlar ve bir alt seviyedeki oturum klasörleri listelenir. **Kayıt klasörü değiştir**, Windows'un klasör seçme penceresini açar. Dizin değişikliği açık uçuşu değiştirmez; listeden bir kayıt seçilince yükleme başlar. **Yenile** yeni oturumları listeler. Arama alanı kayıt adlarını filtreler ve listede en son değiştirilmiş kayıtlar üstte görünür.
+**Kayıt aç** menüsünde dizindeki kayıtlar listelenir; uçuş içeren alt klasörler klasör satırı olarak görünür, basınca içine girilir, **↑ üst klasör** bir üste çıkar. **Kayıt klasörü değiştir**, Windows'un klasör seçme penceresini açar. Dizin değişikliği açık uçuşu değiştirmez; listeden bir kayıt seçilince yükleme başlar. **Yenile** yeni oturumları listeler. Arama alanı kayıt adlarını filtreler ve listede en son değiştirilmiş kayıtlar üstte görünür.
 
 Her kaydın yanındaki **×**, onay sonrasında o oturumdaki nesne CSV'lerini, `events.jsonl`, `manifest.json`, `objects/` ve `annotations/` dosyalarını siler. Başka dosyalar korunur; alt kayıt klasörü tamamen boş kalırsa kaldırılır. Bu, diskten silmedir ve geri alınamaz.
 
@@ -44,7 +46,7 @@ Kısayolların listesi **Ayarlar** menüsündedir. Kısayollar metin alanı düz
 
 Sol panelde uçaklar takım ve adla filtrelenir. Göz düğmesi uçağı ve bağlı mühimmatını gizler. Envanterde uçaktaki, havadaki ve kaydı biten mühimmat ayrı görünür; uçuş ölçümü olmayan slot sahnede hayali bir füze oluşturmaz.
 
-Füze etiketleri iki satırda ad, hız ve irtifayı gösterir; uzun adlar kısaltılır. Füze seçilince atıştan beri geçen süre ve gidilen yol da açılır. Yeşil **PB** rozeti, otopilotun kaydettiği pitbull durumunu gösterir. Bu bilgi yeni `calculations.csv` kayıtlarındaki `pitbull_missile_slots` alanından okunur; alanı içermeyen eski kayıtlarda rozet gösterilmez. Otopilot füzenin hedefine yetişmesine kalan süreyi hesapladıysa etikette **varış** satırı da görünür (`missile_catch_times_s` alanı); hesap yoksa satır çıkmaz.
+Füze etiketleri iki satırda ad, hız ve irtifayı gösterir; uzun adlar kısaltılır. Füze seçilince atıştan beri geçen süre ve gidilen yol da açılır. Yeşil **PB** rozeti, otopilotun kaydettiği pitbull durumunu gösterir. Bu bilgi füze kaydındaki `is_pitbull` sütunundan, o sütun yoksa (eski kayıt) otopilotun `pitbull_missile_slots` kanalından okunur; ikisi de yoksa rozet gösterilmez. Otopilot füzenin hedefine yetişmesine kalan süreyi hesapladıysa etikette **varış** satırı da görünür (`missile_catch_times_s` kanalı); hesap yoksa satır çıkmaz.
 
 **Görünüm → Nesne ölçeği** `1×`, `3×`, `25×`, `50×`, `100×` seçeneklerine sahiptir. `1×` gerçek model boyunu kullanır; diğer ölçeklerde füzeler görünürlük için ek `3.75×` büyütülür. Dünya mesafeleri ve hesaplanan menziller değişmez. Tanınmayan model genel geometriyle gösterilir.
 
@@ -81,15 +83,14 @@ Sahnede çizilecekler değerlerin yanındaki kutularla seçilir; kutunun yanınd
 
 ## Birimler ve coğrafi referans
 
-Kayıtlar irtifayı ft, hızı kt saklar; kanalların birimi manifest'te bildirilir (ör. NM, km). Görüntüleyici yalnız
-kayıt spesifikasyonu v1'i okur; eski biçimdeki kayıtlar `kayit_donustur.py` ile bir kez çevrilir. Okuma sırasında yapılan
+Kayıtlar irtifayı ft, hızı kt saklar; kanalların birimi manifest'te bildirilir (ör. NM, km). Okuma sırasında yapılan
 birim dönüşümü kaynak dosyaları değiştirmez.
 
 Sağ üstteki üçgen simgesi **Uyarılar** listesini açar: kayıtta olmayan ya da okunamayan veriler (ör. `annotations/`, `events.jsonl`) madde madde yazılır; sayı rozeti uyarı adedini gösterir. Kontrolcü kanalları okunamasa da kayıt açılır, yalnız onlar gösterilmez.
 
 Varsayılan gösterim hız için m/s, irtifa için ft, mesafe için NM'dir. Dişli simgesindeki ayarlarda hız `m/s`, `km/s`, `km/sa`, `kt`, `Mach`; irtifa `ft/m`; mesafe `NM/km` olarak seçilir. Birim seçimi kaynak dosyaları veya dünya koordinatlarını değiştirmez.
 
-İrtifa referansı manifestten okunur. WGS84 elipsoid yüksekliği MSL gibi etiketlenmez; jeoit dönüşümü uygulanmaz. Zemin 0 m çizim referansıdır, arazi modeli değildir. Ayrıntılı koordinat ve kayıt sözleşmesi veri referansındadır (bu depoda yok: `SIMULASYON_VERI_REFERANSI.md`).
+İrtifa referansı manifestten okunur. WGS84 elipsoid yüksekliği MSL gibi etiketlenmez; jeoit dönüşümü uygulanmaz. Zemin 0 m çizim referansıdır, arazi modeli değildir. Kayıt sözleşmesi: [kayıt spesifikasyonu v1](../packages/bvr-protocol/KAYIT_SPESIFIKASYONU_V1.md).
 
 ## Harita
 
@@ -101,16 +102,16 @@ Harita uçaklarla aynı yerel koordinat referansına yerleştirilir. Arazi yüks
 
 Hatalı CSV/olay verisi hata olarak gösterilir ve önceki geçerli kayıt korunur. Eksik yönelim bilinmiyor olarak belirtilir. Uçağın ölçümleri bittiğinde son konum soluk gösterilir. Füze uçuşu yalnız kayıt aralığında oynatılır; sonuç yalnız olaydan öğrenilir. Aynı takımda birden fazla olası taşıyıcı varsa sahiplik tahmin edilmez.
 
-Kodun veri akışı [VERI_AKISI.md](VERI_AKISI.md), testler ve doğrulama kapsamı [Dogrulama.md](Dogrulama.md) içinde açıklanır.
+Kodun veri akışı [GELISTIRME.md → Veri akışı](GELISTIRME.md#veri-akışı), testler [GELISTIRME.md → Doğrulama](GELISTIRME.md#doğrulama) içinde açıklanır.
 
 ## Operatör kontrolü (canlı kip)
 
-Bir uçağı sen yönetirsin; operatör sim tarafında bir Python kontrolcüsüdür (`projects/bvr-rl/otopilot_agent/operator_pilot.py`), emri
+Bir uçağı sen yönetirsin; operatör sim tarafında bir Python kontrolcüsüdür ([operator.py](../packages/bvr-pilots/bvr_pilots/operator.py)), emri
 Python manevralarıyla uçurur. Karşısında C++ otopilot, bir aşamanın kurallı pilotu ya da başka bir kontrolcü olabilir.
 Workspace içinden ayrı terminallerde:
 
 ```
-python packages/bvr-viewer/viewer.py --mode control                          # önce ya da sonra açılabilir; kontrol portu 6001
+python BVR-Viewer/viewer.py --mode control                          # önce ya da sonra açılabilir; kontrol portu 6001
 python packages/bvr-sim/simulator/main.py --live --controller red=operator              # gerçek zamanlı, duraklatılmış başlar
 projects/otopilot-cpp/main.exe --aircraft blue                                      # blue C++ FSM
 ```
@@ -135,4 +136,4 @@ Kontrol kipinde sahnenin sağ üstünde **Operatör** paneli çıkar:
 | Gaz | Rölanti %10, Seyir %45, Askeri %50, AB %100. Manevranın gazının yerine geçer ve manevra değişse de kalır; **Oto** gazı manevraya geri verir |
 | Canlıya dön | Zaman çubuğunda geriye bakarken gösterimi sim'in şu anına getirir |
 
-Panelde verilen emir ve operatör kontrolcüsünün kararı (`OPERATÖR · crank`) görünür. Koşu süresi dolmadan biterse (karşı kontrolcü ya da sim kapandı) sahnede uyarı çıkar; nedeni terminal çıktısındadır. Emirler `events.jsonl`'a `operator_order` / `operator_fire` olarak yazılır; sim bitince kayıt kaldığı yerden normal kayıt olarak açık kalır. Canlı kayıtta sunucu klasörün oturmasını beklemez, yeni satırları aynı oturuma ekler. Kod: `operator_control/`, `web/operator/`; diğer dosyalardaki ekler "operatör kontrolü" yorumuyla işaretlidir.
+Panelde verilen emir ve operatör kontrolcüsünün kararı (`OPERATÖR · crank`) görünür. Koşu süresi dolmadan biterse (karşı kontrolcü ya da sim kapandı) sahnede uyarı çıkar; nedeni terminal çıktısındadır. Emirler `events.jsonl`'a `operator_order` / `operator_fire` olarak yazılır; sim bitince kayıt kaldığı yerden normal kayıt olarak açık kalır. Canlı kayıtta sunucu klasörün oturmasını beklemez, yeni satırları aynı oturuma ekler.
